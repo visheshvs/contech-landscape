@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03 (update 2): 30 added, 0 updated; 233 companies total
+- Researched and added a further batch of companies from the import queue.
+
 ## 2026-12-03: Weekly update (114 added, 0 updated; 203 companies total)
 - Added a large batch of companies from a funding database and a preconstruction startup list, plus further research on estimating, takeoff and cost-control software.
 - Companies with thinly sourced details were held back and will be added once verified.

@@ -595,6 +595,32 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Buildertrend",
+    "description": "Cloud construction management software for home builders and remodelers covering scheduling, budgets, client communication and financial tracking.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Cost management & controls",
+      "Residential builder software"
+    ],
+    "customer": [
+      "Homebuilder",
+      "Remodeler",
+      "General Contractor"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "hq": "USA",
+    "website": "https://buildertrend.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Building Radar",
     "description": "Sales-intelligence platform that finds early-stage construction projects worldwide and qualifies leads for building-product makers and contractors, with daily alerts and outreach guidance.",
     "category": [
@@ -1358,6 +1384,31 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Eque2",
+    "description": "UK software provider for construction firms offering accounting, job costing and estimating, expanded in 2026 by acquiring Chalkstring.",
+    "category": [
+      "Construction Finance & Payments",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Construction accounting & ERP",
+      "Detailed estimating"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "hq": "United Kingdom",
+    "website": "https://www.eque2.co.uk",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Ernest",
     "description": "Miami-based software company applying AI to construction project management, aimed at general contractors and owners across field work, planning and project controls.",
     "category": [
@@ -1775,6 +1826,78 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Interplay Learning",
+    "description": "Online skills-training platform for trades such as HVAC, plumbing and electrical, using video and interactive simulations for upskilling and workforce programs.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Training"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Trade - Electrical",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Undisclosed growth investment (Sep 2024)",
+    "hq": "Texas, USA",
+    "website": "https://interplaylearning.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Iron Sheepdog",
+    "description": "Software that coordinates trucking and hauling for asphalt, aggregate and other bulk construction materials, aimed at the start of the delivery chain.",
+    "category": [
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Logistics & delivery"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Sitework / Civil",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$10M Series B (2024)",
+    "hq": "Virginia, USA",
+    "website": "https://ironsheepdog.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "ITpipes",
+    "description": "Software for capturing and managing sewer and storm pipe inspection data, used by municipalities and contractors.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "Public Agency",
+      "Civil Engineer",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$20M (Aug 2024)",
+    "hq": "Seattle, USA",
+    "website": "https://itpipes.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "KOPE",
     "description": "Software platform for offsite construction that lets teams compare prefabricated products and manufacturers and evaluate them against project needs.",
     "category": [
@@ -1851,6 +1974,82 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Lamarr.AI",
+    "description": "Uses drone thermal and visual imagery to inspect building exteriors, find defects and energy losses, and turn them into 3D models and prioritised retrofit plans.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Reality capture & progress",
+      "Inspections & QA/QC",
+      "Energy & carbon"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Facility / Property Manager",
+      "Architect",
+      "Public Agency"
+    ],
+    "phases": [
+      "Design",
+      "Operations"
+    ],
+    "funding": "$1.1M Pre-Seed (Oct 2024)",
+    "hq": "Syracuse, USA",
+    "website": "https://lamarr.ai",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Landerz",
+    "description": "Quebec real estate firm combining market data, analytics and brokerage with land entitlement advisory for land and commercial property transactions.",
+    "category": [
+      "Real Estate Development & Investment"
+    ],
+    "subcategory": [
+      "Development & underwriting"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Investor / Lender"
+    ],
+    "phases": [
+      "Planning & Feasibility"
+    ],
+    "funding": "CAD 1.5M Seed (Apr 2024)",
+    "hq": "Montreal, Canada",
+    "website": "https://en.landerz.ca/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Latii",
+    "description": "AI platform for the window and door industry that automates take-off, quoting and installation coordination, with separate AI agents for each step.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "Supplier / Manufacturer",
+      "Architect",
+      "Trade - Glazing"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$5M Seed (Nov 2024)",
+    "hq": "New York, United States",
+    "website": "https://latii.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Lattice.Site",
     "description": "Low-code platform from a Welsh startup (Lattice Build Technology) that lets contractors map site locations and build their own digital workflows and data capture around them.",
     "category": [
@@ -1899,6 +2098,75 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Leasi",
+    "description": "Fleet management platform that combines maintenance, rentals and machine data in one system, with AI assistance, and works alongside a company's existing ERP.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "General Contractor",
+      "Equipment Rental"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "€1.1M (Jul 2024)",
+    "hq": "Oslo, Norway",
+    "website": "https://www.leasi.io/en",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Lhoopa",
+    "description": "Philippine affordable-housing company with mobile apps that link home buyers, contractors, brokers and notaries across listings, build milestones, paperwork and payments.",
+    "category": [
+      "Real Estate Development & Investment"
+    ],
+    "subcategory": [
+      "Development & underwriting"
+    ],
+    "customer": [
+      "Homeowner",
+      "General Contractor",
+      "Homebuilder"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$80M (Jul 2024)",
+    "hq": "Mandaluyong, Philippines",
+    "website": "https://www.lhoopa.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Lignufy",
+    "description": "Online B2B marketplace matching timber buyers and sellers, from roundwood to construction lumber and biomass, and handling administration, payment and delivery.",
+    "category": [
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Materials marketplace"
+    ],
+    "customer": [
+      "Supplier / Manufacturer",
+      "Distributor",
+      "General Contractor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "€40K (Sep 2025)",
+    "hq": "Czech Republic",
+    "website": "https://lignufy.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "LookX AI",
     "description": "Generative AI design tool that turns sketches, prompts and reference images into architectural and interior concept imagery for early-stage design exploration.",
     "category": [
@@ -1918,6 +2186,34 @@
     "hq": "Los Angeles, USA",
     "website": "https://www.lookx.ai/",
     "linkedin": "https://www.linkedin.com/company/lookxai",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Looq AI",
+    "description": "Sells a handheld photogrammetry camera plus cloud AI software that converts captures into survey-grade 3D digital twins, point clouds and classified infrastructure data for civil and utility work.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Reality capture & progress",
+      "Digital twin"
+    ],
+    "customer": [
+      "Civil Engineer",
+      "Public Agency",
+      "Owner / Developer",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Design",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$2.6M Seed (Mar 2024)",
+    "hq": "United States",
+    "website": "https://looq.ai",
+    "linkedin": "",
     "date_added": "2026-12-03"
   },
   {
@@ -1945,6 +2241,54 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Lumion",
+    "description": "3D visualization and rendering software that lets architects and designers turn building models into still images, videos and real-time walkthroughs.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Architect",
+      "Interior Designer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "$10.7M Seed (Jun 2025)",
+    "hq": "Utah, United States",
+    "website": "https://lumion.com/",
+    "linkedin": "https://www.linkedin.com/company/joinlumion/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Mach9",
+    "description": "AI-driven CAD software that turns lidar and photogrammetry data into civil and survey deliverables automatically, aimed at geospatial and civil engineering production work.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Generative & automated design",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Civil Engineer",
+      "Trade - Sitework / Civil",
+      "Public Agency"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "$34M Series A (Oct 2026)",
+    "hq": "United States",
+    "website": "https://www.mach9.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Machine26",
     "description": "Online marketplace and tooling for buying and selling used construction machinery, aimed at contractors and dealers who want to resell equipment professionally.",
     "category": [
@@ -1967,6 +2311,32 @@
     "hq": "Berlin, Germany",
     "website": "https://www.machine26.com/",
     "linkedin": "https://www.linkedin.com/company/machine26-gmbh",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Maket",
+    "description": "AI tool that generates residential floor plans and 3D home renders from a plot and room requirements, with a platform aimed at builders.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design",
+      "Residential builder software"
+    ],
+    "customer": [
+      "Architect",
+      "Homebuilder",
+      "Remodeler",
+      "Homeowner"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "CAD 3.4M (Nov 2025)",
+    "hq": "Canada",
+    "website": "https://maket.ai",
+    "linkedin": "https://www.linkedin.com/company/maket-ai/",
     "date_added": "2026-12-03"
   },
   {
@@ -2050,6 +2420,55 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "McCormick Systems",
+    "description": "Estimating and digital takeoff software for mechanical, plumbing and electrical contractors, with a partnership listing alongside Foundation Software.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Trade - Electrical"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "",
+    "hq": "",
+    "website": "https://www.mccormicksys.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Mela Works",
+    "description": "Mobile app for contractors and site managers that logs photos, hours and delivery notes offline, and uses an AI assistant to turn that data into budgets versus actuals, timesheets and reports.",
+    "category": [
+      "Project Management & Controls",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Cost management & controls",
+      "Daily logs & field reporting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "€2.4M (Sep 2024)",
+    "hq": "Italy",
+    "website": "https://www.mela.work",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Nodes & Links",
     "description": "Software that applies AI to construction schedules, tracking progress against plan, managing changes and tracing the causes of delay for project controls teams.",
     "category": [
@@ -2074,6 +2493,82 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Optimuse",
+    "description": "Turns construction drawings (PDF, DWG, IFC) into a calculable digital twin for automated quantity takeoffs, MEP design checks, value engineering and energy simulations.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "5D / model-based estimating",
+      "Engineering analysis"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "$4.5M Seed",
+    "hq": "Vienna, Austria",
+    "website": "https://www.optimuse.com",
+    "linkedin": "https://www.linkedin.com/company/optimuse/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "OpusFlow",
+    "description": "All-in-one ERP for installation companies, covering sales, project management, planning, purchasing, invoicing and time tracking, with an AI assistant.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "€3.8M (about $4.4M) (Oct 2025)",
+    "hq": "Deventer, Netherlands",
+    "website": "https://opusflow.io",
+    "linkedin": "https://www.linkedin.com/company/opusflow/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Outbuild",
+    "description": "Scheduling platform for contractors that brings master schedules, lookaheads and weekly work plans into one place, with lean tracking such as percent plan complete.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Scheduling & planning"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$11M Series A (Nov 2024)",
+    "hq": "San Francisco, USA",
+    "website": "https://outbuild.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Palazzo",
     "description": "Generative AI tool that produces interior design concepts and room redesigns from photos and prompts, for design professionals and homeowners.",
     "category": [
@@ -2093,6 +2588,29 @@
     "funding": "Not disclosed",
     "hq": "New York, United States",
     "website": "https://palazzo.ai",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Pantheon AI",
+    "description": "AI architecture software that generates floor plan options for developers, owners and tenants, lets them refine the design and produces construction-ready documents.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Architect"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "$25M (Oct 2024)",
+    "hq": "San Francisco, USA",
+    "website": "https://www.withpantheon.ai/",
     "linkedin": "",
     "date_added": "2026-12-03"
   },
@@ -2121,6 +2639,31 @@
     "hq": "San Francisco, United States",
     "website": "https://parspec.io",
     "linkedin": "https://www.linkedin.com/company/parspec/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "PayShepherd",
+    "description": "Contractor management platform for capital and maintenance projects that verifies submitted labor, equipment and materials, reports cost in real time and links validated work to payment.",
+    "category": [
+      "Project Management & Controls",
+      "Construction Finance & Payments"
+    ],
+    "subcategory": [
+      "Cost management & controls",
+      "Payments & pay apps"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$5.2M (Mar 2024)",
+    "hq": "Canada",
+    "website": "https://payshepherd.com/",
+    "linkedin": "",
     "date_added": "2026-12-03"
   },
   {
@@ -2337,6 +2880,32 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "SafetyCulture",
+    "description": "Mobile-first platform for digital inspections, checklists and safety workflows, used across construction and other industries.",
+    "category": [
+      "Workforce & Safety",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Safety & EHS",
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$75M (Sep 2024)",
+    "hq": "Australia",
+    "website": "https://safetyculture.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Seequent",
     "description": "Develops subsurface modelling and geoscience software used to understand ground conditions, with products spanning geotechnical, civil, mining and environmental work.",
     "category": [
@@ -2382,6 +2951,57 @@
     "funding": "Not disclosed",
     "hq": "Israel",
     "website": "https://sensos.io/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "ServiceTitan",
+    "description": "Cloud platform for home and commercial trade contractors covering scheduling, dispatch and billing, now extending into construction project work.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$625M (Dec 2024)",
+    "hq": "California, United States",
+    "website": "https://www.servicetitan.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "SewerAI",
+    "description": "AI software that reviews sewer pipe inspection video to detect and grade defects for municipalities and contractors.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Analytics & BI",
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "Public Agency",
+      "Civil Engineer",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Strategic investment led by JMI Equity (date unconfirmed)",
+    "hq": "Austin, USA",
+    "website": "https://sewerai.com",
     "linkedin": "",
     "date_added": "2026-12-03"
   },
@@ -2432,6 +3052,31 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Sitemate",
+    "description": "Field management software for building and civil contractors, including forms, inspections and project tracking from a mobile app.",
+    "category": [
+      "Project Management & Controls",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Daily logs & field reporting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Homebuilder",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$27.5M (Dec 2024)",
+    "hq": "Australia",
+    "website": "https://sitemate.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Sitewire",
     "description": "Construction lending and draw management platform that uses site inspection data and progress verification to speed up funding of construction work.",
     "category": [
@@ -2454,6 +3099,30 @@
     "hq": "San Francisco, USA",
     "website": "https://www.sitewire.com/",
     "linkedin": "https://www.linkedin.com/company/sitewire",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Smalt",
+    "description": "Outsourced back-office and growth partner for electrical and heating/plumbing businesses, handling quoting, invoicing, customer service and subsidy paperwork on its own CRM, ERP and mobile software.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$8M Seed (Sep 2024)",
+    "hq": "Berlin, Germany",
+    "website": "https://smalt.eu",
+    "linkedin": "",
     "date_added": "2026-12-03"
   },
   {
@@ -2507,6 +3176,28 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Spacely AI",
+    "description": "AI design tools for architects and interior designers that turn floor plans into photorealistic renders and offer style transfer, product search and floor plan generation.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Architect",
+      "Interior Designer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "$1M Seed (Jul 2025)",
+    "hq": "Thailand",
+    "website": "https://www.spacely.ai",
+    "linkedin": "https://www.linkedin.com/company/spacelyai/",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Spacio",
     "description": "Generative design tool for early building massing and layout that checks designs against zoning and compliance rules for architects and developers.",
     "category": [
@@ -2527,6 +3218,58 @@
     "funding": "Not disclosed",
     "hq": "Oslo, Norway",
     "website": "https://spacio.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "SpatialAI",
+    "description": "Combines spatial computing and generative AI to produce immersive 3D visualisations and virtual walkthroughs for architecture, real estate and retail clients.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Architect",
+      "Owner / Developer",
+      "Interior Designer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "$3M (May 2024)",
+    "hq": "Australia",
+    "website": "https://spatialgpt.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Speckle",
+    "description": "Open-source data platform for architecture, engineering and construction that moves and versions model data between design tools such as Revit and Rhino, and supports custom connectors and APIs.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Data integration & APIs",
+      "Model coordination & clash"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$12.5M Series A (Oct 2024)",
+    "hq": "United Kingdom",
+    "website": "https://speckle.systems/",
     "linkedin": "",
     "date_added": "2026-12-03"
   },
