@@ -67,7 +67,7 @@ a{color:var(--accent);text-underline-offset:3px}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;min-height:500px}
 .hero-copy{align-self:center;padding:56px 0 calc(var(--groundH) + 40px)}
 .hero h1{margin:0 0 22px;font-weight:400;font-size:clamp(22px,2.6vw,30px);letter-spacing:.18em;text-transform:uppercase;line-height:1.3}
-.hero p{margin:0 0 26px;font-size:clamp(17px,1.6vw,20px);letter-spacing:.03em;max-width:30ch}
+.hero p{margin:0 0 26px;font-size:clamp(17px,1.6vw,20px);letter-spacing:.03em;max-width:44ch}
 .facts{display:flex;gap:28px;flex-wrap:wrap}
 .facts div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 72%,var(--hero-sky))}
 .facts b{display:block;font-family:var(--slab);font-weight:400;font-size:30px;letter-spacing:0;color:var(--ink);line-height:1.1}
@@ -105,8 +105,6 @@ a{color:var(--accent);text-underline-offset:3px}
 .bar:hover .lw,.bar.sel .lw{opacity:0}
 .bar:hover .frame,.bar.sel .frame{stroke:var(--bldg-hi)}
 .bar:focus{outline:none}
-.hint{margin:0;padding:12px 0 0;text-align:center;font:400 13px/1.4 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
-.hint b{font-weight:500;color:var(--ink)}
 
 /* ---------- Day to night motion (only runs when the toggle is used; reduced motion gets a short cross-fade) ---------- */
 html.theming :is(*,*::before,*::after):not(.orbit,.orbit *){transition:background-color 1.4s ease,color 1.4s ease,border-color 1.4s ease,fill 1.4s ease,stroke 1.4s ease,opacity 1.4s ease !important}
@@ -297,8 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <figure class="skyline" id="skyline" style="margin:0" aria-describedby="figcap"></figure>
   </div>
 </section>
-<div class="wrap"><p class="hint"><b>Click a building to filter the data</b> by that category. Click it again to clear.</p>
-<p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet.</p></div>
+<div class="wrap"><p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet. Click a building to filter the data by that category; click it again to clear.</p></div>
 
 <main>
 <section class="block viz" id="map" data-title="The market map">
