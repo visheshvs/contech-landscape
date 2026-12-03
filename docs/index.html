@@ -22,12 +22,14 @@
   --slab:"Roboto Slab",Georgia,serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#1b1a17;--paper-2:#25231f;--ink:#ece6d8;--ink-2:#a8a294;--rule:#3b3830;
-  --sky:#2c2a25;--ground:#b8913f;--accent:#e2b85c;--on-ground:#1b1a17}}
+/* Light is always the starting theme. The toggle plays a sunset and switches to dark. */
+:root{
+  --hero-sky:var(--sky);--bldg:var(--ink);--bldg-hi:var(--paper);--win:var(--sky);--frame:var(--ink);--lit:#f6d77a;
+}
 :root[data-theme="dark"]{
   --paper:#1b1a17;--paper-2:#25231f;--ink:#ece6d8;--ink-2:#a8a294;--rule:#3b3830;
-  --sky:#2c2a25;--ground:#b8913f;--accent:#e2b85c;--on-ground:#1b1a17}
+  --sky:#2c2a25;--ground:#b8913f;--accent:#e2b85c;--on-ground:#1b1a17;
+  --hero-sky:#1b2040;--bldg:#0a0d1d;--bldg-hi:#ece6d8;--win:#252b50;--frame:#6f78a8}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -61,32 +63,93 @@ a{color:var(--accent);text-underline-offset:3px}
 @media (max-width:640px){.brand{display:none}.top nav{margin-left:0;gap:16px}}
 
 /* ---------- Hero: data skyline ---------- */
-.hero{position:relative;background:var(--sky);overflow:hidden}
+.hero{position:relative;background:var(--hero-sky);overflow:hidden}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;min-height:500px}
 .hero-copy{align-self:center;padding:56px 0 calc(var(--groundH) + 40px)}
 .hero h1{margin:0 0 22px;font-weight:400;font-size:clamp(22px,2.6vw,30px);letter-spacing:.18em;text-transform:uppercase;line-height:1.3}
 .hero p{margin:0 0 26px;font-size:clamp(17px,1.6vw,20px);letter-spacing:.03em;max-width:30ch}
 .facts{display:flex;gap:28px;flex-wrap:wrap}
-.facts div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 72%,var(--sky))}
+.facts div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 72%,var(--hero-sky))}
 .facts b{display:block;font-family:var(--slab);font-weight:400;font-size:30px;letter-spacing:0;color:var(--ink);line-height:1.1}
 .skyline{position:relative;order:-1;min-height:420px}
 .skyline svg{position:absolute;left:0;right:0;bottom:0;width:100%;overflow:visible}
 .ground{position:absolute;left:0;right:0;bottom:0;height:var(--groundH);background:var(--ground);border-top:4px solid var(--paper)}
 :root{--groundH:132px}
+
+/* sky scene: sun and moon share one circle and turn anticlockwise together; stars and glow sit behind the skyline */
+.sky-scene{position:absolute;inset:0;overflow:hidden;--rot:0;--cx:30%;--cy:70%;--R:240px;--hy:360px;pointer-events:none}
+.night-sky{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#070a1c 0%,#131838 45%,#2a3166 100%)}
+:root[data-theme="dark"] .night-sky{opacity:1}
+.stars{position:absolute;left:0;right:0;top:0;height:var(--hy);opacity:0}
+:root[data-theme="dark"] .stars{opacity:1}
+.star{position:absolute;width:var(--s);height:var(--s);opacity:var(--o)}
+.star::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 0 var(--g) rgba(255,255,255,.75)}
+.glow{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 42% 46% at calc(var(--cx) - var(--R) * .55) var(--cy),rgba(255,150,60,.8),rgba(255,110,60,.25) 55%,transparent 75%)}
+.orbit{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;transform:rotate(calc(var(--rot) * 1deg))}
+.orbit .at{position:absolute;left:0;top:0;transform:rotate(calc(var(--p) * 1deg)) translateY(calc(var(--R) * -1))}
+.sun{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff3c0,#f8c24a 55%,#f0a22e);box-shadow:0 0 0 9px rgba(246,185,59,.2),0 0 64px 22px rgba(246,185,59,.38)}
+.sun::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:repeating-conic-gradient(rgba(246,185,59,.6) 0 3.2deg,transparent 3.2deg 15deg);-webkit-mask:radial-gradient(circle,transparent 57%,#000 59%,#000 74%,transparent 76%);mask:radial-gradient(circle,transparent 57%,#000 59%,#000 74%,transparent 76%)}
+.moon{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf2,#e6e2cf 62%,#cbc7b4);box-shadow:0 0 34px 8px rgba(214,224,255,.28);transform:rotate(calc((var(--rot) + var(--p)) * -1deg))}
+.moon i{position:absolute;border-radius:50%;background:rgba(120,120,110,.2)}
+.moon i:nth-child(1){left:11px;top:12px;width:11px;height:11px}.moon i:nth-child(2){left:27px;top:23px;width:8px;height:8px}.moon i:nth-child(3){left:15px;top:30px;width:6px;height:6px}
 .bar{cursor:pointer;transition:opacity .2s}
-.bar rect.b,.bar .slab{fill:var(--ink);transition:fill .2s}
-.bar .win{fill:var(--sky);transition:fill .2s}
-.bar .frame{fill:none;stroke:var(--ink);stroke-width:1.2}
+.bar rect.b,.bar .p,.bar .slab{fill:var(--bldg);transition:fill .2s}
+.bar .pl{fill:none;stroke:var(--bldg);stroke-width:1.2;stroke-linecap:round;transition:stroke .2s}
+.bar .win,.bar .door{fill:var(--win);transition:fill .2s}
+.bar .lw{fill:var(--lit);opacity:0;transition:opacity .2s}
+:root[data-theme="dark"] .bar .lw{opacity:1}
+.bar .fl{fill:none;stroke:var(--win);stroke-width:.7;opacity:.4}
+.bar .frame{fill:none;stroke:var(--frame);stroke-width:1.2;transition:stroke .2s}
 .bar rect.hit{fill:transparent}
-.bar .plot{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3;opacity:.6}
-.crane{pointer-events:none}.crane path{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}.crane rect{fill:var(--ink)}
+.bar .plot{fill:none;stroke:var(--frame);stroke-width:1.2;stroke-dasharray:3 3;opacity:.6}
+.crane{pointer-events:none}.crane path{fill:none;stroke:var(--bldg);stroke-width:1.2;stroke-linejoin:round}.crane rect{fill:var(--bldg)}
+.crane .beacon{fill:#ff4d3f;opacity:0}
+:root[data-theme="dark"] .crane .beacon{opacity:1}
 .bar text{font-family:var(--mono);font-size:11px;fill:var(--ink)}
 .bar text.lab{fill:var(--on-ground);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .skyline.has-sel .bar:not(.sel){opacity:.35}
-.bar:hover rect.b,.bar:focus-visible rect.b,.bar.sel rect.b,.bar:hover .slab,.bar.sel .slab{fill:var(--paper)}
-.bar:hover .win,.bar.sel .win{fill:var(--ink)}
-.bar:hover .frame,.bar.sel .frame{stroke:var(--paper)}
+.bar:hover rect.b,.bar:focus-visible rect.b,.bar.sel rect.b,.bar:hover .p,.bar.sel .p,.bar:hover .slab,.bar.sel .slab{fill:var(--bldg-hi)}
+.bar:hover .pl,.bar.sel .pl{stroke:var(--bldg-hi)}
+.bar:hover .win,.bar.sel .win,.bar:hover .door,.bar.sel .door{fill:var(--bldg)}
+.bar:hover .lw,.bar.sel .lw{opacity:0}
+.bar:hover .frame,.bar.sel .frame{stroke:var(--bldg-hi)}
 .bar:focus{outline:none}
+.hint{margin:0;padding:12px 0 0;text-align:center;font:400 13px/1.4 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+.hint b{font-weight:500;color:var(--ink)}
+
+/* ---------- Day to night motion (only runs when the toggle is used; reduced motion gets a short cross-fade) ---------- */
+html.theming :is(*,*::before,*::after):not(.orbit,.orbit *){transition:background-color 1.4s ease,color 1.4s ease,border-color 1.4s ease,fill 1.4s ease,stroke 1.4s ease,opacity 1.4s ease !important}
+html.theming .hero,html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbit *){transition-duration:4.2s !important}
+@media (prefers-reduced-motion:reduce){
+  html.theming :is(*,*::before,*::after),html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbit *){transition-duration:.5s !important}
+  .star::after{animation:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .orbit,.moon{transition:transform 4.2s cubic-bezier(.5,0,.3,1)}
+  .sun::before{animation:spin 90s linear infinite}
+  :root[data-theme="dark"] .star::after{animation:tw 3.6s ease-in-out var(--td) infinite alternate}
+  :root[data-theme="dark"] .crane .beacon{animation:blink 2.4s ease-in-out infinite}
+  html.swap .glow{animation:glow 4.2s ease-in-out both}
+  /* stars fade in after the sun has dropped below the horizon */
+  html.night-in[data-theme="dark"] .star{animation:starin 1.4s ease-out calc(2.4s + var(--sd)) both}
+  /* building lights switch on with a flash */
+  html.night-in[data-theme="dark"] .bar .lw{animation:lightson 1.1s ease-out calc(3s + var(--d)) both}
+  /* cranes slew, hoist and sway a little, then settle back where they were */
+  html.night-in .crane .slew{animation:cr-slew var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .cab{animation:cr-cab var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .load{animation:cr-load var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .swing{animation:cr-sway var(--cd) ease-in-out var(--cl) both}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@keyframes starin{from{opacity:0}to{opacity:var(--o)}}
+@keyframes blink{0%,60%,100%{opacity:.15}20%{opacity:1}}
+@keyframes glow{0%{opacity:0}45%{opacity:.95}100%{opacity:0}}
+@keyframes lightson{0%{opacity:0}18%{opacity:1;filter:brightness(2.4) drop-shadow(0 0 4px #fff3b0)}34%{opacity:.35;filter:none}52%{opacity:1;filter:brightness(1.7) drop-shadow(0 0 3px #ffe9a0)}100%{opacity:1;filter:none}}
+@keyframes cr-slew{0%,8%{transform:scaleX(1)}34%,50%{transform:scaleX(.6)}84%,100%{transform:scaleX(1)}}
+@keyframes cr-cab{0%,6%{transform:scaleY(1)}22%,40%{transform:scaleY(.55)}66%,100%{transform:scaleY(1)}}
+@keyframes cr-load{0%,6%{transform:translateY(0)}22%,40%{transform:translateY(calc(var(--L) * -.45px))}66%,100%{transform:translateY(0)}}
+@keyframes cr-sway{0%,8%{transform:rotate(0)}18%{transform:rotate(-1.6deg)}30%{transform:rotate(2.6deg)}44%{transform:rotate(-1.4deg)}54%{transform:rotate(.8deg)}62%{transform:rotate(-.3deg)}72%{transform:rotate(1.8deg)}86%{transform:rotate(-.9deg)}100%{transform:rotate(0)}}
 .fig-cap{padding:14px 0 0;max-width:none}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr;gap:0;min-height:0}
@@ -202,8 +265,18 @@ pre{white-space:pre-wrap;background:var(--paper-2);padding:18px;font:12.5px/1.6 
 footer{border-top:1px solid var(--ink);margin-top:72px;padding:22px 0 48px;font-size:13px;color:var(--ink-2)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:12px 18px;font:400 12.5px var(--mono);transition:opacity .2s,transform .2s;z-index:30;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:12px 18px;font:400 12.5px var(--mono);transition:opacity .2s,transform .2s;z-index:30;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.filterbar{position:fixed;left:50%;bottom:22px;z-index:40;transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;background:var(--ink);color:var(--paper);padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:400 12px/1.3 var(--mono);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.filterbar.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s}
+.filterbar .fb-t{letter-spacing:.12em;text-transform:uppercase;font-size:10.5px;opacity:.7}
+.filterbar .fb-chip{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--paper) 16%,transparent);border-radius:999px;padding:3px 4px 3px 11px}
+.filterbar .fb-chip b{font-weight:500;opacity:.7}
+.filterbar button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:22px;height:22px;border-radius:50%;line-height:1}
+.filterbar button:hover,.filterbar button:focus-visible{background:color-mix(in srgb,var(--paper) 25%,transparent);outline:none}
+.filterbar .fb-all{width:auto;padding:0 10px;height:22px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.filterbar{border-radius:18px;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.filterbar,.filterbar.show{transition:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -227,6 +300,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="vizmenu" id="vizMenu" hidden role="menu" aria-label="Visualizations"></div>
 
 <section class="hero" id="landscape">
+  <div class="sky-scene" id="scene" aria-hidden="true">
+    <div class="night-sky"></div><div class="stars" id="stars"></div><div class="glow"></div>
+    <div class="orbit"><div class="at" style="--p:24"><div class="sun"></div></div><div class="at" style="--p:204"><div class="moon"><i></i><i></i><i></i></div></div></div>
+  </div>
   <div class="ground" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy" id="top">
@@ -238,7 +315,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <figure class="skyline" id="skyline" style="margin:0" aria-describedby="figcap"></figure>
   </div>
 </section>
-<div class="wrap"><p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet. Select a building to filter the directory.</p></div>
+<div class="wrap"><p class="hint"><b>Click a building to filter the directory</b> by that category. Click it again to clear.</p>
+<p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet.</p></div>
 
 <main>
 <section class="block viz" id="map" data-title="The market map">
@@ -392,6 +470,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="filterbar" id="filterbar" role="status" aria-live="polite" aria-label="Active filters"></div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dr-name" tabindex="-1"></aside>
@@ -434,9 +513,30 @@ const PHASES=['Planning & Feasibility','Design','Preconstruction','Construction'
 
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* theme toggle */
-(function(){let t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t)document.documentElement.dataset.theme=t;
-$('#theme').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}})();
+/* theme toggle: always starts in day mode. Going dark turns the sun and moon anticlockwise around one circle
+   (sun sets, moon rises), fades in the stars, flashes the building lights on and gives the cranes a little work to do. */
+(function(){
+  const root=document.documentElement,sc=$('#scene'),btn=$('#theme');
+  let rot=0,t1,t2;
+  btn.setAttribute('aria-pressed','false');
+  btn.onclick=()=>{
+    const toDark=root.dataset.theme!=='dark';
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.classList.remove('swap','night-in');void root.offsetWidth;
+    root.classList.add('theming');
+    rot-=180;sc.style.setProperty('--rot',rot);
+    if(!still){root.classList.add('swap');if(toDark)root.classList.add('night-in')}
+    root.dataset.theme=toDark?'dark':'light';
+    btn.setAttribute('aria-pressed',String(toDark));
+    clearTimeout(t1);clearTimeout(t2);
+    t1=setTimeout(()=>root.classList.remove('theming'),still?800:5200);
+    t2=setTimeout(()=>root.classList.remove('swap','night-in'),15000);
+  };
+  // stars: fixed seed so they do not move between visits
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  $('#stars').innerHTML=Array.from({length:110},()=>{const big=rnd()<.14,sz=big?2.4:1+rnd()*1.1;
+    return `<i class="star" style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*100).toFixed(2)}%;--s:${sz.toFixed(1)}px;--o:${(.45+rnd()*.55).toFixed(2)};--g:${big?4:2}px;--sd:${(rnd()*1.8).toFixed(2)}s;--td:${(-rnd()*4).toFixed(2)}s"></i>`}).join('');
+})();
 
 /* submit panel */
 $('#tpl').textContent=TEMPLATE;
@@ -525,46 +625,106 @@ function skyline(){
   // cranes: sites with the most new floors, then the tallest; at most 3, never on adjacent sites
   const order=rows.map((d,i)=>({i,k:d.nw*100+d.n})).filter(o=>rows[o.i].n).sort((p,q)=>q.k-p.k);
   const cranes=[];for(const o of order){if(cranes.length>=(W<500?2:3))break;if(cranes.every(j=>Math.abs(j-o.i)>1))cranes.push(o.i)}
+  // each building gets its own silhouette: setbacks, a roof feature and a window pattern (floor = company still holds)
+  const ARCH=[{sb:[],roof:'antenna',win:0},{sb:[.78],roof:'plant',win:1},{sb:[.55,.82],roof:'tank',win:2},{sb:[.8],roof:'spire',win:0},
+    {sb:[],roof:'crown',win:1},{sb:[.7],roof:'parapet',win:2},{sb:[.5,.8],roof:'plant',win:0},{sb:[],roof:'tank',win:1},
+    {sb:[.82],roof:'antenna',win:2},{sb:[.6],roof:'crown',win:0},{sb:[],roof:'spire',win:1},{sb:[.75],roof:'parapet',win:2},
+    {sb:[.5,.78],roof:'antenna',win:0},{sb:[.85],roof:'plant',win:1}];
+  const ROOFH={antenna:15,plant:6,tank:13,spire:15,crown:9,parapet:4};
+  const f1=v=>+v.toFixed(1);
   let back='',front='';
   rows.forEach((d,i)=>{
-    const x=i*(bw+gap),sel=S.cat===d.c,built=d.n-d.nw,top=y0-d.n*fh;
+    const x=i*(bw+gap),sel=S.cat===d.c,built=d.n-d.nw,top=y0-d.n*fh,A=ARCH[i%ARCH.length];
+    const step=Math.min(4,bw*.12),sbs=d.n>=6?A.sb:[];
+    const ins=f=>step*sbs.filter(t=>f/d.n>=t).length; // inset of floor f
+    const roofH=d.n?ROOFH[A.roof]:0,topR=top-roofH;
     let g='';
     if(!d.n){ // empty plot: dashed footprint and a hoarding line
       g+=`<rect class="plot" x="${x+1}" y="${y0-fh}" width="${bw-2}" height="${fh}"/>`;
     }else{
-      const cols=Math.max(1,Math.min(4,Math.floor((bw-6)/9))),ww=(bw-6-(cols-1)*4)/cols;
+      let lines='';
       for(let f=0;f<d.n;f++){
-        const fy=y0-(f+1)*fh;
+        const fy=y0-(f+1)*fh,e=ins(f),bx=x+e,bwid=bw-2*e,hash=(i*31+f*17)%11;
         if(f<built){
-          g+=`<rect class="b" x="${x}" y="${fy}" width="${bw}" height="${fh+.5}"/>`;
-          if(fh>=8)for(let k=0;k<cols;k++)g+=`<rect class="win" x="${x+3+k*(ww+4)}" y="${fy+fh*.3}" width="${ww}" height="${fh*.42}"/>`;
+          g+=`<rect class="b" x="${f1(bx)}" y="${f1(fy)}" width="${f1(bwid)}" height="${f1(fh+.5)}"/>`;
+          if(f)lines+=`M${f1(bx)},${f1(fy+fh)}H${f1(bx+bwid)}`;
+          if(fh<3.4)continue;
+          const small=fh<8,wy=fy+fh*(small?.24:.28),wh=fh*(small?.52:.44),inner=bwid-6;
+          let wins=[];
+          if(f===0&&fh>=9){ // street level: lobby door with a window either side
+            const dw=Math.min(8,inner*.3),dh=Math.min(fh*.8,11);
+            g+=`<rect class="door" x="${f1(bx+bwid/2-dw/2)}" y="${f1(y0-dh)}" width="${f1(dw)}" height="${f1(dh)}"/><rect class="lw" style="--d:${(hash/11*.6).toFixed(2)}s" x="${f1(bx+bwid/2-dw/2)}" y="${f1(y0-dh)}" width="${f1(dw)}" height="${f1(dh)}"/>`;
+            const sw=(inner-dw)/2-3;if(sw>=3){wins.push([bx+3,sw],[bx+bwid-3-sw,sw])}
+          }else if(A.win===0){ // punched grid
+            const cols=Math.max(1,Math.min(4,Math.floor(inner/8))),ww=(inner-(cols-1)*3)/cols;
+            for(let k=0;k<cols;k++)wins.push([bx+3+k*(ww+3),ww]);
+          }else if(A.win===1){ // ribbon glazing, split by mullions
+            const segs=inner>26?3:2,ww=(inner-(segs-1)*2.5)/segs;
+            for(let k=0;k<segs;k++)wins.push([bx+3+k*(ww+2.5),ww]);
+          }else{ // tall narrow slots
+            const cols=Math.max(2,Math.min(6,Math.floor(inner/5))),ww=(inner-(cols-1)*2)/cols;
+            for(let k=0;k<cols;k++)wins.push([bx+3+k*(ww+2),ww]);
+          }
+          wins.forEach(([wx,ww],k)=>{
+            g+=`<rect class="win" x="${f1(wx)}" y="${f1(wy)}" width="${f1(ww)}" height="${f1(wh)}"/>`;
+            if((f*7+k*13+i*5)%10<6)g+=`<rect class="lw" style="--d:${(((f*3+k*5+i)%10)/10*.9).toFixed(2)}s" x="${f1(wx)}" y="${f1(wy)}" width="${f1(ww)}" height="${f1(wh)}"/>`;
+          });
         }else{ // steel frame under construction
-          g+=`<path class="frame" d="M${x+1},${fy+fh}V${fy}H${x+bw-1}V${fy+fh}M${x+1},${fy+fh}L${x+bw-1},${fy}M${x+1},${fy}L${x+bw-1},${fy+fh}"/>`;
+          g+=`<path class="frame" d="M${f1(bx+1)},${f1(fy+fh)}V${f1(fy)}H${f1(bx+bwid-1)}V${f1(fy+fh)}M${f1(bx+1)},${f1(fy+fh)}L${f1(bx+bwid-1)},${f1(fy)}M${f1(bx+1)},${f1(fy)}L${f1(bx+bwid-1)},${f1(fy+fh)}"/>`;
         }
       }
-      g+=`<rect class="slab" x="${x-2}" y="${top-2}" width="${bw+4}" height="2"/>`;
+      if(lines)g+=`<path class="fl" d="${lines}"/>`;
+      // roof: slab, then a feature chosen for this category
+      const te=ins(d.n-1),rx=x+te,rw=bw-2*te,mx0=rx+rw/2;
+      g+=`<rect class="slab" x="${f1(rx-2)}" y="${f1(top-2)}" width="${f1(rw+4)}" height="2"/>`;
+      switch(A.roof){
+        case 'antenna':g+=`<path class="pl" d="M${f1(mx0)},${f1(top-2)}V${f1(top-15)}M${f1(mx0-rw*.28)},${f1(top-2)}V${f1(top-7)}"/><circle class="p" cx="${f1(mx0)}" cy="${f1(top-15)}" r="1.3"/>`;break;
+        case 'plant':g+=`<rect class="p" x="${f1(rx+rw*.12)}" y="${f1(top-6)}" width="${f1(rw*.5)}" height="4"/><rect class="p" x="${f1(rx+rw*.7)}" y="${f1(top-4.5)}" width="${f1(rw*.16)}" height="2.5"/>`;break;
+        case 'tank':g+=`<path class="pl" d="M${f1(mx0-4)},${f1(top-2)}L${f1(mx0-3)},${f1(top-8)}M${f1(mx0+4)},${f1(top-2)}L${f1(mx0+3)},${f1(top-8)}"/><rect class="p" x="${f1(mx0-4.5)}" y="${f1(top-13)}" width="9" height="5.5"/><path class="p" d="M${f1(mx0-5.5)},${f1(top-13)}L${f1(mx0)},${f1(top-16.5)}L${f1(mx0+5.5)},${f1(top-13)}Z"/>`;break;
+        case 'spire':g+=`<path class="p" d="M${f1(mx0-rw*.28)},${f1(top-2)}L${f1(mx0)},${f1(top-15)}L${f1(mx0+rw*.28)},${f1(top-2)}Z"/>`;break;
+        case 'crown':g+=`<rect class="p" x="${f1(mx0-rw*.34)}" y="${f1(top-6)}" width="${f1(rw*.68)}" height="4"/><rect class="p" x="${f1(mx0-rw*.18)}" y="${f1(top-10)}" width="${f1(rw*.36)}" height="4"/>`;break;
+        default:g+=`<rect class="p" x="${f1(rx-1)}" y="${f1(top-4.5)}" width="${f1(rw+2)}" height="2.5"/>`;
+      }
     }
     if(cranes.includes(i)&&d.n){ // tower crane beside the site; mirrored on the right edge so it stays in the figure
-      const L=i>=n-2?-1:1,mw=Math.max(4,Math.min(7,gap-1)),mx=L>0?x+bw+gap/2:x-gap/2,mt=top-Math.max(46,fh*3),cj=bw*.7+8,jl=Math.min(bw*1.6+12,L>0?mx-2:W-mx-2);
-      const hx=L>0?x+5:x+bw-5,J=mx-L*jl,C=mx+L*cj;
-      let lat='';for(let yy=y0;yy>mt+6;yy-=mw*1.4)lat+=`M${mx-mw/2},${yy}L${mx+mw/2},${yy-mw*1.4}`;
-      back+=`<g class="crane"><path d="M${mx-mw/2},${y0}V${mt}M${mx+mw/2},${y0}V${mt}${lat}"/>
-        <path d="M${J},${mt}H${C}M${J},${mt}L${mx},${mt-14}L${C},${mt}M${mx},${mt-14}V${mt}"/>
-        <rect x="${Math.min(C,C-L*12)}" y="${mt}" width="12" height="7"/>
-        <path d="M${hx},${mt}V${top-26}"/><rect x="${hx-3}" y="${top-26}" width="6" height="4"/></g>`;
+      const L=i>=n-2?-1:1,mw=Math.max(4,Math.min(7,gap-1)),mx=L>0?x+bw+gap/2:x-gap/2,mt=topR-Math.max(46,fh*3),cj=bw*.7+8,jl=Math.min(bw*1.6+12,L>0?mx-2:W-mx-2);
+      const hx=L>0?x+5:x+bw-5,J=mx-L*jl,C=mx+L*cj,ly=Math.min(topR-14,mt+60),Ld=ly-mt,k=cranes.indexOf(i);
+      let lat='';for(let yy=y0;yy>mt+6;yy-=mw*1.4)lat+=`M${f1(mx-mw/2)},${f1(yy)}L${f1(mx+mw/2)},${f1(yy-mw*1.4)}`;
+      back+=`<g class="crane" style="--L:${f1(Ld)};--cd:${(10.5+k*1.3).toFixed(1)}s;--cl:${(.9+k*.7).toFixed(1)}s">
+        <path d="M${f1(mx-mw/2)},${f1(y0)}V${f1(mt)}M${f1(mx+mw/2)},${f1(y0)}V${f1(mt)}${lat}"/>
+        <g class="slew" style="transform-origin:${f1(mx)}px ${f1(mt)}px">
+          <path d="M${f1(J)},${f1(mt)}H${f1(C)}M${f1(J)},${f1(mt)}L${f1(mx)},${f1(mt-14)}L${f1(C)},${f1(mt)}M${f1(mx)},${f1(mt-14)}V${f1(mt)}"/>
+          <rect x="${f1(Math.min(C,C-L*12))}" y="${f1(mt)}" width="12" height="7"/>
+          <g class="swing" style="transform-origin:${f1(hx)}px ${f1(mt)}px">
+            <path class="cab" style="transform-origin:${f1(hx)}px ${f1(mt)}px" d="M${f1(hx)},${f1(mt)}V${f1(ly)}"/>
+            <rect class="load" x="${f1(hx-3)}" y="${f1(ly)}" width="6" height="4"/>
+          </g>
+        </g>
+        <circle class="beacon" cx="${f1(mx)}" cy="${f1(mt-15)}" r="1.8"/></g>`;
     }
     front+=`<g class="bar${d.n?'':' empty'}${sel?' sel':''}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${esc(d.c)}: ${d.n} companies${d.nw?`, ${d.nw} new this week`:''}" data-c="${esc(d.c)}">
       <rect class="hit" x="${x-gap/2}" y="0" width="${bw+gap}" height="${H}"/>${g}
-      <text x="${x+bw/2}" y="${(d.n?top:y0-fh)-10}" text-anchor="middle">${d.n}</text>
-      <text class="lab" transform="translate(${x+bw/2+3},${y0+14}) rotate(90)">${esc(d.s)}</text>
+      <text x="${x+bw/2}" y="${(d.n?topR:y0-fh)-10}" text-anchor="middle">${d.n}</text>
+      <text class="lab" text-anchor="end" transform="translate(${f1(x+bw/2+3.5)},${y0+12}) rotate(-90)">${esc(d.s)}</text>
     </g>`;
   });
   host.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-labelledby="figcap">${back}${front}</svg>`);
   host.classList.toggle('has-sel',!!S.cat);
+  placeScene();
   host.querySelectorAll('.bar').forEach(g=>{
     const go=()=>{S.cat=S.cat===g.dataset.c?'':g.dataset.c;$('#cat').value=S.cat;update();if(S.cat)document.getElementById('directory').scrollIntoView()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   });
+}
+/* centre the sun/moon circle on the horizon, in the middle of the skyline, with room to set inside the page */
+function placeScene(){
+  const hero=$('#landscape'),sc=$('#scene'),sk=$('#skyline');if(!sc)return;
+  const hr=hero.getBoundingClientRect(),sr=sk.getBoundingClientRect();
+  const G=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--groundH'))+4;
+  const hy=hr.height-G,cx=sr.left-hr.left+sr.width/2;
+  const R=Math.max(110,Math.min(cx-48,hy-sr.top+hr.top-40,380));
+  sc.style.setProperty('--cx',cx.toFixed(1)+'px');sc.style.setProperty('--cy',hy.toFixed(1)+'px');
+  sc.style.setProperty('--R',R.toFixed(1)+'px');sc.style.setProperty('--hy',hy.toFixed(1)+'px');
 }
 
 /* Fig. 2: category x phase heatmap. Counts follow the search and customer filters,
@@ -637,12 +797,28 @@ function upset(){
 const FILTER_KEYS=['q','cat','cust','phase','combo'];
 function matchAll(x){const q=S.q.toLowerCase();return (!S.combo||comboKey(x)===S.combo)&&(!S.cat||(x.category||[]).includes(S.cat))&&(!S.cust||(x.customer||[]).includes(S.cust))&&(!S.phase||(x.phases||[]).includes(S.phase))
     &&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q))}
+/* floating pill: shows every active filter and lets it be removed from wherever the page is scrolled to */
+const FB_LABEL={cat:'Category',cust:'Customer',phase:'Phase',q:'Search',combo:'Only'};
+const FB_SEL={q:'#q',cat:'#cat',cust:'#cust',phase:'#phase'};
+function filterBar(){
+  const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k]);
+  if(!keys.length){el.classList.remove('show');return}
+  const val=k=>k==='combo'?S.combo.split('|').map(shortCat).join(' + '):k==='q'?'“'+S.q+'”':S[k];
+  el.innerHTML=`<span class="fb-t">Filter added</span>`+keys.map(k=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(val(k))}<button type="button" data-k="${k}" aria-label="Remove ${FB_LABEL[k].toLowerCase()} filter">✕</button></span>`).join('')+(keys.length>1?`<button type="button" class="fb-all">Clear all</button>`:'');
+  el.classList.add('show');
+}
+$('#filterbar').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('fb-all'))return $('#clear').click();
+  const k=b.dataset.k;S[k]='';if(FB_SEL[k])$(FB_SEL[k]).value='';update();
+});
 function render(){
   const f=D.filter(matchAll);
   f.sort((a,b)=>String(a[sortK]||'').localeCompare(String(b[sortK]||''))*dir);
   const active=FILTER_KEYS.some(k=>S[k]);
   $('#count').innerHTML=(active?`Showing ${f.length} of ${D.length} companies`:`${D.length} companies`)+(S.combo?`<span class="chipf">Only: ${esc(S.combo.split('|').map(shortCat).join(' + '))}</span>`:'');
   $('#clear').hidden=!active;
+  filterBar();
   document.querySelectorAll('th[data-k]').forEach(th=>{th.querySelector('.arr')?.remove();if(th.dataset.k===sortK)th.insertAdjacentHTML('beforeend',`<span class="arr"> ${dir>0?'↑':'↓'}</span>`)});
   const tags=(a,c='')=>(a||[]).map(n=>`<span class="tag ${c}">${esc(n)}</span>`).join('');
   $('#rows').innerHTML=f.length?f.map(x=>`<tr>
