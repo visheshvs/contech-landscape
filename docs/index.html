@@ -29,7 +29,7 @@
 :root[data-theme="dark"]{
   --paper:#1b1a17;--paper-2:#25231f;--ink:#ece6d8;--ink-2:#a8a294;--rule:#3b3830;
   --sky:#2c2a25;--ground:#b8913f;--accent:#e2b85c;--on-ground:#1b1a17;
-  --hero-sky:#1b2040;--bldg:#0a0d1d;--bldg-hi:#ece6d8;--win:#252b50;--frame:#6f78a8}
+  --hero-sky:#2c2a25;--bldg:#fff;--bldg-hi:#8f8b80;--win:#2c2a25;--frame:#fff}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -78,20 +78,13 @@ a{color:var(--accent);text-underline-offset:3px}
 
 /* sky scene: sun and moon share one circle and turn anticlockwise together; stars and glow sit behind the skyline */
 .sky-scene{position:absolute;inset:0;overflow:hidden;--rot:0;--cx:30%;--cy:70%;--R:240px;--hy:360px;pointer-events:none}
-.night-sky{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#070a1c 0%,#131838 45%,#2a3166 100%)}
-:root[data-theme="dark"] .night-sky{opacity:1}
 .stars{position:absolute;left:0;right:0;top:0;height:var(--hy);opacity:0}
 :root[data-theme="dark"] .stars{opacity:1}
-.star{position:absolute;width:var(--s);height:var(--s);opacity:var(--o)}
-.star::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 0 var(--g) rgba(255,255,255,.75)}
-.glow{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 42% 46% at calc(var(--cx) - var(--R) * .55) var(--cy),rgba(255,150,60,.8),rgba(255,110,60,.25) 55%,transparent 75%)}
+.star{position:absolute;width:var(--s);height:var(--s);background:#fff;opacity:var(--o)}
 .orbit{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;transform:rotate(calc(var(--rot) * 1deg))}
 .orbit .at{position:absolute;left:0;top:0;transform:rotate(calc(var(--p) * 1deg)) translateY(calc(var(--R) * -1))}
-.sun{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff3c0,#f8c24a 55%,#f0a22e);box-shadow:0 0 0 9px rgba(246,185,59,.2),0 0 64px 22px rgba(246,185,59,.38)}
-.sun::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:repeating-conic-gradient(rgba(246,185,59,.6) 0 3.2deg,transparent 3.2deg 15deg);-webkit-mask:radial-gradient(circle,transparent 57%,#000 59%,#000 74%,transparent 76%);mask:radial-gradient(circle,transparent 57%,#000 59%,#000 74%,transparent 76%)}
-.moon{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf2,#e6e2cf 62%,#cbc7b4);box-shadow:0 0 34px 8px rgba(214,224,255,.28);transform:rotate(calc((var(--rot) + var(--p)) * -1deg))}
-.moon i{position:absolute;border-radius:50%;background:rgba(120,120,110,.2)}
-.moon i:nth-child(1){left:11px;top:12px;width:11px;height:11px}.moon i:nth-child(2){left:27px;top:23px;width:8px;height:8px}.moon i:nth-child(3){left:15px;top:30px;width:6px;height:6px}
+.sun{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#f2b630}
+.moon{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#f1efe6;transform:rotate(calc((var(--rot) + var(--p)) * -1deg))}
 .bar{cursor:pointer;transition:opacity .2s}
 .bar rect.b,.bar .p,.bar .slab{fill:var(--bldg);transition:fill .2s}
 .bar .pl{fill:none;stroke:var(--bldg);stroke-width:1.2;stroke-linecap:round;transition:stroke .2s}
@@ -103,8 +96,6 @@ a{color:var(--accent);text-underline-offset:3px}
 .bar rect.hit{fill:transparent}
 .bar .plot{fill:none;stroke:var(--frame);stroke-width:1.2;stroke-dasharray:3 3;opacity:.6}
 .crane{pointer-events:none}.crane path{fill:none;stroke:var(--bldg);stroke-width:1.2;stroke-linejoin:round}.crane rect{fill:var(--bldg)}
-.crane .beacon{fill:#ff4d3f;opacity:0}
-:root[data-theme="dark"] .crane .beacon{opacity:1}
 .bar text{font-family:var(--mono);font-size:11px;fill:var(--ink)}
 .bar text.lab{fill:var(--on-ground);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .skyline.has-sel .bar:not(.sel){opacity:.35}
@@ -122,31 +113,22 @@ html.theming :is(*,*::before,*::after):not(.orbit,.orbit *){transition:backgroun
 html.theming .hero,html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbit *){transition-duration:4.2s !important}
 @media (prefers-reduced-motion:reduce){
   html.theming :is(*,*::before,*::after),html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbit *){transition-duration:.5s !important}
-  .star::after{animation:none}
 }
 @media (prefers-reduced-motion:no-preference){
   .orbit,.moon{transition:transform 4.2s cubic-bezier(.5,0,.3,1)}
-  .sun::before{animation:spin 90s linear infinite}
-  :root[data-theme="dark"] .star::after{animation:tw 3.6s ease-in-out var(--td) infinite alternate}
-  :root[data-theme="dark"] .crane .beacon{animation:blink 2.4s ease-in-out infinite}
-  html.swap .glow{animation:glow 4.2s ease-in-out both}
-  /* stars fade in after the sun has dropped below the horizon */
-  html.night-in[data-theme="dark"] .star{animation:starin 1.4s ease-out calc(2.4s + var(--sd)) both}
+    html.swap   /* stars fade in after the sun has dropped below the horizon */
+  html.night-in[data-theme="dark"] .star{animation:starin 1s ease-out calc(2.4s + var(--sd)) both}
   /* building lights switch on with a flash */
-  html.night-in[data-theme="dark"] .bar .lw{animation:lightson 1.1s ease-out calc(3s + var(--d)) both}
+  html.night-in[data-theme="dark"] .bar .lw{animation:lwin .9s ease-in-out calc(3s + var(--d)) both}
   /* cranes slew, hoist and sway a little, then settle back where they were */
   html.night-in .crane .slew{animation:cr-slew var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
   html.night-in .crane .cab{animation:cr-cab var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
   html.night-in .crane .load{animation:cr-load var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
   html.night-in .crane .swing{animation:cr-sway var(--cd) ease-in-out var(--cl) both}
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes tw{from{opacity:.35}to{opacity:1}}
 @keyframes starin{from{opacity:0}to{opacity:var(--o)}}
-@keyframes blink{0%,60%,100%{opacity:.15}20%{opacity:1}}
-@keyframes glow{0%{opacity:0}45%{opacity:.95}100%{opacity:0}}
-@keyframes lightson{0%{opacity:0}18%{opacity:1;filter:brightness(2.4) drop-shadow(0 0 4px #fff3b0)}34%{opacity:.35;filter:none}52%{opacity:1;filter:brightness(1.7) drop-shadow(0 0 3px #ffe9a0)}100%{opacity:1;filter:none}}
-@keyframes cr-slew{0%,8%{transform:scaleX(1)}34%,50%{transform:scaleX(.6)}84%,100%{transform:scaleX(1)}}
+@keyframes cr-slew{0%,8%{transform:scaleX(1)}46%,56%{transform:scaleX(-.85)}94%,100%{transform:scaleX(1)}}
+@keyframes lwin{from{opacity:0}to{opacity:1}}
 @keyframes cr-cab{0%,6%{transform:scaleY(1)}22%,40%{transform:scaleY(.55)}66%,100%{transform:scaleY(1)}}
 @keyframes cr-load{0%,6%{transform:translateY(0)}22%,40%{transform:translateY(calc(var(--L) * -.45px))}66%,100%{transform:translateY(0)}}
 @keyframes cr-sway{0%,8%{transform:rotate(0)}18%{transform:rotate(-1.6deg)}30%{transform:rotate(2.6deg)}44%{transform:rotate(-1.4deg)}54%{transform:rotate(.8deg)}62%{transform:rotate(-.3deg)}72%{transform:rotate(1.8deg)}86%{transform:rotate(-.9deg)}100%{transform:rotate(0)}}
@@ -301,8 +283,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="hero" id="landscape">
   <div class="sky-scene" id="scene" aria-hidden="true">
-    <div class="night-sky"></div><div class="stars" id="stars"></div><div class="glow"></div>
-    <div class="orbit"><div class="at" style="--p:24"><div class="sun"></div></div><div class="at" style="--p:204"><div class="moon"><i></i><i></i><i></i></div></div></div>
+    <div class="stars" id="stars"></div>
+    <div class="orbit"><div class="at" style="--p:24"><div class="sun"></div></div><div class="at" style="--p:204"><div class="moon"></div></div></div>
   </div>
   <div class="ground" aria-hidden="true"></div>
   <div class="wrap">
@@ -315,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <figure class="skyline" id="skyline" style="margin:0" aria-describedby="figcap"></figure>
   </div>
 </section>
-<div class="wrap"><p class="hint"><b>Click a building to filter the directory</b> by that category. Click it again to clear.</p>
+<div class="wrap"><p class="hint"><b>Click a building to filter the data</b> by that category. Click it again to clear.</p>
 <p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet.</p></div>
 
 <main>
@@ -534,8 +516,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
   };
   // stars: fixed seed so they do not move between visits
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  $('#stars').innerHTML=Array.from({length:110},()=>{const big=rnd()<.14,sz=big?2.4:1+rnd()*1.1;
-    return `<i class="star" style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*100).toFixed(2)}%;--s:${sz.toFixed(1)}px;--o:${(.45+rnd()*.55).toFixed(2)};--g:${big?4:2}px;--sd:${(rnd()*1.8).toFixed(2)}s;--td:${(-rnd()*4).toFixed(2)}s"></i>`}).join('');
+  $('#stars').innerHTML=Array.from({length:34},()=>{const sz=rnd()<.2?3:2;
+    return `<i class="star" style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()*100).toFixed(2)}%;--s:${sz.toFixed(1)}px;--o:${(.6+rnd()*.4).toFixed(2)};--sd:${(rnd()*1.8).toFixed(2)}s"></i>`}).join('');
 })();
 
 /* submit panel */
@@ -626,13 +608,9 @@ function skyline(){
   const order=rows.map((d,i)=>({i,k:d.nw*100+d.n})).filter(o=>rows[o.i].n).sort((p,q)=>q.k-p.k);
   const cranes=[];for(const o of order){if(cranes.length>=(W<500?2:3))break;if(cranes.every(j=>Math.abs(j-o.i)>1))cranes.push(o.i)}
   // each building gets its own silhouette: setbacks, a roof feature and a window pattern (floor = company still holds)
-  const ARCH=[{sb:[],roof:'antenna',win:0},{sb:[.78],roof:'plant',win:1},{sb:[.55,.82],roof:'tank',win:2},{sb:[.8],roof:'spire',win:0},
-    {sb:[],roof:'crown',win:1},{sb:[.7],roof:'parapet',win:2},{sb:[.5,.8],roof:'plant',win:0},{sb:[],roof:'tank',win:1},
-    {sb:[.82],roof:'antenna',win:2},{sb:[.6],roof:'crown',win:0},{sb:[],roof:'spire',win:1},{sb:[.75],roof:'parapet',win:2},
-    {sb:[.5,.78],roof:'antenna',win:0},{sb:[.85],roof:'plant',win:1}];
-  const ROOFH={antenna:15,plant:6,tank:13,spire:15,crown:9,parapet:4};
+  const ARCH=[{sb:[],roof:'none',win:0}],ROOFH={none:0};
   const f1=v=>+v.toFixed(1);
-  let back='',front='';
+  let back='',front='',litN=0;
   rows.forEach((d,i)=>{
     const x=i*(bw+gap),sel=S.cat===d.c,built=d.n-d.nw,top=y0-d.n*fh,A=ARCH[i%ARCH.length];
     const step=Math.min(4,bw*.12),sbs=d.n>=6?A.sb:[];
@@ -647,11 +625,10 @@ function skyline(){
         const fy=y0-(f+1)*fh,e=ins(f),bx=x+e,bwid=bw-2*e,hash=(i*31+f*17)%11;
         if(f<built){
           g+=`<rect class="b" x="${f1(bx)}" y="${f1(fy)}" width="${f1(bwid)}" height="${f1(fh+.5)}"/>`;
-          if(f)lines+=`M${f1(bx)},${f1(fy+fh)}H${f1(bx+bwid)}`;
           if(fh<3.4)continue;
           const small=fh<8,wy=fy+fh*(small?.24:.28),wh=fh*(small?.52:.44),inner=bwid-6;
           let wins=[];
-          if(f===0&&fh>=9){ // street level: lobby door with a window either side
+          if(false){ // street level: lobby door with a window either side
             const dw=Math.min(8,inner*.3),dh=Math.min(fh*.8,11);
             g+=`<rect class="door" x="${f1(bx+bwid/2-dw/2)}" y="${f1(y0-dh)}" width="${f1(dw)}" height="${f1(dh)}"/><rect class="lw" style="--d:${(hash/11*.6).toFixed(2)}s" x="${f1(bx+bwid/2-dw/2)}" y="${f1(y0-dh)}" width="${f1(dw)}" height="${f1(dh)}"/>`;
             const sw=(inner-dw)/2-3;if(sw>=3){wins.push([bx+3,sw],[bx+bwid-3-sw,sw])}
@@ -667,7 +644,7 @@ function skyline(){
           }
           wins.forEach(([wx,ww],k)=>{
             g+=`<rect class="win" x="${f1(wx)}" y="${f1(wy)}" width="${f1(ww)}" height="${f1(wh)}"/>`;
-            if((f*7+k*13+i*5)%10<6)g+=`<rect class="lw" style="--d:${(((f*3+k*5+i)%10)/10*.9).toFixed(2)}s" x="${f1(wx)}" y="${f1(wy)}" width="${f1(ww)}" height="${f1(wh)}"/>`;
+            if((f*7+k*13+i*5)%11===0)g+=`<rect class="lw" style="--d:${((litN++*7%23)*.3).toFixed(1)}s" x="${f1(wx)}" y="${f1(wy)}" width="${f1(ww)}" height="${f1(wh)}"/>`;
           });
         }else{ // steel frame under construction
           g+=`<path class="frame" d="M${f1(bx+1)},${f1(fy+fh)}V${f1(fy)}H${f1(bx+bwid-1)}V${f1(fy+fh)}M${f1(bx+1)},${f1(fy+fh)}L${f1(bx+bwid-1)},${f1(fy)}M${f1(bx+1)},${f1(fy)}L${f1(bx+bwid-1)},${f1(fy+fh)}"/>`;
@@ -678,6 +655,7 @@ function skyline(){
       const te=ins(d.n-1),rx=x+te,rw=bw-2*te,mx0=rx+rw/2;
       g+=`<rect class="slab" x="${f1(rx-2)}" y="${f1(top-2)}" width="${f1(rw+4)}" height="2"/>`;
       switch(A.roof){
+        case 'none':break;
         case 'antenna':g+=`<path class="pl" d="M${f1(mx0)},${f1(top-2)}V${f1(top-15)}M${f1(mx0-rw*.28)},${f1(top-2)}V${f1(top-7)}"/><circle class="p" cx="${f1(mx0)}" cy="${f1(top-15)}" r="1.3"/>`;break;
         case 'plant':g+=`<rect class="p" x="${f1(rx+rw*.12)}" y="${f1(top-6)}" width="${f1(rw*.5)}" height="4"/><rect class="p" x="${f1(rx+rw*.7)}" y="${f1(top-4.5)}" width="${f1(rw*.16)}" height="2.5"/>`;break;
         case 'tank':g+=`<path class="pl" d="M${f1(mx0-4)},${f1(top-2)}L${f1(mx0-3)},${f1(top-8)}M${f1(mx0+4)},${f1(top-2)}L${f1(mx0+3)},${f1(top-8)}"/><rect class="p" x="${f1(mx0-4.5)}" y="${f1(top-13)}" width="9" height="5.5"/><path class="p" d="M${f1(mx0-5.5)},${f1(top-13)}L${f1(mx0)},${f1(top-16.5)}L${f1(mx0+5.5)},${f1(top-13)}Z"/>`;break;
@@ -699,8 +677,7 @@ function skyline(){
             <path class="cab" style="transform-origin:${f1(hx)}px ${f1(mt)}px" d="M${f1(hx)},${f1(mt)}V${f1(ly)}"/>
             <rect class="load" x="${f1(hx-3)}" y="${f1(ly)}" width="6" height="4"/>
           </g>
-        </g>
-        <circle class="beacon" cx="${f1(mx)}" cy="${f1(mt-15)}" r="1.8"/></g>`;
+        </g></g>`;
     }
     front+=`<g class="bar${d.n?'':' empty'}${sel?' sel':''}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${esc(d.c)}: ${d.n} companies${d.nw?`, ${d.nw} new this week`:''}" data-c="${esc(d.c)}">
       <rect class="hit" x="${x-gap/2}" y="0" width="${bw+gap}" height="${H}"/>${g}
@@ -712,7 +689,7 @@ function skyline(){
   host.classList.toggle('has-sel',!!S.cat);
   placeScene();
   host.querySelectorAll('.bar').forEach(g=>{
-    const go=()=>{S.cat=S.cat===g.dataset.c?'':g.dataset.c;$('#cat').value=S.cat;update();if(S.cat)document.getElementById('directory').scrollIntoView()};
+    const go=()=>{S.cat=S.cat===g.dataset.c?'':g.dataset.c;$('#cat').value=S.cat;update()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   });
 }
