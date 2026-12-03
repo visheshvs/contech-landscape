@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03: Weekly update (114 added, 0 updated; 203 companies total)
+- Added a large batch of companies from a funding database and a preconstruction startup list, plus further research on estimating, takeoff and cost-control software.
+- Companies with thinly sourced details were held back and will be added once verified.
+
 ## 2026-11-28: Weekly update (43 added, 0 updated; 89 companies total)
 - Added this week: Kestrel Labs, Nomic, Prophetic, qapture, Rayon, Shackleton AI, Tendos.
 - Added from the initial list: Cost-OS, Countfire, Datagrid AI (formerly Toric), Digs, Drawer AI, dRofus, Duranta, EDEN, Ediphi, Equip, Equipt.ai, Estimating Edge, EverFence, eviFile, Field Materials, FieldPulse, Firmus, Genia, GRAITEC, GreenLite, Guthrie AI, Haaven, Handoff AI, HCSS, Hero Software, Higharc, InEight, INGENIOUS.BUILD, insightsoftware, Installio, JobNimbus, Join, Kai, Kaliun, Kamai, Kojo.
