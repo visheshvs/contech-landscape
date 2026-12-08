@@ -1,5 +1,96 @@
 [
   {
+    "company": "Helonic",
+    "description": "AI review of 2D PDF construction drawing sets that flags clashes, code and accessibility issues and missing information across architectural, structural and MEP sheets. Findings are graded by severity and can be pushed back to Procore or Autodesk Construction Cloud as draft RFIs.",
+    "category": [
+      "Design & Engineering",
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Model coordination & clash",
+      "Permitting & code review",
+      "Documents RFIs & submittals",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Pre-seed (Y Combinator F25)",
+    "hq": "New York, United States",
+    "website": "https://helonic.com",
+    "linkedin": "https://www.linkedin.com/company/helonic",
+    "date_added": "2026-12-08"
+  },
+  {
+    "company": "Iconic",
+    "description": "AI software for owners and contractors on very large capital projects (energy, infrastructure, data centers) that cross-checks tenders, engineering designs and vendor documents to catch contradictions, gaps and non-compliance early, and supports tender preparation, bid evaluation and claims work.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Risk & forecasting",
+      "Documents RFIs & submittals",
+      "AI agents & copilots",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "Public Agency",
+      "General Contractor"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, $10M, Nov 2026",
+    "hq": "Amsterdam, Netherlands",
+    "website": "https://iconic.works",
+    "linkedin": "https://www.linkedin.com/company/iconic-works/",
+    "date_added": "2026-12-05"
+  },
+  {
+    "company": "Kuro",
+    "description": "AI back-office platform for general contractors that ingests plans, specifications, tender documents and 3D models into one data model, flags contradictions and risks, and speeds up estimating, tender review and supplier offer comparison.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Detailed estimating",
+      "Preconstruction platform",
+      "Bid & tender management",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Design-Builder"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, €10M, Oct 2026",
+    "hq": "Berlin, Germany",
+    "website": "https://kuro.technology",
+    "linkedin": "",
+    "date_added": "2026-12-05"
+  },
+  {
     "company": "011h",
     "description": "Design-and-build developer-services firm with a digital platform where suppliers publish prefabricated building components, plus a Revit plugin that lets architects and engineers drop those components into designs.",
     "category": [
@@ -595,6 +686,37 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Buildcheck",
+    "description": "AI-assisted QA/QC for 2D construction drawing and specification sets that flags errors, omissions, cross-discipline conflicts and spec mismatches, with every finding checked by human experts before delivery. Teams triage and assign the issues in a web workspace and can push them to Procore as coordination items or draft RFIs; code-review and value-engineering modules are in beta.",
+    "category": [
+      "Design & Engineering",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Model coordination & clash",
+      "Permitting & code review",
+      "Documents RFIs & submittals"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Construction Manager",
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Series A, $12M, Sep 2026",
+    "hq": "San Francisco, United States",
+    "website": "https://buildcheck.ai/",
+    "linkedin": "https://www.linkedin.com/company/buildcheck-ai/",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Buildertrend",
     "description": "Cloud construction management software for home builders and remodelers covering scheduling, budgets, client communication and financial tracking.",
     "category": [
@@ -1186,27 +1308,32 @@
   },
   {
     "company": "Document Crunch",
-    "description": "AI contract review platform for construction that reads contracts and project documents, highlights risky clauses and helps teams track obligations during execution.",
+    "description": "AI risk-management platform for construction that reads contracts, specs and addenda to surface risky terms, compliance gaps and notice deadlines, with every answer tied to the source clause. Builders use it to route and track risks and to draft notices, submittals and RFIs; it is now part of Trimble's construction software suite.",
     "category": [
-      "Project Management & Controls"
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
     ],
     "subcategory": [
+      "Risk & forecasting",
       "Documents RFIs & submittals",
-      "Risk & forecasting"
+      "AI agents & copilots"
     ],
     "customer": [
       "General Contractor",
+      "Construction Manager",
       "Owner / Developer",
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC",
       "Trade - Other"
     ],
     "phases": [
       "Preconstruction",
       "Construction"
     ],
-    "funding": "$21.5M Series B (Oct 2024)",
-    "hq": "Atlanta, United States",
+    "funding": "Acquired by Trimble ($246.4M), Apr 2026",
+    "hq": "Atlanta, USA",
     "website": "https://www.documentcrunch.com/",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/company/document-crunch/",
     "date_added": "2026-12-03"
   },
   {
@@ -1754,18 +1881,24 @@
   },
   {
     "company": "InspectMind AI",
-    "description": "AI agent that checks construction drawings and documents for errors, coordination gaps and code issues, and helps generate inspection reports.",
+    "description": "Self-serve AI plan check that reviews drawing sets and specs for code, accessibility, constructability and drawing-versus-spec conflicts, and also checks shop drawings and submittals. Priced per page with results in hours, with exports to Bluebeam and Autodesk Construction Cloud.",
     "category": [
       "Design & Engineering",
-      "Field Operations & Jobsite"
+      "Field Operations & Jobsite",
+      "Data AI & Integration Platforms"
     ],
     "subcategory": [
       "Permitting & code review",
-      "Inspections & QA/QC"
+      "Inspections & QA/QC",
+      "Documents RFIs & submittals",
+      "AI agents & copilots"
     ],
     "customer": [
-      "General Contractor",
       "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer",
+      "General Contractor",
       "Owner / Developer"
     ],
     "phases": [
@@ -1773,10 +1906,10 @@
       "Preconstruction",
       "Construction"
     ],
-    "funding": "Seed (Y Combinator W24)",
+    "funding": "Seed (Y Combinator W24; Peak XV, True Ventures)",
     "hq": "San Francisco, United States",
     "website": "https://www.inspectmind.ai/",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/company/inspectmind-ai",
     "date_added": "2026-12-03"
   },
   {
@@ -1894,6 +2027,33 @@
     "funding": "$20M (Aug 2024)",
     "hq": "Seattle, USA",
     "website": "https://itpipes.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Kahua",
+    "description": "Construction project management platform used by owners and builders to run capital programs, with modules for cost, documents, workflows and facility data.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Cost management & controls"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Construction Manager",
+      "Public Agency"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "",
+    "hq": "",
+    "website": "https://kahua.com/",
     "linkedin": "",
     "date_added": "2026-12-03"
   },
@@ -2999,7 +3159,7 @@
       "Construction",
       "Operations"
     ],
-    "funding": "Strategic investment led by JMI Equity (date unconfirmed)",
+    "funding": "Strategic round led by JMI Equity, Jun 2026",
     "hq": "Austin, USA",
     "website": "https://sewerai.com",
     "linkedin": "",
@@ -3296,6 +3456,87 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Stonal",
+    "description": "Real estate asset management software that gathers building data from documents, spreadsheets and existing systems into one standardized database, using AI to classify documents and flag gaps for maintenance, renovation and compliance planning.",
+    "category": [
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Facility & maintenance"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Facility / Property Manager",
+      "Public Agency"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "$102M (May 2024)",
+    "hq": "Paris, France",
+    "website": "https://stonal.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Structured AI",
+    "description": "AI QA/QC platform that checks whole drawing sets and native models (PDF, Revit, AutoCAD, Civil 3D, IFC) for errors, code issues and cross-discipline conflicts before issue, with each finding tied to its sheet, element or code clause. Aimed at architecture and engineering firms, with findings returned as Bluebeam markups.",
+    "category": [
+      "Design & Engineering",
+      "Field Operations & Jobsite",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Model coordination & clash",
+      "Permitting & code review",
+      "Inspections & QA/QC",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, $4.2M, Jun 2026 ($5M total)",
+    "hq": "New York, United States",
+    "website": "https://getstructured.ai/",
+    "linkedin": "https://www.linkedin.com/company/getstructured-ai",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "StruxHub",
+    "description": "Jobsite operations platform for field teams that manages site logistics on drone or GIS maps, including delivery scheduling, equipment, materials and labor tracking, and configurable safety and quality workflows.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Daily logs & field reporting",
+      "Logistics & delivery"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$4M Seed (Jan 2025)",
+    "hq": "San Francisco, US",
+    "website": "https://struxhub.com",
+    "linkedin": "https://www.linkedin.com/company/struxhub/",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Swapp",
     "description": "Generative AI that turns architectural concepts into detailed construction-ready drawing sets inside existing design tools.",
     "category": [
@@ -3383,6 +3624,30 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Teleo",
+    "description": "Provides retrofit kits and software that let existing construction machines be remotely operated or run semi-autonomously under supervision.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Construction robotics software",
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Sitework / Civil",
+      "Equipment Rental"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$7M Series A extension (Nov 2024)",
+    "hq": "California, US",
+    "website": "https://teleo.ai",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Tenna",
     "description": "Equipment and asset management platform that tracks location, usage and maintenance of machinery and tools across jobsites and fleets.",
     "category": [
@@ -3404,6 +3669,60 @@
     "hq": "New Jersey, USA",
     "website": "https://www.tenna.com/",
     "linkedin": "https://www.linkedin.com/company/tenna",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Terria",
+    "description": "CSIRO spinout offering a geospatial platform for viewing and sharing 3D maps and digital twins of built and natural environments.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Analytics & BI",
+      "Digital twin"
+    ],
+    "customer": [
+      "Civil Engineer",
+      "Public Agency",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Operations"
+    ],
+    "funding": "$3M Seed (Dec 2024)",
+    "hq": "Australia",
+    "website": "https://terria.io",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "The Build Chain",
+    "description": "Procurement platform that lets contractors send enquiries to merchants, compare supplier quotes and keep order records and carbon data in one place, on a fixed-fee subscription.",
+    "category": [
+      "Bidding & Procurement",
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Procurement & quoting",
+      "Materials marketplace"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$2.1M (Jun 2024)",
+    "hq": "United Kingdom",
+    "website": "https://www.thebuildchain.co.uk/",
+    "linkedin": "",
     "date_added": "2026-12-03"
   },
   {
@@ -3432,6 +3751,201 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Tough Leaf",
+    "description": "Software and services that help prime contractors find, contact and verify small and certified subcontractors, then track compliance and diverse-spend participation.",
+    "category": [
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Subcontractor prequalification",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "General Contractor",
+      "Public Agency",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$4.5M Series A (Jul 2024)",
+    "hq": "New York, USA",
+    "website": "https://toughleaf.com/en",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "TraceAir",
+    "description": "Drone-based site monitoring software that turns regular flyovers into 3D models and earthwork quantities for tracking progress on land development and grading projects.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Reality capture & progress"
+    ],
+    "customer": [
+      "Homebuilder",
+      "Owner / Developer",
+      "Civil Engineer",
+      "General Contractor",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$25M (Jun 2024)",
+    "hq": "Seattle, USA",
+    "website": "https://www.traceair.net/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Track3D",
+    "description": "AI platform that analyzes jobsite capture imagery to track construction progress against plans and schedules.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Reality capture & progress"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer",
+      "Owner's Rep / PM"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$10M Series A (Sep 2025)",
+    "hq": "San Francisco, USA",
+    "website": "https://track3d.ai/",
+    "linkedin": "https://www.linkedin.com/company/track3dai/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Trayd",
+    "description": "Payroll, time tracking, HR and compliance platform for construction contractors, now with accounting features added.",
+    "category": [
+      "Workforce & Safety",
+      "Construction Finance & Payments"
+    ],
+    "subcategory": [
+      "Workforce & labor",
+      "Construction accounting & ERP"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$4.5M Seed extension (Feb 2025)",
+    "hq": "New York, USA",
+    "website": "https://www.buildtrayd.com",
+    "linkedin": "https://www.linkedin.com/company/traydinc/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Trestle",
+    "description": "AI platform for heavy-construction firms that automates subcontractor and vendor prequalification, bid invitations, performance reviews and compliance monitoring in one place.",
+    "category": [
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Subcontractor prequalification",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$2.3M Pre-Seed (Sep 2024)",
+    "hq": "New York, USA",
+    "website": "https://gotrestle.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "TRUEBUILT",
+    "description": "AI-driven preconstruction software for commercial contractors covering quantity takeoff, cost estimating and supplier management; it recently bought a field documentation and reality capture company to tie jobsite data back to estimates.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Preconstruction platform"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "hq": "Huntington Beach, USA",
+    "website": "https://truebuiltsoftware.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Twindo",
+    "description": "Scan-to-CAD service where a LiDAR-equipped iPhone or iPad capture is turned into an editable, layered as-built model delivered to SketchUp, Revit, AutoCAD or Archicad.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Reality capture & progress",
+      "BIM authoring"
+    ],
+    "customer": [
+      "Architect",
+      "Interior Designer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "$1.2M (Jun 2025)",
+    "hq": "Netherlands",
+    "website": "https://www.twindo.com",
+    "linkedin": "https://www.linkedin.com/company/twindo-technologies/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Unusuals",
+    "description": "AI software that detects defects automatically in inspection imagery from LiDAR, thermal and visible-light sources, aimed at infrastructure such as power lines, railways and solar or wind assets.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "$1M Seed (Feb 2025)",
+    "hq": "Spain",
+    "website": "https://unusuals.ai/",
+    "linkedin": "https://www.linkedin.com/company/unusualsai",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "UpCodes",
     "description": "Building code search and compliance platform that lets design teams look up jurisdiction-specific codes and use an AI assistant to answer code questions during design.",
     "category": [
@@ -3457,6 +3971,30 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "VAPAR",
+    "description": "Cloud platform that uses AI to assess the condition of sewer and stormwater pipes from CCTV inspection video, helping utilities and councils prioritise spending on high-risk assets.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC",
+      "Facility & maintenance"
+    ],
+    "customer": [
+      "Public Agency",
+      "Civil Engineer"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "$5M (Jan 2024)",
+    "hq": "Sydney, Australia",
+    "website": "https://www.vapar.co/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "VergeSense",
     "description": "Sensor and analytics platform that measures how people use office and workplace space, giving real estate and workplace teams occupancy data to plan portfolios.",
     "category": [
@@ -3478,6 +4016,29 @@
     "hq": "Mountain View, United States",
     "website": "https://www.vergesense.com/",
     "linkedin": "https://www.linkedin.com/company/vergesense",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Veyor Digital",
+    "description": "Site logistics software that coordinates deliveries, dock and crane bookings, vehicle access and material orders on construction projects, with integrations to common project platforms.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Logistics & delivery"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$2.75M Pre-Series A (Apr 2024)",
+    "hq": "Sydney, Australia",
+    "website": "https://www.veyordigital.com",
+    "linkedin": "",
     "date_added": "2026-12-03"
   },
   {
@@ -3506,6 +4067,28 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Visoid",
+    "description": "AI-assisted architectural visualization tool that turns Revit models and other design inputs into rendered images for design presentation.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Architect",
+      "Interior Designer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "$0.8M (Mar 2025)",
+    "hq": "Oslo, Norway",
+    "website": "https://visoid.com",
+    "linkedin": "https://www.linkedin.com/company/visoid/",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "vPlanner",
     "description": "Visual planning app for construction teams supporting last planner system, takt-based scheduling and collaborative look-ahead planning.",
     "category": [
@@ -3525,6 +4108,33 @@
     "hq": "Dearborn, United States",
     "website": "https://vplannerapp.io/",
     "linkedin": "https://www.linkedin.com/company/vplanner",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "vyzn",
+    "description": "Software that simulates cost, CO2, energy and comfort for building projects from digital models or 2D plans, with AI agents that compare design variants during early project phases.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Conceptual estimating",
+      "5D / model-based estimating",
+      "Embodied carbon & LCA"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Architect",
+      "General Contractor"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "Seed, amount undisclosed (Dec 2025)",
+    "hq": "Zurich, Switzerland",
+    "website": "https://vyzn.tech",
+    "linkedin": "https://www.linkedin.com/company/vyzn/",
     "date_added": "2026-12-03"
   },
   {
@@ -3550,6 +4160,162 @@
     "hq": "Wichita, United States",
     "website": "https://weavix.com/",
     "linkedin": "https://www.linkedin.com/company/weavix",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Willow",
+    "description": "Digital twin platform that gives building owners and operators a connected, data-driven view of their real estate portfolio, with integrations to construction platforms for handover data.",
+    "category": [
+      "Property & Asset Management",
+      "Smart Buildings & Facilities"
+    ],
+    "subcategory": [
+      "Digital twin",
+      "Building systems & IoT"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "$18.2M equity (Jan 2024)",
+    "hq": "Australia",
+    "website": "https://willowinc.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Workorb",
+    "description": "AI proposal automation for architecture, engineering and construction firms that organizes past proposals and project data to support RFP decisions, first drafts and compliance checks.",
+    "category": [
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Proposal generation",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Seed, amount undisclosed (Nov 2024)",
+    "hq": "Toronto, Canada",
+    "website": "https://workorb.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Wyre AI",
+    "description": "Preconstruction software that uses AI to turn drawings and specifications into structured scope packages and to flag conflicts and missing information before bidding.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Preconstruction platform",
+      "Quantity takeoff",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Architect",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "$5M seed (Sep 2026)",
+    "hq": "Brambleton, USA",
+    "website": "https://wyreai.io",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "XBuild",
+    "description": "AI estimating and back-office platform for contractors, with an agent that drafts estimates, change orders and proposals and connects to the systems contractors already use.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Detailed estimating",
+      "Change order management"
+    ],
+    "customer": [
+      "General Contractor",
+      "Remodeler",
+      "Trade - Roofing"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$19M Series A (Jan 2026)",
+    "hq": "San Francisco, USA",
+    "website": "https://x.build",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Xergy",
+    "description": "Proteus platform for engineering consultancies and project owners that covers bid evaluation, proposals and project delivery, with reporting and AI modules.",
+    "category": [
+      "Bidding & Procurement",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Proposal generation",
+      "Project management suite"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Civil Engineer",
+      "MEP Engineer",
+      "Structural Engineer"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$3.9M Series A (Mar 2024)",
+    "hq": "Scotland, United Kingdom",
+    "website": "https://xergy.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Zen Intelligence",
+    "description": "AI site management service (zenshot) that structures job site conditions from 360-degree video and tracks schedule, safety and quality changes over time.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Reality capture & progress",
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "General Contractor",
+      "Homebuilder",
+      "Remodeler"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$10M Series A (Oct 2025)",
+    "hq": "Japan",
+    "website": "https://zenshot.ai/",
+    "linkedin": "",
     "date_added": "2026-12-03"
   },
   {
@@ -3580,15 +4346,17 @@
   },
   {
     "company": "Nomic",
-    "description": "AI agent platform for AEC firms that works with drawings, specs and models to review drawings against standards and codes, prepare submittals and RFIs, and now generate and revise native CAD drawings. Agents run inside Revit, AutoCAD and Procore with human approval of every change.",
+    "description": "AI agent platform for architecture, engineering and construction firms that works from a project's own drawings, specs and models to draft CAD and Revit-ready files, run QA/QC and code checks, and handle submittal reviews and RFI responses. It also offers an agent API for firms building their own internal AI tools.",
     "category": [
       "Data AI & Integration Platforms",
-      "Design & Engineering"
+      "Design & Engineering",
+      "Project Management & Controls"
     ],
     "subcategory": [
       "AI agents & copilots",
-      "Model coordination & clash",
-      "Permitting & code review"
+      "Generative & automated design",
+      "Permitting & code review",
+      "Documents RFIs & submittals"
     ],
     "customer": [
       "Architect",
@@ -3602,10 +4370,10 @@
       "Preconstruction",
       "Construction"
     ],
-    "funding": "Undisclosed strategic round from Aurecon and Arcadis (Sep 2026)",
+    "funding": "Strategic round (undisclosed) from Aurecon and Arcadis, Sep 2026",
     "hq": "New York, USA",
     "website": "https://www.nomic.ai",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/company/nomic-ai",
     "date_added": "2026-11-28"
   },
   {
@@ -3740,7 +4508,7 @@
   },
   {
     "company": "Archiboost AI",
-    "description": "AI platform that reviews drawing sets, combining PDFs with Revit model data, for code, coordination, specification and constructability issues, citing a source for each finding. It also offers a project copilot, RFI and submittal tracking, and a searchable detail library.",
+    "description": "AI platform that checks construction document sets, reading both PDFs and Revit models, for errors, omissions, code issues and cross-discipline conflicts, linking each finding back to the governing drawing, spec or code section. It adds a code-compliance copilot, a construction administration agent for RFIs and submittals, and a searchable detail and firm-knowledge library.",
     "category": [
       "Design & Engineering",
       "Data AI & Integration Platforms",
@@ -3754,18 +4522,18 @@
     ],
     "customer": [
       "Architect",
-      "Owner / Developer",
-      "General Contractor",
       "Structural Engineer",
-      "MEP Engineer"
+      "MEP Engineer",
+      "General Contractor",
+      "Owner / Developer"
     ],
     "phases": [
       "Design",
       "Preconstruction",
       "Construction"
     ],
-    "funding": "Seed, $6.2M (pre-seed + seed), Nov 2026",
-    "hq": "San Francisco, United States",
+    "funding": "Pre-seed + Seed, $6.2M, Nov 2026",
+    "hq": "San Francisco, USA",
     "website": "https://archiboost.ai",
     "linkedin": "https://www.linkedin.com/company/archiboostai",
     "date_added": "2026-11-26"
@@ -3848,7 +4616,7 @@
       "Design",
       "Preconstruction"
     ],
-    "funding": "Series B, $41M, Nov 2026",
+    "funding": "Series B, Nov 2026 ($64M total across Series A and B)",
     "hq": "San Francisco, United States",
     "website": "https://www.withpulley.com",
     "linkedin": "",
@@ -3905,6 +4673,34 @@
     "hq": "Montreal, Canada",
     "website": "https://brdg.ca",
     "linkedin": "",
+    "date_added": "2026-08-26"
+  },
+  {
+    "company": "Volve",
+    "description": "AI platform for construction tendering that reads tender documents, drawings and BIM models together to flag contract risks and scope gaps, check quantities, break scope into packages, level subcontractor offers and draft bids, with each finding traced to its source.",
+    "category": [
+      "Bidding & Procurement",
+      "Preconstruction & Estimating",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Proposal generation",
+      "Quantity takeoff",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Public Agency",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Seed, $3M, Aug 2026",
+    "hq": "Oslo, Norway",
+    "website": "https://www.volvetech.com/",
+    "linkedin": "https://www.linkedin.com/company/volvetech",
     "date_added": "2026-08-26"
   },
   {
@@ -4036,6 +4832,32 @@
     "hq": "Philadelphia, USA",
     "website": "https://www.guthrieai.com/",
     "linkedin": "https://www.linkedin.com/company/guthrie-ai/",
+    "date_added": "2026-07-21"
+  },
+  {
+    "company": "Sodex Innovations",
+    "description": "Machine-mounted LiDAR scanning plus a cloud platform that automatically surveys earthworks, quarry and utility sites during normal operations, letting teams track terrain changes, volumes and progress against design.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Reality capture & progress",
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "Trade - Sitework / Civil",
+      "General Contractor",
+      "Civil Engineer",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Series A, €4M, Jul 2026",
+    "hq": "Lorüns, Austria",
+    "website": "https://www.sodex-innovations.com/",
+    "linkedin": "https://www.linkedin.com/company/sodex-innovations",
     "date_added": "2026-07-21"
   },
   {
@@ -6068,6 +6890,1032 @@
     "hq": "San Francisco, USA",
     "website": "https://www.usekojo.com",
     "linkedin": "https://www.linkedin.com/company/kojotechnologies",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Monograph",
+    "description": "Practice-management software for architecture and engineering firms that ties project fees, phase budgets, staffing and time tracking together so principals can see project profitability and plan resources.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Scheduling & planning",
+      "Analytics & BI"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer",
+      "Interior Designer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "Series B extension, $20M, Feb 2025",
+    "hq": "San Francisco, United States",
+    "website": "https://monograph.com/",
+    "linkedin": "https://linkedin.com/company/monograph",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Motif",
+    "description": "Browser-based, cloud BIM authoring and design review platform built so AI agents can query and edit the model alongside people, with Revit, Rhino and IFC interoperability.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "BIM authoring",
+      "Model coordination & clash",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Architect",
+      "Interior Designer",
+      "Structural Engineer",
+      "MEP Engineer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "Seed + Series A, $46M, Jan 2025",
+    "hq": "San Francisco, United States",
+    "website": "https://motif.io",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Msuite",
+    "description": "BIM-to-fabrication software for MEP contractors that automates spooling, hanger layout and shop drawings inside Revit and tracks prefab production and material logistics from the shop floor to the jobsite.",
+    "category": [
+      "Offsite & Industrialized Construction",
+      "Design & Engineering",
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Prefab & modular",
+      "BIM authoring",
+      "Logistics & delivery"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Trade - Electrical",
+      "Design-Builder"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, $4M, Aug 2020",
+    "hq": "Cedar Rapids, United States",
+    "website": "https://www.msuite.com/",
+    "linkedin": "https://www.linkedin.com/company/msuitetech/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Nido",
+    "description": "Software for residential heat-pump projects that handles customer pre-qualification, quoting, 3D BIM-based system design, material lists and installation instructions, alongside a marketplace linking installers, suppliers and homeowners.",
+    "category": [
+      "Sustainability & Compliance",
+      "Bidding & Procurement",
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Energy & carbon",
+      "Proposal generation",
+      "Materials marketplace",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC",
+      "Homeowner",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, €5M, Feb 2025",
+    "hq": "Madrid, Spain",
+    "website": "https://gonido.com/",
+    "linkedin": "https://www.linkedin.com/company/gonido/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Nonlinear",
+    "description": "AI preconstruction system for infrastructure contractors and suppliers that gathers bid opportunities, reads bid documents to extract quantities and terms, predicts unit prices from past jobs and quotes, and assembles bid packages. Includes a CRM, knowledge base and chat assistant with email and bid-board integrations.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Preconstruction platform",
+      "Detailed estimating",
+      "Bid & tender management",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Sitework / Civil",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Pre-seed, $1.1M, Sep 2025",
+    "hq": "San Francisco, United States",
+    "website": "https://www.nonlinear.build",
+    "linkedin": "https://www.linkedin.com/company/nonlinearbuild",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "nPlan",
+    "description": "AI forecasting platform for capital projects that predicts schedule delays from a large library of historical project schedules, highlights the risks driving them and compares mitigation options, with tools for portfolio oversight and AI-generated schedules.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Risk & forecasting",
+      "Scheduling & planning",
+      "Analytics & BI"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "Public Agency",
+      "General Contractor"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series B, $16M, Oct 2025",
+    "hq": "London, United Kingdom",
+    "website": "https://nplan.io/",
+    "linkedin": "https://www.linkedin.com/company/nplan/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "OneCrew",
+    "description": "All-in-one business software for paving contractors that covers sales, estimating, crew scheduling, job costing and invoicing, with a mobile app that feeds field hours and photos back to the office.",
+    "category": [
+      "Project Management & Controls",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Scheduling & planning",
+      "Daily logs & field reporting",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series A, $7.5M, Aug 2025",
+    "hq": "San Francisco, United States",
+    "website": "https://www.getonecrew.com/",
+    "linkedin": "https://linkedin.com/company/getonecrew",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Pearl Edison",
+    "description": "Runs utility- and city-branded programs that help homeowners get heat pumps, insulation and other efficiency upgrades at a fixed upfront price, then routes the installs to vetted local contractors.",
+    "category": [
+      "Sustainability & Compliance",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Energy & carbon",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "Homeowner",
+      "Public Agency",
+      "Trade - Mechanical / HVAC",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Construction"
+    ],
+    "funding": "Seed, $3.3M, Aug 2025",
+    "hq": "Detroit, United States",
+    "website": "https://www.pearledison.com/",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "PillarPlus",
+    "description": "Software that automatically lays out MEP and fire-protection systems for buildings and produces the bill of materials and a cost estimate from the design.",
+    "category": [
+      "Design & Engineering",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Generative & automated design",
+      "Quantity takeoff",
+      "Conceptual estimating"
+    ],
+    "customer": [
+      "Architect",
+      "MEP Engineer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Seed (Y Combinator W20)",
+    "hq": "Mumbai, India",
+    "website": "https://pillarplus.com",
+    "linkedin": "https://www.linkedin.com/company/pillarplushq",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "PinPoint Analytics",
+    "description": "AI bid intelligence platform built on a decade of public works bid tabulations, helping civil contractors price and target bids and helping agencies and their engineers check project estimates. Includes historical bid search, market insights and an AI bidding assistant.",
+    "category": [
+      "Bidding & Procurement",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Cost data & benchmarking",
+      "Detailed estimating"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Sitework / Civil",
+      "Public Agency",
+      "Civil Engineer"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Preconstruction"
+    ],
+    "funding": "Seed, $3.2M, Sep 2024",
+    "hq": "Manalapan, United States",
+    "website": "https://www.pinpointanalytics.ai/",
+    "linkedin": "https://www.linkedin.com/company/pinpoint-analytics/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Plancraft",
+    "description": "Cloud and mobile office software for small and mid-sized trade businesses, covering quotes and invoices, job planning, time tracking, site documentation and post-job costing, with AI that drafts quotes from notes, voice or photos.",
+    "category": [
+      "Bidding & Procurement",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Proposal generation",
+      "Trade business management",
+      "Scheduling & planning",
+      "Cost management & controls"
+    ],
+    "customer": [
+      "Trade - Painting / Finishes",
+      "Trade - Roofing",
+      "Trade - Drywall / Interiors",
+      "Trade - Other",
+      "General Contractor",
+      "Remodeler"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series B, €38M, Aug 2025",
+    "hq": "Hamburg, Germany",
+    "website": "https://plancraft.com/en-gb",
+    "linkedin": "https://www.linkedin.com/company/plancraft-gmbh/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Podium",
+    "description": "Cloud AI design engine for early-stage feasibility that tests sites, generates building layouts and compares options on yield and indicative capex, with quantity breakdowns and export to Revit. Built around industrialized construction and DfMA, it targets developers and design teams on data center, residential and industrial projects.",
+    "category": [
+      "Design & Engineering",
+      "Preconstruction & Estimating",
+      "Offsite & Industrialized Construction"
+    ],
+    "subcategory": [
+      "Generative & automated design",
+      "Site selection & feasibility",
+      "Conceptual estimating",
+      "Prefab & modular"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Architect",
+      "Structural Engineer",
+      "Supplier / Manufacturer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "Series A-1, $15.2M, Nov 2024",
+    "hq": "Singapore, Singapore",
+    "website": "http://www.podium.io/",
+    "linkedin": "https://www.linkedin.com/company/podium-io/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Powerplay",
+    "description": "Mobile-first construction management app for the Indian market that tracks site progress, materials, labour attendance and payroll, and petty cash, and is adding AI agents for procurement, billing and planning.",
+    "category": [
+      "Project Management & Controls",
+      "Field Operations & Jobsite",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Daily logs & field reporting",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Series A, $7M, Sep 2022",
+    "hq": "Bengaluru, India",
+    "website": "https://www.getpowerplay.in/",
+    "linkedin": "https://www.linkedin.com/company/getpowerplay/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Prefab",
+    "description": "University of Tokyo spin-off building AI that reads PDF construction drawings to automate quantity takeoff, mainly for electrical, HVAC and plumbing contractors in Japan. It also offers an outsourced takeoff service and custom drawing-recognition AI for materials and equipment companies.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Quantity takeoff"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Trade - Drywall / Interiors",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Seed, ¥41.5M, Sep 2025",
+    "hq": "Japan",
+    "website": "https://prefabai.co.jp/",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Probis",
+    "description": "Cloud cost-management and controlling software for building projects that gives developers, clients, controllers and lenders a shared view of budgets, cost history and cash flow, with early warnings on risk.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Cost management & controls",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "Investor / Lender",
+      "Architect"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Undisclosed",
+    "hq": "Munich, Germany",
+    "website": "https://prob.is",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "ProEst",
+    "description": "Cloud estimating software, now owned by Autodesk, that general contractors and builders use for detailed cost estimates, takeoff, cost databases and bid proposals. It is sold within Autodesk's preconstruction bundle, and its desktop edition is being retired at the end of 2026.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Detailed estimating",
+      "Quantity takeoff",
+      "Preconstruction platform"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Design-Builder",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Acquired by Autodesk",
+    "hq": "San Diego, United States",
+    "website": "https://www.autodesk.com/products/proest/overview",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Protio",
+    "description": "Greek proptech that acquires older apartments, renovates them for energy efficiency and resells or rents them, using its platform to price properties and manage investments for owners and investors.",
+    "category": [
+      "Real Estate Development & Investment",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Development & underwriting",
+      "Energy & carbon"
+    ],
+    "customer": [
+      "Investor / Lender",
+      "Homeowner",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Undisclosed round, €1M, May 2025",
+    "hq": "Athens, Greece",
+    "website": "https://protio.gr/",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Provision",
+    "description": "AI agents for general contractor and subcontractor preconstruction teams that read tender drawings, specs and contracts to extract scope by trade, flag scope gaps, risky contract terms and drawing/spec conflicts, and draft RFIs before pricing starts.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Preconstruction platform",
+      "Bid & tender management",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Design-Builder",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Seed, $7M, Oct 2025 ($8.7M total)",
+    "hq": "Toronto, Canada",
+    "website": "https://www.provision.com",
+    "linkedin": "https://www.linkedin.com/company/provision-software-co/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Quotr",
+    "description": "AI estimating platform that reads PDF or image plan sets to produce quantity takeoffs, priced estimates and proposals, with an optional managed estimating service. It also sources finish materials directly from factories for contractors, subcontractors and developers on residential, multifamily and commercial work.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Procurement & quoting",
+      "Proposal generation"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "General Contractor",
+      "Trade - Electrical",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Seed, $4M, Sep 2026",
+    "hq": "Berkeley, United States",
+    "website": "https://quotr.ai",
+    "linkedin": "https://www.linkedin.com/company/quotrai",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Rebar",
+    "description": "AI estimating and bid-management platform for commercial mechanical contractors that reads plan sets and specs to automate HVAC and plumbing takeoffs with live equipment pricing, answers project questions with clause citations, and tracks bid pipelines and win rates.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Distributor"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Series A, $14M, Mar 2026",
+    "hq": "New York, United States",
+    "website": "https://www.withrebar.ai/",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Rebuild",
+    "description": "AI software for property restoration contractors that builds well-documented insurance estimates and manages claims so contractors get paid faster and more fully.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Construction Finance & Payments",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Detailed estimating",
+      "Insurance & surety",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Trade - Other",
+      "Remodeler"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series A, $13M, Sep 2026",
+    "hq": "New York, United States",
+    "website": "https://rebuild.work",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Remi",
+    "description": "Roofing marketplace that gives homeowners and enterprise property owners upfront pricing and matches them with vetted roofers, who also get tools to bid, manage jobs and get paid.",
+    "category": [
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Procurement & quoting",
+      "Trade business management"
+    ],
+    "customer": [
+      "Homeowner",
+      "Trade - Roofing",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Series A, $21M, Aug 2024",
+    "hq": "Lehi, United States",
+    "website": "https://remihq.com/",
+    "linkedin": "https://www.linkedin.com/company/remilabs/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "revitalyze",
+    "description": "Austrian startup building AI tools for construction pricing: Tenderhub reviews tender documents for risks, contradictions and gaps and helps with bills of quantities and price comparisons, while PlanReader extracts quantities from PDF plans grouped by DIN 276 cost groups. It began with data tools for reusing building components in circular construction.",
+    "category": [
+      "Bidding & Procurement",
+      "Preconstruction & Estimating",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Procurement & quoting",
+      "Quantity takeoff",
+      "Embodied carbon & LCA"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Undisclosed",
+    "hq": "Ebbs, Austria",
+    "website": "https://www.revitalyze.io/",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Roofr",
+    "description": "All-in-one CRM for roofing contractors that bundles aerial roof measurement reports, proposals, payments and invoicing, material ordering and crew scheduling.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement",
+      "Construction Finance & Payments"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Proposal generation",
+      "Payments & pay apps",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Roofing",
+      "Homeowner"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series B, undisclosed, Jan 2025",
+    "hq": "San Francisco, United States",
+    "website": "https://roofr.com/",
+    "linkedin": "https://www.linkedin.com/company/roofr/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "RSMeans Data (Gordian)",
+    "description": "Long-running North American construction cost database with localized material, labor and equipment unit prices, delivered online with quarterly updates, historical costs, price forecasts and an AI tool for early-stage estimates.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Cost data & benchmarking",
+      "Conceptual estimating",
+      "Detailed estimating"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Public Agency",
+      "Facility / Property Manager",
+      "Architect",
+      "Civil Engineer",
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Undisclosed (part of Gordian)",
+    "hq": "Greenville, United States",
+    "website": "https://www.gordian.com/products/rsmeans-data-services/",
+    "linkedin": "https://www.linkedin.com/company/the-gordian-group",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Snaptrude",
+    "description": "Collaborative, browser-based BIM tool for early design that turns sketches into parametric building models, generates quantities automatically and exchanges models with Revit.",
+    "category": [
+      "Design & Engineering",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "BIM authoring",
+      "Generative & automated design",
+      "Quantity takeoff"
+    ],
+    "customer": [
+      "Architect",
+      "Interior Designer",
+      "Design-Builder"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "Series A, $14M, Nov 2023",
+    "hq": "San Francisco, United States",
+    "website": "https://snaptrude.com/",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "STACK Construction Technologies",
+    "description": "Cloud takeoff and estimating software that lets contractors measure quantities on digital plans, build cost estimates and produce proposals, with added tools for sharing plans and tracking work in the field. Used mainly by specialty subcontractors, plus general contractors, suppliers and owners.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Proposal generation"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Mechanical / HVAC",
+      "Trade - Concrete",
+      "Trade - Painting / Finishes",
+      "Trade - Other",
+      "Supplier / Manufacturer",
+      "Distributor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "",
+    "hq": "Cincinnati, United States",
+    "website": "https://www.stackct.com/",
+    "linkedin": "https://linkedin.com/company/stack-construction-technologies",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Tangible",
+    "description": "Preconstruction tool that runs AI takeoffs on Revit models and PDF drawings to show the material cost and embodied carbon of a design. Developers, contractors and consultants use it to compare and optimize design and material options before they are locked in.",
+    "category": [
+      "Sustainability & Compliance",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Embodied carbon & LCA",
+      "Quantity takeoff",
+      "5D / model-based estimating"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Venture round, $3M, Jan 2025",
+    "hq": "San Francisco, United States",
+    "website": "http://tangiblematerials.com",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Terabase",
+    "description": "Combines software for utility-scale solar (energy modeling, construction management, plant controls) with an automated field factory that pre-assembles modules onto trackers to speed up solar plant construction.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Design & Engineering",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Construction robotics software",
+      "Engineering analysis",
+      "Energy & carbon"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Design-Builder"
+    ],
+    "phases": [
+      "Design",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Growth round, $130M, Mar 2025",
+    "hq": "Berkeley, United States",
+    "website": "https://www.terabase.energy/",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Trimble (NAS: TRMB)",
+    "description": "Publicly listed technology group whose AECO business spans BIM and 3D modeling (Tekla, SketchUp), estimating, construction ERP and project management (Viewpoint), heavy-civil software (B2W) and GPS-based field and machine-control systems. It sells to designers, contractors and asset owners across the full project lifecycle.",
+    "category": [
+      "Design & Engineering",
+      "Preconstruction & Estimating",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "BIM authoring",
+      "Detailed estimating",
+      "5D / model-based estimating",
+      "Project management suite"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Public Agency",
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer",
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Steel",
+      "Trade - Mechanical / HVAC",
+      "Trade - Electrical",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Public (NASDAQ: TRMB)",
+    "hq": "Westminster, United States",
+    "website": "https://www.trimble.com",
+    "linkedin": "https://www.linkedin.com/company/trimble",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Ultimarii",
+    "description": "AI platform for regulatory work on major infrastructure and resource projects, letting teams query public and private regulatory documents with cited answers, search precedents and check submissions for gaps. Serves project proponents in energy, utilities and mining as well as regulators and government reviewers.",
+    "category": [
+      "Sustainability & Compliance",
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Regulatory & compliance",
+      "Permitting & code review"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Planning & Feasibility"
+    ],
+    "funding": "Series A, C$13M, Sep 2026",
+    "hq": "Calgary, Canada",
+    "website": "https://ultimarii.com/",
+    "linkedin": "https://www.linkedin.com/company/ultimarii",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Valtor Solutions",
+    "description": "Materials procurement partner for Southeast Asian property developers, sourcing sustainable architectural finishes and MEP systems from vetted manufacturers. Its online quotation platform lets architects and project teams build material lists, request quotes and compare options including carbon impact.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Materials marketplace",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Architect",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Pre-seed, $700K, Oct 2025",
+    "hq": "Singapore, Singapore",
+    "website": "https://valtorsolutions.com",
+    "linkedin": "https://www.linkedin.com/company/valtorsolutions/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Viability",
+    "description": "UK site-appraisal software that quickly produces feasibility studies and development appraisals for housing sites, testing unit mix, construction method and planning obligations against land and market data.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Real Estate Development & Investment"
+    ],
+    "subcategory": [
+      "Site selection & feasibility",
+      "Conceptual estimating",
+      "Development & underwriting"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Homebuilder",
+      "Public Agency"
+    ],
+    "phases": [
+      "Planning & Feasibility"
+    ],
+    "funding": "Seed, ~535K, date unconfirmed",
+    "hq": "United Kingdom",
+    "website": "https://viability.site/",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "VRcollab",
+    "description": "BIM collaboration platform, now operating as INFR AI, that began with VR design reviews of Revit and SketchUp models and has expanded into pre-construction model checks, on-site AR overlays and automated as-built quality checks. Used by contractors and engineering firms on building and infrastructure projects.",
+    "category": [
+      "Design & Engineering",
+      "Field Operations & Jobsite",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Model coordination & clash",
+      "Inspections & QA/QC",
+      "Digital twin"
+    ],
+    "customer": [
+      "General Contractor",
+      "Civil Engineer",
+      "Architect",
+      "Owner / Developer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "",
+    "hq": "Singapore, Singapore",
+    "website": "https://infr.ai/",
+    "linkedin": "https://www.linkedin.com/company/vrcollab",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "XKool (小库科技)",
+    "description": "Chinese AI design company whose cloud BIM platform generates site plans, massing and floor-plan options for early building and urban design, with tools that extend into prefabricated building design and real estate development workflows.",
+    "category": [
+      "Design & Engineering",
+      "Offsite & Industrialized Construction",
+      "Real Estate Development & Investment"
+    ],
+    "subcategory": [
+      "Generative & automated design",
+      "BIM authoring",
+      "Prefab & modular",
+      "Development & underwriting"
+    ],
+    "customer": [
+      "Architect",
+      "Owner / Developer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "Strategic round, several hundred million RMB (date undisclosed)",
+    "hq": "Shenzhen, China",
+    "website": "https://www.xkool.ai",
+    "linkedin": "https://www.linkedin.com/company/xkool/",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Zero RFI",
+    "description": "AI-native construction services firm that buys and combines owner's-rep, closeout and advisory practices and runs them on a shared AI platform holding the full project record. It serves owners and developers from early budgeting through closeout and hands operators a usable building record afterwards.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Risk & forecasting",
+      "Cost management & controls",
+      "AI agents & copilots",
+      "Facility & maintenance"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "Investor / Lender",
+      "Facility / Property Manager",
+      "Architect",
+      "General Contractor",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Preconstruction",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Seed, $13.8M, Mar 2026",
+    "hq": "Atlanta, USA",
+    "website": "https://www.zero-rfi.com/",
+    "linkedin": "https://www.linkedin.com/company/zero-rfi/",
     "date_added": "2026-07-15"
   }
 ]

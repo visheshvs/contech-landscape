@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08: Weekly update (67 added, 6 updated; 300 companies total)
+- Added: Buildcheck, Helonic, Iconic, Kahua, Kuro, Monograph, Motif, Msuite, Nido, Nonlinear, nPlan, OneCrew, Pearl Edison, PillarPlus, PinPoint Analytics, Plancraft, Podium, Powerplay, Prefab, Probis, ProEst, Protio, Provision, Quotr, Rebar, Rebuild, Remi, revitalyze, Roofr, RSMeans Data (Gordian), Snaptrude, Sodex Innovations, STACK Construction Technologies, Stonal, Structured AI, StruxHub, Tangible, Teleo, Terabase, Terria, The Build Chain, Tough Leaf, TraceAir, Track3D, Trayd, Trestle, Trimble (NAS: TRMB), TRUEBUILT, Twindo, Ultimarii, Unusuals, Valtor Solutions, VAPAR, Veyor Digital, Viability, Visoid, Volve, VRcollab, vyzn, Willow, Workorb, Wyre AI, XBuild, Xergy, XKool (小库科技), Zen Intelligence, Zero RFI.
+- Updated: Archiboost AI, Document Crunch, InspectMind AI, Nomic, Pulley, SewerAI.
+
 ## 2026-12-03 (update 2): 30 added, 0 updated; 233 companies total
 - Researched and added a further batch of companies from the import queue.
 
