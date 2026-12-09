@@ -581,6 +581,7 @@ const SUBS={
  'Residential & trades':['Residential builder software','Trade business management'],
 };
 
+const safeUrl=u=>/^https?:\/\//i.test(String(u??'').trim())?String(u).trim():'';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* theme toggle: always starts in day mode. Going back turns the same circle on, so the sun rises, stars fade
@@ -1011,7 +1012,7 @@ function render(){
   document.querySelectorAll('th[data-k]').forEach(th=>{th.querySelector('.arr')?.remove();if(th.dataset.k===sortK)th.insertAdjacentHTML('beforeend',`<span class="arr"> ${dir>0?'↑':'↓'}</span>`)});
   const tags=(a,c='')=>(a||[]).map(n=>`<span class="tag ${c}">${esc(n)}</span>`).join('');
   $('#rows').innerHTML=f.length?f.map(x=>`<tr>
-    <td class="co"><button type="button" class="coname" data-co="${esc(slug(x.company))}">${esc(x.company)}</button>${isNew(x)?'<span class="new">NEW</span>':''}<span class="links">${x.website?`<a href="${esc(x.website)}" target="_blank" rel="noopener">Website ↗</a>`:''}${x.linkedin?`<a href="${esc(x.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</span></td>
+    <td class="co"><button type="button" class="coname" data-co="${esc(slug(x.company))}">${esc(x.company)}</button>${isNew(x)?'<span class="new">NEW</span>':''}<span class="links">${safeUrl(x.website)?`<a href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website ↗</a>`:''}${safeUrl(x.linkedin)?`<a href="${esc(safeUrl(x.linkedin))}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</span></td>
     <td class="desc">${esc(x.description)||'—'}</td>
     <td data-h="Category">${tags(x.category)}${tags(x.subcategory,'s')}</td>
     <td data-h="Customers">${tags(x.customer,'s')}</td>

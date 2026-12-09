@@ -81,7 +81,7 @@ function openDrawer(id,push=true){
       <dt>Headquarters</dt><dd>${esc(x.hq)||'—'}</dd>
       <dt>Added</dt><dd>${esc(x.date_added)}</dd>
     </dl>
-    <div class="links">${x.website?`<a class="btn primary" href="${esc(x.website)}" target="_blank" rel="noopener">Website ↗</a>`:''}${x.linkedin?`<a class="btn" href="${esc(x.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</div>`;
+    <div class="links">${safeUrl(x.website)?`<a class="btn primary" href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website ↗</a>`:''}${safeUrl(x.linkedin)?`<a class="btn" href="${esc(safeUrl(x.linkedin))}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</div>`;
   scrim.hidden=false;drawer.setAttribute('aria-hidden','false');requestAnimationFrame(()=>drawer.classList.add('open'));
   drawer.querySelector('.x').onclick=()=>closeDrawer();
   drawer.querySelectorAll('.tagbtn').forEach(b=>b.onclick=()=>{S[b.dataset.k]=[b.dataset.v];closeDrawer(false);update();document.getElementById('directory').scrollIntoView({behavior:'smooth'})});
@@ -279,7 +279,7 @@ function geoFig(){
 const COLS=['company','description','category','subcategory','customer','phases','funding','hq','website','linkedin','date_added'];
 function dl(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const stamp=()=>`contech-landscape-${new Date().toISOString().slice(0,10)}${D.filter(matchAll).length===D.length?'':'-filtered'}`;
-$('#dl-csv').onclick=()=>{const q=v=>{v=Array.isArray(v)?v.join('; '):String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+$('#dl-csv').onclick=()=>{const q=v=>{v=Array.isArray(v)?v.join('; '):String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   dl(stamp()+'.csv','text/csv',[COLS.join(','),...D.filter(matchAll).map(x=>COLS.map(c=>q(x[c])).join(','))].join('\n')+'\n')};
 $('#dl-json').onclick=()=>dl(stamp()+'.json','application/json',JSON.stringify(D.filter(matchAll).map(x=>Object.fromEntries(COLS.map(c=>[c,x[c]]))),null,2));
 
