@@ -22,6 +22,8 @@
       "Preconstruction"
     ],
     "funding": "Bootstrapped",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Spain",
     "website": "https://thatopen.com",
     "linkedin": "https://www.linkedin.com/company/thatopencompany",
@@ -49,6 +51,8 @@
       "Construction"
     ],
     "funding": "Bootstrapped",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Ghent, Belgium",
     "website": "https://qonic.com",
     "linkedin": "https://www.linkedin.com/company/qonic",
@@ -77,6 +81,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, EUR 2M, Nov 2026",
+    "total_raised_usd": 2160000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 2000000,
+        "currency": "EUR",
+        "amount_usd": 2160000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Pescara, Italy",
     "website": "https://www.nowvision.ai",
     "linkedin": "",
@@ -101,6 +120,23 @@
       "Preconstruction"
     ],
     "funding": "Undisclosed (Techstars 2024)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024",
+        "type": "Pre-seed",
+        "round": "Accelerator",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Techstars"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Diego, United States",
     "website": "https://www.hvakr.com",
     "linkedin": "https://www.linkedin.com/company/hvakr/",
@@ -128,6 +164,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, $2M, May 2026",
+    "total_raised_usd": 2000000,
+    "funding_events": [
+      {
+        "date": "2026-05",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 2000000,
+        "currency": "USD",
+        "amount_usd": 2000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Santa Monica, United States",
     "website": "https://hardlineapp.com",
     "linkedin": "",
@@ -155,6 +206,8 @@
       "Preconstruction"
     ],
     "funding": "Undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Sydney, Australia",
     "website": "https://www.h2xengineering.com",
     "linkedin": "https://www.linkedin.com/company/h2x-engineering",
@@ -179,6 +232,8 @@
       "Design"
     ],
     "funding": "Undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Cary, United States",
     "website": "https://www.designmaster.biz",
     "linkedin": "https://www.linkedin.com/company/644611/",
@@ -206,6 +261,24 @@
       "Design"
     ],
     "funding": "PE-backed: TA Associates, LEA Partners (Jan 2022 merger with Enscape)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2022-01",
+        "type": "PE / majority investment",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "TA Associates",
+          "LEA Partners"
+        ],
+        "acquirer": "",
+        "note": "Merged with Enscape",
+        "source": ""
+      }
+    ],
     "hq": "Karlsruhe, Germany",
     "website": "https://www.chaos.com/",
     "linkedin": "",
@@ -236,6 +309,21 @@
       "Operations"
     ],
     "funding": "Pre-seed, $3M, Nov 2026",
+    "total_raised_usd": 3000000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 3000000,
+        "currency": "USD",
+        "amount_usd": 3000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Kfar Saba, Israel",
     "website": "https://www.caelus.space",
     "linkedin": "",
@@ -258,6 +346,8 @@
       "Design"
     ],
     "funding": "Undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Jerusalem, Israel",
     "website": "https://bimrock.ai",
     "linkedin": "",
@@ -285,6 +375,8 @@
       "Design"
     ],
     "funding": "Undisclosed; about $20M raised in total (Jun 2025)",
+    "total_raised_usd": 20000000,
+    "funding_events": [],
     "hq": "New York, United States",
     "website": "https://arcol.io",
     "linkedin": "https://www.linkedin.com/company/arcol-tech",
@@ -316,6 +408,23 @@
       "Construction"
     ],
     "funding": "Pre-seed (Y Combinator F25)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Y Combinator"
+        ],
+        "acquirer": "",
+        "note": "Y Combinator F25 batch",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://helonic.com",
     "linkedin": "https://www.linkedin.com/company/helonic",
@@ -344,6 +453,23 @@
       "Operations"
     ],
     "funding": "Pre-seed (NXT Activate), $100K, Dec 2026",
+    "total_raised_usd": 100000,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 100000,
+        "currency": "USD",
+        "amount_usd": 100000,
+        "investors": [
+          "NXT Activate"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Estonia",
     "website": "https://www.gauzilla.xyz/",
     "linkedin": "",
@@ -374,6 +500,23 @@
       "Design"
     ],
     "funding": "Pre-seed (NXT Activate), $100K, Dec 2026",
+    "total_raised_usd": 100000,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 100000,
+        "currency": "USD",
+        "amount_usd": 100000,
+        "investors": [
+          "NXT Activate"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Singapore, Singapore",
     "website": "https://www.urbanflow.co/",
     "linkedin": "",
@@ -400,6 +543,23 @@
       "Operations"
     ],
     "funding": "Pre-seed (NXT Activate), $100K, Dec 2026",
+    "total_raised_usd": 100000,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 100000,
+        "currency": "USD",
+        "amount_usd": 100000,
+        "investors": [
+          "NXT Activate"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Toulouse, France",
     "website": "https://www.rollingdot.ai/",
     "linkedin": "",
@@ -426,6 +586,21 @@
       "Preconstruction"
     ],
     "funding": "Pre-seed, $60K, Nov 2026",
+    "total_raised_usd": 60000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 60000,
+        "currency": "USD",
+        "amount_usd": 60000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Pune, India",
     "website": "https://getraycad.com/",
     "linkedin": "",
@@ -454,6 +629,21 @@
       "Construction"
     ],
     "funding": "Seed, €10M, Oct 2026",
+    "total_raised_usd": 10800000,
+    "funding_events": [
+      {
+        "date": "2026-10",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 10000000,
+        "currency": "EUR",
+        "amount_usd": 10800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Berlin, Germany",
     "website": "https://kuro.technology",
     "linkedin": "",
@@ -486,6 +676,21 @@
       "Construction"
     ],
     "funding": "Seed, $10M, Nov 2026",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Amsterdam, Netherlands",
     "website": "https://iconic.works",
     "linkedin": "https://www.linkedin.com/company/iconic-works/",
@@ -514,6 +719,23 @@
       "Design"
     ],
     "funding": "Pre-seed (NXT Activate), $100K, Dec 2026",
+    "total_raised_usd": 100000,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 100000,
+        "currency": "USD",
+        "amount_usd": 100000,
+        "investors": [
+          "NXT Activate"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "India",
     "website": "https://www.habitable.co.in/",
     "linkedin": "",
@@ -538,6 +760,23 @@
       "Design"
     ],
     "funding": "Pre-seed (NXT Activate), $100K, Dec 2026",
+    "total_raised_usd": 100000,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 100000,
+        "currency": "USD",
+        "amount_usd": 100000,
+        "investors": [
+          "NXT Activate"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United Kingdom",
     "website": "https://www.gradient-dynamics.com/",
     "linkedin": "",
@@ -563,6 +802,21 @@
       "Design"
     ],
     "funding": "Seed, £200K, Mar 2024",
+    "total_raised_usd": 254000,
+    "funding_events": [
+      {
+        "date": "2024-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 200000,
+        "currency": "GBP",
+        "amount_usd": 254000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://emulatecities.com/",
     "linkedin": "",
@@ -590,6 +844,23 @@
       "Design"
     ],
     "funding": "Pre-seed (NXT Activate), $100K, Dec 2026",
+    "total_raised_usd": 100000,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 100000,
+        "currency": "USD",
+        "amount_usd": 100000,
+        "investors": [
+          "NXT Activate"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United States",
     "website": "https://www.getconduit.us/",
     "linkedin": "",
@@ -617,6 +888,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, £500K, Nov 2026",
+    "total_raised_usd": 635000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 500000,
+        "currency": "GBP",
+        "amount_usd": 635000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://www.carno.io/",
     "linkedin": "",
@@ -646,6 +932,23 @@
       "Construction"
     ],
     "funding": "Pre-seed (NXT Activate), $100K, Dec 2026",
+    "total_raised_usd": 100000,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 100000,
+        "currency": "USD",
+        "amount_usd": 100000,
+        "investors": [
+          "NXT Activate"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United Kingdom",
     "website": "https://www.buildarc.co/",
     "linkedin": "",
@@ -671,6 +974,8 @@
       "Design"
     ],
     "funding": "Undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Reykjavik, Iceland",
     "website": "https://www.arkio.is/",
     "linkedin": "https://www.linkedin.com/company/arkio",
@@ -698,6 +1003,8 @@
       "Design"
     ],
     "funding": "Bootstrapped",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "",
     "website": "https://aircad.com/",
     "linkedin": "",
@@ -722,6 +1029,21 @@
       "Planning & Feasibility"
     ],
     "funding": "Venture round, $8M, Nov 2026",
+    "total_raised_usd": 8000000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Venture",
+        "round": "Venture round",
+        "amount": 8000000,
+        "currency": "USD",
+        "amount_usd": 8000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Seattle, United States",
     "website": "https://www.aarden.ai/",
     "linkedin": "https://www.linkedin.com/company/aarden-ai/",
@@ -746,6 +1068,21 @@
       "Construction"
     ],
     "funding": "$10M Series A (Oct 2025)",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Japan",
     "website": "https://zenshot.ai/",
     "linkedin": "",
@@ -774,6 +1111,21 @@
       "Construction"
     ],
     "funding": "$3.9M Series A (Mar 2024)",
+    "total_raised_usd": 3900000,
+    "funding_events": [
+      {
+        "date": "2024-03",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 3900000,
+        "currency": "USD",
+        "amount_usd": 3900000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Scotland, United Kingdom",
     "website": "https://xergy.com/",
     "linkedin": "",
@@ -800,6 +1152,21 @@
       "Construction"
     ],
     "funding": "$19M Series A (Jan 2026)",
+    "total_raised_usd": 19000000,
+    "funding_events": [
+      {
+        "date": "2026-01",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 19000000,
+        "currency": "USD",
+        "amount_usd": 19000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://x.build",
     "linkedin": "",
@@ -828,6 +1195,21 @@
       "Preconstruction"
     ],
     "funding": "$5M seed (Sep 2026)",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Brambleton, United States",
     "website": "https://wyreai.io",
     "linkedin": "",
@@ -854,6 +1236,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, amount undisclosed (Nov 2024)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024-11",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Toronto, Canada",
     "website": "https://workorb.ai/",
     "linkedin": "",
@@ -878,6 +1275,21 @@
       "Operations"
     ],
     "funding": "$18.2M equity (Jan 2024)",
+    "total_raised_usd": 18200000,
+    "funding_events": [
+      {
+        "date": "2024-01",
+        "type": "Venture",
+        "round": "Equity",
+        "amount": 18200000,
+        "currency": "USD",
+        "amount_usd": 18200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Australia",
     "website": "https://willowinc.com/",
     "linkedin": "",
@@ -903,6 +1315,21 @@
       "Operations"
     ],
     "funding": "$23.6M Series B (Jan 2024)",
+    "total_raised_usd": 23600000,
+    "funding_events": [
+      {
+        "date": "2024-01",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 23600000,
+        "currency": "USD",
+        "amount_usd": 23600000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Wichita, United States",
     "website": "https://weavix.com/",
     "linkedin": "https://www.linkedin.com/company/weavix",
@@ -930,6 +1357,21 @@
       "Design"
     ],
     "funding": "Seed, amount undisclosed (Dec 2025)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-12",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Zurich, Switzerland",
     "website": "https://vyzn.tech",
     "linkedin": "https://www.linkedin.com/company/vyzn/",
@@ -952,6 +1394,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Dearborn, United States",
     "website": "https://vplannerapp.io/",
     "linkedin": "https://www.linkedin.com/company/vplanner",
@@ -974,6 +1418,21 @@
       "Design"
     ],
     "funding": "$0.8M (Mar 2025)",
+    "total_raised_usd": 800000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Venture",
+        "round": "",
+        "amount": 800000,
+        "currency": "USD",
+        "amount_usd": 800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Oslo, Norway",
     "website": "https://visoid.com",
     "linkedin": "https://www.linkedin.com/company/visoid/",
@@ -999,6 +1458,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "London, United Kingdom",
     "website": "https://visilean.com/",
     "linkedin": "https://www.linkedin.com/company/visilean",
@@ -1022,6 +1483,21 @@
       "Construction"
     ],
     "funding": "$2.75M Pre-Series A (Apr 2024)",
+    "total_raised_usd": 2750000,
+    "funding_events": [
+      {
+        "date": "2024-04",
+        "type": "Seed",
+        "round": "Pre-Series A",
+        "amount": 2750000,
+        "currency": "USD",
+        "amount_usd": 2750000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Sydney, Australia",
     "website": "https://www.veyordigital.com",
     "linkedin": "",
@@ -1046,6 +1522,21 @@
       "Operations"
     ],
     "funding": "$60M Series C (Nov 2021)",
+    "total_raised_usd": 60000000,
+    "funding_events": [
+      {
+        "date": "2021-11",
+        "type": "Series C",
+        "round": "Series C",
+        "amount": 60000000,
+        "currency": "USD",
+        "amount_usd": 60000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Mountain View, United States",
     "website": "https://www.vergesense.com/",
     "linkedin": "https://www.linkedin.com/company/vergesense",
@@ -1070,6 +1561,21 @@
       "Operations"
     ],
     "funding": "$5M (Jan 2024)",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": "2024-01",
+        "type": "Venture",
+        "round": "",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Sydney, Australia",
     "website": "https://www.vapar.co/",
     "linkedin": "",
@@ -1095,6 +1601,21 @@
       "Preconstruction"
     ],
     "funding": "$3.5M Series A (May 2023)",
+    "total_raised_usd": 3500000,
+    "funding_events": [
+      {
+        "date": "2023-05",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 3500000,
+        "currency": "USD",
+        "amount_usd": 3500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://up.codes/",
     "linkedin": "https://www.linkedin.com/company/upcodes",
@@ -1117,6 +1638,21 @@
       "Operations"
     ],
     "funding": "$1M Seed (Feb 2025)",
+    "total_raised_usd": 1000000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1000000,
+        "currency": "USD",
+        "amount_usd": 1000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Spain",
     "website": "https://unusuals.ai/",
     "linkedin": "https://www.linkedin.com/company/unusualsai",
@@ -1143,6 +1679,21 @@
       "Preconstruction"
     ],
     "funding": "$1.2M (Jun 2025)",
+    "total_raised_usd": 1200000,
+    "funding_events": [
+      {
+        "date": "2025-06",
+        "type": "Venture",
+        "round": "",
+        "amount": 1200000,
+        "currency": "USD",
+        "amount_usd": 1200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Netherlands",
     "website": "https://www.twindo.com",
     "linkedin": "https://www.linkedin.com/company/twindo-technologies/",
@@ -1168,6 +1719,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Huntington Beach, United States",
     "website": "https://truebuiltsoftware.com",
     "linkedin": "",
@@ -1192,6 +1745,21 @@
       "Construction"
     ],
     "funding": "$2.3M Pre-Seed (Sep 2024)",
+    "total_raised_usd": 2300000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Pre-seed",
+        "round": "Pre-Seed",
+        "amount": 2300000,
+        "currency": "USD",
+        "amount_usd": 2300000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://gotrestle.com",
     "linkedin": "",
@@ -1216,6 +1784,21 @@
       "Construction"
     ],
     "funding": "$4.5M Seed extension (Feb 2025)",
+    "total_raised_usd": 4500000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Seed",
+        "round": "Seed extension",
+        "amount": 4500000,
+        "currency": "USD",
+        "amount_usd": 4500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.buildtrayd.com",
     "linkedin": "https://www.linkedin.com/company/traydinc/",
@@ -1240,6 +1823,21 @@
       "Construction"
     ],
     "funding": "$10M Series A (Sep 2025)",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://track3d.ai/",
     "linkedin": "https://www.linkedin.com/company/track3dai/",
@@ -1265,6 +1863,21 @@
       "Construction"
     ],
     "funding": "$25M (Jun 2024)",
+    "total_raised_usd": 25000000,
+    "funding_events": [
+      {
+        "date": "2024-06",
+        "type": "Venture",
+        "round": "",
+        "amount": 25000000,
+        "currency": "USD",
+        "amount_usd": 25000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Seattle, United States",
     "website": "https://www.traceair.net/",
     "linkedin": "",
@@ -1290,6 +1903,21 @@
       "Construction"
     ],
     "funding": "$4.5M Series A (Jul 2024)",
+    "total_raised_usd": 4500000,
+    "funding_events": [
+      {
+        "date": "2024-07",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 4500000,
+        "currency": "USD",
+        "amount_usd": 4500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://toughleaf.com/en",
     "linkedin": "",
@@ -1315,6 +1943,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Toronto, Canada",
     "website": "http://www.toughcommerce.com/",
     "linkedin": "",
@@ -1342,6 +1972,21 @@
       "Construction"
     ],
     "funding": "$2.1M (Jun 2024)",
+    "total_raised_usd": 2100000,
+    "funding_events": [
+      {
+        "date": "2024-06",
+        "type": "Venture",
+        "round": "",
+        "amount": 2100000,
+        "currency": "USD",
+        "amount_usd": 2100000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United Kingdom",
     "website": "https://www.thebuildchain.co.uk/",
     "linkedin": "",
@@ -1369,6 +2014,21 @@
       "Operations"
     ],
     "funding": "$3M Seed (Dec 2024)",
+    "total_raised_usd": 3000000,
+    "funding_events": [
+      {
+        "date": "2024-12",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3000000,
+        "currency": "USD",
+        "amount_usd": 3000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Australia",
     "website": "https://terria.io",
     "linkedin": "",
@@ -1393,6 +2053,8 @@
       "Operations"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "New Jersey, United States",
     "website": "https://www.tenna.com/",
     "linkedin": "https://www.linkedin.com/company/tenna",
@@ -1417,6 +2079,21 @@
       "Construction"
     ],
     "funding": "$7M Series A extension (Nov 2024)",
+    "total_raised_usd": 7000000,
+    "funding_events": [
+      {
+        "date": "2024-11",
+        "type": "Series A",
+        "round": "Series A extension",
+        "amount": 7000000,
+        "currency": "USD",
+        "amount_usd": 7000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "California, United States",
     "website": "https://teleo.ai",
     "linkedin": "",
@@ -1438,6 +2115,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Paris, France",
     "website": "https://www.teamoty.io/",
     "linkedin": "",
@@ -1459,6 +2138,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Bavaria, Germany",
     "website": "https://www.takting.com/",
     "linkedin": "",
@@ -1480,6 +2161,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Aarhus, Denmark",
     "website": "https://tactplan.com/",
     "linkedin": "",
@@ -1504,6 +2187,8 @@
       "Design"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Israel",
     "website": "https://www.swapp.ai/",
     "linkedin": "",
@@ -1530,6 +2215,21 @@
       "Construction"
     ],
     "funding": "$4M Seed (Jan 2025)",
+    "total_raised_usd": 4000000,
+    "funding_events": [
+      {
+        "date": "2025-01",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4000000,
+        "currency": "USD",
+        "amount_usd": 4000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://struxhub.com",
     "linkedin": "https://www.linkedin.com/company/struxhub/",
@@ -1562,6 +2262,21 @@
       "Construction"
     ],
     "funding": "Seed, $4.2M, Jun 2026 ($5M total)",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": "2026-06",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4200000,
+        "currency": "USD",
+        "amount_usd": 4200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://getstructured.ai/",
     "linkedin": "https://www.linkedin.com/company/getstructured-ai",
@@ -1585,6 +2300,21 @@
       "Operations"
     ],
     "funding": "$102M (May 2024)",
+    "total_raised_usd": 102000000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Venture",
+        "round": "",
+        "amount": 102000000,
+        "currency": "USD",
+        "amount_usd": 102000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Paris, France",
     "website": "https://stonal.com/",
     "linkedin": "",
@@ -1607,6 +2337,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Boston, United States",
     "website": "https://www.stitch3d.io/",
     "linkedin": "",
@@ -1636,6 +2368,21 @@
       "Construction"
     ],
     "funding": "$12.5M Series A (Oct 2024)",
+    "total_raised_usd": 12500000,
+    "funding_events": [
+      {
+        "date": "2024-10",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 12500000,
+        "currency": "USD",
+        "amount_usd": 12500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United Kingdom",
     "website": "https://speckle.systems/",
     "linkedin": "",
@@ -1659,6 +2406,21 @@
       "Design"
     ],
     "funding": "$3M (May 2024)",
+    "total_raised_usd": 3000000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Venture",
+        "round": "",
+        "amount": 3000000,
+        "currency": "USD",
+        "amount_usd": 3000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Australia",
     "website": "https://spatialgpt.ai/",
     "linkedin": "",
@@ -1683,6 +2445,8 @@
       "Design"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Oslo, Norway",
     "website": "https://spacio.ai/",
     "linkedin": "",
@@ -1705,6 +2469,21 @@
       "Design"
     ],
     "funding": "$1M Seed (Jul 2025)",
+    "total_raised_usd": 1000000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1000000,
+        "currency": "USD",
+        "amount_usd": 1000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Thailand",
     "website": "https://www.spacely.ai",
     "linkedin": "https://www.linkedin.com/company/spacelyai/",
@@ -1729,6 +2508,23 @@
       "Construction"
     ],
     "funding": "Venture studio investment from Stackpoint (undisclosed), Dec 2026",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Venture",
+        "round": "Venture studio investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Stackpoint"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.soilconnect.com/",
     "linkedin": "https://www.linkedin.com/company/soil-connect",
@@ -1755,6 +2551,21 @@
       "Construction"
     ],
     "funding": "$5.5M Series A (May 2024)",
+    "total_raised_usd": 5500000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 5500000,
+        "currency": "USD",
+        "amount_usd": 5500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Atlanta, United States",
     "website": "https://smartpm.com/",
     "linkedin": "",
@@ -1779,6 +2590,21 @@
       "Operations"
     ],
     "funding": "$8M Seed (Sep 2024)",
+    "total_raised_usd": 8000000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 8000000,
+        "currency": "USD",
+        "amount_usd": 8000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Berlin, Germany",
     "website": "https://smalt.eu",
     "linkedin": "",
@@ -1804,6 +2630,21 @@
       "Construction"
     ],
     "funding": "$3.17M Seed (Sep 2024)",
+    "total_raised_usd": 3170000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3170000,
+        "currency": "USD",
+        "amount_usd": 3170000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.sitewire.com/",
     "linkedin": "https://www.linkedin.com/company/sitewire",
@@ -1829,6 +2670,21 @@
       "Construction"
     ],
     "funding": "$27.5M (Dec 2024)",
+    "total_raised_usd": 27500000,
+    "funding_events": [
+      {
+        "date": "2024-12",
+        "type": "Venture",
+        "round": "",
+        "amount": 27500000,
+        "currency": "USD",
+        "amount_usd": 27500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Australia",
     "website": "https://sitemate.com",
     "linkedin": "",
@@ -1851,6 +2707,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Helsinki, Finland",
     "website": "https://sitedrive.com/",
     "linkedin": "",
@@ -1875,6 +2733,21 @@
       "Construction"
     ],
     "funding": "$15M (Jan 2022)",
+    "total_raised_usd": 15000000,
+    "funding_events": [
+      {
+        "date": "2022-01",
+        "type": "Venture",
+        "round": "",
+        "amount": 15000000,
+        "currency": "USD",
+        "amount_usd": 15000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Houston, United States",
     "website": "https://www.siteaware.com/",
     "linkedin": "",
@@ -1901,6 +2774,23 @@
       "Operations"
     ],
     "funding": "Strategic round led by JMI Equity, Jun 2026",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-06",
+        "type": "Strategic",
+        "round": "Strategic round",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "JMI Equity"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Austin, United States",
     "website": "https://sewerai.com",
     "linkedin": "",
@@ -1926,6 +2816,21 @@
       "Operations"
     ],
     "funding": "$625M (Dec 2024)",
+    "total_raised_usd": 625000000,
+    "funding_events": [
+      {
+        "date": "2024-12",
+        "type": "Venture",
+        "round": "",
+        "amount": 625000000,
+        "currency": "USD",
+        "amount_usd": 625000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "California, United States",
     "website": "https://www.servicetitan.com",
     "linkedin": "",
@@ -1949,6 +2854,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Israel",
     "website": "https://sensos.io/",
     "linkedin": "",
@@ -1975,6 +2882,21 @@
       "Construction"
     ],
     "funding": "Acquired by Bentley Systems (Jun 2021)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2021-06",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Bentley Systems",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Christchurch, New Zealand",
     "website": "https://www.seequent.com/",
     "linkedin": "https://www.linkedin.com/company/seequent",
@@ -2001,6 +2923,21 @@
       "Operations"
     ],
     "funding": "$75M (Sep 2024)",
+    "total_raised_usd": 75000000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Venture",
+        "round": "",
+        "amount": 75000000,
+        "currency": "USD",
+        "amount_usd": 75000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Australia",
     "website": "https://safetyculture.com",
     "linkedin": "",
@@ -2024,6 +2961,21 @@
       "Construction"
     ],
     "funding": "$6M Seed (Apr 2024)",
+    "total_raised_usd": 6000000,
+    "funding_events": [
+      {
+        "date": "2024-04",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 6000000,
+        "currency": "USD",
+        "amount_usd": 6000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Detroit, United States",
     "website": "https://www.rivet.work/",
     "linkedin": "",
@@ -2046,6 +2998,23 @@
       "Construction"
     ],
     "funding": "Majority growth investment from Sverica Capital (Sep 2025)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "PE / majority investment",
+        "round": "Majority growth investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Sverica Capital"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Carlsbad, United States",
     "website": "https://www.rakenapp.com/",
     "linkedin": "https://www.linkedin.com/company/raken/",
@@ -2069,6 +3038,8 @@
       "Operations"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "London, United Kingdom",
     "website": "https://www.qualisflow.com/",
     "linkedin": "",
@@ -2093,6 +3064,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Middletown, United States",
     "website": "https://proqsmart.com/",
     "linkedin": "",
@@ -2116,6 +3089,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "",
     "website": "https://proqsmart.com/",
     "linkedin": "",
@@ -2139,6 +3114,35 @@
       "Construction"
     ],
     "funding": "$8M (Oct 2025, Brick and Mortar Ventures); prior $13.5M Series A (Aug 2024)",
+    "total_raised_usd": 21500000,
+    "funding_events": [
+      {
+        "date": "2024-08",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 13500000,
+        "currency": "USD",
+        "amount_usd": 13500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      },
+      {
+        "date": "2025-10",
+        "type": "Venture",
+        "round": "",
+        "amount": 8000000,
+        "currency": "USD",
+        "amount_usd": 8000000,
+        "investors": [
+          "Brick and Mortar Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Pleasanton, United States",
     "website": "https://www.planera.io/",
     "linkedin": "https://www.linkedin.com/company/planera-inc",
@@ -2165,6 +3169,8 @@
       "Operations"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Prilly, Switzerland",
     "website": "https://www.pix4d.com/",
     "linkedin": "https://www.linkedin.com/company/pix4d/",
@@ -2188,6 +3194,8 @@
       "Design"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "New York, United States",
     "website": "https://www.pirros.com/",
     "linkedin": "",
@@ -2214,6 +3222,21 @@
       "Preconstruction"
     ],
     "funding": "$54M Series B (Dec 2025)",
+    "total_raised_usd": 54000000,
+    "funding_events": [
+      {
+        "date": "2025-12",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 54000000,
+        "currency": "USD",
+        "amount_usd": 54000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.permitflow.com/",
     "linkedin": "https://www.linkedin.com/company/permitflow/",
@@ -2239,6 +3262,21 @@
       "Construction"
     ],
     "funding": "$5.2M (Mar 2024)",
+    "total_raised_usd": 5200000,
+    "funding_events": [
+      {
+        "date": "2024-03",
+        "type": "Venture",
+        "round": "",
+        "amount": 5200000,
+        "currency": "USD",
+        "amount_usd": 5200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Canada",
     "website": "https://payshepherd.com/",
     "linkedin": "",
@@ -2266,6 +3304,21 @@
       "Construction"
     ],
     "funding": "$20M Series A (Jul 2025)",
+    "total_raised_usd": 20000000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 20000000,
+        "currency": "USD",
+        "amount_usd": 20000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://parspec.io",
     "linkedin": "https://www.linkedin.com/company/parspec/",
@@ -2289,6 +3342,21 @@
       "Design"
     ],
     "funding": "$25M (Oct 2024)",
+    "total_raised_usd": 25000000,
+    "funding_events": [
+      {
+        "date": "2024-10",
+        "type": "Venture",
+        "round": "",
+        "amount": 25000000,
+        "currency": "USD",
+        "amount_usd": 25000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.withpantheon.ai/",
     "linkedin": "",
@@ -2312,6 +3380,8 @@
       "Design"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "New York, United States",
     "website": "https://palazzo.ai",
     "linkedin": "",
@@ -2336,6 +3406,21 @@
       "Construction"
     ],
     "funding": "$11M Series A (Nov 2024)",
+    "total_raised_usd": 11000000,
+    "funding_events": [
+      {
+        "date": "2024-11",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 11000000,
+        "currency": "USD",
+        "amount_usd": 11000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://outbuild.com",
     "linkedin": "",
@@ -2361,6 +3446,21 @@
       "Construction"
     ],
     "funding": "€3.8M (about $4.4M) (Oct 2025)",
+    "total_raised_usd": 4104000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Venture",
+        "round": "",
+        "amount": 3800000,
+        "currency": "EUR",
+        "amount_usd": 4104000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Deventer, Netherlands",
     "website": "https://opusflow.io",
     "linkedin": "https://www.linkedin.com/company/opusflow/",
@@ -2388,6 +3488,21 @@
       "Preconstruction"
     ],
     "funding": "$4.5M Seed",
+    "total_raised_usd": 4500000,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4500000,
+        "currency": "USD",
+        "amount_usd": 4500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Vienna, Austria",
     "website": "https://www.optimuse.com",
     "linkedin": "https://www.linkedin.com/company/optimuse/",
@@ -2412,6 +3527,35 @@
       "Construction"
     ],
     "funding": "$12M Series B (Feb 2025); strategic investment from Schneider Electric (Sep 2025)",
+    "total_raised_usd": 12000000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 12000000,
+        "currency": "USD",
+        "amount_usd": 12000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      },
+      {
+        "date": "2025-09",
+        "type": "Strategic",
+        "round": "Strategic investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Schneider Electric"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://nodeslinks.com/",
     "linkedin": "https://www.linkedin.com/company/nodeslinks/",
@@ -2437,6 +3581,21 @@
       "Construction"
     ],
     "funding": "€2.4M (Sep 2024)",
+    "total_raised_usd": 2592000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Venture",
+        "round": "",
+        "amount": 2400000,
+        "currency": "EUR",
+        "amount_usd": 2592000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Italy",
     "website": "https://www.mela.work",
     "linkedin": "",
@@ -2461,6 +3620,8 @@
       "Preconstruction"
     ],
     "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "",
     "website": "https://www.mccormicksys.com",
     "linkedin": "",
@@ -2488,6 +3649,33 @@
       "Preconstruction"
     ],
     "funding": "Acquired by Bluebeam (earlier $1.8M Pre-Seed, Sep 2024)",
+    "total_raised_usd": 1800000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 1800000,
+        "currency": "USD",
+        "amount_usd": 1800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      },
+      {
+        "date": null,
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Bluebeam",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Austin, United States",
     "website": "https://www.mbue.ai/",
     "linkedin": "https://www.linkedin.com/company/mbue",
@@ -2513,6 +3701,21 @@
       "Design"
     ],
     "funding": "$100M (May 2022)",
+    "total_raised_usd": 100000000,
+    "funding_events": [
+      {
+        "date": "2022-05",
+        "type": "Venture",
+        "round": "",
+        "amount": 100000000,
+        "currency": "USD",
+        "amount_usd": 100000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.materialbank.com/",
     "linkedin": "https://www.linkedin.com/company/materialbank",
@@ -2541,6 +3744,21 @@
       "Construction"
     ],
     "funding": "Acquired by DSi Digital (Feb 2021)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2021-02",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "DSi Digital",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Peachtree Corners, United States",
     "website": "https://www.vizztechnologies.com/",
     "linkedin": "https://www.linkedin.com/company/manufacton",
@@ -2567,6 +3785,21 @@
       "Design"
     ],
     "funding": "CAD 3.4M (Nov 2025)",
+    "total_raised_usd": 2448000,
+    "funding_events": [
+      {
+        "date": "2025-11",
+        "type": "Venture",
+        "round": "",
+        "amount": 3400000,
+        "currency": "CAD",
+        "amount_usd": 2448000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Canada",
     "website": "https://maket.ai",
     "linkedin": "https://www.linkedin.com/company/maket-ai/",
@@ -2592,6 +3825,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Berlin, Germany",
     "website": "https://www.machine26.com/",
     "linkedin": "https://www.linkedin.com/company/machine26-gmbh",
@@ -2618,6 +3853,21 @@
       "Preconstruction"
     ],
     "funding": "$34M Series A (Oct 2026)",
+    "total_raised_usd": 34000000,
+    "funding_events": [
+      {
+        "date": "2026-10",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 34000000,
+        "currency": "USD",
+        "amount_usd": 34000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United States",
     "website": "https://www.mach9.ai/",
     "linkedin": "",
@@ -2640,6 +3890,21 @@
       "Design"
     ],
     "funding": "$10.7M Seed (Jun 2025)",
+    "total_raised_usd": 10700000,
+    "funding_events": [
+      {
+        "date": "2025-06",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 10700000,
+        "currency": "USD",
+        "amount_usd": 10700000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Utah, United States",
     "website": "https://lumion.com/",
     "linkedin": "https://www.linkedin.com/company/joinlumion/",
@@ -2664,6 +3929,21 @@
       "Construction"
     ],
     "funding": "$15.5M Series A (May 2024)",
+    "total_raised_usd": 15500000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 15500000,
+        "currency": "USD",
+        "amount_usd": 15500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Jose, United States",
     "website": "https://www.lumberfi.com/",
     "linkedin": "https://www.linkedin.com/company/lumberfi/",
@@ -2692,6 +3972,21 @@
       "Operations"
     ],
     "funding": "$2.6M Seed (Mar 2024)",
+    "total_raised_usd": 2600000,
+    "funding_events": [
+      {
+        "date": "2024-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2600000,
+        "currency": "USD",
+        "amount_usd": 2600000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United States",
     "website": "https://looq.ai",
     "linkedin": "",
@@ -2714,6 +4009,8 @@
       "Design"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Los Angeles, United States",
     "website": "https://www.lookx.ai/",
     "linkedin": "https://www.linkedin.com/company/lookxai",
@@ -2737,6 +4034,21 @@
       "Construction"
     ],
     "funding": "€40K (Sep 2025)",
+    "total_raised_usd": 43000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Venture",
+        "round": "",
+        "amount": 40000,
+        "currency": "EUR",
+        "amount_usd": 43000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Czech Republic",
     "website": "https://lignufy.com/",
     "linkedin": "",
@@ -2761,6 +4073,21 @@
       "Operations"
     ],
     "funding": "$80M (Jul 2024)",
+    "total_raised_usd": 80000000,
+    "funding_events": [
+      {
+        "date": "2024-07",
+        "type": "Venture",
+        "round": "",
+        "amount": 80000000,
+        "currency": "USD",
+        "amount_usd": 80000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Mandaluyong, Philippines",
     "website": "https://www.lhoopa.com/",
     "linkedin": "",
@@ -2783,6 +4110,21 @@
       "Construction"
     ],
     "funding": "€1.1M (Jul 2024)",
+    "total_raised_usd": 1188000,
+    "funding_events": [
+      {
+        "date": "2024-07",
+        "type": "Venture",
+        "round": "",
+        "amount": 1100000,
+        "currency": "EUR",
+        "amount_usd": 1188000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Oslo, Norway",
     "website": "https://www.leasi.io/en",
     "linkedin": "",
@@ -2807,6 +4149,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Stuttgart, Germany",
     "website": "https://www.lcmd.io/en",
     "linkedin": "https://www.linkedin.com/company/lcmdigital",
@@ -2831,6 +4175,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Cardiff, United Kingdom",
     "website": "https://www.lattice.site/",
     "linkedin": "https://uk.linkedin.com/company/latticesite",
@@ -2857,6 +4203,21 @@
       "Construction"
     ],
     "funding": "$5M Seed (Nov 2024)",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": "2024-11",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://latii.com",
     "linkedin": "",
@@ -2879,6 +4240,21 @@
       "Planning & Feasibility"
     ],
     "funding": "CAD 1.5M Seed (Apr 2024)",
+    "total_raised_usd": 1080000,
+    "funding_events": [
+      {
+        "date": "2024-04",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1500000,
+        "currency": "CAD",
+        "amount_usd": 1080000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Montreal, Canada",
     "website": "https://en.landerz.ca/",
     "linkedin": "",
@@ -2907,6 +4283,21 @@
       "Operations"
     ],
     "funding": "$1.1M Pre-Seed (Oct 2024)",
+    "total_raised_usd": 1100000,
+    "funding_events": [
+      {
+        "date": "2024-10",
+        "type": "Pre-seed",
+        "round": "Pre-Seed",
+        "amount": 1100000,
+        "currency": "USD",
+        "amount_usd": 1100000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Syracuse, United States",
     "website": "https://lamarr.ai",
     "linkedin": "",
@@ -2929,6 +4320,21 @@
       "Construction"
     ],
     "funding": "Acquired by Buildforce",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Buildforce",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Atlanta, United States",
     "website": "http://meetladder.com/",
     "linkedin": "https://www.linkedin.com/company/meetladder",
@@ -2955,6 +4361,21 @@
       "Construction"
     ],
     "funding": "$9M Seed (Mar 2026)",
+    "total_raised_usd": 9000000,
+    "funding_events": [
+      {
+        "date": "2026-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 9000000,
+        "currency": "USD",
+        "amount_usd": 9000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.krane.tech/",
     "linkedin": "",
@@ -2983,6 +4404,21 @@
       "Construction"
     ],
     "funding": "GBP 5.5M Seed (Jan 2024)",
+    "total_raised_usd": 6985000,
+    "funding_events": [
+      {
+        "date": "2024-01",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5500000,
+        "currency": "GBP",
+        "amount_usd": 6985000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://www.kope.ai/",
     "linkedin": "",
@@ -3010,6 +4446,8 @@
       "Operations"
     ],
     "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "",
     "website": "https://kahua.com/",
     "linkedin": "",
@@ -3034,6 +4472,21 @@
       "Operations"
     ],
     "funding": "$20M (Aug 2024)",
+    "total_raised_usd": 20000000,
+    "funding_events": [
+      {
+        "date": "2024-08",
+        "type": "Venture",
+        "round": "",
+        "amount": 20000000,
+        "currency": "USD",
+        "amount_usd": 20000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Seattle, United States",
     "website": "https://itpipes.com",
     "linkedin": "",
@@ -3057,6 +4510,21 @@
       "Construction"
     ],
     "funding": "$10M Series B (Mar 2024)",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2024-03",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Virginia, United States",
     "website": "https://ironsheepdog.com/",
     "linkedin": "",
@@ -3082,6 +4550,21 @@
       "Operations"
     ],
     "funding": "Undisclosed growth investment (Sep 2024)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Growth",
+        "round": "Growth investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Texas, United States",
     "website": "https://interplaylearning.com",
     "linkedin": "",
@@ -3107,6 +4590,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Calgary, Canada",
     "website": "https://www.intelliwavetechnologies.com/",
     "linkedin": "",
@@ -3128,6 +4613,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Birmingham, United States",
     "website": "https://www.intakt.app/",
     "linkedin": "",
@@ -3161,6 +4648,25 @@
       "Construction"
     ],
     "funding": "Seed (Y Combinator W24; Peak XV, True Ventures)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Y Combinator",
+          "Peak XV",
+          "True Ventures"
+        ],
+        "acquirer": "",
+        "note": "Y Combinator W24 batch",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.inspectmind.ai/",
     "linkedin": "https://www.linkedin.com/company/inspectmind-ai",
@@ -3188,6 +4694,21 @@
       "Construction"
     ],
     "funding": "$83M Series G (Sep 2025); SEBI approval for IPO (Jan 2026)",
+    "total_raised_usd": 83000000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Series D+",
+        "round": "Series G",
+        "amount": 83000000,
+        "currency": "USD",
+        "amount_usd": 83000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "SEBI approval for IPO in Jan 2026",
+        "source": ""
+      }
+    ],
     "hq": "Thane, India",
     "website": "https://infra.market/",
     "linkedin": "https://www.linkedin.com/company/inframarket/",
@@ -3213,6 +4734,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Chula Vista, United States",
     "website": "https://www.inertiasystems.com/",
     "linkedin": "",
@@ -3237,6 +4760,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Kirkland, United States",
     "website": "https://www.hoylu.com/",
     "linkedin": "https://www.linkedin.com/company/hoylu/",
@@ -3262,6 +4787,36 @@
       "Construction"
     ],
     "funding": "Strategic investment from Amex Ventures and Suffolk Technologies, undisclosed (Mar 2024); $10M Series A (Mar 2022)",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2022-03",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      },
+      {
+        "date": "2024-03",
+        "type": "Strategic",
+        "round": "Strategic investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Amex Ventures",
+          "Suffolk Technologies"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.handle.com/",
     "linkedin": "",
@@ -3284,6 +4839,21 @@
       "Construction"
     ],
     "funding": "$1.5M Seed (Mar 2021)",
+    "total_raised_usd": 1500000,
+    "funding_events": [
+      {
+        "date": "2021-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1500000,
+        "currency": "USD",
+        "amount_usd": 1500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.gryps.io/",
     "linkedin": "",
@@ -3309,6 +4879,23 @@
       "Construction"
     ],
     "funding": "$25M Series A (Insight Partners-led; date not confirmed)",
+    "total_raised_usd": 25000000,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 25000000,
+        "currency": "USD",
+        "amount_usd": 25000000,
+        "investors": [
+          "Insight Partners"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://govwell.com/",
     "linkedin": "",
@@ -3331,6 +4918,21 @@
       "Design"
     ],
     "funding": "Acquired by Chaos (Dec 2026)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-12",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Chaos",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Malmo, Sweden",
     "website": "https://www.finch3d.com/",
     "linkedin": "https://www.linkedin.com/company/finch3d/",
@@ -3359,6 +4961,21 @@
       "Construction"
     ],
     "funding": "$10.5M (Apr 2025)",
+    "total_raised_usd": 10500000,
+    "funding_events": [
+      {
+        "date": "2025-04",
+        "type": "Venture",
+        "round": "",
+        "amount": 10500000,
+        "currency": "USD",
+        "amount_usd": 10500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Charlotte, United States",
     "website": "https://www.fieldmaterials.com/",
     "linkedin": "",
@@ -3385,6 +5002,21 @@
       "Construction"
     ],
     "funding": "$96M Series B (Jul 2025)",
+    "total_raised_usd": 96000000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 96000000,
+        "currency": "USD",
+        "amount_usd": 96000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Israel",
     "website": "https://www.exodigo.com/",
     "linkedin": "https://www.linkedin.com/company/exodigo/",
@@ -3410,6 +5042,21 @@
       "Preconstruction"
     ],
     "funding": "$6M Growth (Sep 2024)",
+    "total_raised_usd": 6000000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Growth",
+        "round": "Growth",
+        "amount": 6000000,
+        "currency": "USD",
+        "amount_usd": 6000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Atlanta, United States",
     "website": "https://evolvemep.com/",
     "linkedin": "https://linkedin.com/company/evolvemep",
@@ -3434,6 +5081,8 @@
       "Design"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Berlin, Germany",
     "website": "https://everyone-energy.de/",
     "linkedin": "",
@@ -3457,6 +5106,21 @@
       "Construction"
     ],
     "funding": "EUR 8M Series A (Oct 2022)",
+    "total_raised_usd": 8640000,
+    "funding_events": [
+      {
+        "date": "2022-10",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 8000000,
+        "currency": "EUR",
+        "amount_usd": 8640000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Dublin, Ireland",
     "website": "https://evercam.io/",
     "linkedin": "https://www.linkedin.com/company/evercam/",
@@ -3481,6 +5145,21 @@
       "Construction"
     ],
     "funding": "$20M Series A (Sep 2025)",
+    "total_raised_usd": 20000000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 20000000,
+        "currency": "USD",
+        "amount_usd": 20000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://euclidpower.com",
     "linkedin": "https://www.linkedin.com/company/euclid-power/",
@@ -3505,6 +5184,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Miami, United States",
     "website": "https://www.joinernest.com/",
     "linkedin": "",
@@ -3530,6 +5211,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "United Kingdom",
     "website": "https://www.eque2.co.uk",
     "linkedin": "",
@@ -3554,6 +5237,21 @@
       "Construction"
     ],
     "funding": "$5M Seed",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Boston, United States",
     "website": "https://enlaye.com",
     "linkedin": "",
@@ -3580,6 +5278,21 @@
       "Preconstruction"
     ],
     "funding": "$20M Seed (Dec 2025)",
+    "total_raised_usd": 20000000,
+    "funding_events": [
+      {
+        "date": "2025-12",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 20000000,
+        "currency": "USD",
+        "amount_usd": 20000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Sweden",
     "website": "https://www.endra.ai/",
     "linkedin": "https://www.linkedin.com/company/endraai/",
@@ -3605,6 +5318,21 @@
       "Construction"
     ],
     "funding": "$6.8M Seed (Feb 2024)",
+    "total_raised_usd": 6800000,
+    "funding_events": [
+      {
+        "date": "2024-02",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 6800000,
+        "currency": "USD",
+        "amount_usd": 6800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Philadelphia, United States",
     "website": "https://www.eli.build/",
     "linkedin": "",
@@ -3631,6 +5359,21 @@
       "Operations"
     ],
     "funding": "$15M (Sep 2025)",
+    "total_raised_usd": 15000000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Venture",
+        "round": "",
+        "amount": 15000000,
+        "currency": "USD",
+        "amount_usd": 15000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://dronedeploy.com",
     "linkedin": "https://www.linkedin.com/company/dronedeploy/",
@@ -3656,6 +5399,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "San Francisco, United States",
     "website": "https://www.dozer.ai/",
     "linkedin": "",
@@ -3681,6 +5426,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Singapore",
     "website": "https://www.doxa-holdings.com/",
     "linkedin": "",
@@ -3704,6 +5451,21 @@
       "Construction"
     ],
     "funding": "$19M Series A (Mar 2025)",
+    "total_raised_usd": 19000000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 19000000,
+        "currency": "USD",
+        "amount_usd": 19000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Berlin, Germany",
     "website": "https://www.doinstruct.com/",
     "linkedin": "https://www.linkedin.com/company/doinstruct/",
@@ -3734,6 +5496,21 @@
       "Construction"
     ],
     "funding": "Acquired by Trimble ($246.4M), Apr 2026",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-04",
+        "type": "Acquisition",
+        "round": "",
+        "amount": 246400000,
+        "currency": "USD",
+        "amount_usd": 246400000,
+        "investors": [],
+        "acquirer": "Trimble",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Atlanta, United States",
     "website": "https://www.documentcrunch.com/",
     "linkedin": "https://www.linkedin.com/company/document-crunch/",
@@ -3760,6 +5537,33 @@
       "Construction"
     ],
     "funding": "$1.3M seed extension (after $4M seed)",
+    "total_raised_usd": 5300000,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4000000,
+        "currency": "USD",
+        "amount_usd": 4000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      },
+      {
+        "date": null,
+        "type": "Seed",
+        "round": "Seed extension",
+        "amount": 1300000,
+        "currency": "USD",
+        "amount_usd": 1300000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Miami, United States",
     "website": "https://digibuild.com/",
     "linkedin": "https://www.linkedin.com/company/digibuild-software",
@@ -3785,6 +5589,8 @@
       "Design"
     ],
     "funding": "Alphabet-backed (Sidewalk Labs product)",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "New York, United States",
     "website": "https://www.sidewalklabs.com/products/delve",
     "linkedin": "",
@@ -3808,6 +5614,21 @@
       "Construction"
     ],
     "funding": "$17M Series A (Jul 2025)",
+    "total_raised_usd": 17000000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 17000000,
+        "currency": "USD",
+        "amount_usd": 17000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.datavations.ai/",
     "linkedin": "https://www.linkedin.com/company/datavations/",
@@ -3831,6 +5652,8 @@
       "Design"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Hong Kong, China",
     "website": "https://www.d5render.com/",
     "linkedin": "https://www.linkedin.com/company/d5render",
@@ -3857,6 +5680,21 @@
       "Construction"
     ],
     "funding": "$12M Series C (Aug 2025)",
+    "total_raised_usd": 12000000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Series C",
+        "round": "Series C",
+        "amount": 12000000,
+        "currency": "USD",
+        "amount_usd": 12000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "California, United States",
     "website": "https://www.d-tools.com/",
     "linkedin": "https://www.linkedin.com/company/d-tools-inc./",
@@ -3882,6 +5720,21 @@
       "Operations"
     ],
     "funding": "$14M Series A (Oct 2025)",
+    "total_raised_usd": 14000000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 14000000,
+        "currency": "USD",
+        "amount_usd": 14000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Massachusetts, United States",
     "website": "https://cyvl.com/",
     "linkedin": "https://www.linkedin.com/company/cyvl",
@@ -3908,6 +5761,21 @@
       "Construction"
     ],
     "funding": "$6M Series A (Apr 2021)",
+    "total_raised_usd": 6000000,
+    "funding_events": [
+      {
+        "date": "2021-04",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 6000000,
+        "currency": "USD",
+        "amount_usd": 6000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Ventura, United States",
     "website": "https://www.curri.com/",
     "linkedin": "",
@@ -3934,6 +5802,21 @@
       "Operations"
     ],
     "funding": "$8M growth round (Jan 2021)",
+    "total_raised_usd": 8000000,
+    "funding_events": [
+      {
+        "date": "2021-01",
+        "type": "Growth",
+        "round": "Growth round",
+        "amount": 8000000,
+        "currency": "USD",
+        "amount_usd": 8000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Cambridge, United States",
     "website": "https://cumulusds.com/",
     "linkedin": "",
@@ -3957,6 +5840,21 @@
       "Construction"
     ],
     "funding": "$1M Pre-Seed (Aug 2025)",
+    "total_raised_usd": 1000000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Pre-seed",
+        "round": "Pre-Seed",
+        "amount": 1000000,
+        "currency": "USD",
+        "amount_usd": 1000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Toronto, Canada",
     "website": "https://crewscope.com",
     "linkedin": "https://www.linkedin.com/company/crewscope/",
@@ -3984,6 +5882,21 @@
       "Design"
     ],
     "funding": "$30M Series B (Dec 2021)",
+    "total_raised_usd": 30000000,
+    "funding_events": [
+      {
+        "date": "2021-12",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 30000000,
+        "currency": "USD",
+        "amount_usd": 30000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Atlanta, United States",
     "website": "https://cove.tools/",
     "linkedin": "",
@@ -4010,6 +5923,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Calgary, Canada",
     "website": "https://costcertified.com/",
     "linkedin": "",
@@ -4041,6 +5956,21 @@
       "Construction"
     ],
     "funding": "Series A, amount not disclosed (Nov 2024)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024-11",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Canada",
     "website": "https://www.corfix.com",
     "linkedin": "",
@@ -4066,6 +5996,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Rockville, United States",
     "website": "https://constructiviq.com/",
     "linkedin": "",
@@ -4093,6 +6025,33 @@
       "Construction"
     ],
     "funding": "$14M Series A plus $250M credit facility (Dec 2024)",
+    "total_raised_usd": 14000000,
+    "funding_events": [
+      {
+        "date": "2024-12",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 14000000,
+        "currency": "USD",
+        "amount_usd": 14000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      },
+      {
+        "date": "2024-12",
+        "type": "Debt",
+        "round": "Credit facility",
+        "amount": 250000000,
+        "currency": "USD",
+        "amount_usd": 250000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.constrafor.com",
     "linkedin": "https://linkedin.com/company/constrafor",
@@ -4119,6 +6078,21 @@
       "Construction"
     ],
     "funding": "€12.5M (~$14.4M) (Feb 2025)",
+    "total_raised_usd": 13500000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Venture",
+        "round": "",
+        "amount": 12500000,
+        "currency": "EUR",
+        "amount_usd": 13500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Munich, Germany",
     "website": "https://www.comstruct.com/",
     "linkedin": "https://www.linkedin.com/company/comstruct/",
@@ -4144,6 +6118,21 @@
       "Design"
     ],
     "funding": "£500K Pre-Seed (~$655K) (Aug 2025)",
+    "total_raised_usd": 635000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Pre-seed",
+        "round": "Pre-Seed",
+        "amount": 500000,
+        "currency": "GBP",
+        "amount_usd": 635000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United Kingdom",
     "website": "https://computle.com/",
     "linkedin": "https://www.linkedin.com/company/computle",
@@ -4168,6 +6157,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Austin, United States",
     "website": "https://clearflowmatrix.com/",
     "linkedin": "",
@@ -4196,6 +6187,21 @@
       "Construction"
     ],
     "funding": "$10M Series A (Mar 2025)",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United States",
     "website": "https://www.buildvision.io/",
     "linkedin": "https://www.linkedin.com/company/trybuildvision/",
@@ -4218,6 +6224,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "London, United Kingdom",
     "website": "https://buildstream.co/",
     "linkedin": "",
@@ -4243,6 +6251,21 @@
       "Construction"
     ],
     "funding": "$130M (Sep 2026)",
+    "total_raised_usd": 130000000,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Venture",
+        "round": "",
+        "amount": 130000000,
+        "currency": "USD",
+        "amount_usd": 130000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Israel",
     "website": "https://buildots.com/",
     "linkedin": "https://www.linkedin.com/company/buildots/",
@@ -4272,6 +6295,21 @@
       "Operations"
     ],
     "funding": "$127M Series C (Mar 2025)",
+    "total_raised_usd": 127000000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Series C",
+        "round": "Series C",
+        "amount": 127000000,
+        "currency": "USD",
+        "amount_usd": 127000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Glendale, United States",
     "website": "https://buildops.com/",
     "linkedin": "https://www.linkedin.com/company/buildops/",
@@ -4298,6 +6336,21 @@
       "Preconstruction"
     ],
     "funding": "$7.2M (Oct 2024)",
+    "total_raised_usd": 7200000,
+    "funding_events": [
+      {
+        "date": "2024-10",
+        "type": "Venture",
+        "round": "",
+        "amount": 7200000,
+        "currency": "USD",
+        "amount_usd": 7200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Munich, Germany",
     "website": "https://buildingradar.com/",
     "linkedin": "",
@@ -4324,6 +6377,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "United States",
     "website": "https://buildertrend.com",
     "linkedin": "",
@@ -4355,6 +6410,21 @@
       "Preconstruction"
     ],
     "funding": "Series A, $12M, Sep 2026",
+    "total_raised_usd": 12000000,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 12000000,
+        "currency": "USD",
+        "amount_usd": 12000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://buildcheck.ai/",
     "linkedin": "https://www.linkedin.com/company/buildcheck-ai/",
@@ -4380,6 +6450,21 @@
       "Construction"
     ],
     "funding": "GBP 2.2M Seed (Mar 2022)",
+    "total_raised_usd": 2794000,
+    "funding_events": [
+      {
+        "date": "2022-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2200000,
+        "currency": "GBP",
+        "amount_usd": 2794000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://www.bkwai.com/",
     "linkedin": "",
@@ -4405,6 +6490,21 @@
       "Design"
     ],
     "funding": "Public (ADSK)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "IPO / listing",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "ADSK",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.autodesk.com/products/forma/overview",
     "linkedin": "",
@@ -4431,6 +6531,21 @@
       "Preconstruction"
     ],
     "funding": "$10M Seed (Mar 2025)",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Toronto, Canada",
     "website": "https://www.augmenta.ai/",
     "linkedin": "https://www.linkedin.com/company/augmenta-ai/",
@@ -4454,6 +6569,8 @@
       "Design"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "",
     "website": "https://www.archiecodes.com/",
     "linkedin": "",
@@ -4477,6 +6594,21 @@
       "Operations"
     ],
     "funding": "$13M Series A (Apr 2025)",
+    "total_raised_usd": 13000000,
+    "funding_events": [
+      {
+        "date": "2025-04",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 13000000,
+        "currency": "USD",
+        "amount_usd": 13000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New Jersey, United States",
     "website": "https://appwork.co",
     "linkedin": "https://www.linkedin.com/company/appworkco/",
@@ -4503,6 +6635,21 @@
       "Construction"
     ],
     "funding": "$7.8M (May 2024)",
+    "total_raised_usd": 7800000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Venture",
+        "round": "",
+        "amount": 7800000,
+        "currency": "USD",
+        "amount_usd": 7800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Tokyo, Japan",
     "website": "https://andpad.jp/",
     "linkedin": "https://www.linkedin.com/company/andpad-inc/",
@@ -4526,6 +6673,21 @@
       "Construction"
     ],
     "funding": "$8.1M (Jun 2025)",
+    "total_raised_usd": 8100000,
+    "funding_events": [
+      {
+        "date": "2025-06",
+        "type": "Venture",
+        "round": "",
+        "amount": 8100000,
+        "currency": "USD",
+        "amount_usd": 8100000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Stockholm, Sweden",
     "website": "https://www.alrik.com/",
     "linkedin": "https://www.linkedin.com/company/buildalrik/",
@@ -4551,6 +6713,21 @@
       "Construction"
     ],
     "funding": "Pre-Seed, amount not disclosed (Jun 2025)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-06",
+        "type": "Pre-seed",
+        "round": "Pre-Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Germany",
     "website": "https://www.alago.ai",
     "linkedin": "https://www.linkedin.com/company/alago-ai/",
@@ -4574,6 +6751,21 @@
       "Preconstruction"
     ],
     "funding": "$4M Pre-Seed (Oct 2024)",
+    "total_raised_usd": 4000000,
+    "funding_events": [
+      {
+        "date": "2024-10",
+        "type": "Pre-seed",
+        "round": "Pre-Seed",
+        "amount": 4000000,
+        "currency": "USD",
+        "amount_usd": 4000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Seattle, United States",
     "website": "https://airship.us",
     "linkedin": "https://www.linkedin.com/company/airship-us/",
@@ -4598,6 +6790,21 @@
       "Construction"
     ],
     "funding": "$2.7M Pre-A (Apr 2024)",
+    "total_raised_usd": 2700000,
+    "funding_events": [
+      {
+        "date": "2024-04",
+        "type": "Seed",
+        "round": "Pre-Series A",
+        "amount": 2700000,
+        "currency": "USD",
+        "amount_usd": 2700000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Singapore, Singapore",
     "website": "https://ailytics.ai/",
     "linkedin": "https://www.linkedin.com/company/ailytics/",
@@ -4623,6 +6830,21 @@
       "Operations"
     ],
     "funding": "$58.5M Series C (May 2024)",
+    "total_raised_usd": 58500000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Series C",
+        "round": "Series C",
+        "amount": 58500000,
+        "currency": "USD",
+        "amount_usd": 58500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Jose, United States",
     "website": "https://www.aidash.com/",
     "linkedin": "https://www.linkedin.com/company/aidash/",
@@ -4647,6 +6869,21 @@
       "Construction"
     ],
     "funding": "$2.3M (Feb 2025)",
+    "total_raised_usd": 2300000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Venture",
+        "round": "",
+        "amount": 2300000,
+        "currency": "USD",
+        "amount_usd": 2300000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Sweden",
     "website": "https://www.ai-bob.com",
     "linkedin": "https://www.linkedin.com/company/ai-bob/",
@@ -4671,6 +6908,21 @@
       "Construction"
     ],
     "funding": "$14M Series A (Oct 2023)",
+    "total_raised_usd": 14000000,
+    "funding_events": [
+      {
+        "date": "2023-10",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 14000000,
+        "currency": "USD",
+        "amount_usd": 14000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Warsaw, Poland",
     "website": "https://www.aiclearing.com/",
     "linkedin": "",
@@ -4700,6 +6952,21 @@
       "Operations"
     ],
     "funding": "$4M Seed (Apr 2025)",
+    "total_raised_usd": 4000000,
+    "funding_events": [
+      {
+        "date": "2025-04",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4000000,
+        "currency": "USD",
+        "amount_usd": 4000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Canada",
     "website": "https://www.adaptis.ai",
     "linkedin": "https://www.linkedin.com/company/adaptis-ai/",
@@ -4723,6 +6990,21 @@
       "Construction"
     ],
     "funding": "$11.5M (Aug 2024)",
+    "total_raised_usd": 11500000,
+    "funding_events": [
+      {
+        "date": "2024-08",
+        "type": "Venture",
+        "round": "",
+        "amount": 11500000,
+        "currency": "USD",
+        "amount_usd": 11500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://actuate.ai",
     "linkedin": "https://www.linkedin.com/company/actuate-ai/",
@@ -4748,6 +7030,21 @@
       "Operations"
     ],
     "funding": "$1.4M (Sep 2025)",
+    "total_raised_usd": 1400000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Venture",
+        "round": "",
+        "amount": 1400000,
+        "currency": "USD",
+        "amount_usd": 1400000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Copenhagen, Denmark",
     "website": "https://acembee.com",
     "linkedin": "https://www.linkedin.com/company/acembee/",
@@ -4772,6 +7069,21 @@
       "Construction"
     ],
     "funding": "$3.7M Seed (Jul 2025)",
+    "total_raised_usd": 3700000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3700000,
+        "currency": "USD",
+        "amount_usd": 3700000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Munich, Germany",
     "website": "https://www.abaut.de",
     "linkedin": "https://www.linkedin.com/company/abaut-gmbh/",
@@ -4795,6 +7107,21 @@
       "Construction"
     ],
     "funding": "$5M (May 2025)",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": "2025-05",
+        "type": "Venture",
+        "round": "",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Gurugram, India",
     "website": "https://www.91trucks.com",
     "linkedin": "https://www.linkedin.com/company/91trucks/",
@@ -4823,6 +7150,21 @@
       "Operations"
     ],
     "funding": "EUR 4M Seed (May 2024)",
+    "total_raised_usd": 4320000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4000000,
+        "currency": "EUR",
+        "amount_usd": 4320000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Stavanger, Norway",
     "website": "https://7analytics.ai/",
     "linkedin": "https://no.linkedin.com/company/7analytics",
@@ -4848,6 +7190,21 @@
       "Operations"
     ],
     "funding": "$9.2M Seed (Mar 2025)",
+    "total_raised_usd": 9200000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 9200000,
+        "currency": "USD",
+        "amount_usd": 9200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.257.co",
     "linkedin": "https://www.linkedin.com/company/twofiftyseven",
@@ -4873,6 +7230,21 @@
       "Operations"
     ],
     "funding": "EUR 150M pre-IPO round (Dec 2024)",
+    "total_raised_usd": 162000000,
+    "funding_events": [
+      {
+        "date": "2024-12",
+        "type": "Growth",
+        "round": "Pre-IPO round",
+        "amount": 150000000,
+        "currency": "EUR",
+        "amount_usd": 162000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Hamburg, Germany",
     "website": "https://1komma5.com",
     "linkedin": "https://www.linkedin.com/company/1komma5grad",
@@ -4897,6 +7269,21 @@
       "Construction"
     ],
     "funding": "$4.5M SAFE (May 2025)",
+    "total_raised_usd": 4500000,
+    "funding_events": [
+      {
+        "date": "2025-05",
+        "type": "Convertible / SAFE",
+        "round": "SAFE",
+        "amount": 4500000,
+        "currency": "USD",
+        "amount_usd": 4500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Sydney, Australia",
     "website": "https://1breadcrumb.com/",
     "linkedin": "https://www.linkedin.com/company/1breadcrumb",
@@ -4922,6 +7309,21 @@
       "Operations"
     ],
     "funding": "$9M Seed (Oct 2025)",
+    "total_raised_usd": 9000000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 9000000,
+        "currency": "USD",
+        "amount_usd": 9000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Dubai, United Arab Emirates",
     "website": "https://www.1001.ai",
     "linkedin": "https://www.linkedin.com/company/ai-1001",
@@ -4950,6 +7352,21 @@
       "Construction"
     ],
     "funding": "EUR 20M (Oct 2025)",
+    "total_raised_usd": 21600000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Venture",
+        "round": "",
+        "amount": 20000000,
+        "currency": "EUR",
+        "amount_usd": 21600000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Barcelona, Spain",
     "website": "https://011h.com",
     "linkedin": "https://es.linkedin.com/company/011h",
@@ -4976,6 +7393,21 @@
       "Construction"
     ],
     "funding": "€12M Seed (Oct 2026)",
+    "total_raised_usd": 12960000,
+    "funding_events": [
+      {
+        "date": "2026-10",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 12000000,
+        "currency": "EUR",
+        "amount_usd": 12960000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Munich, Germany",
     "website": "https://www.tendos.ai",
     "linkedin": "",
@@ -5006,6 +7438,21 @@
       "Operations"
     ],
     "funding": "$5M Seed (Nov 2026)",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.shackleton.ai",
     "linkedin": "",
@@ -5030,6 +7477,21 @@
       "Design"
     ],
     "funding": "€10M Series A (Sep 2026)",
+    "total_raised_usd": 10800000,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 10000000,
+        "currency": "EUR",
+        "amount_usd": 10800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Paris, France",
     "website": "https://www.rayon.design",
     "linkedin": "",
@@ -5055,6 +7517,8 @@
       "Operations"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Linz, Austria",
     "website": "https://qapture.at",
     "linkedin": "",
@@ -5080,6 +7544,21 @@
       "Planning & Feasibility"
     ],
     "funding": "Seed, undisclosed (Apr 2025)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-04",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Portland, United States",
     "website": "https://www.propheticsoftware.ai",
     "linkedin": "",
@@ -5112,6 +7591,24 @@
       "Construction"
     ],
     "funding": "Strategic round (undisclosed) from Aurecon and Arcadis, Sep 2026",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Strategic",
+        "round": "Strategic round",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Aurecon",
+          "Arcadis"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.nomic.ai",
     "linkedin": "https://www.linkedin.com/company/nomic-ai",
@@ -5138,6 +7635,21 @@
       "Preconstruction"
     ],
     "funding": "$2.2M Pre-seed (Jun 2026)",
+    "total_raised_usd": 2200000,
+    "funding_events": [
+      {
+        "date": "2026-06",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 2200000,
+        "currency": "USD",
+        "amount_usd": 2200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Denver, United States",
     "website": "https://www.kestrellabs.com",
     "linkedin": "",
@@ -5166,6 +7678,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, EUR 3.5M, Nov 2026",
+    "total_raised_usd": 3780000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 3500000,
+        "currency": "EUR",
+        "amount_usd": 3780000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Helsinki, Finland",
     "website": "https://www.stoabuild.com",
     "linkedin": "",
@@ -5194,6 +7721,21 @@
       "Preconstruction"
     ],
     "funding": "Series B, Nov 2026 ($64M total across Series A and B)",
+    "total_raised_usd": 64000000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.withpulley.com",
     "linkedin": "",
@@ -5225,6 +7767,21 @@
       "Design"
     ],
     "funding": "Undisclosed (angel-backed), Nov 2026",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Angel",
+        "round": "Angel round",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Karlsruhe, Germany",
     "website": "https://pliera.com",
     "linkedin": "",
@@ -5250,6 +7807,21 @@
       "Construction"
     ],
     "funding": "Series A, $26M, Jul 2026",
+    "total_raised_usd": 26000000,
+    "funding_events": [
+      {
+        "date": "2026-07",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 26000000,
+        "currency": "USD",
+        "amount_usd": 26000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://gritt.ai",
     "linkedin": "https://www.linkedin.com/company/grittai/",
@@ -5282,6 +7854,21 @@
       "Construction"
     ],
     "funding": "Pre-seed + Seed, $6.2M, Nov 2026",
+    "total_raised_usd": 6200000,
+    "funding_events": [
+      {
+        "date": "2026-11",
+        "type": "Seed",
+        "round": "Pre-seed + Seed",
+        "amount": 6200000,
+        "currency": "USD",
+        "amount_usd": 6200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://archiboost.ai",
     "linkedin": "https://www.linkedin.com/company/archiboostai",
@@ -5310,6 +7897,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $3M, Aug 2026",
+    "total_raised_usd": 3000000,
+    "funding_events": [
+      {
+        "date": "2026-08",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3000000,
+        "currency": "USD",
+        "amount_usd": 3000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Oslo, Norway",
     "website": "https://www.volvetech.com/",
     "linkedin": "https://www.linkedin.com/company/volvetech",
@@ -5335,6 +7937,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, CAD $850K, Aug 2026",
+    "total_raised_usd": 612000,
+    "funding_events": [
+      {
+        "date": "2026-08",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 850000,
+        "currency": "CAD",
+        "amount_usd": 612000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Montreal, Canada",
     "website": "https://brdg.ca",
     "linkedin": "",
@@ -5362,6 +7979,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, undisclosed (Jun 2026)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-06",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Be'er Sheva, Israel",
     "website": "https://kamai.io",
     "linkedin": "https://www.linkedin.com/company/105390294",
@@ -5389,6 +8021,21 @@
       "Construction"
     ],
     "funding": "Seed, undisclosed, Jan 2024",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024-01",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Santa Barbara, United States",
     "website": "https://www.constructable.ai/",
     "linkedin": "https://www.linkedin.com/company/constructableapp",
@@ -5414,6 +8061,21 @@
       "Construction"
     ],
     "funding": "Seed, $2.0M, Sep 2024",
+    "total_raised_usd": 2000000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2000000,
+        "currency": "USD",
+        "amount_usd": 2000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://aphex.co/",
     "linkedin": "https://www.linkedin.com/company/aphexhq/",
@@ -5440,6 +8102,21 @@
       "Operations"
     ],
     "funding": "Series A, €4M, Jul 2026",
+    "total_raised_usd": 4320000,
+    "funding_events": [
+      {
+        "date": "2026-07",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 4000000,
+        "currency": "EUR",
+        "amount_usd": 4320000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Lorüns, Austria",
     "website": "https://www.sodex-innovations.com/",
     "linkedin": "https://www.linkedin.com/company/sodex-innovations",
@@ -5466,6 +8143,21 @@
       "Construction"
     ],
     "funding": "Seed, GBP 4.2M, Jul 2026",
+    "total_raised_usd": 5334000,
+    "funding_events": [
+      {
+        "date": "2026-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4200000,
+        "currency": "GBP",
+        "amount_usd": 5334000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United Kingdom",
     "website": "https://prolo.io",
     "linkedin": "",
@@ -5492,6 +8184,21 @@
       "Preconstruction"
     ],
     "funding": "$4M Seed (Jul 2026)",
+    "total_raised_usd": 4000000,
+    "funding_events": [
+      {
+        "date": "2026-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4000000,
+        "currency": "USD",
+        "amount_usd": 4000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Philadelphia, United States",
     "website": "https://www.guthrieai.com/",
     "linkedin": "https://www.linkedin.com/company/guthrie-ai/",
@@ -5518,6 +8225,21 @@
       "Construction"
     ],
     "funding": "Series A, $15M, Jul 2026",
+    "total_raised_usd": 15000000,
+    "funding_events": [
+      {
+        "date": "2026-07",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 15000000,
+        "currency": "USD",
+        "amount_usd": 15000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.useagave.com",
     "linkedin": "https://www.linkedin.com/company/agave-api/",
@@ -5554,6 +8276,21 @@
       "Operations"
     ],
     "funding": "Seed, $13.8M, Mar 2026",
+    "total_raised_usd": 13800000,
+    "funding_events": [
+      {
+        "date": "2026-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 13800000,
+        "currency": "USD",
+        "amount_usd": 13800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Atlanta, United States",
     "website": "https://www.zero-rfi.com/",
     "linkedin": "https://www.linkedin.com/company/zero-rfi/",
@@ -5583,6 +8320,21 @@
       "Preconstruction"
     ],
     "funding": "Pre-seed, undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Walnut Creek, United States",
     "website": "https://www.zebel.io/",
     "linkedin": "https://www.linkedin.com/company/zebelinc",
@@ -5612,6 +8364,21 @@
       "Design"
     ],
     "funding": "Strategic round, several hundred million RMB (date undisclosed)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Strategic",
+        "round": "Strategic round",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "Several hundred million RMB",
+        "source": ""
+      }
+    ],
     "hq": "Shenzhen, China",
     "website": "https://www.xkool.ai",
     "linkedin": "https://www.linkedin.com/company/xkool/",
@@ -5644,6 +8411,8 @@
       "Operations"
     ],
     "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Singapore, Singapore",
     "website": "https://infr.ai/",
     "linkedin": "https://www.linkedin.com/company/vrcollab",
@@ -5673,6 +8442,23 @@
       "Design"
     ],
     "funding": "Strategic investment from DNV, Jun 2026 (Seed total ~$3.3M)",
+    "total_raised_usd": 3300000,
+    "funding_events": [
+      {
+        "date": "2026-06",
+        "type": "Strategic",
+        "round": "Strategic investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "DNV"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Oslo, Norway",
     "website": "https://vind.ai/",
     "linkedin": "https://www.linkedin.com/company/vind-technologies",
@@ -5699,6 +8485,21 @@
       "Planning & Feasibility"
     ],
     "funding": "Seed, ~535K, date unconfirmed",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "About 535K, currency not stated",
+        "source": ""
+      }
+    ],
     "hq": "United Kingdom",
     "website": "https://viability.site/",
     "linkedin": "",
@@ -5726,6 +8527,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, $700K, Oct 2025",
+    "total_raised_usd": 700000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 700000,
+        "currency": "USD",
+        "amount_usd": 700000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Singapore, Singapore",
     "website": "https://valtorsolutions.com",
     "linkedin": "https://www.linkedin.com/company/valtorsolutions/",
@@ -5750,6 +8566,21 @@
       "Planning & Feasibility"
     ],
     "funding": "Series A, C$13M, Sep 2026",
+    "total_raised_usd": 9360000,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 13000000,
+        "currency": "CAD",
+        "amount_usd": 9360000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Calgary, Canada",
     "website": "https://ultimarii.com/",
     "linkedin": "https://www.linkedin.com/company/ultimarii",
@@ -5777,6 +8608,21 @@
       "Construction"
     ],
     "funding": "Undisclosed round, EUR 1.5M, Jun 2022",
+    "total_raised_usd": 1620000,
+    "funding_events": [
+      {
+        "date": "2022-06",
+        "type": "Venture",
+        "round": "Undisclosed round",
+        "amount": 1500000,
+        "currency": "EUR",
+        "amount_usd": 1620000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Alleur, Belgium",
     "website": "https://trustup.be",
     "linkedin": "https://be.linkedin.com/company/trustup",
@@ -5806,6 +8652,21 @@
       "Construction"
     ],
     "funding": "Seed, $1M, Apr 2025",
+    "total_raised_usd": 1000000,
+    "funding_events": [
+      {
+        "date": "2025-04",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1000000,
+        "currency": "USD",
+        "amount_usd": 1000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Saudi Arabia",
     "website": "https://trubuild.io/",
     "linkedin": "https://www.linkedin.com/company/trubuild-io",
@@ -5846,6 +8707,21 @@
       "Operations"
     ],
     "funding": "Public (NASDAQ: TRMB)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "IPO / listing",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "NASDAQ: TRMB",
+        "source": ""
+      }
+    ],
     "hq": "Westminster, United States",
     "website": "https://www.trimble.com",
     "linkedin": "https://www.linkedin.com/company/trimble",
@@ -5872,6 +8748,21 @@
       "Preconstruction"
     ],
     "funding": "Convertible note, $10.4M, Aug 2025",
+    "total_raised_usd": 10400000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Convertible / SAFE",
+        "round": "Convertible note",
+        "amount": 10400000,
+        "currency": "USD",
+        "amount_usd": 10400000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Miami, United States",
     "website": "https://www.togal.ai/",
     "linkedin": "",
@@ -5898,6 +8789,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Austin, United States",
     "website": "https://thelink.ai",
     "linkedin": "https://www.linkedin.com/company/makespecsbetter",
@@ -5927,6 +8833,21 @@
       "Operations"
     ],
     "funding": "Growth round, $130M, Mar 2025",
+    "total_raised_usd": 130000000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Growth",
+        "round": "Growth round",
+        "amount": 130000000,
+        "currency": "USD",
+        "amount_usd": 130000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Berkeley, United States",
     "website": "https://www.terabase.energy/",
     "linkedin": "",
@@ -5950,6 +8871,21 @@
       "Construction"
     ],
     "funding": "Series A, $30M, Jun 2024",
+    "total_raised_usd": 30000000,
+    "funding_events": [
+      {
+        "date": "2024-06",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 30000000,
+        "currency": "USD",
+        "amount_usd": 30000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Dubai, United Arab Emirates",
     "website": "https://www.tenderd.com",
     "linkedin": "https://www.linkedin.com/company/tenderd/",
@@ -5976,6 +8912,21 @@
       "Preconstruction"
     ],
     "funding": "Venture round, $3M, Jan 2025",
+    "total_raised_usd": 3000000,
+    "funding_events": [
+      {
+        "date": "2025-01",
+        "type": "Venture",
+        "round": "Venture round",
+        "amount": 3000000,
+        "currency": "USD",
+        "amount_usd": 3000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "http://tangiblematerials.com",
     "linkedin": "",
@@ -6003,6 +8954,8 @@
       "Construction"
     ],
     "funding": "Undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "",
     "website": "https://surfaice.pro",
     "linkedin": "",
@@ -6032,6 +8985,21 @@
       "Construction"
     ],
     "funding": "Acquired by Graitec (2021)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2021",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Graitec",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Dorval, Canada",
     "website": "https://strucsoftsolutions.com/",
     "linkedin": "",
@@ -6059,6 +9027,21 @@
       "Construction"
     ],
     "funding": "Acquired by Trimble (May 2025)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-05",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Trimble",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Austin, United States",
     "website": "https://www.structshare.com",
     "linkedin": "https://www.linkedin.com/company/structshare",
@@ -6091,6 +9074,8 @@
       "Construction"
     ],
     "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Cincinnati, United States",
     "website": "https://www.stackct.com/",
     "linkedin": "https://linkedin.com/company/stack-construction-technologies",
@@ -6118,6 +9103,21 @@
       "Design"
     ],
     "funding": "Series A, $14M, Nov 2023",
+    "total_raised_usd": 14000000,
+    "funding_events": [
+      {
+        "date": "2023-11",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 14000000,
+        "currency": "USD",
+        "amount_usd": 14000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://snaptrude.com/",
     "linkedin": "",
@@ -6148,6 +9148,21 @@
       "Construction"
     ],
     "funding": "Series A, $18.4M (seed and A combined), Feb 2022",
+    "total_raised_usd": 18400000,
+    "funding_events": [
+      {
+        "date": "2022-02",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 18400000,
+        "currency": "USD",
+        "amount_usd": 18400000,
+        "investors": [],
+        "acquirer": "",
+        "note": "Seed and Series A combined",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.siteline.com",
     "linkedin": "https://www.linkedin.com/company/siteline-technologies",
@@ -6173,6 +9188,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $6.5M, May 2025",
+    "total_raised_usd": 6500000,
+    "funding_events": [
+      {
+        "date": "2025-05",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 6500000,
+        "currency": "USD",
+        "amount_usd": 6500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Zurich, Switzerland",
     "website": "https://www.scalera.ai",
     "linkedin": "",
@@ -6207,6 +9237,21 @@
       "Operations"
     ],
     "funding": "Public (LON: SGE)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "IPO / listing",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "LON: SGE",
+        "source": ""
+      }
+    ],
     "hq": "Newcastle upon Tyne, United Kingdom",
     "website": "https://www.sage.com/",
     "linkedin": "https://www.linkedin.com/company/sage-software/",
@@ -6238,6 +9283,8 @@
       "Preconstruction"
     ],
     "funding": "Undisclosed (part of Gordian)",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Greenville, United States",
     "website": "https://www.gordian.com/products/rsmeans-data-services/",
     "linkedin": "https://www.linkedin.com/company/the-gordian-group",
@@ -6264,6 +9311,23 @@
       "Construction"
     ],
     "funding": "Seed (Howden Ventures), undisclosed, Dec 2023",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2023-12",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Howden Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United Kingdom",
     "website": "https://www.rosettarm.com",
     "linkedin": "",
@@ -6292,6 +9356,21 @@
       "Construction"
     ],
     "funding": "Series B, undisclosed, Jan 2025",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-01",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://roofr.com/",
     "linkedin": "https://www.linkedin.com/company/roofr/",
@@ -6326,6 +9405,21 @@
       "Operations"
     ],
     "funding": "Acquired by Schneider Electric (2020)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2020",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Schneider Electric",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Stuttgart, Germany",
     "website": "https://www.rib-software.com/",
     "linkedin": "https://www.linkedin.com/company/rib-software",
@@ -6354,6 +9448,8 @@
       "Preconstruction"
     ],
     "funding": "Undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Ebbs, Austria",
     "website": "https://www.revitalyze.io/",
     "linkedin": "",
@@ -6379,6 +9475,21 @@
       "Operations"
     ],
     "funding": "Series A, $21M, Aug 2024",
+    "total_raised_usd": 21000000,
+    "funding_events": [
+      {
+        "date": "2024-08",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 21000000,
+        "currency": "USD",
+        "amount_usd": 21000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Lehi, United States",
     "website": "https://remihq.com/",
     "linkedin": "https://www.linkedin.com/company/remilabs/",
@@ -6406,6 +9517,21 @@
       "Construction"
     ],
     "funding": "Series A, $13M, Sep 2026",
+    "total_raised_usd": 13000000,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 13000000,
+        "currency": "USD",
+        "amount_usd": 13000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://rebuild.work",
     "linkedin": "",
@@ -6432,6 +9558,21 @@
       "Preconstruction"
     ],
     "funding": "Series A, $14M, Mar 2026",
+    "total_raised_usd": 14000000,
+    "funding_events": [
+      {
+        "date": "2026-03",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 14000000,
+        "currency": "USD",
+        "amount_usd": 14000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.withrebar.ai/",
     "linkedin": "",
@@ -6457,6 +9598,21 @@
       "Construction"
     ],
     "funding": "Series A, $8M, Feb 2019",
+    "total_raised_usd": 8000000,
+    "funding_events": [
+      {
+        "date": "2019-02",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 8000000,
+        "currency": "USD",
+        "amount_usd": 8000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Austin, United States",
     "website": "https://rabbet.com/",
     "linkedin": "https://www.linkedin.com/company/rabbet",
@@ -6486,6 +9642,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $4M, Sep 2026",
+    "total_raised_usd": 4000000,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4000000,
+        "currency": "USD",
+        "amount_usd": 4000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Berkeley, United States",
     "website": "https://quotr.ai",
     "linkedin": "https://www.linkedin.com/company/quotrai",
@@ -6516,6 +9687,21 @@
       "Construction"
     ],
     "funding": "Seed, $2M (total ~$3M)",
+    "total_raised_usd": 3000000,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2000000,
+        "currency": "USD",
+        "amount_usd": 2000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Edmonton, Canada",
     "website": "https://quotetome.com/",
     "linkedin": "",
@@ -6543,6 +9729,21 @@
       "Design"
     ],
     "funding": "Series A, $16M, Jan 2025",
+    "total_raised_usd": 16000000,
+    "funding_events": [
+      {
+        "date": "2025-01",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 16000000,
+        "currency": "USD",
+        "amount_usd": 16000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Tel Aviv, Israel",
     "website": "https://www.qbiq.ai",
     "linkedin": "https://www.linkedin.com/company/qbiq-ai",
@@ -6571,6 +9772,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $7M, Oct 2025 ($8.7M total)",
+    "total_raised_usd": 8700000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 7000000,
+        "currency": "USD",
+        "amount_usd": 7000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Toronto, Canada",
     "website": "https://www.provision.com",
     "linkedin": "https://www.linkedin.com/company/provision-software-co/",
@@ -6598,6 +9814,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, $2.4M, Apr 2024",
+    "total_raised_usd": 2400000,
+    "funding_events": [
+      {
+        "date": "2024-04",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 2400000,
+        "currency": "USD",
+        "amount_usd": 2400000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://protiv.com",
     "linkedin": "https://www.linkedin.com/company/protiv",
@@ -6625,6 +9856,21 @@
       "Operations"
     ],
     "funding": "Undisclosed round, €1M, May 2025",
+    "total_raised_usd": 1080000,
+    "funding_events": [
+      {
+        "date": "2025-05",
+        "type": "Venture",
+        "round": "",
+        "amount": 1000000,
+        "currency": "EUR",
+        "amount_usd": 1080000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Athens, Greece",
     "website": "https://protio.gr/",
     "linkedin": "",
@@ -6651,6 +9897,21 @@
       "Preconstruction"
     ],
     "funding": "Acquired by Autodesk",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Autodesk",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Diego, United States",
     "website": "https://www.autodesk.com/products/proest/overview",
     "linkedin": "",
@@ -6675,6 +9936,21 @@
       "Construction"
     ],
     "funding": "Series B, A$15M (US$11M), May 2026",
+    "total_raised_usd": 9750000,
+    "funding_events": [
+      {
+        "date": "2026-05",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 15000000,
+        "currency": "AUD",
+        "amount_usd": 9750000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Brisbane, Australia",
     "website": "https://procurepro.co/",
     "linkedin": "https://www.linkedin.com/company/procurepro",
@@ -6709,6 +9985,21 @@
       "Operations"
     ],
     "funding": "Public (NYSE: PCOR)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "IPO / listing",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "NYSE: PCOR",
+        "source": ""
+      }
+    ],
     "hq": "Carpinteria, United States",
     "website": "https://www.procore.com/",
     "linkedin": "https://www.linkedin.com/company/procore-technologies",
@@ -6736,6 +10027,8 @@
       "Construction"
     ],
     "funding": "Undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Munich, Germany",
     "website": "https://prob.is",
     "linkedin": "",
@@ -6762,6 +10055,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, ¥41.5M, Sep 2025",
+    "total_raised_usd": 274000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 41500000,
+        "currency": "JPY",
+        "amount_usd": 274000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Japan",
     "website": "https://prefabai.co.jp/",
     "linkedin": "",
@@ -6790,6 +10098,21 @@
       "Construction"
     ],
     "funding": "Series A, $7M, Sep 2022",
+    "total_raised_usd": 7000000,
+    "funding_events": [
+      {
+        "date": "2022-09",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 7000000,
+        "currency": "USD",
+        "amount_usd": 7000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Bengaluru, India",
     "website": "https://www.getpowerplay.in/",
     "linkedin": "https://www.linkedin.com/company/getpowerplay/",
@@ -6821,6 +10144,21 @@
       "Design"
     ],
     "funding": "Series A-1, $15.2M, Nov 2024",
+    "total_raised_usd": 15200000,
+    "funding_events": [
+      {
+        "date": "2024-11",
+        "type": "Series A",
+        "round": "Series A-1",
+        "amount": 15200000,
+        "currency": "USD",
+        "amount_usd": 15200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Singapore, Singapore",
     "website": "http://www.podium.io/",
     "linkedin": "https://www.linkedin.com/company/podium-io/",
@@ -6851,6 +10189,21 @@
       "Preconstruction"
     ],
     "funding": "Acquired by ConstructConnect (2018)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2018",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "ConstructConnect",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United States",
     "website": "https://www.constructconnect.com/products/planswift",
     "linkedin": "",
@@ -6879,6 +10232,21 @@
       "Preconstruction"
     ],
     "funding": "Growth equity, $41M, Oct 2020",
+    "total_raised_usd": 41000000,
+    "funding_events": [
+      {
+        "date": "2020-10",
+        "type": "Growth",
+        "round": "Growth equity",
+        "amount": 41000000,
+        "currency": "USD",
+        "amount_usd": 41000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "West Palm Beach, United States",
     "website": "https://planhub.com",
     "linkedin": "https://www.linkedin.com/company/planhub",
@@ -6910,6 +10278,21 @@
       "Construction"
     ],
     "funding": "Series B, €38M, Aug 2025",
+    "total_raised_usd": 41040000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 38000000,
+        "currency": "EUR",
+        "amount_usd": 41040000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Hamburg, Germany",
     "website": "https://plancraft.com/en-gb",
     "linkedin": "https://www.linkedin.com/company/plancraft-gmbh/",
@@ -6938,6 +10321,23 @@
       "Preconstruction"
     ],
     "funding": "Pre-seed (a16z speedrun), undisclosed, 2025",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "a16z speedrun"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://piper-ai.com",
     "linkedin": "",
@@ -6966,6 +10366,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $3.2M, Sep 2024",
+    "total_raised_usd": 3200000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3200000,
+        "currency": "USD",
+        "amount_usd": 3200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Manalapan, United States",
     "website": "https://www.pinpointanalytics.ai/",
     "linkedin": "https://www.linkedin.com/company/pinpoint-analytics/",
@@ -6993,6 +10408,23 @@
       "Preconstruction"
     ],
     "funding": "Seed (Y Combinator W20)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2020",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Y Combinator"
+        ],
+        "acquirer": "",
+        "note": "Y Combinator W20 batch",
+        "source": ""
+      }
+    ],
     "hq": "Mumbai, India",
     "website": "https://pillarplus.com",
     "linkedin": "https://www.linkedin.com/company/pillarplushq",
@@ -7020,6 +10452,21 @@
       "Construction"
     ],
     "funding": "Seed, $3.3M, Aug 2025",
+    "total_raised_usd": 3300000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3300000,
+        "currency": "USD",
+        "amount_usd": 3300000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Detroit, United States",
     "website": "https://www.pearledison.com/",
     "linkedin": "",
@@ -7046,6 +10493,21 @@
       "Construction"
     ],
     "funding": "Series A, $7.5M, Aug 2025",
+    "total_raised_usd": 7500000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 7500000,
+        "currency": "USD",
+        "amount_usd": 7500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.getonecrew.com/",
     "linkedin": "https://linkedin.com/company/getonecrew",
@@ -7074,6 +10536,21 @@
       "Construction"
     ],
     "funding": "Series B, $16M, Oct 2025",
+    "total_raised_usd": 16000000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 16000000,
+        "currency": "USD",
+        "amount_usd": 16000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://nplan.io/",
     "linkedin": "https://www.linkedin.com/company/nplan/",
@@ -7102,6 +10579,21 @@
       "Preconstruction"
     ],
     "funding": "Pre-seed, $1.1M, Sep 2025",
+    "total_raised_usd": 1100000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 1100000,
+        "currency": "USD",
+        "amount_usd": 1100000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.nonlinear.build",
     "linkedin": "https://www.linkedin.com/company/nonlinearbuild",
@@ -7133,6 +10625,21 @@
       "Construction"
     ],
     "funding": "Seed, €5M, Feb 2025",
+    "total_raised_usd": 5400000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5000000,
+        "currency": "EUR",
+        "amount_usd": 5400000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Madrid, Spain",
     "website": "https://gonido.com/",
     "linkedin": "https://www.linkedin.com/company/gonido/",
@@ -7163,6 +10670,21 @@
       "Construction"
     ],
     "funding": "Seed, $4M, Aug 2020",
+    "total_raised_usd": 4000000,
+    "funding_events": [
+      {
+        "date": "2020-08",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4000000,
+        "currency": "USD",
+        "amount_usd": 4000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Cedar Rapids, United States",
     "website": "https://www.msuite.com/",
     "linkedin": "https://www.linkedin.com/company/msuitetech/",
@@ -7190,6 +10712,21 @@
       "Design"
     ],
     "funding": "Seed + Series A, $46M, Jan 2025",
+    "total_raised_usd": 46000000,
+    "funding_events": [
+      {
+        "date": "2025-01",
+        "type": "Series A",
+        "round": "Seed + Series A",
+        "amount": 46000000,
+        "currency": "USD",
+        "amount_usd": 46000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://motif.io",
     "linkedin": "",
@@ -7218,6 +10755,21 @@
       "Design"
     ],
     "funding": "Series B extension, $20M, Feb 2025",
+    "total_raised_usd": 20000000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Series B",
+        "round": "Series B extension",
+        "amount": 20000000,
+        "currency": "USD",
+        "amount_usd": 20000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://monograph.com/",
     "linkedin": "https://linkedin.com/company/monograph",
@@ -7245,6 +10797,21 @@
       "Design"
     ],
     "funding": "Seed, $3.75M, Mar 2023",
+    "total_raised_usd": 3750000,
+    "funding_events": [
+      {
+        "date": "2023-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3750000,
+        "currency": "USD",
+        "amount_usd": 3750000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Calgary, Canada",
     "website": "https://mercator.ai",
     "linkedin": "https://ca.linkedin.com/company/mercator-ai",
@@ -7277,6 +10844,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $10M, Feb 2026",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2026-02",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Berkeley, United States",
     "website": "https://www.meltplan.com/",
     "linkedin": "https://www.linkedin.com/company/meltplan",
@@ -7304,6 +10886,21 @@
       "Construction"
     ],
     "funding": "Seed, undisclosed (total $6M), Jul 2026",
+    "total_raised_usd": 6000000,
+    "funding_events": [
+      {
+        "date": "2026-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Monterrey, Mexico",
     "website": "https://www.mangxo.com/",
     "linkedin": "",
@@ -7330,6 +10927,21 @@
       "Construction"
     ],
     "funding": "Pre-seed, undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://www.lynx-craft.com/",
     "linkedin": "",
@@ -7359,6 +10971,21 @@
       "Preconstruction"
     ],
     "funding": "Series A, $22M, May 2026",
+    "total_raised_usd": 22000000,
+    "funding_events": [
+      {
+        "date": "2026-05",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 22000000,
+        "currency": "USD",
+        "amount_usd": 22000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Denver, United States",
     "website": "https://www.lighttable.ai",
     "linkedin": "",
@@ -7386,6 +11013,8 @@
       "Preconstruction"
     ],
     "funding": "Undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Seattle, United States",
     "website": "https://www.lemosqto.com",
     "linkedin": "https://www.linkedin.com/company/lemosqto",
@@ -7412,6 +11041,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, undisclosed, May 2023",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2023-05",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://www.kreo.net/",
     "linkedin": "https://www.linkedin.com/company/kreosoftware",
@@ -7437,6 +11081,21 @@
       "Construction"
     ],
     "funding": "Seed, undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Paris, France",
     "website": "https://www.koncrete.fr/",
     "linkedin": "",
@@ -7471,6 +11130,23 @@
       "Construction"
     ],
     "funding": "$10M Series C extension from Wesco (Oct 2025)",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Series C",
+        "round": "Series C extension",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [
+          "Wesco"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.usekojo.com",
     "linkedin": "https://www.linkedin.com/company/kojotechnologies",
@@ -7496,6 +11172,21 @@
       "Construction"
     ],
     "funding": "$250K angel (Mar 2026)",
+    "total_raised_usd": 250000,
+    "funding_events": [
+      {
+        "date": "2026-03",
+        "type": "Angel",
+        "round": "Angel",
+        "amount": 250000,
+        "currency": "USD",
+        "amount_usd": 250000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Tampa, United States",
     "website": "https://kaliun.com",
     "linkedin": "https://www.linkedin.com/company/kaliun",
@@ -7524,6 +11215,21 @@
       "Preconstruction"
     ],
     "funding": "$10M at launch (Oct 2025)",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Venture",
+        "round": "Launch funding",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United States",
     "website": "https://kai.pro",
     "linkedin": "",
@@ -7555,6 +11261,24 @@
       "Preconstruction"
     ],
     "funding": "Undisclosed strategic investment from DPR (WND Ventures) and STO Building Group (Sep 2025)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Strategic",
+        "round": "Strategic investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "DPR (WND Ventures)",
+          "STO Building Group"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Oakland, United States",
     "website": "https://join.build",
     "linkedin": "",
@@ -7582,6 +11306,23 @@
       "Construction"
     ],
     "funding": "$330M growth investment from Sumeru Equity Partners (Nov 2024)",
+    "total_raised_usd": 330000000,
+    "funding_events": [
+      {
+        "date": "2024-11",
+        "type": "Growth",
+        "round": "Growth investment",
+        "amount": 330000000,
+        "currency": "USD",
+        "amount_usd": 330000000,
+        "investors": [
+          "Sumeru Equity Partners"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Lehi, United States",
     "website": "https://www.jobnimbus.com",
     "linkedin": "https://www.linkedin.com/company/JobNimbus",
@@ -7609,6 +11350,21 @@
       "Operations"
     ],
     "funding": "£1.5M Seed (Nov 2025)",
+    "total_raised_usd": 1905000,
+    "funding_events": [
+      {
+        "date": "2025-11",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1500000,
+        "currency": "GBP",
+        "amount_usd": 1905000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://installio.co.uk",
     "linkedin": "",
@@ -7635,6 +11391,23 @@
       "Operations"
     ],
     "funding": "~$1B investment from Hg (Jul 2021)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2021-07",
+        "type": "PE / majority investment",
+        "round": "",
+        "amount": 1000000000,
+        "currency": "USD",
+        "amount_usd": 1000000000,
+        "investors": [
+          "Hg"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Raleigh, United States",
     "website": "https://insightsoftware.com",
     "linkedin": "",
@@ -7669,6 +11442,21 @@
       "Operations"
     ],
     "funding": "$37M Series A (Nov 2023)",
+    "total_raised_usd": 37000000,
+    "funding_events": [
+      {
+        "date": "2023-11",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 37000000,
+        "currency": "USD",
+        "amount_usd": 37000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Nashville, United States",
     "website": "https://www.ingenious.build",
     "linkedin": "https://www.linkedin.com/company/ingeniousio",
@@ -7704,6 +11492,8 @@
       "Operations"
     ],
     "funding": "Subsidiary of Kiewit (not separately funded)",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Scottsdale, United States",
     "website": "https://ineight.com",
     "linkedin": "https://www.linkedin.com/company/ineight",
@@ -7732,6 +11522,21 @@
       "Design"
     ],
     "funding": "Seed, $13M, May 2026",
+    "total_raised_usd": 13000000,
+    "funding_events": [
+      {
+        "date": "2026-05",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 13000000,
+        "currency": "USD",
+        "amount_usd": 13000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United States",
     "website": "https://illoca.com/",
     "linkedin": "",
@@ -7762,6 +11567,21 @@
       "Construction"
     ],
     "funding": "$95M Series C (Jul 2026)",
+    "total_raised_usd": 95000000,
+    "funding_events": [
+      {
+        "date": "2026-07",
+        "type": "Series C",
+        "round": "Series C",
+        "amount": 95000000,
+        "currency": "USD",
+        "amount_usd": 95000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Durham, United States",
     "website": "https://www.higharc.com/",
     "linkedin": "https://www.linkedin.com/company/higharc",
@@ -7798,6 +11618,21 @@
       "Construction"
     ],
     "funding": "€40M Series B (Jul 2024)",
+    "total_raised_usd": 43200000,
+    "funding_events": [
+      {
+        "date": "2024-07",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 40000000,
+        "currency": "EUR",
+        "amount_usd": 43200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Hanover, Germany",
     "website": "https://hero-software.de/",
     "linkedin": "https://de.linkedin.com/company/herosoftware-gmbh",
@@ -7827,6 +11662,21 @@
       "Construction"
     ],
     "funding": "Acquired by Nemetschek Group (Apr 2026)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-04",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Nemetschek Group",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Sugar Land, United States",
     "website": "https://www.hcss.com/",
     "linkedin": "https://www.linkedin.com/company/hcss",
@@ -7857,6 +11707,21 @@
       "Construction"
     ],
     "funding": "$5.8M strategic round (Jul 2025)",
+    "total_raised_usd": 5800000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Strategic",
+        "round": "Strategic round",
+        "amount": 5800000,
+        "currency": "USD",
+        "amount_usd": 5800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Austin, United States",
     "website": "https://www.handoff.ai/",
     "linkedin": "https://www.linkedin.com/company/handoff-ai/",
@@ -7880,6 +11745,21 @@
       "Construction"
     ],
     "funding": "€1.1M Pre-seed (Jun 2024)",
+    "total_raised_usd": 1188000,
+    "funding_events": [
+      {
+        "date": "2024-06",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 1100000,
+        "currency": "EUR",
+        "amount_usd": 1188000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Amsterdam, Netherlands",
     "website": "https://haaven.com/",
     "linkedin": "",
@@ -7908,6 +11788,21 @@
       "Preconstruction"
     ],
     "funding": "$49.5M Series B (Sep 2025)",
+    "total_raised_usd": 49500000,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 49500000,
+        "currency": "USD",
+        "amount_usd": 49500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://greenlite.com/",
     "linkedin": "https://www.linkedin.com/company/greenlite-technologies/",
@@ -7937,6 +11832,23 @@
       "Construction"
     ],
     "funding": "PE-backed (Seven2 majority stake, Dec 2019)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2019-12",
+        "type": "PE / majority investment",
+        "round": "Majority stake",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Seven2"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Paris, France",
     "website": "https://graitec.com/",
     "linkedin": "https://www.linkedin.com/company/graitec/",
@@ -7963,6 +11875,21 @@
       "Preconstruction"
     ],
     "funding": "$3M Pre-seed (Feb 2025)",
+    "total_raised_usd": 3000000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 3000000,
+        "currency": "USD",
+        "amount_usd": 3000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Los Angeles, United States",
     "website": "https://www.genia.design",
     "linkedin": "",
@@ -7992,6 +11919,21 @@
       "Preconstruction"
     ],
     "funding": "Acquired by Bluebeam (Sep 2025)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-09",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Bluebeam",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Florida, United States",
     "website": "https://www.firmus.ai",
     "linkedin": "https://www.linkedin.com/company/firmusai",
@@ -8019,6 +11961,21 @@
       "Operations"
     ],
     "funding": "$50M Series C (Aug 2025)",
+    "total_raised_usd": 50000000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Series C",
+        "round": "Series C",
+        "amount": 50000000,
+        "currency": "USD",
+        "amount_usd": 50000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Dallas, United States",
     "website": "https://www.fieldpulse.com",
     "linkedin": "https://www.linkedin.com/company/fieldpulse",
@@ -8051,6 +12008,21 @@
       "Construction"
     ],
     "funding": "$10.5M Series A (Apr 2025)",
+    "total_raised_usd": 10500000,
+    "funding_events": [
+      {
+        "date": "2025-04",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 10500000,
+        "currency": "USD",
+        "amount_usd": 10500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Charlotte, United States",
     "website": "https://www.fieldmaterials.com",
     "linkedin": "https://www.linkedin.com/company/fieldmaterials",
@@ -8079,6 +12051,21 @@
       "Operations"
     ],
     "funding": "Seed, $2.5M, Oct 2024",
+    "total_raised_usd": 2500000,
+    "funding_events": [
+      {
+        "date": "2024-10",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2500000,
+        "currency": "USD",
+        "amount_usd": 2500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Denver, United States",
     "website": "https://feldy.ai",
     "linkedin": "https://www.linkedin.com/company/feldyai/",
@@ -8104,6 +12091,8 @@
       "Construction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Leeds, United Kingdom",
     "website": "https://www.evifile.com",
     "linkedin": "https://uk.linkedin.com/company/evifile",
@@ -8127,6 +12116,21 @@
       "Construction"
     ],
     "funding": "$7M Series A (May 2024)",
+    "total_raised_usd": 7000000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 7000000,
+        "currency": "USD",
+        "amount_usd": 7000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Newport Beach, United States",
     "website": "https://www.everfence.com",
     "linkedin": "https://www.linkedin.com/company/everfence",
@@ -8153,6 +12157,21 @@
       "Preconstruction"
     ],
     "funding": "Acquired by Foundation Software (Jan 2022)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2022-01",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Foundation Software",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Boynton Beach, United States",
     "website": "https://www.estimatingedge.com",
     "linkedin": "https://www.linkedin.com/company/estimating-edge",
@@ -8177,6 +12196,21 @@
       "Operations"
     ],
     "funding": "$3.2M Seed (Mar 2025)",
+    "total_raised_usd": 3200000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3200000,
+        "currency": "USD",
+        "amount_usd": 3200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "The Woodlands, United States",
     "website": "https://www.equipt.ai",
     "linkedin": "",
@@ -8201,6 +12235,21 @@
       "Construction"
     ],
     "funding": "$1.4M Seed (Aug 2025)",
+    "total_raised_usd": 1400000,
+    "funding_events": [
+      {
+        "date": "2025-08",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1400000,
+        "currency": "USD",
+        "amount_usd": 1400000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Lima, Peru",
     "website": "https://www.equipconstruye.com",
     "linkedin": "https://www.linkedin.com/company/equipconstruye",
@@ -8228,6 +12277,21 @@
       "Preconstruction"
     ],
     "funding": "$12M Series A (Mar 2024)",
+    "total_raised_usd": 12000000,
+    "funding_events": [
+      {
+        "date": "2024-03",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 12000000,
+        "currency": "USD",
+        "amount_usd": 12000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Boston, United States",
     "website": "https://www.ediphi.com",
     "linkedin": "https://www.linkedin.com/company/ediphi-com",
@@ -8254,6 +12318,21 @@
       "Operations"
     ],
     "funding": "$3.7M Seed (Apr 2025)",
+    "total_raised_usd": 3700000,
+    "funding_events": [
+      {
+        "date": "2025-04",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3700000,
+        "currency": "USD",
+        "amount_usd": 3700000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Seattle, United States",
     "website": "https://www.e-denhomes.com",
     "linkedin": "https://www.linkedin.com/company/e-den-home-electrification",
@@ -8279,6 +12358,21 @@
       "Operations"
     ],
     "funding": "$7M Seed (Jul 2025)",
+    "total_raised_usd": 7000000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 7000000,
+        "currency": "USD",
+        "amount_usd": 7000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Seattle, United States",
     "website": "https://www.getduranta.com",
     "linkedin": "",
@@ -8313,6 +12407,21 @@
       "Operations"
     ],
     "funding": "Acquired by Nemetschek (Dec 2016)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2016-12",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Nemetschek",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Oslo, Norway",
     "website": "https://www.drofus.com",
     "linkedin": "https://www.linkedin.com/company/drofus",
@@ -8337,6 +12446,21 @@
       "Preconstruction"
     ],
     "funding": "$5M Seed (Oct 2024)",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": "2024-10",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Austin, United States",
     "website": "https://drawer.ai",
     "linkedin": "",
@@ -8369,6 +12493,21 @@
       "Operations"
     ],
     "funding": "$25.3M Series A (Aug 2026)",
+    "total_raised_usd": 25300000,
+    "funding_events": [
+      {
+        "date": "2026-08",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 25300000,
+        "currency": "USD",
+        "amount_usd": 25300000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Vancouver, United States",
     "website": "https://digs.com",
     "linkedin": "https://www.linkedin.com/company/digshq",
@@ -8396,6 +12535,21 @@
       "Design"
     ],
     "funding": "Pre-Seed, $5.5M, May 2026",
+    "total_raised_usd": 5500000,
+    "funding_events": [
+      {
+        "date": "2026-05",
+        "type": "Pre-seed",
+        "round": "Pre-Seed",
+        "amount": 5500000,
+        "currency": "USD",
+        "amount_usd": 5500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Paris, France",
     "website": "https://meetdavis.com",
     "linkedin": "https://www.linkedin.com/company/davisai/",
@@ -8428,6 +12582,21 @@
       "Construction"
     ],
     "funding": "Acquired by Procore (Jan 2026)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-01",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Procore",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://datagrid.com",
     "linkedin": "https://www.linkedin.com/company/datagrid-ai",
@@ -8453,6 +12622,21 @@
       "Preconstruction"
     ],
     "funding": "Acquired by Valsoft (TAG Software Group); year not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Valsoft (TAG Software Group)",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "London, United Kingdom",
     "website": "https://www.countfire.com",
     "linkedin": "https://www.linkedin.com/company/countfire",
@@ -8482,6 +12666,8 @@
       "Preconstruction"
     ],
     "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Memphis, United States",
     "website": "https://cost-os.com",
     "linkedin": "https://www.linkedin.com/company/cost-os-llc/",
@@ -8510,6 +12696,8 @@
       "Construction"
     ],
     "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Huntington Beach, United States",
     "website": "https://www.corecon.com",
     "linkedin": "https://www.linkedin.com/company/corecon-technologies-inc-/",
@@ -8538,6 +12726,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $2.8M, Jun 2022",
+    "total_raised_usd": 2800000,
+    "funding_events": [
+      {
+        "date": "2022-06",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2800000,
+        "currency": "USD",
+        "amount_usd": 2800000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Hadera, Israel",
     "website": "https://conwize.co.il",
     "linkedin": "https://www.linkedin.com/company/conwize/",
@@ -8570,6 +12773,8 @@
       "Construction"
     ],
     "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Forest City, United States",
     "website": "https://contractorforeman.com",
     "linkedin": "https://linkedin.com/company/contractor-foreman",
@@ -8600,6 +12805,8 @@
       "Preconstruction"
     ],
     "funding": "Subsidiary of Roper Technologies",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Cincinnati, United States",
     "website": "https://www.constructconnect.com",
     "linkedin": "https://www.linkedin.com/company/constructconnect",
@@ -8628,6 +12835,21 @@
       "Construction"
     ],
     "funding": "Pre-Series A, JPY 170M, Nov 2025",
+    "total_raised_usd": 1122000,
+    "funding_events": [
+      {
+        "date": "2025-11",
+        "type": "Seed",
+        "round": "Pre-Series A",
+        "amount": 170000000,
+        "currency": "JPY",
+        "amount_usd": 1122000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Tokyo, Japan",
     "website": "https://www.concrew.co.jp/",
     "linkedin": "",
@@ -8658,6 +12880,21 @@
       "Preconstruction"
     ],
     "funding": "Series A, $10M, Oct 2025",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://concntric.com",
     "linkedin": "https://www.linkedin.com/company/concntric/",
@@ -8687,6 +12924,21 @@
       "Construction"
     ],
     "funding": "Series B, $16M, Jun 2024",
+    "total_raised_usd": 16000000,
+    "funding_events": [
+      {
+        "date": "2024-06",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 16000000,
+        "currency": "USD",
+        "amount_usd": 16000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Walnut Creek, United States",
     "website": "https://www.clearstory.build",
     "linkedin": "https://www.linkedin.com/company/clearstory-build/",
@@ -8710,6 +12962,21 @@
       "Construction"
     ],
     "funding": "Acquired by JLG (Oshkosh) (Jan 2026)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-01",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "JLG (Oshkosh)",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.canvas.build/",
     "linkedin": "",
@@ -8738,6 +13005,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $5.5M, Jun 2025",
+    "total_raised_usd": 5500000,
+    "funding_events": [
+      {
+        "date": "2025-06",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5500000,
+        "currency": "USD",
+        "amount_usd": 5500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://candid.engineering/",
     "linkedin": "https://www.linkedin.com/company/candid-intelligence/",
@@ -8764,6 +13046,21 @@
       "Planning & Feasibility"
     ],
     "funding": "Series A, EUR 11M, May 2024",
+    "total_raised_usd": 11880000,
+    "funding_events": [
+      {
+        "date": "2024-05",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 11000000,
+        "currency": "EUR",
+        "amount_usd": 11880000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Berlin, Germany",
     "website": "https://www.caeli-wind.de",
     "linkedin": "https://de.linkedin.com/company/caeli-wind",
@@ -8793,6 +13090,21 @@
       "Construction"
     ],
     "funding": "Seed, $4M, 2023",
+    "total_raised_usd": 4000000,
+    "funding_events": [
+      {
+        "date": "2023",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4000000,
+        "currency": "USD",
+        "amount_usd": 4000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Oakland, United States",
     "website": "https://bundle.build",
     "linkedin": "",
@@ -8822,6 +13134,21 @@
       "Construction"
     ],
     "funding": "Seed, $11M, Nov 2025",
+    "total_raised_usd": 11000000,
+    "funding_events": [
+      {
+        "date": "2025-11",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 11000000,
+        "currency": "USD",
+        "amount_usd": 11000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Riyadh, Saudi Arabia",
     "website": "https://builtop.com/en",
     "linkedin": "",
@@ -8852,6 +13179,21 @@
       "Construction"
     ],
     "funding": "Series A, A$18.5M, Feb 2022",
+    "total_raised_usd": 12025000,
+    "funding_events": [
+      {
+        "date": "2022-02",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 18500000,
+        "currency": "AUD",
+        "amount_usd": 12025000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Melbourne, Australia",
     "website": "https://www.buildxact.com",
     "linkedin": "https://www.linkedin.com/company/buildxact",
@@ -8878,6 +13220,8 @@
       "Preconstruction"
     ],
     "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Coarsegold, United States",
     "website": "https://buildr.com",
     "linkedin": "https://www.linkedin.com/company/buildrtech",
@@ -8906,6 +13250,21 @@
       "Preconstruction"
     ],
     "funding": "Acquired by Autodesk (Dec 2018)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2018-12",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Autodesk",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.buildingconnected.com",
     "linkedin": "https://www.linkedin.com/company/buildingconnected",
@@ -8934,6 +13293,23 @@
       "Construction"
     ],
     "funding": "Strategic investment from Nemetschek Group, undisclosed, Jan 2024",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024-01",
+        "type": "Strategic",
+        "round": "Strategic investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Nemetschek Group"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Santa Barbara, United States",
     "website": "https://briq.com",
     "linkedin": "https://www.linkedin.com/company/briqhq",
@@ -8963,6 +13339,21 @@
       "Construction"
     ],
     "funding": "Seed, $8M, Jan 2026",
+    "total_raised_usd": 8000000,
+    "funding_events": [
+      {
+        "date": "2026-01",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 8000000,
+        "currency": "USD",
+        "amount_usd": 8000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Stockholm, Sweden",
     "website": "https://www.brickanta.com",
     "linkedin": "https://www.linkedin.com/company/brickanta",
@@ -8993,6 +13384,21 @@
       "Preconstruction"
     ],
     "funding": "Series A, $35M, Dec 2025",
+    "total_raised_usd": 35000000,
+    "funding_events": [
+      {
+        "date": "2025-12",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 35000000,
+        "currency": "USD",
+        "amount_usd": 35000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.bobyard.com",
     "linkedin": "https://www.linkedin.com/company/bobyard",
@@ -9032,6 +13438,8 @@
       "Construction"
     ],
     "funding": "Subsidiary of Nemetschek Group",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Pasadena, United States",
     "website": "https://www.bluebeam.com",
     "linkedin": "https://www.linkedin.com/company/bluebeam-inc",
@@ -9062,6 +13470,21 @@
       "Preconstruction"
     ],
     "funding": "Seed, $3.1M, Jul 2025",
+    "total_raised_usd": 3100000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3100000,
+        "currency": "USD",
+        "amount_usd": 3100000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://bild.ai",
     "linkedin": "https://www.linkedin.com/company/getbild",
@@ -9086,6 +13509,21 @@
       "Preconstruction"
     ],
     "funding": "Pre-seed, $3.1M, Oct 2025",
+    "total_raised_usd": 3100000,
+    "funding_events": [
+      {
+        "date": "2025-10",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 3100000,
+        "currency": "USD",
+        "amount_usd": 3100000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://belidor.ai",
     "linkedin": "",
@@ -9117,6 +13555,8 @@
       "Preconstruction"
     ],
     "funding": "Subsidiary of The Beck Group",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "Dallas, United States",
     "website": "https://beck-technology.com",
     "linkedin": "https://www.linkedin.com/company/beck-technology",
@@ -9146,6 +13586,21 @@
       "Construction"
     ],
     "funding": "Series A, $11M, Feb 2025",
+    "total_raised_usd": 11000000,
+    "funding_events": [
+      {
+        "date": "2025-02",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 11000000,
+        "currency": "USD",
+        "amount_usd": 11000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://trybeam.com",
     "linkedin": "https://www.linkedin.com/company/usebeam",
@@ -9185,6 +13640,21 @@
       "Operations"
     ],
     "funding": "Public (ADSK)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "IPO / listing",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "",
+        "note": "ADSK",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.autodesk.com",
     "linkedin": "https://www.linkedin.com/company/autodesk",
@@ -9218,6 +13688,21 @@
       "Preconstruction"
     ],
     "funding": "Series B, $30.5M, Nov 2025",
+    "total_raised_usd": 30500000,
+    "funding_events": [
+      {
+        "date": "2025-11",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 30500000,
+        "currency": "USD",
+        "amount_usd": 30500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.ibeam.ai",
     "linkedin": "https://www.linkedin.com/company/beam-ai",
@@ -9248,6 +13733,21 @@
       "Preconstruction"
     ],
     "funding": "Acquired by Autodesk (Jul 2018)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2018-07",
+        "type": "Acquisition",
+        "round": "",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Autodesk",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Houston, United States",
     "website": "https://construction.autodesk.com/products/assemble/",
     "linkedin": "https://www.linkedin.com/company/assemble-systems",
@@ -9279,6 +13779,21 @@
       "Design"
     ],
     "funding": "Series A extension, A$11M, Jun 2022",
+    "total_raised_usd": 7150000,
+    "funding_events": [
+      {
+        "date": "2022-06",
+        "type": "Series A",
+        "round": "Series A extension",
+        "amount": 11000000,
+        "currency": "AUD",
+        "amount_usd": 7150000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Sydney, Australia",
     "website": "https://www.archistar.ai",
     "linkedin": "https://www.linkedin.com/company/archistar",
@@ -9305,6 +13820,21 @@
       "Construction"
     ],
     "funding": "Seed, $6.2M, Feb 2024",
+    "total_raised_usd": 6200000,
+    "funding_events": [
+      {
+        "date": "2024-02",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 6200000,
+        "currency": "USD",
+        "amount_usd": 6200000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://getarch.com",
     "linkedin": "https://www.linkedin.com/company/get-arch",
@@ -9335,6 +13865,21 @@
       "Design"
     ],
     "funding": "Spinout funding, $26M, Mar 2026",
+    "total_raised_usd": 26000000,
+    "funding_events": [
+      {
+        "date": "2026-03",
+        "type": "Venture",
+        "round": "Spinout funding",
+        "amount": 26000000,
+        "currency": "USD",
+        "amount_usd": 26000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "San Francisco, United States",
     "website": "https://www.anori.com/",
     "linkedin": "https://www.linkedin.com/company/anori-inc/",
@@ -9361,6 +13906,21 @@
       "Preconstruction"
     ],
     "funding": "Series A, EUR 8M, Jun 2025",
+    "total_raised_usd": 8640000,
+    "funding_events": [
+      {
+        "date": "2025-06",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 8000000,
+        "currency": "EUR",
+        "amount_usd": 8640000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Amsterdam, Netherlands",
     "website": "https://altura.io",
     "linkedin": "",
@@ -9385,6 +13945,21 @@
       "Planning & Feasibility"
     ],
     "funding": "Seed, $2.3M, May 2025",
+    "total_raised_usd": 2300000,
+    "funding_events": [
+      {
+        "date": "2025-05",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2300000,
+        "currency": "USD",
+        "amount_usd": 2300000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "United States",
     "website": "https://algoma.co",
     "linkedin": "https://www.linkedin.com/company/algomaco",
@@ -9410,6 +13985,8 @@
       "Construction"
     ],
     "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
     "hq": "San Jose, United States",
     "website": "https://www.aecore.com",
     "linkedin": "",
@@ -9439,6 +14016,21 @@
       "Construction"
     ],
     "funding": "Series B, $30M, Sep 2026",
+    "total_raised_usd": 30000000,
+    "funding_events": [
+      {
+        "date": "2026-09",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 30000000,
+        "currency": "USD",
+        "amount_usd": 30000000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "New York, United States",
     "website": "https://www.adaptive.build/",
     "linkedin": "https://www.linkedin.com/company/adaptiverealestate",
@@ -9469,6 +14061,21 @@
       "Construction"
     ],
     "funding": "Series A, $14.5M, Sep 2021",
+    "total_raised_usd": 14500000,
+    "funding_events": [
+      {
+        "date": "2021-09",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 14500000,
+        "currency": "USD",
+        "amount_usd": 14500000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": ""
+      }
+    ],
     "hq": "Mountain View, United States",
     "website": "https://1build.com",
     "linkedin": "",

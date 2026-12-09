@@ -383,16 +383,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.4}</div><div>
       <h2>Who raised what</h2>
-      <p>The latest disclosed round for each company, grouped like a pay-gap chart. Switch what the dots show and how the rows are grouped.</p>
+      <p>The latest disclosed round for each company, grouped like a pay-gap chart. Switch what the dots show: the size of that round, when it closed, or the total raised to date. Dot colour is always the stage of the latest round. You can also change how the rows are grouped.</p>
     </div></div>
     <div class="controls fd-controls">
-      <label class="field"><span class="label">Plot by</span><select id="fd-plot"><option value="usd">Amount raised (USD, log scale)</option><option value="date">Date of latest round</option></select></label>
+      <label class="field"><span class="label">Plot by</span><select id="fd-plot"><option value="usd">Latest round size (USD, log scale)</option><option value="date">Date of latest round</option><option value="total">Total raised to date (USD, log scale)</option></select></label>
       <label class="field"><span class="label">Group by</span><select id="fd-group"><option value="cat">Main category</option><option value="stage">Funding stage</option><option value="region">Region</option></select></label>
       <label class="field"><span class="label">Round</span><select id="fd-round"><option value="">All rounds</option></select></label>
       <div class="fd-key label" id="fd-key"></div>
     </div>
     <div class="fd-wrap" id="fd"></div>
-    <p class="label fig-note">Fig. 6 — Latest disclosed round per company. Each company appears once, under its first-listed category. Amounts in other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></p>
+    <p class="label fig-note">Fig. 6 — One dot per company, under its first-listed category, coloured by the stage of its latest round, whichever measure is plotted. Acquisitions and other ownership deals are not counted as money raised. Amounts in other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></p>
   </div>
 </section>
 
@@ -400,14 +400,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.5}</div><div>
       <h2>Climbing the funding stairs</h2>
-      <p>Each pole is a company, standing on its latest funding stage; its height is the amount raised in that round. The shaded steps mark each stage's median, so the staircase shows how round sizes grow from pre-seed to Series B.</p>
+      <p>Each pole is a company, standing on its latest disclosed funding stage; its height is the amount raised in that round. Switch to every disclosed round and a company that raised several times stands on several steps. The shaded steps mark each stage's median, so the staircase shows how round sizes grow from pre-seed to Series C and beyond.</p>
     </div></div>
+    <div class="controls fd-controls">
+      <label class="field"><span class="label">Show</span><select id="st-mode"><option value="latest">Latest disclosed round</option><option value="all">Every disclosed round</option></select></label>
+    </div>
     <div class="st-nav" id="st-nav">
       <button type="button" class="btn" data-d="-1" aria-label="Scroll stairs left">← Earlier</button>
       <button type="button" class="btn" data-d="1" aria-label="Scroll stairs right">Later →</button>
     </div>
     <div class="st-wrap" id="st-wrap"><div id="stairs-fig"></div></div>
-    <p class="label fig-note">Fig. 7 — Latest round size by stage, log scale. Only companies with a disclosed amount are shown. <span id="st-note"></span></p>
+    <p class="label fig-note">Fig. 7 — Round size by stage, log scale: each company's latest disclosed round, or every disclosed round. Only rounds with a disclosed amount are shown. <span id="st-note"></span></p>
   </div>
 </section>
 
@@ -415,13 +418,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.6}</div><div>
       <h2>Who raised when</h2>
-      <p>Each company's latest funding round or deal, by year and region, coloured by main category. Select a year to open it into months. Toggle categories with the tags.</p>
+      <p>Every dated funding round and deal, by year and region, coloured by the company's main category. Select a year to open it into months. Toggle categories with the tags.</p>
     </div></div>
     <div class="tl-panel">
       <div class="tl-tags" id="tl-tags"></div>
       <div class="tl-wrap"><div id="tl"></div></div>
     </div>
-    <p class="label fig-note">Fig. 8 — Latest round or deal by date and headquarters region. <span id="tl-note"></span></p>
+    <p class="label fig-note">Fig. 8 — Rounds and deals by date and headquarters region. <span id="tl-note"></span></p>
   </div>
 </section>
 
@@ -435,7 +438,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><h3 class="label">Headquarters</h3><div class="hbars" id="geo-c"></div></div>
       <div><h3 class="label">Customers served</h3><div class="hbars" id="geo-u"></div></div>
     </div>
-    <div class="dl"><span class="label" id="dl-count"></span><button type="button" class="btn" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
+    <div class="dl"><span class="label" id="dl-count"></span><button type="button" class="btn" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-events">Funding events CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
     <p class="label fig-note">Fig. 9 — Counts follow every filter on the page. Downloads contain exactly the companies currently shown in the directory.</p>
   </div>
 </section>
@@ -532,7 +535,7 @@ Category (pick 1-3): Design & Engineering / Preconstruction & Estimating / Biddi
 Subcategory (e.g. Quantity takeoff, Bid & tender management, Reality capture & progress):
 Customers (e.g. General Contractor, Architect, Owner / Developer, Trade - Electrical):
 Project phases (Planning & Feasibility / Design / Preconstruction / Construction / Operations):
-Latest funding (round, amount, date), if public:
+Funding rounds (round, amount, date, lead investors), if public:
 Your name and role:`;
 
 // All categories in lifecycle order, with short labels for the skyline.
@@ -1004,7 +1007,8 @@ $('#filterbar').addEventListener('click',e=>{
 });
 function render(){
   const f=D.filter(matchAll);
-  f.sort((a,b)=>String(a[sortK]||'').localeCompare(String(b[sortK]||''))*dir);
+  // funding sorts by total raised (undisclosed last); other columns sort as text
+  f.sort(sortK==='funding'?(a,b)=>(a.total_raised_usd==null)-(b.total_raised_usd==null)||((a.total_raised_usd||0)-(b.total_raised_usd||0))*dir:(a,b)=>String(a[sortK]||'').localeCompare(String(b[sortK]||''))*dir);
   const active=FILTER_KEYS.some(k=>S[k].length);
   $('#count').innerHTML=(active?`Showing ${f.length} of ${D.length} companies`:`${D.length} companies`)+(S.combo.length?`<span class="chipf">Only: ${esc(S.combo.map(comboName).join(' or '))}</span>`:'');
   $('#clear').hidden=!active;
@@ -1016,7 +1020,7 @@ function render(){
     <td class="desc">${esc(x.description)||'—'}</td>
     <td data-h="Category">${tags(x.category)}${tags(x.subcategory,'s')}</td>
     <td data-h="Customers">${tags(x.customer,'s')}</td>
-    <td data-h="Funding">${esc(x.funding)||'<span class="label">Undisclosed</span>'}</td>
+    <td data-h="Funding">${esc(x.funding)||'<span class="label">Undisclosed</span>'}${window.totalLabel&&x.total_raised_usd?`<br><span class="label">Total raised ${esc(totalLabel(x))}</span>`:''}</td>
     <td data-h="HQ">${esc(x.hq)}</td>
     <td class="num" data-h="Added">${esc(x.date_added)}</td></tr>`).join('')
     :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. <button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;

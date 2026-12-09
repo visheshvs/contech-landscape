@@ -48,6 +48,30 @@ function parseFunding(raw){
   const deal=/^(acquired|public|subsidiary|pe-backed)/.test(l); // ownership change or listing, not a funding round
   return {stage,usd,date,month,deal,raw:t};
 }
+/* Structured history: x.funding_events (oldest first) and x.total_raised_usd.
+   fu describes the company's latest round or deal (falls back to parsing the funding text when there are no events),
+   fu.round its latest funding round (not a deal), fu.total its total raised, and fu.events every event. */
+const DEAL_TYPES=['Acquisition','IPO / listing','PE / majority investment'];
+const RAISED=e=>!DEAL_TYPES.includes(e.type)&&e.type!=='Debt';
+const TYPE_STAGE={'Pre-seed':'Pre-seed','Seed':'Seed','Series A':'Series A','Series B':'Series B','Series C':'Series C+','Series D+':'Series C+'};
+const evStage=e=>DEAL_TYPES.includes(e.type)?'Acquired or public':TYPE_STAGE[e.type]||'Other round';
+function evDate(v){const m=String(v||'').match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);if(!m)return {date:null,month:null};
+  return m[2]?{date:new Date(+m[1],+m[2]-1,m[3]?+m[3]:15),month:+m[2]-1}:{date:new Date(+m[1],6,1),month:null}}
+const CUR_SYM={USD:'$',EUR:'€',GBP:'£',JPY:'¥',AUD:'A$',CAD:'C$',CNY:'CN¥'};
+const fmtAmt=(a,c)=>{if(a==null)return '';const s=CUR_SYM[c]||(c?c+' ':'');return a>=1e9?`${s}${+(a/1e9).toFixed(2)}B`:a>=1e6?`${s}${+(a/1e6).toFixed(2)}M`:a>=1e3?`${s}${+(a/1e3).toFixed(0)}K`:`${s}${a}`};
+const evName=e=>e.type==='Acquisition'?`Acquired${e.acquirer?' by '+e.acquirer:''}`:e.type==='IPO / listing'?'Listed':e.type==='PE / majority investment'?(e.round||'Majority investment'):(e.round||e.type);
+function evLine(e){const p=[evName(e)];if(e.amount!=null)p.push(fmtAmt(e.amount,e.currency));if(e.date)p.push(fmtMon(e.date)||e.date);return p.join(', ')}
+function fundingOf(x){
+  const events=(x.funding_events||[]).map((e,i)=>({...e,...evDate(e.date),i,usd:e.amount_usd??null,stage:evStage(e),deal:DEAL_TYPES.includes(e.type)}));
+  events.forEach(e=>{e.raw=evLine(e)});
+  const rounds=events.filter(RAISED),last=[...events].reverse().find(e=>e.type!=='Debt')||events[events.length-1];
+  const fu=last?{stage:last.stage,usd:last.usd,date:last.date,month:last.month,deal:last.deal,raw:x.funding||last.raw}:parseFunding(x.funding);
+  fu.round=rounds.length?rounds[rounds.length-1]:(!events.length&&!fu.deal&&fu.stage!=='Not disclosed'?{stage:fu.stage,usd:fu.usd,date:fu.date}:null);
+  fu.total=x.total_raised_usd??(events.length?null:(fu.deal?null:fu.usd));
+  fu.partial=rounds.some(e=>e.usd==null); // some rounds have no disclosed amount, so the total is a floor
+  fu.events=events;
+  return fu;
+}
 const fmtUSD=v=>v==null?'':v>=1e9?`$${(v/1e9).toFixed(1)}B`:v>=1e6?`$${(v/1e6).toFixed(v<1e7?1:0).replace(/\.0$/,'')}M`:`$${Math.round(v/1e3)}K`;
 const fmtMon=d=>d?d.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';
 const trunc=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
@@ -59,7 +83,8 @@ function showTip(e,html){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoun
   let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
 document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&e.pointerType!=='touch')showTip(e,el.dataset.tip);else tip.hidden=true});
 document.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
-const tipFor=x=>{const f=x.fu;return `<b>${esc(x.company)}</b>${esc(f.stage)}${f.usd?' · '+fmtUSD(f.usd):''}${f.date?' · '+fmtMon(f.date):''}<br>${esc(x.hq||'')}`};
+const tipFor=x=>{const f=x.fu;return `<b>${esc(x.company)}</b>${esc(f.round?.stage||f.stage)}${(f.round?.usd||f.usd)?' · '+fmtUSD(f.round?.usd||f.usd):''}${(f.round?.date||f.date)?' · '+fmtMon(f.round?.date||f.date):''}${f.total?`<br>Total raised ${f.partial?'at least ':''}${fmtUSD(f.total)}`:''}<br>${esc(x.hq||'')}`};
+const totalText=f=>f.total?`${f.partial?'At least ':''}${fmtUSD(f.total)}`:'';
 
 /* ---------- company drawer ---------- */
 const drawer=$('#drawer'),scrim=$('#scrim');let lastFocus=null;
@@ -76,8 +101,9 @@ function openDrawer(id,push=true){
       <dt>Subcategories</dt><dd>${tags(x.subcategory)||'—'}</dd>
       <dt>Customers</dt><dd>${tags(x.customer,'cust')||'—'}</dd>
       <dt>Phases</dt><dd><div class="phases">${PHASES.map(p=>`<span class="${(x.phases||[]).includes(p)?'on':''}">${esc(p==='Planning & Feasibility'?'Planning':p==='Preconstruction'?'Precon':p)}</span>`).join('')}</div></dd>
-      <dt>Funding</dt><dd>${f.raw?esc(f.raw):'Not disclosed'}${f.usd&&!/^\$/.test(f.raw.split(',')[1]?.trim()||'')?`<br><span class="label">≈ ${fmtUSD(f.usd)} USD</span>`:''}</dd>
+      <dt>Total raised</dt><dd>${totalText(f)||'Not disclosed'}${f.total?'<br><span class="label">Sum of disclosed rounds, in USD</span>':''}</dd>
       <dt>Stage</dt><dd>${esc(f.stage)}</dd>
+      <dt>Funding history</dt><dd>${f.events.length?`<ol class="fh">${[...f.events].reverse().map(evItem).join('')}</ol>`:(f.raw?esc(f.raw):'Not disclosed')}</dd>
       <dt>Headquarters</dt><dd>${esc(x.hq)||'—'}</dd>
       <dt>Added</dt><dd>${esc(x.date_added)}</dd>
     </dl>
@@ -86,6 +112,11 @@ function openDrawer(id,push=true){
   drawer.querySelector('.x').onclick=()=>closeDrawer();
   drawer.querySelectorAll('.tagbtn').forEach(b=>b.onclick=()=>{S[b.dataset.k]=[b.dataset.v];closeDrawer(false);update();document.getElementById('directory').scrollIntoView({behavior:'smooth'})});
   setTimeout(()=>drawer.focus(),50);
+}
+function evItem(e){
+  const who=e.type==='Acquisition'?'':(e.investors||[]).join(', '),src=safeUrl(e.source);
+  const usd=e.usd&&e.currency&&e.currency!=='USD'?` <span class="label">≈ ${fmtUSD(e.usd)}</span>`:'';
+  return `<li class="${e.deal?'deal':''}"><span class="fh-d label">${e.date?esc(fmtMon(e.date)||e.date):'Date unknown'}</span><b>${esc(evName(e))}</b>${e.amount!=null?' · '+esc(fmtAmt(e.amount,e.currency))+usd:''}${who?`<br><span class="fh-w">${esc(who)}</span>`:''}${e.note?`<br><span class="fh-w">${esc(e.note)}</span>`:''}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">Source ↗</a>`:''}</li>`;
 }
 function closeDrawer(restore=true){
   if(!drawer.classList.contains('open'))return;
@@ -129,38 +160,39 @@ $('#mm-png').onclick=async()=>{
 /* ---------- Fig. 5 funding dot plot (pay-gap chart style) ---------- */
 function fundingFig(){
   const host=$('#fd'),mode=$('#fd-plot').value,grp=$('#fd-group').value;
-  const val=x=>mode==='usd'?x.fu.usd:(x.fu.date?+x.fu.date:null);
+  const stg=x=>x.fu.round?.stage||x.fu.stage; // colour and stage follow the latest funding round, not a later acquisition
+  const val=x=>mode==='total'?x.fu.total:mode==='usd'?x.fu.round?.usd:(x.fu.round?.date?+x.fu.round.date:null);
   const all=D.filter(x=>val(x)!=null);
   const missing=D.length-all.length;
   const sel=$('#fd-round'),round=sel.value;
-  sel.innerHTML='<option value="">All rounds</option>'+STAGES.filter(st=>st===round||all.some(x=>x.fu.stage===st)).map(st=>`<option>${esc(st)}</option>`).join('');
+  sel.innerHTML='<option value="">All rounds</option>'+STAGES.filter(st=>st===round||all.some(x=>stg(x)===st)).map(st=>`<option>${esc(st)}</option>`).join('');
   sel.value=round;
-  const rows=round?all.filter(x=>x.fu.stage===round):all;
-  const key=x=>grp==='cat'?firstCat(x):grp==='stage'?x.fu.stage:region(x);
+  const rows=round?all.filter(x=>stg(x)===round):all;
+  const key=x=>grp==='cat'?firstCat(x):grp==='stage'?stg(x):region(x);
   const order=grp==='cat'?CATS.map(c=>c[0]):grp==='stage'?STAGES:REGIONS;
   const groups=order.map(g=>({g,xs:rows.filter(x=>key(x)===g).sort((a,b)=>val(b)-val(a))})).filter(o=>o.xs.length);
   const W=Math.max(320,host.clientWidth),narrow=W<760,L=narrow?118:250,R=narrow?16:30,top=50,rh=21,gh=30;
   const H=top+groups.reduce((s,o)=>s+gh+o.xs.length*rh,0)+10;
-  const used=STAGES.filter(st=>rows.some(x=>x.fu.stage===st));
+  const used=STAGES.filter(st=>rows.some(x=>stg(x)===st));
   $('#fd-key').innerHTML=used.map(st=>`<span><i style="background:${STAGE_COLOR[st]}"></i>${esc(st)}</span>`).join('');
-  $('#fd-note').textContent=`${missing} companies have no ${mode==='usd'?'disclosed amount':'dated round'} and are not shown.`;
-  if(!rows.length){host.innerHTML=`<p class="label">No ${esc(round)} companies have a ${mode==='usd'?'disclosed amount':'date'}.</p>`;return}
+  $('#fd-note').textContent=`${missing} companies have no ${mode==='date'?'dated round':'disclosed amount'} and are not shown.${mode==='total'?' Totals add up every disclosed round; where some rounds have no amount, the total is a floor.':''}`;
+  if(!rows.length){host.innerHTML=`<p class="label">No ${esc(round)} companies have a ${mode==='date'?'date':'disclosed amount'}.</p>`;return}
   const vs=rows.map(val),lo=Math.min(...vs),hi=Math.max(...vs);
   let sx,ticks,tl;
-  if(mode==='usd'){const a=Math.log10(lo*.8),b=Math.log10(hi*1.15);sx=v=>L+(Math.log10(v)-a)/(b-a)*(W-L-R);
-    ticks=[2.5e5,5e5,1e6,2e6,5e6,1e7,2e7,5e7,1e8].filter(t=>t>=lo*.8&&t<=hi*1.15);if(narrow)ticks=ticks.filter(t=>[1e6,1e7,1e8].includes(t));tl=fmtUSD}
+  if(mode!=='date'){const a=Math.log10(lo*.8),b=Math.log10(hi*1.15);sx=v=>L+(Math.log10(v)-a)/(b-a)*(W-L-R);
+    ticks=[2.5e5,5e5,1e6,2e6,5e6,1e7,2e7,5e7,1e8,2e8,5e8,1e9].filter(t=>t>=lo*.8&&t<=hi*1.15);if(narrow)ticks=ticks.filter(t=>[1e6,1e7,1e8].includes(t));tl=fmtUSD}
   else{const a=new Date(new Date(lo).getFullYear(),0,1),b=new Date(new Date(hi).getFullYear()+1,0,1);sx=v=>L+(v-a)/(b-a)*(W-L-R);
     ticks=[];for(let y=a.getFullYear();y<=b.getFullYear();y++)ticks.push(+new Date(y,0,1));tl=v=>new Date(v).getFullYear()}
   let s=NS(W,H,'fd','Funding dot plot');
   ticks.forEach(t=>{const x=sx(t);s+=`<line class="grid" x1="${x}" x2="${x}" y1="${top-8}" y2="${H}"/><text x="${x}" y="${top-14}" text-anchor="middle">${tl(t)}</text>`});
-  s+=`<text x="${L}" y="${top-34}">${mode==='usd'?'Latest round, USD →':'Date of latest round →'}</text>`;
+  s+=`<text x="${L}" y="${top-34}">${mode==='total'?'Total raised to date, USD →':mode==='usd'?'Latest round, USD →':'Date of latest round →'}</text>`;
   let y=top;
   groups.forEach(o=>{
     s+=`<line class="sep" x1="0" x2="${W}" y1="${y+4}" y2="${y+4}"/><text class="grp" x="${L-10}" y="${y+gh-8}" text-anchor="end">${esc(narrow&&grp==='cat'?shortCat(o.g):o.g)}</text>`;y+=gh;
     o.xs.forEach(x=>{const cx=sx(val(x)),cy=y+rh/2,on=matchAll(x);
       s+=`<text class="nm" x="${L-10}" y="${cy+4}" text-anchor="end">${esc(trunc(x.company,narrow?15:30))}</text>
-      <g class="pt${on?'':' off'}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(x.fu.stage)}, ${mode==='usd'?fmtUSD(x.fu.usd):fmtMon(x.fu.date)}">
-        <line class="stem" x1="${L}" x2="${cx}" y1="${cy}" y2="${cy}"/><circle cx="${cx}" cy="${cy}" r="6" fill="${STAGE_COLOR[x.fu.stage]}"/></g>`;
+      <g class="pt${on?'':' off'}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(stg(x))}, ${mode==='date'?fmtMon(new Date(val(x))):fmtUSD(val(x))}">
+        <line class="stem" x1="${L}" x2="${cx}" y1="${cy}" y2="${cy}"/><circle cx="${cx}" cy="${cy}" r="6" fill="${STAGE_COLOR[stg(x)]}"/></g>`;
       y+=rh});
   });
   host.innerHTML=s+'</svg>';
@@ -170,21 +202,23 @@ $('#fd-plot').onchange=fundingFig;$('#fd-round').onchange=fundingFig;$('#fd-grou
 /* ---------- Fig. 6 funding stairs (high-jump style) ---------- */
 function stairsFig(){
   const host=$('#stairs-fig'),ST=['Pre-seed','Seed','Series A','Series B','Series C+'];
-  const xs=D.filter(x=>x.fu.usd&&ST.includes(x.fu.stage));
-  const st=ST.map(g=>({g,xs:xs.filter(x=>x.fu.stage===g).sort((a,b)=>a.fu.usd-b.fu.usd)})).filter(o=>o.xs.length);
+  // latest: one pole per company; all: one pole per disclosed round, so a company can stand on several steps
+  const every=$('#st-mode').value==='all',ok=e=>e&&e.usd&&ST.includes(e.stage);
+  const xs=D.flatMap(x=>every&&x.fu.events.length?x.fu.events.filter(ok).map(e=>({x,e})):(ok(x.fu.round)?[{x,e:x.fu.round}]:[]));
+  const st=ST.map(g=>({g,xs:xs.filter(o=>o.e.stage===g).sort((a,b)=>a.e.usd-b.e.usd)})).filter(o=>o.xs.length);
   const top=30,plotH=300,y0=top+plotH,nameH=120,H=y0+nameH,gapS=1.4,slots=xs.length+gapS*(st.length-1);
   const W=Math.max(760,host.clientWidth,slots*12+70),sw=(W-70)/slots; // at least 12px a pole so names don't collide
-  const lo=Math.min(...xs.map(x=>x.fu.usd))*.7,hi=Math.max(...xs.map(x=>x.fu.usd))*1.2,a=Math.log10(lo),b=Math.log10(hi);
+  const lo=Math.min(...xs.map(o=>o.e.usd))*.7,hi=Math.max(...xs.map(o=>o.e.usd))*1.2,a=Math.log10(lo),b=Math.log10(hi);
   const sy=v=>y0-(Math.log10(v)-a)/(b-a)*plotH;
   let s=NS(W,H,'st','Funding stairs');
-  [5e5,1e6,2e6,5e6,1e7,2e7,5e7].filter(t=>t>lo&&t<hi).forEach(t=>{s+=`<line class="grid" x1="0" x2="${W-60}" y1="${sy(t)}" y2="${sy(t)}"/><text x="${W-54}" y="${sy(t)+3}">${fmtUSD(t)}</text>`});
+  [1e5,2e5,5e5,1e6,2e6,5e6,1e7,2e7,5e7,1e8].filter(t=>t>lo&&t<hi).forEach(t=>{s+=`<line class="grid" x1="0" x2="${W-60}" y1="${sy(t)}" y2="${sy(t)}"/><text x="${W-54}" y="${sy(t)+3}">${fmtUSD(t)}</text>`});
   let i=0;
   st.forEach((o,k)=>{
-    const x0=i*sw,x1=(i+o.xs.length)*sw,vals=o.xs.map(x=>x.fu.usd),med=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;
+    const x0=i*sw,x1=(i+o.xs.length)*sw,vals=o.xs.map(p=>p.e.usd),med=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;
     s+=`<rect class="step" x="${x0}" y="${sy(med)}" width="${x1-x0}" height="${y0-sy(med)}"/>
       <text class="stg" x="${x0+4}" y="${sy(med)-22}">${esc(o.g)}</text><text x="${x0+4}" y="${sy(med)-8}">median ${fmtUSD(med)} · ${o.xs.length}</text>`;
-    o.xs.forEach(x=>{const cx=i*sw+sw/2,cy=sy(x.fu.usd),on=matchAll(x);
-      s+=`<g class="pole-g${on?'':' off'}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(o.g)}, ${fmtUSD(x.fu.usd)}">
+    o.xs.forEach(({x,e})=>{const cx=i*sw+sw/2,cy=sy(e.usd),on=matchAll(x);
+      s+=`<g class="pole-g${on?'':' off'}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(`<b>${esc(x.company)}</b>${esc(e.raw||o.g)}${e.usd?' · ≈ '+fmtUSD(e.usd):''}<br>${esc(x.hq||'')}`)}" aria-label="${esc(x.company)}: ${esc(o.g)}, ${fmtUSD(e.usd)}${e.date?', '+fmtMon(e.date):''}">
         <rect x="${cx-sw/2}" y="${top}" width="${sw}" height="${H-top}" fill="transparent"/>
         <line class="pole" x1="${cx}" x2="${cx}" y1="${y0}" y2="${cy}"/><circle cx="${cx}" cy="${cy}" r="4"/>
         <text class="nm" text-anchor="end" transform="translate(${cx+3.5},${y0+8}) rotate(-90)">${esc(x.company.length>17?x.company.slice(0,16)+'…':x.company)}</text></g>`;i++});
@@ -193,9 +227,10 @@ function stairsFig(){
   s+=`<line x1="0" x2="${W-60}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="1.5"/>`;
   host.innerHTML=s+'</svg>';
   stairsNav();
-  const other=D.length-xs.length;$('#st-note').textContent=`${other} companies are left out: no disclosed amount, a non-standard round, or acquired.`;
+  const cos=new Set(xs.map(o=>o.x.company)).size;$('#st-note').textContent=`${every?`${xs.length} rounds from ${cos} companies`:`${cos} companies`}. ${D.length-cos} companies have no disclosed amount for a standard round and are left out.`;
 }
 
+$('#st-mode').onchange=stairsFig;
 const stWrap=$('#st-wrap'),stBtns=[...document.querySelectorAll('#st-nav button')];
 function stairsNav(){
   const max=stWrap.scrollWidth-stWrap.clientWidth;
@@ -208,48 +243,50 @@ stWrap.addEventListener('scroll',stairsNav,{passive:true});
 /* ---------- Fig. 8 who raised when (alert-chart style) ---------- */
 const tlOn=new Set(),tlOpen=new Set();let tlInit=false;
 function timelineFig(){
-  const host=$('#tl'),xs=D.filter(x=>x.fu.date);
-  const cats=CATS.map(c=>c[0]).filter(c=>xs.some(x=>mainCat(x)===c));
+  // every dated round or deal; a company can appear in several years
+  const evs=D.flatMap(x=>x.fu.events.length?x.fu.events.filter(e=>e.date).map(e=>({x,e,k:slug(x.company)+'-'+e.i})):(x.fu.date?[{x,e:x.fu,k:slug(x.company)}]:[]));
+  const host=$('#tl'),xs=evs;
+  const cats=CATS.map(c=>c[0]).filter(c=>xs.some(o=>mainCat(o.x)===c));
   if(!tlInit){cats.forEach(c=>tlOn.add(c));tlInit=true}
   $('#tl-tags').innerHTML=`<button type="button" class="all" data-a="all">All</button><button type="button" class="all" data-a="none">None</button>`+
     cats.map(c=>`<button type="button" style="--c:${catColor(c)}" aria-pressed="${tlOn.has(c)}" data-c="${esc(c)}">${esc(shortCat(c))}</button>`).join('');
   $('#tl-tags').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='all')cats.forEach(c=>tlOn.add(c));else if(b.dataset.a==='none')tlOn.clear();else tlOn.has(b.dataset.c)?tlOn.delete(b.dataset.c):tlOn.add(b.dataset.c);timelineFig()});
-  const regs=REGIONS.filter(r=>xs.some(x=>region(x)===r));
-  const years=[...new Set(xs.map(x=>x.fu.date.getFullYear()))].sort((a,b)=>a-b);
+  const regs=REGIONS.filter(r=>xs.some(o=>region(o.x)===r));
+  const years=[...new Set(xs.map(o=>o.e.date.getFullYear()))].sort((a,b)=>a-b);
   const W=Math.max(640,host.clientWidth),L=96,top=34,cw=(W-L)/regs.length,gap=9,perLine=Math.max(4,Math.floor((cw-16)/gap));
-  const order=(a,b)=>CATS.findIndex(k=>k[0]===mainCat(a))-CATS.findIndex(k=>k[0]===mainCat(b))||a.company.localeCompare(b.company);
+  const order=(p,q)=>{const a=p.x,b=q.x;return CATS.findIndex(k=>k[0]===mainCat(a))-CATS.findIndex(k=>k[0]===mainCat(b))||a.company.localeCompare(b.company)||p.e.date-q.e.date};
   let body='',y=top;
   // one row of dots, split into region columns
   const row=list=>{
-    const cells=regs.map(r=>list.filter(x=>region(x)===r).sort(order));
+    const cells=regs.map(r=>list.filter(o=>region(o.x)===r).sort(order));
     cells.forEach((cs,j)=>{const cx0=L+j*cw+cw/2;
-      cs.forEach((x,i)=>{const line=Math.floor(i/perLine),inLine=Math.min(perLine,cs.length-line*perLine),pos=i%perLine;
+      cs.forEach(({x,e,k},i)=>{const line=Math.floor(i/perLine),inLine=Math.min(perLine,cs.length-line*perLine),pos=i%perLine;
         const cx=cx0+(pos-(inLine-1)/2)*gap,cy=y+11+line*gap,c=mainCat(x),on=tlOn.has(c)&&matchAll(x);
-        const mark=x.fu.deal?`<path d="M${cx},${cy-4.8}L${cx+4.8},${cy}L${cx},${cy+4.8}L${cx-4.8},${cy}Z" fill="${catColor(c)}"/>`:`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${catColor(c)}"/>`;
-        body+=`<g class="dotg${on?'':' off'}" tabindex="${on?0:-1}" role="button" data-co="${slug(x.company)}" data-x="${cx}" data-y="${cy}" data-tip="${esc(`<b>${esc(x.company)}</b>${esc(c)}<br>${esc(x.fu.raw)} · ${esc(x.hq||'')}`)}" aria-label="${esc(x.company)}, ${esc(x.fu.raw)}">${mark}</g>`})});
+        const mark=e.deal?`<path d="M${cx},${cy-4.8}L${cx+4.8},${cy}L${cx},${cy+4.8}L${cx-4.8},${cy}Z" fill="${catColor(c)}"/>`:`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${catColor(c)}"/>`;
+        body+=`<g class="dotg${on?'':' off'}" tabindex="${on?0:-1}" role="button" data-co="${slug(x.company)}" data-k="${esc(k)}" data-x="${cx}" data-y="${cy}" data-tip="${esc(`<b>${esc(x.company)}</b>${esc(c)}<br>${esc(e.raw)}${e.usd&&e.currency&&e.currency!=='USD'?' (≈ '+fmtUSD(e.usd)+')':''} · ${esc(x.hq||'')}`)}" aria-label="${esc(x.company)}, ${esc(e.raw)}">${mark}</g>`})});
     y+=Math.max(22,Math.max(...cells.map(c=>Math.ceil(c.length/perLine)))*gap+14);
   };
   years.forEach(yr=>{
-    const list=xs.filter(x=>x.fu.date.getFullYear()===yr),open=tlOpen.has(yr);
-    body+=`<line class="axis" x1="0" x2="${W}" y1="${y}" y2="${y}"/><g class="yr" tabindex="0" role="button" aria-expanded="${open}" data-y="${yr}" aria-label="${yr}: ${list.length} companies"><rect x="0" y="${y+1}" width="${L-6}" height="20"/><text x="4" y="${y+15}">${open?'▾':'▸'} ${yr}</text></g>`;
+    const list=xs.filter(o=>o.e.date.getFullYear()===yr),open=tlOpen.has(yr);
+    body+=`<line class="axis" x1="0" x2="${W}" y1="${y}" y2="${y}"/><g class="yr" tabindex="0" role="button" aria-expanded="${open}" data-y="${yr}" aria-label="${yr}: ${list.length} rounds and deals"><rect x="0" y="${y+1}" width="${L-6}" height="20"/><text x="4" y="${y+15}">${open?'▾':'▸'} ${yr}</text></g>`;
     if(!open){row(list);return}
     y+=22;
-    [...new Set(list.map(x=>x.fu.month??12))].sort((a,b)=>a-b).forEach(m=>{
+    [...new Set(list.map(o=>o.e.month??12))].sort((a,b)=>a-b).forEach(m=>{
       body+=`<line class="rule" x1="${L-10}" x2="${W}" y1="${y}" y2="${y}"/><text x="${L-14}" y="${y+14}" text-anchor="end">${m===12?'No month':new Date(2000,m,1).toLocaleDateString('en-GB',{month:'short'})}</text>`;
-      row(list.filter(x=>(x.fu.month??12)===m));
+      row(list.filter(o=>(o.e.month??12)===m));
     });
   });
   const H=y+8;
-  let s=NS(W,H,'tl','Latest funding or deal by year and region');
+  let s=NS(W,H,'tl','Funding rounds and deals by year and region');
   regs.forEach((r,j)=>{s+=`<text class="col" x="${L+j*cw+cw/2}" y="16" text-anchor="middle">${esc(r)}</text>`});
   host.innerHTML=s+body+'</svg>';
   host.querySelectorAll('.yr').forEach(g=>{const go=()=>tlToggle(+g.dataset.y);
     g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-  $('#tl-note').textContent=`Colour shows each company's main category (the earliest in lifecycle order). Circles are funding rounds; diamonds are acquisitions, listings and ownership deals. Only months with entries are shown. ${D.length-xs.length} companies with no date are left out.`;
+  $('#tl-note').textContent=`Colour shows each company's main category (the earliest in lifecycle order). Circles are funding rounds; diamonds are acquisitions, listings and ownership deals. A company appears once for each dated round or deal. Only months with entries are shown. ${D.filter(x=>!xs.some(o=>o.x===x)).length} companies with no dated event are left out.`;
 }
 /* open or close a year, then glide every dot from where it was to where it now is */
 function tlToggle(yr){
-  const host=$('#tl'),spots=()=>new Map([...host.querySelectorAll('.dotg')].map(g=>[g.dataset.co,g]));
+  const host=$('#tl'),spots=()=>new Map([...host.querySelectorAll('.dotg')].map(g=>[g.dataset.k,g]));
   const before=new Map([...spots()].map(([k,g])=>[k,[+g.dataset.x,+g.dataset.y]])),h0=host.offsetHeight;
   tlOpen.has(yr)?tlOpen.delete(yr):tlOpen.add(yr);
   timelineFig();
@@ -276,20 +313,25 @@ function geoFig(){
   document.querySelectorAll('#geo .hbar').forEach(b=>b.onclick=()=>{toggle(b.dataset.kind,b.dataset.v);update()});
   $('#dl-count').textContent=F.length===D.length?`All ${D.length} companies`:`${F.length} filtered companies`;
 }
-const COLS=['company','description','category','subcategory','customer','phases','funding','hq','website','linkedin','date_added'];
+const COLS=['company','description','category','subcategory','customer','phases','funding','total_raised_usd','hq','website','linkedin','date_added'];
+const JCOLS=[...COLS.slice(0,8),'funding_events',...COLS.slice(8)];
+const EV_COLS=['date','type','round','amount','currency','amount_usd','investors','acquirer','note','source'];
 function dl(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const stamp=()=>`contech-landscape-${new Date().toISOString().slice(0,10)}${D.filter(matchAll).length===D.length?'':'-filtered'}`;
-$('#dl-csv').onclick=()=>{const q=v=>{v=Array.isArray(v)?v.join('; '):String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  dl(stamp()+'.csv','text/csv',[COLS.join(','),...D.filter(matchAll).map(x=>COLS.map(c=>q(x[c])).join(','))].join('\n')+'\n')};
-$('#dl-json').onclick=()=>dl(stamp()+'.json','application/json',JSON.stringify(D.filter(matchAll).map(x=>Object.fromEntries(COLS.map(c=>[c,x[c]]))),null,2));
+const q=v=>{v=Array.isArray(v)?v.join('; '):String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+$('#dl-csv').onclick=()=>dl(stamp()+'.csv','text/csv',[COLS.join(','),...D.filter(matchAll).map(x=>COLS.map(c=>q(x[c])).join(','))].join('\n')+'\n');
+$('#dl-events').onclick=()=>dl(stamp()+'-funding-events.csv','text/csv',[['company',...EV_COLS].join(','),...D.filter(matchAll).flatMap(x=>(x.funding_events||[]).map(e=>[q(x.company),...EV_COLS.map(c=>q(e[c]))].join(',')))].join('\n')+'\n');
+$('#dl-json').onclick=()=>dl(stamp()+'.json','application/json',JSON.stringify(D.filter(matchAll).map(x=>Object.fromEntries(JCOLS.map(c=>[c,x[c]]))),null,2));
 
 /* ---------- wiring ---------- */
 function all(){mapFig();fundingFig();stairsFig();timelineFig();geoFig()}
 window.vizInit=function(){if(ready||!D.length)return;ready=true;
-  D.forEach(x=>{x.fu=parseFunding(x.funding);byCo.set(slug(x.company),x)});
+  D.forEach(x=>{x.fu=fundingOf(x);byCo.set(slug(x.company),x)});
   all();if(S.company)openDrawer(S.company,false);};
 window.vizUpdate=function(){if(ready){mapFig();fundingFig();stairsFig();timelineFig();geoFig()}};
 window.vizResize=function(){if(ready){fundingFig();stairsFig();timelineFig()}};
-window.parseFunding=parseFunding;
+window.parseFunding=parseFunding;window.fundingOf=fundingOf;
+/* used by the directory table, which can render before vizInit */
+window.totalLabel=x=>x.total_raised_usd?`${(x.funding_events||[]).some(e=>RAISED(e)&&e.amount_usd==null)?'at least ':''}${fmtUSD(x.total_raised_usd)}`:'';
 if(typeof D!=='undefined'&&D.length)window.vizInit();
 })();

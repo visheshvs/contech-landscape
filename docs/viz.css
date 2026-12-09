@@ -148,6 +148,12 @@ button.phr:hover .nm,button.phr:focus-visible .nm{color:var(--accent);text-decor
 .drawer .links a{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.drawer{transition:none}}
 .drawer .tag{white-space:normal}
+.drawer .fh{list-style:none;margin:0;padding:0 0 0 14px;border-left:1.5px solid var(--rule)}
+.drawer .fh li{position:relative;margin:0 0 12px;line-height:1.4}
+.drawer .fh li::before{content:'';position:absolute;left:-19px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.drawer .fh li.deal::before{border-radius:0;transform:rotate(45deg)}
+.drawer .fh-d{display:block}
+.drawer .fh-w{color:var(--ink-2);font-size:13px}
 @media (max-width:640px){
   .drawer{padding:22px 18px 36px}
   .drawer dl{grid-template-columns:1fr;gap:4px}
