@@ -59,7 +59,9 @@ a{color:var(--accent);text-underline-offset:3px}
 .vizmenu a{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:9px 16px;color:var(--ink);text-decoration:none;font-size:14px}
 .vizmenu a span{font:400 12px var(--mono);color:var(--accent);padding-top:2px}
 .vizmenu a:hover,.vizmenu a:focus-visible,.vizmenu a[aria-current="true"]{background:var(--paper-2);outline:none}
-.hero-cta{display:inline-block;margin-top:30px;text-decoration:none}
+.hero-cta{display:inline-block;text-decoration:none}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-btns .btn{padding:12px 13px;letter-spacing:.06em;white-space:nowrap}
 .theme{background:none;border:1px solid var(--rule);color:var(--ink-2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;flex:none}
 @media (max-width:640px){.brand{display:none}.top nav{margin-left:0;gap:16px}}
 
@@ -308,7 +310,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h1>ConTech Landscape</h1>
       <p>An open, weekly-updated map of the technology companies building for architecture, engineering, construction and operations.</p>
       <div class="facts" id="facts"></div>
-      <a class="btn primary hero-cta" href="#submit">Add your company</a>
+      <div class="hero-btns">
+        <a class="btn primary hero-cta" href="#submit">Add your company</a>
+        <a class="btn hero-cta" href="guide/" target="_blank" rel="noopener">How to use &amp; insights ↗</a>
+      </div>
     </div>
     <figure class="skyline" id="skyline" style="margin:0" aria-describedby="figcap"></figure>
   </div>
