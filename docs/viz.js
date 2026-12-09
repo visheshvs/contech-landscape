@@ -179,7 +179,7 @@ function stairsFig(){
       s+=`<g class="pole-g${on?'':' off'}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(o.g)}, ${fmtUSD(x.fu.usd)}">
         <rect x="${cx-sw/2}" y="${top}" width="${sw}" height="${H-top}" fill="transparent"/>
         <line class="pole" x1="${cx}" x2="${cx}" y1="${y0}" y2="${cy}"/><circle cx="${cx}" cy="${cy}" r="4"/>
-        <text class="nm" transform="translate(${cx+3},${y0+8}) rotate(90)">${esc(x.company.length>17?x.company.slice(0,16)+'…':x.company)}</text></g>`;i++});
+        <text class="nm" text-anchor="end" transform="translate(${cx+3.5},${y0+8}) rotate(-90)">${esc(x.company.length>17?x.company.slice(0,16)+'…':x.company)}</text></g>`;i++});
     i+=gapS;
   });
   s+=`<line x1="0" x2="${W-60}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="1.5"/>`;
