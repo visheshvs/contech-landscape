@@ -84,7 +84,7 @@ function openDrawer(id,push=true){
     <div class="links">${x.website?`<a class="btn primary" href="${esc(x.website)}" target="_blank" rel="noopener">Website ↗</a>`:''}${x.linkedin?`<a class="btn" href="${esc(x.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</div>`;
   scrim.hidden=false;drawer.setAttribute('aria-hidden','false');requestAnimationFrame(()=>drawer.classList.add('open'));
   drawer.querySelector('.x').onclick=()=>closeDrawer();
-  drawer.querySelectorAll('.tagbtn').forEach(b=>b.onclick=()=>{S[b.dataset.k]=b.dataset.v;const sel=b.dataset.k==='cat'?'#cat':'#cust';$(sel).value=b.dataset.v;closeDrawer(false);update();document.getElementById('directory').scrollIntoView({behavior:'smooth'})});
+  drawer.querySelectorAll('.tagbtn').forEach(b=>b.onclick=()=>{S[b.dataset.k]=[b.dataset.v];closeDrawer(false);update();document.getElementById('directory').scrollIntoView({behavior:'smooth'})});
   setTimeout(()=>drawer.focus(),50);
 }
 function closeDrawer(restore=true){
@@ -266,14 +266,14 @@ let custAll=false;
 function geoFig(){
   const F=D.filter(matchAll);
   const cnt=(arr)=>{const m=new Map();arr.forEach(v=>v&&m.set(v,(m.get(v)||0)+1));return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
-  const cs=cnt(F.map(country)),us=cnt(F.flatMap(x=>x.customer||[]));
-  const bars=(list,sel,kind)=>{const mx=Math.max(1,...list.map(d=>d[1]));return list.map(([k,v])=>`<button type="button" class="hbar${sel===k?' sel':''}" data-kind="${kind}" data-v="${esc(k)}" aria-pressed="${sel===k}"><span>${esc(k)}</span><span class="t"><i style="width:${Math.round(v/mx*100)}%;max-width:calc(100% - 30px)"></i>${v}</span></button>`).join('')||'<p class="label">No companies match.</p>'};
-  $('#geo-c').innerHTML=bars(cs,S.q,'country');
+  // each list ignores its own filter, so more bars can be added to the selection
+  const cs=cnt(D.filter(x=>matches(x,['country'])).map(country)),us=cnt(D.filter(x=>matches(x,['cust'])).flatMap(x=>x.customer||[]));
+  const bars=(list,sel,kind)=>{const mx=Math.max(1,...list.map(d=>d[1]));return list.map(([k,v])=>`<button type="button" class="hbar${sel.includes(k)?' sel':''}" data-kind="${kind}" data-v="${esc(k)}" aria-pressed="${sel.includes(k)}"><span>${esc(k)}</span><span class="t"><i style="width:${Math.round(v/mx*100)}%;max-width:calc(100% - 30px)"></i>${v}</span></button>`).join('')||'<p class="label">No companies match.</p>'};
+  $('#geo-c').innerHTML=bars(cs,S.country,'country');
   const shownU=custAll?us:us.slice(0,12);
   $('#geo-u').innerHTML=bars(shownU,S.cust,'cust')+(us.length>12?`<button type="button" class="clear label" id="u-more" style="margin-top:8px;align-self:flex-start">${custAll?'Show fewer':'Show all '+us.length}</button>`:'');
   $('#u-more')&&($('#u-more').onclick=()=>{custAll=!custAll;geoFig()});
-  document.querySelectorAll('#geo .hbar').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
-    if(b.dataset.kind==='country'){S.q=S.q===v?'':v;$('#q').value=S.q}else{S.cust=S.cust===v?'':v;$('#cust').value=S.cust}update()});
+  document.querySelectorAll('#geo .hbar').forEach(b=>b.onclick=()=>{toggle(b.dataset.kind,b.dataset.v);update()});
   $('#dl-count').textContent=F.length===D.length?`All ${D.length} companies`:`${F.length} filtered companies`;
 }
 const COLS=['company','description','category','subcategory','customer','phases','funding','hq','website','linkedin','date_added'];

@@ -266,7 +266,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .filterbar .fb-chip{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--paper) 16%,transparent);border-radius:999px;padding:3px 4px 3px 11px}
 .filterbar .fb-chip b{font-weight:500;opacity:.7}
 .filterbar button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:22px;height:22px;border-radius:50%;line-height:1}
-.filterbar .fb-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.filterbar .fb-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;max-height:96px;overflow-y:auto}
 .filterbar .fb-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
 .filterbar .fb-view{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:999px;padding:7px 16px;white-space:nowrap}
 .filterbar .fb-view:hover,.filterbar .fb-view:focus-visible{background:var(--ground);color:var(--on-ground);outline:none}
@@ -626,10 +626,19 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
 
 /* data + state (filters live in the URL so views can be shared) */
 let D=[],sortK='date_added',dir=-1;
-const S={q:'',cat:'',sub:'',cust:'',phase:'',combo:'',company:''};
+// every filter except search holds a list: picks within one filter widen it, different filters narrow each other
+const LISTS=['cat','sub','cust','phase','combo','country','hcell','ccell'],SEP='~';
+const S={q:'',company:''};LISTS.forEach(k=>S[k]=[]);
+const toggle=(k,v)=>{S[k]=S[k].includes(v)?S[k].filter(o=>o!==v):[...S[k],v]};
+const SELECTS={cat:'#cat',sub:'#sub',cust:'#cust',phase:'#phase'};
+/* a dropdown picks one value; when charts have picked several it says how many */
+function syncSelects(){
+  for(const [k,id] of Object.entries(SELECTS)){const el=$(id);el.querySelector('[data-multi]')?.remove();
+    if(S[k].length>1){const o=new Option(S[k].length+' selected','__multi');o.dataset.multi='1';el.add(o);el.value='__multi'}else el.value=S[k][0]||''}
+}
 const NEW_DAYS=8;
-function readURL(){const p=new URLSearchParams(location.search);for(const k in S)S[k]=p.get(k)||''}
-function writeURL(){const p=new URLSearchParams();for(const k in S)if(S[k])p.set(k,S[k]);const qs=p.toString();history.replaceState(null,'',(qs?'?'+qs:location.pathname)+location.hash)}
+function readURL(){const p=new URLSearchParams(location.search);for(const k in S){const v=p.get(k)||'';S[k]=LISTS.includes(k)?v.split(SEP).filter(Boolean):v}}
+function writeURL(){const p=new URLSearchParams();for(const k in S)if(S[k].length)p.set(k,[].concat(S[k]).join(SEP));const qs=p.toString();history.replaceState(null,'',(qs?'?'+qs:location.pathname)+location.hash)}
 
 fetch('companies.json').then(r=>r.json()).then(d=>{D=d;init()});
 const uniq=k=>[...new Set(D.flatMap(x=>x[k]||[]))].sort();
@@ -645,17 +654,17 @@ function init(){
   PHASES.forEach(a=>$('#phase').add(new Option(a,a)));
   const last=D.map(x=>x.date_added).filter(Boolean).sort().pop();
   if(last){$('#asof').textContent='Last updated '+fmtDate(last)+'.';$('#foot-asof').textContent='Data as of '+last}
-  $('#q').value=S.q;$('#cat').value=S.cat;$('#sub').value=S.sub;$('#cust').value=S.cust;$('#phase').value=S.phase;
-  const bind=(sel,k)=>$(sel).addEventListener('input',e=>{S[k]=e.target.value;update()});
+  $('#q').value=S.q;syncSelects();
+  const bind=(sel,k)=>$(sel).addEventListener('input',e=>{const v=e.target.value;S[k]=k==='q'?v:v?[v]:[];update()});
   bind('#q','q');bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');
-  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]='');['#q','#cat','#sub','#cust','#phase'].forEach(s=>$(s).value='');update()};
+  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]=k==='q'?'':[]);$('#q').value='';update()};
   document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortK===k?-dir:(k==='date_added'?-1:1);sortK=k;render()});
   facts();skyline();phaseBars();heatmap();custMatrix();upset();render();window.vizInit&&vizInit();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{skyline();upset();window.vizResize&&vizResize()},120)});
 }
 function update(){
   const a=anchor,top=a&&a.getBoundingClientRect().top;
-  writeURL();render();skyline();phaseBars();heatmap();custMatrix();upset();window.vizUpdate&&vizUpdate();
+  syncSelects();writeURL();render();skyline();phaseBars();heatmap();custMatrix();upset();window.vizUpdate&&vizUpdate();
   if(a){const d=a.getBoundingClientRect().top-top;if(d)scrollBy({top:d,behavior:'instant'})}
 }
 const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -687,7 +696,7 @@ function skyline(){
   const f1=v=>+v.toFixed(1);
   let back='',front='',litN=0;
   rows.forEach((d,i)=>{
-    const x=i*(bw+gap),sel=S.cat===d.c,built=d.n-d.nw,top=y0-d.n*fh,A=ARCH[i%ARCH.length];
+    const x=i*(bw+gap),sel=S.cat.includes(d.c),built=d.n-d.nw,top=y0-d.n*fh,A=ARCH[i%ARCH.length];
     const step=Math.min(4,bw*.12),sbs=d.n>=6?A.sb:[];
     const ins=f=>step*sbs.filter(t=>f/d.n>=t).length; // inset of floor f
     const roofH=d.n?ROOFH[A.roof]:0,topR=top-roofH;
@@ -761,10 +770,10 @@ function skyline(){
     </g>`;
   });
   host.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-labelledby="figcap">${back}${front}</svg>`);
-  host.classList.toggle('has-sel',!!S.cat);
+  host.classList.toggle('has-sel',!!S.cat.length);
   placeScene();
   host.querySelectorAll('.bar').forEach(g=>{
-    const go=()=>{S.cat=S.cat===g.dataset.c?'':g.dataset.c;$('#cat').value=S.cat;update()};
+    const go=()=>{toggle('cat',g.dataset.c);update()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   });
 }
@@ -782,7 +791,7 @@ function placeScene(){
 /* Fig. 2: category x phase heatmap. Counts follow the search and customer filters,
    so you can ask e.g. "what do general contractors get in preconstruction?" */
 const PH_SHORT={'Planning & Feasibility':'Planning','Design':'Design','Preconstruction':'Precon','Construction':'Build','Operations':'Ops'};
-const base=()=>D.filter(x=>matches(x,['cat','phase','combo']));
+const base=()=>D.filter(x=>matches(x,['cat','phase','combo','hcell']));
 /* bars under a grid: companies per column, each counted once */
 function colTotals(n,label){
   const max=Math.max(1,...n);
@@ -799,17 +808,14 @@ function heatmap(){
   CATS.forEach(([c,short],i)=>{
     h+=`<tr class="${tot[i]?'':'zero'}"><th scope="row" title="${esc(c)}"><span class="long">${esc(c)}</span><span class="short">${esc(short)}</span></th>`;
     PHASES.forEach((p,j)=>{
-      const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.cat===c&&S.phase===p;
+      const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.hcell.includes(c+'|'+p);
       h+=`<td class="cell"><button type="button" class="${v?'':'z'}${pc>55?' dk':''}${sel?' sel':''}" style="--p:${pc}%" data-c="${esc(c)}" data-p="${esc(p)}" ${v?'':'disabled'} aria-pressed="${sel}" aria-label="${esc(c)}, ${esc(p)}: ${v} companies">${v||'·'}</button></td>`;
     });
     h+=`<td class="tot"><span class="rbar"><i style="width:${Math.round(70*tot[i]/tmax)}px"></i>${tot[i]}</span></td></tr>`;
   });
   $('#heatmap').innerHTML=h+'</tbody>'+colTotals(PHASES.map(p=>B.filter(x=>(x.phases||[]).includes(p)).length),'All categories');
-  $('#hm-note').textContent=(S.cust||S.q)?`Showing ${B.length} companies that match ${[S.cust&&('customer “'+custName(S.cust)+'”'),S.q&&('search “'+S.q+'”')].filter(Boolean).join(' and ')}.`:'';
-  $('#heatmap').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{
-    const same=S.cat===b.dataset.c&&S.phase===b.dataset.p;
-    S.cat=same?'':b.dataset.c;S.phase=same?'':b.dataset.p;$('#cat').value=S.cat;$('#phase').value=S.phase;update();
-  });
+  $('#hm-note').textContent=B.length<D.length?`Counts follow the other filters (${B.length} companies).`:'';
+  $('#heatmap').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{toggle('hcell',b.dataset.c+'|'+b.dataset.p);update()});
 }
 
 // example phase lengths in months for the illustrative schedule
@@ -820,30 +826,27 @@ function phaseBars(){
   let at=0;
   $('#phasebars').style.gridTemplateColumns=PH_MONTHS.map(m=>`minmax(0,${m}fr)`).join(' ');
   $('#phasebars').innerHTML=PHASES.map((p,i)=>{const start=at;at+=PH_MONTHS[i];
-    return `<button type="button" class="gph${S.phase===p?' sel':''}" data-p="${esc(p)}" aria-pressed="${S.phase===p}" aria-label="${esc(p)}: ${n[i]} companies">
+    return `<button type="button" class="gph${S.phase.includes(p)?' sel':''}" data-p="${esc(p)}" aria-pressed="${S.phase.includes(p)}" aria-label="${esc(p)}: ${n[i]} companies">
       <span class="col"><b>${n[i]}</b><i style="height:${Math.round(n[i]/max*150)}px"></i></span>
       <span class="task"><span class="long">${esc(p==='Planning & Feasibility'?'Planning':p)}</span><span class="short">${PH_TINY[i]}</span></span>
       <span class="when">${i===PHASES.length-1?`M${start}+`:`M${start}–${at}`}</span></button>`}).join('');
-  $('#phasebars').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.phase=S.phase===b.dataset.p?'':b.dataset.p;$('#phase').value=S.phase;update()});
+  $('#phasebars').querySelectorAll('button').forEach(b=>b.onclick=()=>{toggle('phase',b.dataset.p);update()});
 }
 
 const CG_SHORT={Owners:'Own',Design:'Des',Builders:'Bld',Trades:'Trd',Suppliers:'Sup',Consumers:'Home'};
 function custMatrix(){
-  const B=D.filter(x=>matches(x,['cat','cust','combo'])),G=Object.keys(CUST_GROUPS);
+  const B=D.filter(x=>matches(x,['cat','cust','combo','ccell'])),G=Object.keys(CUST_GROUPS);
   const M=CATS.map(([c])=>G.map(g=>B.filter(x=>(x.category||[]).includes(c)&&hasCust(x,'group:'+g)).length));
   const max=Math.max(1,...M.flat());
   let h=`<caption class="sr">Number of companies for each category and customer group</caption><thead><tr><th class="corner" scope="col"><span class="sr">Category</span></th>${G.map(g=>`<th scope="col"><span class="long">${g}</span><span class="short">${CG_SHORT[g]||g}</span></th>`).join('')}<th class="tot" scope="col">All customers</th></tr></thead><tbody>`;
   const tot=CATS.map(([c])=>B.filter(x=>(x.category||[]).includes(c)).length),tmax=Math.max(1,...tot);
   CATS.forEach(([c,short],i)=>{
     h+=`<tr><th scope="row" title="${esc(c)}"><span class="long">${esc(c)}</span><span class="short">${esc(short)}</span></th>`+G.map((g,j)=>{
-      const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.cat===c&&S.cust==='group:'+g;
+      const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.ccell.includes(c+'|group:'+g);
       return `<td class="cell"><button type="button" class="${v?'':'z'}${pc>55?' dk':''}${sel?' sel':''}" style="--p:${pc}%" data-c="${esc(c)}" data-g="group:${g}" ${v?'':'disabled'} aria-pressed="${sel}" aria-label="${esc(c)}, ${g}: ${v} companies">${v||'·'}</button></td>`}).join('')+`<td class="tot"><span class="rbar"><i style="width:${Math.round(70*tot[i]/tmax)}px"></i>${tot[i]}</span></td></tr>`;
   });
   $('#custmx').innerHTML=h+'</tbody>'+colTotals(G.map(g=>B.filter(x=>hasCust(x,'group:'+g)).length),'All categories');
-  $('#custmx').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{
-    const same=S.cat===b.dataset.c&&S.cust===b.dataset.g;
-    S.cat=same?'':b.dataset.c;S.cust=same?'':b.dataset.g;$('#cat').value=S.cat;$('#cust').value=S.cust;update();
-  });
+  $('#custmx').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{toggle('ccell',b.dataset.c+'|'+b.dataset.g);update()});
 }
 
 /* Fig. 3: UpSet plot of exact category combinations. Counts follow search, customer and phase filters. */
@@ -867,7 +870,7 @@ function upset(){
     const n=setN(c),bw=(R-36)*n/maxS;s+=`<rect class="sb" x="${W-R+8}" y="${y+rh*.3}" width="${bw}" height="${rh*.4}"/><text x="${W-R+14+bw}" y="${y+rh/2+4}">${n}</text>`});
   s+=`<text x="${L}" y="12">Companies with exactly this combination</text>`;
   combos.forEach((o,j)=>{
-    const cx=L+j*cw+cw/2,bh=(top-40)*o.n/maxN,sel=S.combo===o.k;
+    const cx=L+j*cw+cw/2,bh=(top-40)*o.n/maxN,sel=S.combo.includes(o.k);
     const ys=o.sets.map(c=>top+rows.indexOf(c)*rh+rh/2);
     s+=`<g class="col${sel?' sel':''}" tabindex="0" role="button" aria-pressed="${sel}" data-k="${esc(o.k)}" aria-label="${esc(o.sets.join(' + '))}: ${o.n} companies">
       <rect class="hit" x="${L+j*cw}" y="20" width="${cw}" height="${H-20}"/>
@@ -878,47 +881,57 @@ function upset(){
     </g>`;
   });
   host.innerHTML=s+'</svg>';
-  $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are not shown. `:'')+((S.cust||S.phase||S.q)?`Counts follow the current customer, phase and search filters (${B.length} companies).`:'');
-  host.querySelectorAll('.col').forEach(g=>{const go=()=>{S.combo=S.combo===g.dataset.k?'':g.dataset.k;update()};
+  $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are not shown. `:'')+(B.length<D.length?`Counts follow the other filters (${B.length} companies).`:'');
+  host.querySelectorAll('.col').forEach(g=>{const go=()=>{toggle('combo',g.dataset.k);update()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 
 /* {D} directory table */
-const FILTER_KEYS=['q','cat','sub','cust','phase','combo'];
+const FILTER_KEYS=['q',...LISTS];
+const countryOf=x=>(x.hq||'').split(',').pop().trim();
 const hasCust=(x,v)=>v.startsWith('group:')?(x.customer||[]).some(c=>CUST_GROUPS[v.slice(6)]?.includes(c)):(x.customer||[]).includes(v);
 /* does a company pass every active filter, ignoring the keys a figure uses as its own axes */
 function matches(x,skip=[]){
-  const f=k=>skip.includes(k)?'':S[k],q=f('q').toLowerCase();
-  return (!f('combo')||comboKey(x)===S.combo)&&(!f('cat')||(x.category||[]).includes(S.cat))&&(!f('sub')||(x.subcategory||[]).includes(S.sub))
-    &&(!f('cust')||hasCust(x,S.cust))&&(!f('phase')||(x.phases||[]).includes(S.phase))
+  const any=(k,test)=>skip.includes(k)||!S[k].length||S[k].some(test);
+  const has=(f,v)=>(x[f]||[]).includes(v),q=skip.includes('q')?'':S.q.toLowerCase();
+  const cell=(v,test)=>{const [c,o]=v.split('|');return has('category',c)&&test(o)};
+  return any('combo',v=>comboKey(x)===v)&&any('cat',v=>has('category',v))&&any('sub',v=>has('subcategory',v))
+    &&any('cust',v=>hasCust(x,v))&&any('phase',v=>has('phases',v))&&any('country',v=>countryOf(x)===v)
+    &&any('hcell',v=>cell(v,p=>has('phases',p)))&&any('ccell',v=>cell(v,g=>hasCust(x,g)))
     &&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q))}
 const matchAll=x=>matches(x);
 /* floating pill: shows every active filter and lets it be removed from wherever the page is scrolled to */
-const FB_LABEL={cat:'Category',sub:'Subcategory',cust:'Customer',phase:'Phase',q:'Search',combo:'Only'};
-const FB_SEL={q:'#q',cat:'#cat',sub:'#sub',cust:'#cust',phase:'#phase'};
+const FB_LABEL={country:'Country',hcell:'Phase cell',ccell:'Customer cell',cat:'Category',sub:'Subcategory',cust:'Customer',phase:'Phase',q:'Search',combo:'Only'};
+const comboName=v=>v.split('|').map(shortCat).join(' + ');
+function filterName(k,v){
+  if(k==='q')return '“'+v+'”';
+  if(k==='combo')return comboName(v);
+  if(k==='cust')return custName(v);
+  if(k==='hcell'||k==='ccell'){const [c,o]=v.split('|');return shortCat(c)+' × '+custName(o)}
+  return v;
+}
 function filterBar(){
-  const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k]);
-  const val=k=>k==='combo'?S.combo.split('|').map(shortCat).join(' + '):k==='q'?'“'+S.q+'”':k==='cust'?custName(S.cust):S[k];
-  const chips=keys.map(k=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(val(k))}<button type="button" data-k="${k}" aria-label="Remove ${FB_LABEL[k].toLowerCase()} filter">✕</button></span>`).join('');
+  const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k].length);
+  const chips=keys.flatMap(k=>[].concat(S[k]).map(v=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(filterName(k,v))}<button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove ${esc(filterName(k,v))}">✕</button></span>`));
   if(!keys.length){el.classList.remove('show');return}
-  el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips}</div><div class="fb-actions">${keys.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
+  el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips.join('')}</div><div class="fb-actions">${chips.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
   el.classList.add('show');
 }
 const custName=v=>v.startsWith('group:')?'All '+v.slice(6):v;
-function removeFilter(k){S[k]='';if(FB_SEL[k])$(FB_SEL[k]).value='';update()}
+function removeFilter(k,v){if(k==='q'){S.q='';$('#q').value=''}else toggle(k,v);update()}
 /* keep the chart being used in the same spot while figures around it redraw */
 let anchor=null;
 ['pointerdown','keydown'].forEach(t=>document.addEventListener(t,e=>{anchor=e.target.closest&&e.target.closest('main section.block, .hero')},true));
 $('#filterbar').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('fb-all'))return $('#clear').click();
-  removeFilter(b.dataset.k);
+  removeFilter(b.dataset.k,b.dataset.v);
 });
 function render(){
   const f=D.filter(matchAll);
   f.sort((a,b)=>String(a[sortK]||'').localeCompare(String(b[sortK]||''))*dir);
-  const active=FILTER_KEYS.some(k=>S[k]);
-  $('#count').innerHTML=(active?`Showing ${f.length} of ${D.length} companies`:`${D.length} companies`)+(S.combo?`<span class="chipf">Only: ${esc(S.combo.split('|').map(shortCat).join(' + '))}</span>`:'');
+  const active=FILTER_KEYS.some(k=>S[k].length);
+  $('#count').innerHTML=(active?`Showing ${f.length} of ${D.length} companies`:`${D.length} companies`)+(S.combo.length?`<span class="chipf">Only: ${esc(S.combo.map(comboName).join(' or '))}</span>`:'');
   $('#clear').hidden=!active;
   filterBar();
   document.querySelectorAll('th[data-k]').forEach(th=>{th.querySelector('.arr')?.remove();if(th.dataset.k===sortK)th.insertAdjacentHTML('beforeend',`<span class="arr"> ${dir>0?'↑':'↓'}</span>`)});
