@@ -59,7 +59,9 @@ a{color:var(--accent);text-underline-offset:3px}
 .vizmenu a{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:9px 16px;color:var(--ink);text-decoration:none;font-size:14px}
 .vizmenu a span{font:400 12px var(--mono);color:var(--accent);padding-top:2px}
 .vizmenu a:hover,.vizmenu a:focus-visible,.vizmenu a[aria-current="true"]{background:var(--paper-2);outline:none}
-.hero-cta{display:inline-block;margin-top:30px;text-decoration:none}
+.hero-cta{display:inline-block;text-decoration:none}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-btns .btn{padding:12px 13px;letter-spacing:.06em;white-space:nowrap}
 .theme{background:none;border:1px solid var(--rule);color:var(--ink-2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;flex:none}
 @media (max-width:640px){.brand{display:none}.top nav{margin-left:0;gap:16px}}
 
@@ -275,6 +277,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .filterbar .fb-all{width:auto;padding:0 10px;height:22px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.filterbar{border-radius:18px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){.filterbar,.filterbar.show{transition:none}}
+/* section tracker: a column of dashes that opens into a list; hidden while the hero is on screen */
+.toc{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:15;transition:opacity .25s}
+.toc.away{opacity:0;pointer-events:none}
+.toc-dashes{display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:none;border:0;padding:10px 8px;cursor:pointer}
+.toc-dashes i{display:block;width:22px;height:3px;border-radius:2px;background:var(--rule)}.toc-dashes i.sub{width:15px}.toc-dashes i.on{background:var(--ink)}
+.toc-panel{position:absolute;left:0;top:50%;transform:translateY(-50%);width:min(300px,calc(100vw - 28px));max-height:80vh;overflow-y:auto;background:var(--paper);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:10px;visibility:hidden;opacity:0;transition:opacity .18s,visibility 0s .18s}
+.toc.open .toc-panel,.toc:focus-within .toc-panel{visibility:visible;opacity:1;transition:opacity .18s}
+.toc-panel a{display:block;padding:6px 10px;border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:14px;line-height:1.35}
+.toc-panel a.sub{padding-left:26px;font-size:13px}.toc-panel a:hover,.toc-panel a:focus-visible,.toc-panel a.on{background:var(--paper-2);color:var(--ink);outline:none}
+@media (max-width:1320px){.toc{top:auto;bottom:calc(14px + var(--fbh,0px));transform:none;background:var(--paper);border:1px solid var(--rule);border-radius:10px}.toc-dashes{gap:3px;padding:8px}.toc-dashes i{display:none}.toc-dashes::after{content:"☰";color:var(--ink);font-size:16px}.toc-panel{top:auto;bottom:calc(100% + 8px);transform:none;max-height:60vh}}
+@media print{.toc{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -296,6 +309,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </header>
 <div class="vizmenu" id="vizMenu" hidden role="menu" aria-label="Visualizations"></div>
+<div class="toc" id="toc">
+  <button type="button" class="toc-dashes" id="toc-dashes" aria-label="Sections on this page" aria-expanded="false"></button>
+  <nav class="toc-panel" id="toc-panel" aria-label="On this page"></nav>
+</div>
 
 <section class="hero" id="landscape">
   <div class="sky-scene" id="scene" aria-hidden="true">
@@ -308,7 +325,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h1>ConTech Landscape</h1>
       <p>An open, weekly-updated map of the technology companies building for architecture, engineering, construction and operations.</p>
       <div class="facts" id="facts"></div>
-      <a class="btn primary hero-cta" href="#submit">Add your company</a>
+      <div class="hero-btns">
+        <a class="btn primary hero-cta" href="#submit">Add your company</a>
+        <a class="btn hero-cta" href="guide/" target="_blank" rel="noopener">How to use &amp; insights ↗</a>
+      </div>
     </div>
     <figure class="skyline" id="skyline" style="margin:0" aria-describedby="figcap"></figure>
   </div>
@@ -629,6 +649,30 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
   window.spy=spy;spy();
 })();
 
+/* section tracker */
+(function(){
+  const toc=$('#toc'),dashes=$('#toc-dashes'),panel=$('#toc-panel'),hero=$('#landscape');
+  const items=[{t:'Landscape',el:hero},{t:'Visualizations',el:document.querySelector('section.viz')},
+    ...[...document.querySelectorAll('section.viz')].map(s=>({t:s.dataset.title,el:s,sub:1})),
+    {t:'Directory',el:$('#directory')},{t:'Add your company',el:$('#submit')},{t:'About the data',el:$('#about')}];
+  items.forEach(o=>{const i=document.createElement('i');if(o.sub)i.className='sub';dashes.append(i);
+    const a=document.createElement('a');a.href='#'+o.el.id;a.textContent=o.t;if(o.sub)a.className='sub';panel.append(a)});
+  const open=v=>{toc.classList.toggle('open',v);dashes.setAttribute('aria-expanded',v)};
+  toc.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(true)});
+  toc.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')open(false)});
+  dashes.onclick=()=>open(!toc.classList.contains('open'));
+  panel.addEventListener('click',e=>{if(e.target.closest('a')){open(false);document.activeElement.blur()}});
+  document.addEventListener('click',e=>{if(!toc.contains(e.target))open(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false)}});
+  function track(){
+    toc.classList.toggle('away',hero.getBoundingClientRect().bottom>innerHeight*.5);
+    let cur=0;items.forEach((o,i)=>{if(i!==1&&o.el.getBoundingClientRect().top<=110)cur=i}); // item 1 shares a section with the first figure
+    if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=items.length-1;
+    [dashes,panel].forEach(l=>[...l.children].forEach((c,i)=>c.classList.toggle('on',i===cur)));
+  }
+  addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
+})();
+
 /* data + state (filters live in the URL so views can be shared) */
 let D=[],sortK='date_added',dir=-1;
 // every filter except search holds a list: picks within one filter widen it, different filters narrow each other
@@ -941,9 +985,11 @@ function filterName(k,v){
 function filterBar(){
   const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k].length);
   const chips=keys.flatMap(k=>[].concat(S[k]).map(v=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(filterName(k,v))}<button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove ${esc(filterName(k,v))}">✕</button></span>`));
+  document.documentElement.style.setProperty('--fbh',keys.length?'1px':'0px');
   if(!keys.length){el.classList.remove('show');return}
   el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips.join('')}</div><div class="fb-actions">${chips.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
   el.classList.add('show');
+  document.documentElement.style.setProperty('--fbh',(el.offsetHeight+16)+'px');
 }
 const custName=v=>v.startsWith('group:')?'All '+v.slice(6):v;
 function removeFilter(k,v){if(k==='q'){S.q='';$('#q').value=''}else toggle(k,v);update()}

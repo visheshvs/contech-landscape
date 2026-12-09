@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
+<title>How to use ConTech Landscape, and what the data shows</title>
+<meta name="description" content="A guide to the ConTech Landscape directory of AECO technology companies, with insights from the data as of 8 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2eee3;--paper-2:#e9e3d3;--ink:#2b2b2b;--ink-2:#6b675e;--rule:#cfc7b4;--ground:#c9a046;--accent:#8a6216;--slab:"Roboto Slab",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme="dark"]{--paper:#1b1a17;--paper-2:#25231f;--ink:#ece6d8;--ink-2:#a8a294;--rule:#3b3830;--ground:#b8913f;--accent:#e2b85c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.6 var(--slab);-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s}
+a{color:var(--accent);text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top .wrap{max-width:1240px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:24px;height:52px}
+.brand{font:400 12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:20px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav a{position:relative;padding:4px 0;font:400 12px var(--mono);color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.top nav a b{color:var(--accent);font-weight:500}.top nav a:hover,.top nav [aria-current]{color:var(--ink)}
+.top nav [aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ground)}
+.theme{background:none;border:1px solid var(--rule);color:var(--ink-2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;flex:none}
+main{max-width:860px;margin:0 auto;padding:56px 24px}
+h1{font-weight:400;font-size:clamp(24px,4vw,34px);letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+h2{font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.2;border-top:1px solid var(--ink);padding-top:18px;margin:72px 0 16px}
+h2 .idx{display:block;font:400 13px var(--mono);color:var(--accent);margin-bottom:6px}
+h3{font-weight:600;font-size:18px;margin:36px 0 6px}
+.kicker{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.lead{font-size:20px}.dated{background:var(--paper-2);border-left:3px solid var(--accent);padding:12px 16px;font-size:14.5px}
+.btn{display:inline-block;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px 18px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--ink);color:var(--paper)}.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.note{border-left:3px solid var(--ground);padding-left:12px;color:var(--ink-2)}
+table{border-collapse:collapse;width:100%}.who th,.who td{text-align:left;border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+.who th{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.bars th{font-weight:300;text-align:right;padding:2px 12px 2px 0;width:34%}.bars i{display:block;height:12px;background:var(--ground)}.bars .n{width:84px;padding-left:10px;font:400 13px var(--mono);white-space:nowrap}
+figure{margin:12px 0 0}figure img{width:100%;height:auto;border:1px solid var(--rule);display:block}
+footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 32px 48px;font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1240px;margin-inline:auto}
+/* section tracker: a column of dashes that opens into a list */
+.toc{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:15}
+.toc-dashes{display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:none;border:0;padding:10px 8px;cursor:pointer}
+.toc-dashes i{display:block;width:22px;height:3px;border-radius:2px;background:var(--rule)}.toc-dashes i.sub{width:15px}.toc-dashes i.on{background:var(--ink)}
+.toc-panel{position:absolute;left:0;top:50%;transform:translateY(-50%);width:min(300px,calc(100vw - 28px));max-height:80vh;overflow-y:auto;background:var(--paper);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:10px;visibility:hidden;opacity:0;transition:opacity .18s,visibility 0s .18s}
+.toc.open .toc-panel,.toc:focus-within .toc-panel{visibility:visible;opacity:1;transition:opacity .18s}
+.toc-panel a{display:block;padding:6px 10px;border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:14px;line-height:1.35}
+.toc-panel a.sub{padding-left:26px;font-size:13px}.toc-panel a:hover,.toc-panel a:focus-visible,.toc-panel a.on{background:var(--paper-2);color:var(--ink);outline:none}
+@media (max-width:980px){.toc{top:auto;bottom:14px;transform:none;background:var(--paper);border:1px solid var(--rule);border-radius:10px}.toc-dashes{gap:3px;padding:8px}.toc-dashes i{display:none}.toc-dashes::after{content:"☰";color:var(--ink);font-size:16px}.toc-panel{top:auto;bottom:calc(100% + 8px);transform:none;max-height:70vh}}
+@media (max-width:640px){.brand{display:none}.top nav{margin-left:0;gap:16px}.top .wrap{padding:0 16px}.top .theme{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.top,.toc{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ConTech Landscape</a>
+  <nav aria-label="Sections"><a href="#why-use-it" data-sec="why-use-it"><b>{A}</b> Why use it</a><a href="#what-the-data-shows" data-sec="what-the-data-shows"><b>{B}</b> Insights</a><a href="#how-to-use-it" data-sec="how-to-use-it"><b>{C}</b> How to use</a><a href="#is-your-company-missing" data-sec="is-your-company-missing"><b>{D}</b> Add a company</a><a href="../">Directory ↗</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
+</div></header>
+<div class="toc" id="toc">
+  <button type="button" class="toc-dashes" id="toc-dashes" aria-label="Sections on this page" aria-expanded="false"></button>
+  <nav class="toc-panel" id="toc-panel" aria-label="On this page"></nav>
+</div>
+<main>
+<header class="intro">
+<p class="kicker">Guide &amp; insights</p><h1>ConTech Landscape</h1>
+<p class="lead">300 technology companies building for architecture, engineering, construction and operations, searchable by what they do, who they serve and where they fit in a project.</p>
+<p class="dated"><b>Published 8 December 2026.</b> The figures and animations here show the directory as it was on that date. The live directory is updated weekly, so its numbers may differ.</p>
+<p><a class="btn primary" href="../">Explore the landscape →</a></p></header>
+
+
+<h2 id="why-use-it"><span class="idx">{A}</span>Why use it</h2>
+<table class="who"><tr><th>If you are a…</th><th>Use it to…</th></tr>
+<tr><td>General contractor or trade</td><td>Shortlist tools for one job, such as quantity takeoff or bid management</td></tr>
+<tr><td>Owner or developer</td><td>See which tools serve owners, from feasibility through operations</td></tr>
+<tr><td>Founder or product lead</td><td>See how crowded a category is and which customers or phases are thinly served</td></tr>
+<tr><td>Investor or researcher</td><td>Scan latest rounds by stage, year and region, and download the data</td></tr></table>
+
+<h2 id="what-the-data-shows"><span class="idx">{B}</span>What the data shows</h2>
+<p class="note">These describe the companies <em>in this directory</em>, not the whole market. See "Read this before quoting" at the end.</p>
+<h3 id="1-tools-cluster-around-building-not-planning-or-operating">1. Tools cluster around building, not planning or operating</h3>
+<table class="bars"><tr><th>Planning &amp; Feasibility</th><td><i style="width:25%"></i></td><td class="n">49 · 16%</td></tr><tr><th>Design</th><td><i style="width:51%"></i></td><td class="n">99 · 33%</td></tr><tr><th>Preconstruction</th><td><i style="width:72%"></i></td><td class="n">139 · 46%</td></tr><tr><th>Construction</th><td><i style="width:100%"></i></td><td class="n">193 · 64%</td></tr><tr><th>Operations</th><td><i style="width:27%"></i></td><td class="n">53 · 18%</td></tr></table>
+<p>Companies can serve more than one phase, so the shares add to more than 100%.</p>
+<h3 id="2-the-general-contractor-is-the-most-targeted-buyer">2. The general contractor is the most targeted buyer</h3>
+<p>191 companies (64%) serve general contractors, compared with 121 (40%) for owners and developers and 69 (23%) for architects. Trades are a large audience too: 138 companies (46%) serve at least one.</p>
+<h3 id="3-project-controls-preconstruction-and-design-lead">3. Project controls, preconstruction and design lead</h3>
+<table class="bars"><tr><th>Project Management &amp; Controls</th><td><i style="width:100%"></i></td><td class="n">81</td></tr><tr><th>Preconstruction &amp; Estimating</th><td><i style="width:88%"></i></td><td class="n">71</td></tr><tr><th>Design &amp; Engineering</th><td><i style="width:84%"></i></td><td class="n">68</td></tr><tr><th>Data, AI &amp; Integration</th><td><i style="width:74%"></i></td><td class="n">60</td></tr><tr><th>Field Operations &amp; Jobsite</th><td><i style="width:73%"></i></td><td class="n">59</td></tr><tr><th>Bidding &amp; Procurement</th><td><i style="width:67%"></i></td><td class="n">54</td></tr></table>
+<p>At the other end are Workforce &amp; Safety (15), Offsite &amp; Industrialized Construction (7) and Smart Buildings (3). Low counts may reflect what has been researched so far as much as the market.</p>
+<h3 id="4-ai-is-already-common">4. AI is already common</h3>
+<p>130 of 300 company descriptions (43%) mention AI. "AI agents &amp; copilots" is the most frequent subcategory, with 41 companies, ahead of detailed estimating (37), generative design (33) and quantity takeoff (33).</p>
+<h3 id="5-most-companies-do-more-than-one-thing">5. Most companies do more than one thing</h3>
+<p>179 companies (60%) sit in two or three categories, and 171 (57%) serve two or more project phases.</p>
+<h3 id="6-round-sizes-step-up-sharply-by-stage">6. Round sizes step up sharply by stage</h3>
+<table class="bars"><tr><th>Pre-seed (15)</th><td><i style="width:4%"></i></td><td class="n">$2.2M</td></tr><tr><th>Seed (61)</th><td><i style="width:7%"></i></td><td class="n">$4.3M</td></tr><tr><th>Series A (52)</th><td><i style="width:20%"></i></td><td class="n">$12M</td></tr><tr><th>Series B (15)</th><td><i style="width:51%"></i></td><td class="n">$30M</td></tr><tr><th>Series C+ (8)</th><td><i style="width:100%"></i></td><td class="n">$59M</td></tr></table>
+<p>Median size of each company's latest disclosed round; the number of companies is in brackets. Other currencies are converted at approximate fixed rates.</p>
+<h3 id="7-the-united-states-dominates-with-reach-into-30-countries">7. The United States dominates, with reach into 30 countries</h3>
+<p>170 companies (57%) are headquartered in the United States, followed by Germany and the United Kingdom (18 each), Canada (14) and Australia (10).</p>
+
+<h2 id="how-to-use-it"><span class="idx">{C}</span>How to use it</h2>
+<p>Everything on the page is connected. Select something in a chart and the other figures and the directory follow. Select it again to remove it. Picks of the same kind widen the results; different kinds narrow them.</p>
+<section class="how"><h3 id="start-with-the-skyline">Start with the skyline</h3><p>Each building is a category and each floor a company.</p><ol><li>Select one or more buildings to filter by category.</li><li>Use "View in directory" in the bar at the bottom to see the matching companies.</li></ol>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="2-skyline-filter.jpg"><img src="2-skyline-filter.gif" alt="Selecting two buildings, then jumping to the directory" loading="lazy" width="825" height="540"></picture></figure></section>
+<section class="how"><h3 id="follow-a-project-from-planning-to-operations">Follow a project from planning to operations</h3><p>Bar height shows how many companies serve each phase of an example project.</p><ol><li>Select a phase to list its categories.</li><li>Open a category to see its subcategories.</li></ol>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="3-phase-detail.jpg"><img src="3-phase-detail.gif" alt="Selecting Preconstruction and opening a category" loading="lazy" width="825" height="540"></picture></figure></section>
+<section class="how"><h3 id="find-who-serves-whom">Find who serves whom</h3><p>The grid crosses categories with customer groups. Darker cells hold more companies.</p><ol><li>Select a cell, for example estimating tools for builders.</li><li>Add more cells to compare. Each stays highlighted.</li></ol>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="4-customer-grid.jpg"><img src="4-customer-grid.gif" alt="Selecting two cells in the customer grid" loading="lazy" width="825" height="540"></picture></figure></section>
+<section class="how"><h3 id="climb-the-funding-stairs">Climb the funding stairs</h3><p>Each pole is a company standing on its latest stage; the taller the pole, the larger the round.</p><ol><li>Use "Later →" to move from pre-seed toward later rounds.</li><li>Hover a pole for details, or select it to open the company.</li></ol>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="5-funding-stairs.jpg"><img src="5-funding-stairs.gif" alt="Scrolling the funding stairs" loading="lazy" width="825" height="540"></picture></figure></section>
+<section class="how"><h3 id="see-who-raised-when">See who raised when</h3><p>One dot per company, by year and region. Circles are funding rounds; diamonds are acquisitions and other deals.</p><ol><li>Select a year to open it into months.</li><li>Select it again to close it. Use the coloured tags to show or hide categories.</li></ol>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="6-who-raised-when.jpg"><img src="6-who-raised-when.gif" alt="Opening and closing the year 2025" loading="lazy" width="825" height="540"></picture></figure></section>
+<section class="how"><h3 id="search-the-directory-and-open-a-profile">Search the directory and open a profile</h3><p>Filter by category, subcategory, customer or phase, or just type.</p><ol><li>Choose a subcategory such as Quantity takeoff.</li><li>Select a company name for its profile, website and LinkedIn page.</li></ol>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="7-directory-and-profile.jpg"><img src="7-directory-and-profile.gif" alt="Choosing a subcategory and opening a company profile" loading="lazy" width="825" height="540"></picture></figure></section>
+<section class="how"><h3 id="and-switch-to-night">And switch to night</h3><p>The button at the top right turns the site dark.</p><ol><li>Select it once for sunset, again for sunrise.</li></ol>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="1-day-and-night.jpg"><img src="1-day-and-night.gif" alt="The skyline turning from day to night and back" loading="lazy" width="825" height="540"></picture></figure></section>
+
+<h3 id="also-on-the-page">Also on the page</h3>
+<ul><li><b>Market map:</b> every company by category, downloadable as an image.</li><li><b>How categories combine:</b> which categories companies span together.</li><li><b>Share a view:</b> your filters are saved in the web address, so copy the link to send someone the same view.</li><li><b>Take the data:</b> download the filtered list as CSV or JSON. It is open under CC BY 4.0; credit "ConTech Landscape".</li></ul>
+
+<h2 id="is-your-company-missing"><span class="idx">{D}</span>Is your company missing?</h2>
+<p>Use <a href="../#submit">Add your company</a> to copy the email template. Submissions are checked before they go live, and the directory is updated weekly.</p>
+
+<h2 id="read-this-before-quoting"><span class="idx">{E}</span>Read this before quoting</h2>
+<ul><li>This is a curated, growing list, not a census. It started in November 2026, and one early batch came from a preconstruction startup list, so that area may be over-represented.</li>
+<li>Funding shows only each company's latest known round or deal, read from short text entries. 52 companies have none disclosed, and 63 rounds have no standard stage name. Do not read the yearly dots as a funding trend.</li>
+<li>Counts change with every weekly update.</li></ul>
+</main>
+<footer><span>Created and managed by <a href="https://www.visheshvs.com/about" target="_blank" rel="noopener">Vishesh Vikram Singh</a>.</span><span>Data as of 2026-12-08</span></footer>
+<script>
+const root=document.documentElement,$=s=>document.querySelector(s);
+// theme: starts light, like the main site; the tab icon follows
+const SUN=$('#favicon').getAttribute('href'),MOON="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c2a25'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f1efe6'/%3E%3C/svg%3E";
+$('#theme').onclick=()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';$('#favicon').href=dark?MOON:SUN;$('#theme').setAttribute('aria-pressed',dark)};
+// section tracker
+const heads=[...document.querySelectorAll('main h2, main h3')],toc=$('#toc'),dashes=$('#toc-dashes'),panel=$('#toc-panel');
+const label=h=>[...h.childNodes].filter(n=>!n.classList?.contains('idx')).map(n=>n.textContent).join('');
+heads.forEach(h=>{const sub=h.tagName==='H3'?'sub':'';
+  const i=document.createElement('i');i.className=sub;dashes.append(i);
+  const a=document.createElement('a');a.href='#'+h.id;a.textContent=label(h);a.className=sub;panel.append(a)});
+const open=v=>{toc.classList.toggle('open',v);dashes.setAttribute('aria-expanded',v)};
+toc.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(true)});
+toc.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')open(false)});
+dashes.onclick=()=>open(!toc.classList.contains('open'));
+panel.onclick=e=>{if(e.target.closest('a')){open(false);document.activeElement.blur()}};
+document.addEventListener('click',e=>{if(!toc.contains(e.target))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);document.activeElement.blur()}});
+function spy(){
+  let cur=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=110)cur=i});
+  if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=heads.length-1;
+  [dashes,panel].forEach(l=>[...l.children].forEach((c,i)=>c.classList.toggle('on',i===cur)));
+  let top='';for(let i=0;i<=cur;i++)if(heads[i].tagName==='H2')top=heads[i].id;
+  document.querySelectorAll('.top nav a[data-sec]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.sec===top));
+}
+addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body>
+</html>
