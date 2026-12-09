@@ -10,10 +10,10 @@ const NS=(W,H,cls,label)=>`<svg class="${cls}" viewBox="0 0 ${W} ${H}" width="${
 const catColor=c=>{const i=CATS.findIndex(k=>k[0]===c);return i<0?'var(--ink-2)':`var(--c${i+1})`};
 const mainCat=x=>[...(x.category||[])].sort((a,b)=>CATS.findIndex(k=>k[0]===a)-CATS.findIndex(k=>k[0]===b))[0]||'';
 const firstCat=x=>(x.category||[])[0]||'';
-const country=x=>(x.hq||'').split(',').pop().trim();
-const REGION={'United States':'North America','Canada':'North America','Mexico':'Latin America','Brazil':'Latin America',
-  'United Kingdom':'Europe','Germany':'Europe','Finland':'Europe','Netherlands':'Europe','Sweden':'Europe','France':'Europe','Spain':'Europe','Italy':'Europe','Switzerland':'Europe','Denmark':'Europe','Norway':'Europe','Ireland':'Europe','Poland':'Europe','Austria':'Europe','Belgium':'Europe','Estonia':'Europe','Portugal':'Europe',
-  'Australia':'Asia-Pacific','Japan':'Asia-Pacific','Singapore':'Asia-Pacific','India':'Asia-Pacific','New Zealand':'Asia-Pacific','South Korea':'Asia-Pacific','China':'Asia-Pacific',
+const country=x=>countryOf(x);
+const REGION={'United States':'North America','Canada':'North America','Mexico':'Latin America','Brazil':'Latin America','Peru':'Latin America',
+  'United Kingdom':'Europe','Germany':'Europe','Finland':'Europe','Netherlands':'Europe','Sweden':'Europe','France':'Europe','Spain':'Europe','Italy':'Europe','Switzerland':'Europe','Denmark':'Europe','Norway':'Europe','Ireland':'Europe','Poland':'Europe','Austria':'Europe','Belgium':'Europe','Estonia':'Europe','Portugal':'Europe','Czech Republic':'Europe','Greece':'Europe',
+  'Australia':'Asia-Pacific','Japan':'Asia-Pacific','Singapore':'Asia-Pacific','India':'Asia-Pacific','New Zealand':'Asia-Pacific','South Korea':'Asia-Pacific','China':'Asia-Pacific','Philippines':'Asia-Pacific','Thailand':'Asia-Pacific',
   'Saudi Arabia':'Middle East','Israel':'Middle East','United Arab Emirates':'Middle East','Qatar':'Middle East'};
 const REGIONS=['North America','Europe','Middle East','Asia-Pacific','Latin America','Africa','Other'];
 const region=x=>REGION[country(x)]||'Other';

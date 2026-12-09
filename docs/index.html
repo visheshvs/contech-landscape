@@ -672,7 +672,7 @@ const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/
 const isNew=x=>x.date_added&&(Date.now()-new Date(x.date_added+'T00:00:00'))<NEW_DAYS*864e5;
 
 function facts(){
-  const countries=new Set(D.map(x=>(x.hq||'').split(',').pop().trim()).filter(Boolean));
+  const countries=new Set(D.map(countryOf).filter(Boolean));
   const cats=new Set(D.flatMap(x=>x.category||[]));
   $('#facts').innerHTML=[[D.length,'companies'],[cats.size,'categories'],[countries.size,'countries'],[D.filter(isNew).length,'new this week']]
     .map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('');
@@ -888,7 +888,8 @@ function upset(){
 
 /* {D} directory table */
 const FILTER_KEYS=['q',...LISTS];
-const countryOf=x=>(x.hq||'').split(',').pop().trim();
+const COUNTRY_ALIAS={USA:'United States',US:'United States',UK:'United Kingdom'};
+const countryOf=x=>{const c=(x.hq||'').split(',').pop().trim();return COUNTRY_ALIAS[c]||c};
 const hasCust=(x,v)=>v.startsWith('group:')?(x.customer||[]).some(c=>CUST_GROUPS[v.slice(6)]?.includes(c)):(x.customer||[]).includes(v);
 /* does a company pass every active filter, ignoring the keys a figure uses as its own axes */
 function matches(x,skip=[]){
