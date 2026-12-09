@@ -127,13 +127,21 @@ $('#mm-png').onclick=async()=>{
 function fundingFig(){
   const host=$('#fd'),mode=$('#fd-plot').value,grp=$('#fd-group').value;
   const val=x=>mode==='usd'?x.fu.usd:(x.fu.date?+x.fu.date:null);
-  const rows=D.filter(x=>val(x)!=null);
-  const missing=D.length-rows.length;
+  const all=D.filter(x=>val(x)!=null);
+  const missing=D.length-all.length;
+  const sel=$('#fd-round'),round=sel.value;
+  sel.innerHTML='<option value="">All rounds</option>'+STAGES.filter(st=>st===round||all.some(x=>x.fu.stage===st)).map(st=>`<option>${esc(st)}</option>`).join('');
+  sel.value=round;
+  const rows=round?all.filter(x=>x.fu.stage===round):all;
   const key=x=>grp==='cat'?firstCat(x):grp==='stage'?x.fu.stage:region(x);
   const order=grp==='cat'?CATS.map(c=>c[0]):grp==='stage'?STAGES:REGIONS;
   const groups=order.map(g=>({g,xs:rows.filter(x=>key(x)===g).sort((a,b)=>val(b)-val(a))})).filter(o=>o.xs.length);
   const W=Math.max(320,host.clientWidth),narrow=W<760,L=narrow?118:250,R=narrow?16:30,top=50,rh=21,gh=30;
   const H=top+groups.reduce((s,o)=>s+gh+o.xs.length*rh,0)+10;
+  const used=STAGES.filter(st=>rows.some(x=>x.fu.stage===st));
+  $('#fd-key').innerHTML=used.map(st=>`<span><i style="background:${STAGE_COLOR[st]}"></i>${esc(st)}</span>`).join('');
+  $('#fd-note').textContent=`${missing} companies have no ${mode==='usd'?'disclosed amount':'dated round'} and are not shown.`;
+  if(!rows.length){host.innerHTML=`<p class="label">No ${esc(round)} companies have a ${mode==='usd'?'disclosed amount':'date'}.</p>`;return}
   const vs=rows.map(val),lo=Math.min(...vs),hi=Math.max(...vs);
   let sx,ticks,tl;
   if(mode==='usd'){const a=Math.log10(lo*.8),b=Math.log10(hi*1.15);sx=v=>L+(Math.log10(v)-a)/(b-a)*(W-L-R);
@@ -153,11 +161,8 @@ function fundingFig(){
       y+=rh});
   });
   host.innerHTML=s+'</svg>';
-  const used=STAGES.filter(st=>rows.some(x=>x.fu.stage===st));
-  $('#fd-key').innerHTML=used.map(st=>`<span><i style="background:${STAGE_COLOR[st]}"></i>${esc(st)}</span>`).join('');
-  $('#fd-note').textContent=`${missing} companies have no ${mode==='usd'?'disclosed amount':'dated round'} and are not shown.`;
 }
-$('#fd-plot').onchange=fundingFig;$('#fd-group').onchange=fundingFig;
+$('#fd-plot').onchange=fundingFig;$('#fd-round').onchange=fundingFig;$('#fd-group').onchange=fundingFig;
 
 /* ---------- Fig. 6 funding stairs (high-jump style) ---------- */
 function stairsFig(){
