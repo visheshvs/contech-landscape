@@ -114,21 +114,31 @@ html.theming .hero,html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbi
 }
 @media (prefers-reduced-motion:no-preference){
   .orbit,.moon{transition:transform 4.2s cubic-bezier(.5,0,.3,1)}
-    html.swap   /* stars fade in after the sun has dropped below the horizon */
+  /* stars fade in after the sun has dropped below the horizon */
   html.night-in[data-theme="dark"] .star{animation:starin 1s ease-out calc(2.4s + var(--sd)) both}
   /* building lights switch on with a flash */
   html.night-in[data-theme="dark"] .bar .lw{animation:lwin .9s ease-in-out calc(3s + var(--d)) both}
-  /* cranes slew, hoist and sway a little, then settle back where they were */
-  html.night-in .crane .slew{animation:cr-slew var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
-  html.night-in .crane .cab{animation:cr-cab var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
-  html.night-in .crane .load{animation:cr-load var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
-  html.night-in .crane .swing{animation:cr-sway var(--cd) ease-in-out var(--cl) both}
+  /* sunrise: the same turn of the sky, with stars and building lights going out gradually */
+  html.day-in .stars{opacity:1}
+  html.day-in .star{animation:starout 2s ease-in var(--sd) both}
+  html.day-in .bar .lw{animation:lwout .9s ease-in-out calc(.6s + var(--d) * .3) both}
+  /* cranes move to their night position, and back again at sunrise */
+  html.night-in .crane .slew,html.day-in .crane .slew{animation:cr-slew var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .cab,html.day-in .crane .cab{animation:cr-cab var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .load,html.day-in .crane .load{animation:cr-load var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .swing,html.day-in .crane .swing{animation:cr-sway var(--cd) ease-in-out var(--cl) both}
+  html.day-in .crane :is(.slew,.cab,.load){animation-direction:reverse}
 }
+:root[data-theme="dark"] .crane .slew{transform:scaleX(-.85)}
+:root[data-theme="dark"] .crane .cab{transform:scaleY(.55)}
+:root[data-theme="dark"] .crane .load{transform:translateY(calc(var(--L) * -.45px))}
 @keyframes starin{from{opacity:0}to{opacity:var(--o)}}
-@keyframes cr-slew{0%,8%{transform:scaleX(1)}46%,56%{transform:scaleX(-.85)}94%,100%{transform:scaleX(1)}}
+@keyframes cr-slew{from{transform:scaleX(1)}to{transform:scaleX(-.85)}}
 @keyframes lwin{from{opacity:0}to{opacity:1}}
-@keyframes cr-cab{0%,6%{transform:scaleY(1)}22%,40%{transform:scaleY(.55)}66%,100%{transform:scaleY(1)}}
-@keyframes cr-load{0%,6%{transform:translateY(0)}22%,40%{transform:translateY(calc(var(--L) * -.45px))}66%,100%{transform:translateY(0)}}
+@keyframes cr-cab{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
+@keyframes cr-load{from{transform:translateY(0)}to{transform:translateY(calc(var(--L) * -.45px))}}
+@keyframes starout{from{opacity:var(--o)}to{opacity:0}}
+@keyframes lwout{from{opacity:1}to{opacity:0}}
 @keyframes cr-sway{0%,8%{transform:rotate(0)}18%{transform:rotate(-1.6deg)}30%{transform:rotate(2.6deg)}44%{transform:rotate(-1.4deg)}54%{transform:rotate(.8deg)}62%{transform:rotate(-.3deg)}72%{transform:rotate(1.8deg)}86%{transform:rotate(-.9deg)}100%{transform:rotate(0)}}
 .fig-cap{padding:14px 0 0;max-width:none}
 @media (max-width:860px){
@@ -554,7 +564,8 @@ const SUBS={
 
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* theme toggle: always starts in day mode. Going dark turns the sun and moon anticlockwise around one circle
+/* theme toggle: always starts in day mode. Going back turns the same circle on, so the sun rises, stars fade
+   and the cranes return to their day position. Going dark turns the sun and moon anticlockwise around one circle
    (sun sets, moon rises), fades in the stars, flashes the building lights on and gives the cranes a little work to do. */
 (function(){
   const root=document.documentElement,sc=$('#scene'),btn=$('#theme');
@@ -563,15 +574,15 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
   btn.onclick=()=>{
     const toDark=root.dataset.theme!=='dark';
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.classList.remove('swap','night-in');void root.offsetWidth;
+    root.classList.remove('night-in','day-in');void root.offsetWidth;
     root.classList.add('theming');
     rot-=180;sc.style.setProperty('--rot',rot);
-    if(!still){root.classList.add('swap');if(toDark)root.classList.add('night-in')}
+    if(!still)root.classList.add(toDark?'night-in':'day-in');
     root.dataset.theme=toDark?'dark':'light';
     btn.setAttribute('aria-pressed',String(toDark));
     clearTimeout(t1);clearTimeout(t2);
     t1=setTimeout(()=>root.classList.remove('theming'),still?800:5200);
-    t2=setTimeout(()=>root.classList.remove('swap','night-in'),15000);
+    t2=setTimeout(()=>root.classList.remove('night-in','day-in'),15000);
   };
   // stars: fixed seed so they do not move between visits
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -735,7 +746,7 @@ function skyline(){
       const L=i>=n-2?-1:1,mw=Math.max(4,Math.min(7,gap-1)),mx=L>0?x+bw+gap/2:x-gap/2,mt=topR-Math.max(46,fh*3),cj=bw*.7+8,jl=Math.min(bw*1.6+12,L>0?mx-2:W-mx-2);
       const hx=L>0?x+5:x+bw-5,J=mx-L*jl,C=mx+L*cj,ly=Math.min(topR-14,mt+60),Ld=ly-mt,k=cranes.indexOf(i);
       let lat='';for(let yy=y0;yy>mt+6;yy-=mw*1.4)lat+=`M${f1(mx-mw/2)},${f1(yy)}L${f1(mx+mw/2)},${f1(yy-mw*1.4)}`;
-      back+=`<g class="crane" style="--L:${f1(Ld)};--cd:${(10.5+k*1.3).toFixed(1)}s;--cl:${(.9+k*.7).toFixed(1)}s">
+      back+=`<g class="crane" style="--L:${f1(Ld)};--cd:${(5.3+k*.65).toFixed(2)}s;--cl:${(.45+k*.35).toFixed(2)}s">
         <path d="M${f1(mx-mw/2)},${f1(y0)}V${f1(mt)}M${f1(mx+mw/2)},${f1(y0)}V${f1(mt)}${lat}"/>
         <g class="slew" style="transform-origin:${f1(mx)}px ${f1(mt)}px">
           <path d="M${f1(J)},${f1(mt)}H${f1(C)}M${f1(J)},${f1(mt)}L${f1(mx)},${f1(mt-14)}L${f1(C)},${f1(mt)}M${f1(mx)},${f1(mt-14)}V${f1(mt)}"/>
