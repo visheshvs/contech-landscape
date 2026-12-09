@@ -323,14 +323,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Each row is a category and each column a project phase. The stronger the shade, the more companies offer that kind of tool for that phase. Companies span several categories and phases, so they count in every cell they belong to.</p>
     </div></div>
     <h3 class="label">Companies per phase</h3>
-    <div class="ph-ctl">
-      <button type="button" class="btn" id="ph-split" aria-pressed="false">Break down by category</button>
-      <button type="button" class="btn" id="ph-back" hidden>← All categories</button>
-      <span class="label" id="ph-title" aria-live="polite"></span>
-    </div>
     <div class="gantt" id="phasebars"></div>
-    <div class="ph-key" id="ph-key"></div>
-    <p class="label fig-note">Fig. 2 — Companies serving each phase of an illustrative project; phase lengths are examples only. Select a phase to filter by it. In the breakdown, a company counts once, under its first category in lifecycle order.</p>
+    <div class="ph-detail" id="ph-detail" aria-live="polite"></div>
+    <p class="label fig-note">Fig. 2 — Companies serving each phase of an illustrative project; phase lengths are examples only. Select a phase to filter by it and list its categories. In that list a company counts once, under its first category in lifecycle order.</p>
     <h3 class="label">Category by phase</h3>
     <div class="hm-wrap">
       <table class="hm" id="heatmap" aria-describedby="hm-cap"></table>
@@ -830,40 +825,40 @@ function heatmap(){
 
 // example phase lengths in months for the illustrative schedule
 const PH_MONTHS=[8,10,9,18,10],PH_TINY=['Plan','Design','Precon','Build','Ops'];
-/* optional breakdown: bars stacked by main category; drilling into one stacks its subcategories.
-   Each company is counted once per bar, so the stacks add up to the total. */
-let phSplit=false,phCat='';
+/* each selected phase gets a ranked list of its categories, and each category opens into subcategories.
+   A company counts once per list, so the rows add up to the phase total. */
+const phOpen=new Set();
 const mainCatOf=x=>comboKey(x).split('|')[0];
-function phParts(list){
-  if(!phCat)return CATS.map(([c,short],i)=>({id:c,name:short,color:`var(--c${i+1})`,xs:list.filter(x=>mainCatOf(x)===c)}));
-  const subs=SUBS[phCat]||[],first=x=>subs.find(v=>(x.subcategory||[]).includes(v))||'';
-  return [...subs,''].map((v,i)=>({id:v,name:v||'No subcategory here',color:v?`var(--c${i+1})`:'var(--rule)',xs:list.filter(x=>first(x)===v)}));
+const phRow=(name,n,max,color)=>`<span class="nm">${esc(name)}</span><span class="t"><i style="width:${Math.max(2,Math.round(n/max*100))}%;background:${color}"></i></span><b>${n}</b>`;
+function phDetail(B){
+  const picked=PHASES.filter(p=>S.phase.includes(p));
+  $('#ph-detail').innerHTML=picked.length?picked.map(p=>{
+    const list=B.filter(x=>(x.phases||[]).includes(p));
+    const cats=CATS.map(([c],i)=>({c,color:`var(--c${i+1})`,xs:list.filter(x=>mainCatOf(x)===c)})).filter(o=>o.xs.length).sort((a,b)=>b.xs.length-a.xs.length);
+    const max=Math.max(1,...cats.map(o=>o.xs.length));
+    return `<section><h4 class="label">${esc(p)} · ${list.length}</h4>${cats.map(o=>{
+      const key=p+'|'+o.c,open=phOpen.has(key),subs=SUBS[o.c]||[],first=x=>subs.find(v=>(x.subcategory||[]).includes(v))||'';
+      const rows=open?[...subs,''].map(v=>({v,n:o.xs.filter(x=>first(x)===v).length})).filter(r=>r.n).sort((a,b)=>b.n-a.n):[];
+      return `<button type="button" class="phr" data-k="${esc(key)}" aria-expanded="${open}">${phRow((open?'▾ ':'▸ ')+o.c,o.xs.length,max,o.color)}</button>`
+        +rows.map(r=>`<div class="phr sub">${phRow(r.v||'No subcategory here',r.n,max,o.color)}</div>`).join('')}).join('')||'<p class="label">No companies match.</p>'}</section>`}).join('')
+    :'<p class="label">Select a phase above to see its categories.</p>';
+  $('#ph-detail').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;phOpen.has(k)?phOpen.delete(k):phOpen.add(k);phDetail(B);
+    $(`#ph-detail [data-k="${CSS.escape(k)}"]`).focus({preventScroll:true})});
 }
 function phaseBars(){
-  let B=D.filter(x=>matches(x,['phase','combo']));
-  if(phSplit&&phCat)B=B.filter(x=>mainCatOf(x)===phCat);
-  const by=PHASES.map(p=>B.filter(x=>(x.phases||[]).includes(p))),n=by.map(l=>l.length),max=Math.max(1,...n);
+  const B=D.filter(x=>matches(x,['phase','combo']));
+  const n=PHASES.map(p=>B.filter(x=>(x.phases||[]).includes(p)).length),max=Math.max(1,...n);
   let at=0;
   $('#phasebars').style.gridTemplateColumns=PH_MONTHS.map(m=>`minmax(0,${m}fr)`).join(' ');
   $('#phasebars').innerHTML=PHASES.map((p,i)=>{const start=at;at+=PH_MONTHS[i];
-    const h=Math.round(n[i]/max*150),on=S.phase.includes(p);
-    const bar=phSplit?`<span class="stack" style="height:${h}px">${phParts(by[i]).filter(o=>o.xs.length).map(o=>`<em style="flex:${o.xs.length} 0 0;background:${o.color}" data-tip="${esc(`<b>${esc(o.name)}</b>${o.xs.length} of ${n[i]} in ${esc(p)}`)}"></em>`).join('')}</span>`:`<i style="height:${h}px"></i>`;
+    const on=S.phase.includes(p);
     return `<button type="button" class="gph${on?' sel':''}" data-p="${esc(p)}" aria-pressed="${on}" aria-label="${esc(p)}: ${n[i]} companies">
-      <span class="col"><b>${n[i]}</b>${bar}</span>
+      <span class="col"><b>${n[i]}</b><i style="height:${Math.round(n[i]/max*150)}px"></i></span>
       <span class="task"><span class="long">${esc(p==='Planning & Feasibility'?'Planning':p)}</span><span class="short">${PH_TINY[i]}</span></span>
       <span class="when">${i===PHASES.length-1?`M${start}+`:`M${start}–${at}`}</span></button>`}).join('');
   $('#phasebars').querySelectorAll('button').forEach(b=>b.onclick=()=>{toggle('phase',b.dataset.p);update()});
-  // key: pick a category to see its subcategories
-  const parts=phSplit?phParts(B).filter(o=>o.xs.length):[];
-  $('#ph-key').innerHTML=parts.map(o=>{const inner=`<i style="background:${o.color}"></i>${esc(o.name)} <b>${o.xs.length}</b>`;
-    return phCat?`<span>${inner}</span>`:`<button type="button" data-c="${esc(o.id)}" aria-label="Show subcategories of ${esc(o.id)}">${inner} ▸</button>`}).join('');
-  $('#ph-key').querySelectorAll('button').forEach(b=>b.onclick=()=>{phCat=b.dataset.c;phaseBars();$('#ph-back').focus({preventScroll:true})});
-  $('#ph-split').setAttribute('aria-pressed',phSplit);$('#ph-split').textContent=phSplit?'Hide breakdown':'Break down by category';
-  $('#ph-back').hidden=!(phSplit&&phCat);
-  $('#ph-title').textContent=!phSplit?'':phCat?`${phCat}: by subcategory`:'Select a category below to see its subcategories';
+  phDetail(B);
 }
-$('#ph-split').onclick=()=>{phSplit=!phSplit;phCat='';phaseBars()};
-$('#ph-back').onclick=()=>{phCat='';phaseBars()};
 
 const CG_SHORT={Owners:'Own',Design:'Des',Builders:'Bld',Trades:'Trd',Suppliers:'Sup',Consumers:'Home'};
 function custMatrix(){
