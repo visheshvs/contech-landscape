@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
 <title>ConTech Landscape — AECO technology directory</title>
 <meta name="description" content="An open, weekly-updated directory of technology companies across architecture, engineering, construction and operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,21 +115,31 @@ html.theming .hero,html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbi
 }
 @media (prefers-reduced-motion:no-preference){
   .orbit,.moon{transition:transform 4.2s cubic-bezier(.5,0,.3,1)}
-    html.swap   /* stars fade in after the sun has dropped below the horizon */
+  /* stars fade in after the sun has dropped below the horizon */
   html.night-in[data-theme="dark"] .star{animation:starin 1s ease-out calc(2.4s + var(--sd)) both}
   /* building lights switch on with a flash */
   html.night-in[data-theme="dark"] .bar .lw{animation:lwin .9s ease-in-out calc(3s + var(--d)) both}
-  /* cranes slew, hoist and sway a little, then settle back where they were */
-  html.night-in .crane .slew{animation:cr-slew var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
-  html.night-in .crane .cab{animation:cr-cab var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
-  html.night-in .crane .load{animation:cr-load var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
-  html.night-in .crane .swing{animation:cr-sway var(--cd) ease-in-out var(--cl) both}
+  /* sunrise: the same turn of the sky, with stars and building lights going out gradually */
+  html.day-in .stars{opacity:1}
+  html.day-in .star{animation:starout 2s ease-in var(--sd) both}
+  html.day-in .bar .lw{animation:lwout .9s ease-in-out calc(.6s + var(--d) * .3) both}
+  /* cranes move to their night position, and back again at sunrise */
+  html.night-in .crane .slew,html.day-in .crane .slew{animation:cr-slew var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .cab,html.day-in .crane .cab{animation:cr-cab var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .load,html.day-in .crane .load{animation:cr-load var(--cd) cubic-bezier(.42,0,.58,1) var(--cl) both}
+  html.night-in .crane .swing,html.day-in .crane .swing{animation:cr-sway var(--cd) ease-in-out var(--cl) both}
+  html.day-in .crane :is(.slew,.cab,.load){animation-direction:reverse}
 }
+:root[data-theme="dark"] .crane .slew{transform:scaleX(-.85)}
+:root[data-theme="dark"] .crane .cab{transform:scaleY(.55)}
+:root[data-theme="dark"] .crane .load{transform:translateY(calc(var(--L) * -.45px))}
 @keyframes starin{from{opacity:0}to{opacity:var(--o)}}
-@keyframes cr-slew{0%,8%{transform:scaleX(1)}46%,56%{transform:scaleX(-.85)}94%,100%{transform:scaleX(1)}}
+@keyframes cr-slew{from{transform:scaleX(1)}to{transform:scaleX(-.85)}}
 @keyframes lwin{from{opacity:0}to{opacity:1}}
-@keyframes cr-cab{0%,6%{transform:scaleY(1)}22%,40%{transform:scaleY(.55)}66%,100%{transform:scaleY(1)}}
-@keyframes cr-load{0%,6%{transform:translateY(0)}22%,40%{transform:translateY(calc(var(--L) * -.45px))}66%,100%{transform:translateY(0)}}
+@keyframes cr-cab{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
+@keyframes cr-load{from{transform:translateY(0)}to{transform:translateY(calc(var(--L) * -.45px))}}
+@keyframes starout{from{opacity:var(--o)}to{opacity:0}}
+@keyframes lwout{from{opacity:1}to{opacity:0}}
 @keyframes cr-sway{0%,8%{transform:rotate(0)}18%{transform:rotate(-1.6deg)}30%{transform:rotate(2.6deg)}44%{transform:rotate(-1.4deg)}54%{transform:rotate(.8deg)}62%{transform:rotate(-.3deg)}72%{transform:rotate(1.8deg)}86%{transform:rotate(-.9deg)}100%{transform:rotate(0)}}
 .fig-cap{padding:14px 0 0;max-width:none}
 @media (max-width:860px){
@@ -163,6 +174,9 @@ section.block{padding:88px 0 40px}
 .hm td.tot{padding-left:10px;vertical-align:middle}
 .hm .rbar{display:flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--ink-2)}
 .hm .rbar i{display:block;height:10px;background:var(--ground)}
+.hm tfoot td{vertical-align:top}
+.hm .cbar{display:flex;flex-direction:column;align-items:center;gap:4px;font:400 12px var(--mono);color:var(--ink-2);padding-top:4px}
+.hm .cbar i{display:block;width:min(40px,60%);background:var(--ground)}
 .hm-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;margin-top:16px}
 .hm-foot p{margin:0;max-width:70ch}
 .hm-key{display:flex;align-items:center;gap:4px}.hm-key span{margin:0 6px}
@@ -247,12 +261,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:12px 18px;font:400 12.5px var(--mono);transition:opacity .2s,transform .2s;z-index:30;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.filterbar{position:fixed;left:50%;bottom:22px;z-index:40;transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;background:var(--ink);color:var(--paper);padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:400 12px/1.3 var(--mono);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.filterbar{position:fixed;left:50%;bottom:22px;z-index:40;transform:translate(-50%,24px);opacity:0;visibility:hidden;width:min(1176px,calc(100vw - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--ink);color:var(--paper);padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:400 12px/1.3 var(--mono);transition:opacity .25s,transform .25s,visibility 0s .25s}
 .filterbar.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s}
 .filterbar .fb-t{letter-spacing:.12em;text-transform:uppercase;font-size:10.5px;opacity:.7}
 .filterbar .fb-chip{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--paper) 16%,transparent);border-radius:999px;padding:3px 4px 3px 11px}
 .filterbar .fb-chip b{font-weight:500;opacity:.7}
 .filterbar button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:22px;height:22px;border-radius:50%;line-height:1}
+.filterbar .fb-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;max-height:96px;overflow-y:auto}
+.filterbar .fb-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.filterbar .fb-view{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:999px;padding:7px 16px;white-space:nowrap}
+.filterbar .fb-view:hover,.filterbar .fb-view:focus-visible{background:var(--ground);color:var(--on-ground);outline:none}
 .filterbar button:hover,.filterbar button:focus-visible{background:color-mix(in srgb,var(--paper) 25%,transparent);outline:none}
 .filterbar .fb-all{width:auto;padding:0 10px;height:22px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.filterbar{border-radius:18px;bottom:14px}}
@@ -298,31 +316,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="wrap"><p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet. Click a building to filter the data by that category; click it again to clear.</p></div>
 
 <main>
-<section class="block viz" id="map" data-title="The market map">
-  <div class="wrap">
-    <div class="sec-head"><div class="idx">{B.1}</div><div>
-      <h2>The market map</h2>
-      <p>Every company, filed under each of its categories, in lifecycle order. Companies that don't match the current filters fade back. Select any company for its full profile.</p>
-    </div></div>
-    <div class="mm-bar"><span class="label" id="mm-count"></span><button type="button" class="btn" id="mm-png">Download as image</button></div>
-    <div class="mm" id="mm"></div>
-    <p class="label fig-note">Fig. 2 — The ConTech market map. A company appears once in each category it belongs to.</p>
-  </div>
-</section>
-
 <section class="block viz" id="lifecycle" data-title="Where the tools sit in a project">
   <div class="wrap">
-    <div class="sec-head"><div class="idx">{B.2}</div><div>
+    <div class="sec-head"><div class="idx">{B.1}</div><div>
       <h2>Where the tools sit in a project</h2>
       <p>Each row is a category and each column a project phase. The stronger the shade, the more companies offer that kind of tool for that phase. Companies span several categories and phases, so they count in every cell they belong to.</p>
     </div></div>
+    <h3 class="label">Companies per phase</h3>
+    <div class="gantt" id="phasebars"></div>
+    <div class="ph-detail" id="ph-detail" aria-live="polite"></div>
+    <p class="label fig-note">Fig. 2 — Companies serving each phase of an illustrative project; phase lengths are examples only. Select a phase to filter by it and list its categories. In that list a company counts once, under its first category in lifecycle order.</p>
+    <h3 class="label">Category by phase</h3>
     <div class="hm-wrap">
       <table class="hm" id="heatmap" aria-describedby="hm-cap"></table>
     </div>
     <div class="hm-foot">
-      <p class="label" id="hm-cap">Fig. 3 — Companies by category and phase. Select a cell to see those companies in the directory. <span id="hm-note"></span></p>
+      <p class="label" id="hm-cap">Fig. 3 — Companies by category and phase. Select a cell to filter by it. <span id="hm-note"></span></p>
       <div class="hm-key label" aria-hidden="true"><span>Fewer</span><i style="--p:12%"></i><i style="--p:34%"></i><i style="--p:56%"></i><i style="--p:78%"></i><i style="--p:100%"></i><span>More</span></div>
     </div>
+  </div>
+</section>
+
+<section class="block viz" id="customers" data-title="Who the tools are for">
+  <div class="wrap">
+    <div class="sec-head"><div class="idx">{B.2}</div><div>
+      <h2>Who the tools are for</h2>
+      <p>Each row is a category and each column a customer group. A company counts in every cell it belongs to.</p>
+    </div></div>
+    <div class="hm-wrap"><table class="hm" id="custmx" aria-describedby="cm-cap"></table></div>
+    <p class="label fig-note" id="cm-cap">Fig. 4 — Companies by category and customer group. Select a cell to filter by it.</p>
   </div>
 </section>
 
@@ -333,7 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Most companies sit in more than one category. Each column is one exact combination; the bar above it counts the companies with that combination and nothing else. Dots below show which categories are in it, and the bars on the right show each category's total.</p>
     </div></div>
     <div class="up-wrap"><div id="upset"></div></div>
-    <p class="label fig-note" id="up-cap">Fig. 4 — Exact category combinations, an UpSet plot. Select a column to see those companies in the directory. <span id="up-note"></span></p>
+    <p class="label fig-note" id="up-cap">Fig. 5 — Exact category combinations, an UpSet plot. Select a column to filter by it. <span id="up-note"></span></p>
   </div>
 </section>
 
@@ -346,10 +368,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="controls fd-controls">
       <label class="field"><span class="label">Plot by</span><select id="fd-plot"><option value="usd">Amount raised (USD, log scale)</option><option value="date">Date of latest round</option></select></label>
       <label class="field"><span class="label">Group by</span><select id="fd-group"><option value="cat">Main category</option><option value="stage">Funding stage</option><option value="region">Region</option></select></label>
+      <label class="field"><span class="label">Round</span><select id="fd-round"><option value="">All rounds</option></select></label>
       <div class="fd-key label" id="fd-key"></div>
     </div>
     <div class="fd-wrap" id="fd"></div>
-    <p class="label fig-note">Fig. 5 — Latest disclosed round per company. Each company appears once, under its first-listed category. Amounts in other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></p>
+    <p class="label fig-note">Fig. 6 — Latest disclosed round per company. Each company appears once, under its first-listed category. Amounts in other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></p>
   </div>
 </section>
 
@@ -359,22 +382,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Climbing the funding stairs</h2>
       <p>Each pole is a company, standing on its latest funding stage; its height is the amount raised in that round. The shaded steps mark each stage's median, so the staircase shows how round sizes grow from pre-seed to Series B.</p>
     </div></div>
-    <div class="st-wrap"><div id="stairs-fig"></div></div>
-    <p class="label fig-note">Fig. 6 — Latest round size by stage, log scale. Only companies with a disclosed amount are shown. <span id="st-note"></span></p>
+    <div class="st-nav" id="st-nav">
+      <button type="button" class="btn" data-d="-1" aria-label="Scroll stairs left">← Earlier</button>
+      <button type="button" class="btn" data-d="1" aria-label="Scroll stairs right">Later →</button>
+    </div>
+    <div class="st-wrap" id="st-wrap"><div id="stairs-fig"></div></div>
+    <p class="label fig-note">Fig. 7 — Latest round size by stage, log scale. Only companies with a disclosed amount are shown. <span id="st-note"></span></p>
   </div>
 </section>
 
-<section class="block viz" id="timeline" data-title="Week by week">
+<section class="block viz" id="timeline" data-title="Who raised when">
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.6}</div><div>
-      <h2>Week by week</h2>
-      <p>The directory as it grows. Each row is a week, each column a region, and each dot a company added that week, coloured by its main category. Toggle categories with the tags.</p>
+      <h2>Who raised when</h2>
+      <p>Each company's latest funding round or deal, by year and region, coloured by main category. Select a year to open it into months. Toggle categories with the tags.</p>
     </div></div>
     <div class="tl-panel">
       <div class="tl-tags" id="tl-tags"></div>
       <div class="tl-wrap"><div id="tl"></div></div>
     </div>
-    <p class="label fig-note">Fig. 7 — Companies by week added to the directory (not founding date) and headquarters region. <span id="tl-note"></span></p>
+    <p class="label fig-note">Fig. 8 — Latest round or deal by date and headquarters region. <span id="tl-note"></span></p>
   </div>
 </section>
 
@@ -389,7 +416,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><h3 class="label">Customers served</h3><div class="hbars" id="geo-u"></div></div>
     </div>
     <div class="dl"><span class="label" id="dl-count"></span><button type="button" class="btn" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
-    <p class="label fig-note">Fig. 8 — Counts follow every filter on the page. Downloads contain exactly the companies currently shown in the directory.</p>
+    <p class="label fig-note">Fig. 9 — Counts follow every filter on the page. Downloads contain exactly the companies currently shown in the directory.</p>
+  </div>
+</section>
+
+<section class="block viz" id="map" data-title="The market map">
+  <div class="wrap">
+    <div class="sec-head"><div class="idx">{B.8}</div><div>
+      <h2>The market map</h2>
+      <p>Every company, filed under each of its categories, in lifecycle order. Companies that don't match the current filters fade back. Select any company for its full profile.</p>
+    </div></div>
+    <div class="mm-bar"><span class="label" id="mm-count"></span><button type="button" class="btn" id="mm-png">Download as image</button></div>
+    <ul class="mm-key label" aria-label="Legend">
+      <li class="k-off"><i>AB</i>Faded: doesn't match the current filters</li>
+      <li><i class="k-empty"></i>Dashed box: no companies yet</li>
+    </ul>
+    <div class="mm" id="mm"></div>
+    <p class="label fig-note">Fig. 10 — The ConTech market map. A company appears once in each category it belongs to.</p>
   </div>
 </section>
 
@@ -403,6 +446,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="controls">
       <label class="field search"><span class="label">Search</span><input id="q" placeholder="Company, product, subcategory, city…"></label>
       <label class="field"><span class="label">Category</span><select id="cat"><option value="">All categories</option></select></label>
+      <label class="field"><span class="label">Subcategory</span><select id="sub"><option value="">All subcategories</option></select></label>
       <label class="field"><span class="label">Customer</span><select id="cust"><option value="">All customers</option></select></label>
       <label class="field"><span class="label">Phase</span><select id="phase"><option value="">All phases</option></select></label>
     </div>
@@ -489,27 +533,58 @@ const CATS=[
  ['Data AI & Integration Platforms','Data & AI'],
 ];
 const PHASES=['Planning & Feasibility','Design','Preconstruction','Construction','Operations'];
+// Customer groups, as in the README.
+const CUST_GROUPS={
+ 'Owners':['Owner / Developer',"Owner's Rep / PM",'Investor / Lender','Public Agency','Facility / Property Manager'],
+ 'Design':['Architect','Structural Engineer','MEP Engineer','Civil Engineer','Interior Designer'],
+ 'Builders':['General Contractor','Construction Manager','Design-Builder','Homebuilder','Remodeler'],
+ 'Trades':['Trade - Electrical','Trade - Mechanical / HVAC','Trade - Plumbing','Trade - Fire Protection','Trade - Concrete','Trade - Steel','Trade - Drywall / Interiors','Trade - Roofing','Trade - Glazing','Trade - Sitework / Civil','Trade - Painting / Finishes','Trade - Other'],
+ 'Suppliers':['Supplier / Manufacturer','Distributor','Equipment Rental'],
+ 'Consumers':['Homeowner'],
+};
+// Subcategories grouped as in the README.
+const SUBS={
+ 'Design & Engineering':['BIM authoring','Model coordination & clash','Generative & automated design','Engineering analysis','Permitting & code review'],
+ 'Preconstruction & Estimating':['Site selection & feasibility','Conceptual estimating','Quantity takeoff','Detailed estimating','5D / model-based estimating','Cost data & benchmarking','Preconstruction platform'],
+ 'Bidding & Procurement':['Bid & tender management','Subcontractor prequalification','Procurement & quoting','Proposal generation'],
+ 'Project Management & Controls':['Project management suite','Cost management & controls','Change order management','Scheduling & planning','Risk & forecasting','Documents RFIs & submittals'],
+ 'Field Operations & Jobsite':['Reality capture & progress','Inspections & QA/QC','Daily logs & field reporting','Equipment & fleet','Construction robotics software'],
+ 'Construction Finance & Payments':['Payments & pay apps','Lending & draws','Construction accounting & ERP','Insurance & surety'],
+ 'Offsite & Industrialized Construction':['Prefab & modular'],
+ 'Supply Chain & Materials Commerce':['Materials marketplace','Logistics & delivery'],
+ 'Property & Asset Management':['Facility & maintenance','Property management','Digital twin'],
+ 'Real Estate Development & Investment':['Development & underwriting'],
+ 'Smart Buildings & Facilities':['Building systems & IoT'],
+ 'Sustainability & Compliance':['Energy & carbon','Embodied carbon & LCA','Regulatory & compliance'],
+ 'Workforce & Safety':['Safety & EHS','Workforce & labor','Training'],
+ 'Data AI & Integration Platforms':['AI agents & copilots','Data integration & APIs','Analytics & BI'],
+ 'Residential & trades':['Residential builder software','Trade business management'],
+};
 
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* theme toggle: always starts in day mode. Going dark turns the sun and moon anticlockwise around one circle
+/* theme toggle: always starts in day mode. Going back turns the same circle on, so the sun rises, stars fade
+   and the cranes return to their day position. Going dark turns the sun and moon anticlockwise around one circle
    (sun sets, moon rises), fades in the stars, flashes the building lights on and gives the cranes a little work to do. */
 (function(){
   const root=document.documentElement,sc=$('#scene'),btn=$('#theme');
   let rot=0,t1,t2;
+  // tab icon matches the sky: sun by day, moon by night
+  const SUN=$('#favicon').getAttribute('href'),MOON="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c2a25'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f1efe6'/%3E%3C/svg%3E";
   btn.setAttribute('aria-pressed','false');
   btn.onclick=()=>{
     const toDark=root.dataset.theme!=='dark';
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.classList.remove('swap','night-in');void root.offsetWidth;
+    root.classList.remove('night-in','day-in');void root.offsetWidth;
     root.classList.add('theming');
     rot-=180;sc.style.setProperty('--rot',rot);
-    if(!still){root.classList.add('swap');if(toDark)root.classList.add('night-in')}
+    if(!still)root.classList.add(toDark?'night-in':'day-in');
     root.dataset.theme=toDark?'dark':'light';
+    $('#favicon').href=toDark?MOON:SUN;
     btn.setAttribute('aria-pressed',String(toDark));
     clearTimeout(t1);clearTimeout(t2);
     t1=setTimeout(()=>root.classList.remove('theming'),still?800:5200);
-    t2=setTimeout(()=>root.classList.remove('swap','night-in'),15000);
+    t2=setTimeout(()=>root.classList.remove('night-in','day-in'),15000);
   };
   // stars: fixed seed so they do not move between visits
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -556,10 +631,19 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
 
 /* data + state (filters live in the URL so views can be shared) */
 let D=[],sortK='date_added',dir=-1;
-const S={q:'',cat:'',cust:'',phase:'',combo:'',company:''};
+// every filter except search holds a list: picks within one filter widen it, different filters narrow each other
+const LISTS=['cat','sub','cust','phase','combo','country','hcell','ccell'],SEP='~';
+const S={q:'',company:''};LISTS.forEach(k=>S[k]=[]);
+const toggle=(k,v)=>{S[k]=S[k].includes(v)?S[k].filter(o=>o!==v):[...S[k],v]};
+const SELECTS={cat:'#cat',sub:'#sub',cust:'#cust',phase:'#phase'};
+/* a dropdown picks one value; when charts have picked several it says how many */
+function syncSelects(){
+  for(const [k,id] of Object.entries(SELECTS)){const el=$(id);el.querySelector('[data-multi]')?.remove();
+    if(S[k].length>1){const o=new Option(S[k].length+' selected','__multi');o.dataset.multi='1';el.add(o);el.value='__multi'}else el.value=S[k][0]||''}
+}
 const NEW_DAYS=8;
-function readURL(){const p=new URLSearchParams(location.search);for(const k in S)S[k]=p.get(k)||''}
-function writeURL(){const p=new URLSearchParams();for(const k in S)if(S[k])p.set(k,S[k]);const qs=p.toString();history.replaceState(null,'',(qs?'?'+qs:location.pathname)+location.hash)}
+function readURL(){const p=new URLSearchParams(location.search);for(const k in S){const v=p.get(k)||'';S[k]=LISTS.includes(k)?v.split(SEP).filter(Boolean):v}}
+function writeURL(){const p=new URLSearchParams();for(const k in S)if(S[k].length)p.set(k,[].concat(S[k]).join(SEP));const qs=p.toString();history.replaceState(null,'',(qs?'?'+qs:location.pathname)+location.hash)}
 
 fetch('companies.json').then(r=>r.json()).then(d=>{D=d;init()});
 const uniq=k=>[...new Set(D.flatMap(x=>x[k]||[]))].sort();
@@ -567,25 +651,33 @@ const uniq=k=>[...new Set(D.flatMap(x=>x[k]||[]))].sort();
 function init(){
   readURL();
   CATS.forEach(([c])=>$('#cat').add(new Option(c,c)));
+  const have=new Set(uniq('subcategory')),listed=new Set(Object.values(SUBS).flat());
+  Object.entries({...SUBS,Other:[...have].filter(v=>!listed.has(v))}).forEach(([g,list])=>{
+    const o=document.createElement('optgroup');o.label=g;list.filter(v=>have.has(v)).forEach(v=>o.append(new Option(v,v)));if(o.children.length)$('#sub').append(o)});
+  Object.keys(CUST_GROUPS).forEach(g=>$('#cust').add(new Option('All '+g,'group:'+g)));
   uniq('customer').forEach(a=>$('#cust').add(new Option(a,a)));
   PHASES.forEach(a=>$('#phase').add(new Option(a,a)));
   const last=D.map(x=>x.date_added).filter(Boolean).sort().pop();
   if(last){$('#asof').textContent='Last updated '+fmtDate(last)+'.';$('#foot-asof').textContent='Data as of '+last}
-  $('#q').value=S.q;$('#cat').value=S.cat;$('#cust').value=S.cust;$('#phase').value=S.phase;
-  const bind=(sel,k)=>$(sel).addEventListener('input',e=>{S[k]=e.target.value;update()});
-  bind('#q','q');bind('#cat','cat');bind('#cust','cust');bind('#phase','phase');
-  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]='');['#q','#cat','#cust','#phase'].forEach(s=>$(s).value='');update()};
+  $('#q').value=S.q;syncSelects();
+  const bind=(sel,k)=>$(sel).addEventListener('input',e=>{const v=e.target.value;S[k]=k==='q'?v:v?[v]:[];update()});
+  bind('#q','q');bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');
+  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]=k==='q'?'':[]);$('#q').value='';update()};
   document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortK===k?-dir:(k==='date_added'?-1:1);sortK=k;render()});
-  facts();skyline();heatmap();upset();render();window.vizInit&&vizInit();
+  facts();skyline();phaseBars();heatmap();custMatrix();upset();render();window.vizInit&&vizInit();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{skyline();upset();window.vizResize&&vizResize()},120)});
 }
-function update(){writeURL();render();skyline();heatmap();upset();window.vizUpdate&&vizUpdate()}
+function update(){
+  const a=anchor,top=a&&a.getBoundingClientRect().top;
+  syncSelects();writeURL();render();skyline();phaseBars();heatmap();custMatrix();upset();window.vizUpdate&&vizUpdate();
+  if(a){const d=a.getBoundingClientRect().top-top;if(d)scrollBy({top:d,behavior:'instant'})}
+}
 const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const isNew=x=>x.date_added&&(Date.now()-new Date(x.date_added+'T00:00:00'))<NEW_DAYS*864e5;
 
 function facts(){
-  const countries=new Set(D.map(x=>(x.hq||'').split(',').pop().trim()).filter(Boolean));
+  const countries=new Set(D.map(countryOf).filter(Boolean));
   const cats=new Set(D.flatMap(x=>x.category||[]));
   $('#facts').innerHTML=[[D.length,'companies'],[cats.size,'categories'],[countries.size,'countries'],[D.filter(isNew).length,'new this week']]
     .map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('');
@@ -609,7 +701,7 @@ function skyline(){
   const f1=v=>+v.toFixed(1);
   let back='',front='',litN=0;
   rows.forEach((d,i)=>{
-    const x=i*(bw+gap),sel=S.cat===d.c,built=d.n-d.nw,top=y0-d.n*fh,A=ARCH[i%ARCH.length];
+    const x=i*(bw+gap),sel=S.cat.includes(d.c),built=d.n-d.nw,top=y0-d.n*fh,A=ARCH[i%ARCH.length];
     const step=Math.min(4,bw*.12),sbs=d.n>=6?A.sb:[];
     const ins=f=>step*sbs.filter(t=>f/d.n>=t).length; // inset of floor f
     const roofH=d.n?ROOFH[A.roof]:0,topR=top-roofH;
@@ -665,7 +757,7 @@ function skyline(){
       const L=i>=n-2?-1:1,mw=Math.max(4,Math.min(7,gap-1)),mx=L>0?x+bw+gap/2:x-gap/2,mt=topR-Math.max(46,fh*3),cj=bw*.7+8,jl=Math.min(bw*1.6+12,L>0?mx-2:W-mx-2);
       const hx=L>0?x+5:x+bw-5,J=mx-L*jl,C=mx+L*cj,ly=Math.min(topR-14,mt+60),Ld=ly-mt,k=cranes.indexOf(i);
       let lat='';for(let yy=y0;yy>mt+6;yy-=mw*1.4)lat+=`M${f1(mx-mw/2)},${f1(yy)}L${f1(mx+mw/2)},${f1(yy-mw*1.4)}`;
-      back+=`<g class="crane" style="--L:${f1(Ld)};--cd:${(10.5+k*1.3).toFixed(1)}s;--cl:${(.9+k*.7).toFixed(1)}s">
+      back+=`<g class="crane" style="--L:${f1(Ld)};--cd:${(5.3+k*.65).toFixed(2)}s;--cl:${(.45+k*.35).toFixed(2)}s">
         <path d="M${f1(mx-mw/2)},${f1(y0)}V${f1(mt)}M${f1(mx+mw/2)},${f1(y0)}V${f1(mt)}${lat}"/>
         <g class="slew" style="transform-origin:${f1(mx)}px ${f1(mt)}px">
           <path d="M${f1(J)},${f1(mt)}H${f1(C)}M${f1(J)},${f1(mt)}L${f1(mx)},${f1(mt-14)}L${f1(C)},${f1(mt)}M${f1(mx)},${f1(mt-14)}V${f1(mt)}"/>
@@ -683,10 +775,10 @@ function skyline(){
     </g>`;
   });
   host.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-labelledby="figcap">${back}${front}</svg>`);
-  host.classList.toggle('has-sel',!!S.cat);
+  host.classList.toggle('has-sel',!!S.cat.length);
   placeScene();
   host.querySelectorAll('.bar').forEach(g=>{
-    const go=()=>{S.cat=S.cat===g.dataset.c?'':g.dataset.c;$('#cat').value=S.cat;update()};
+    const go=()=>{toggle('cat',g.dataset.c);update()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   });
 }
@@ -704,7 +796,12 @@ function placeScene(){
 /* Fig. 2: category x phase heatmap. Counts follow the search and customer filters,
    so you can ask e.g. "what do general contractors get in preconstruction?" */
 const PH_SHORT={'Planning & Feasibility':'Planning','Design':'Design','Preconstruction':'Precon','Construction':'Build','Operations':'Ops'};
-function base(){const q=S.q.toLowerCase();return D.filter(x=>(!S.cust||(x.customer||[]).includes(S.cust))&&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q)))}
+const base=()=>D.filter(x=>matches(x,['cat','phase','combo','hcell']));
+/* bars under a grid: companies per column, each counted once */
+function colTotals(n,label){
+  const max=Math.max(1,...n);
+  return `<tfoot><tr><th scope="row"><span class="sr">${label}</span></th>${n.map(v=>`<td><span class="cbar"><i style="height:${Math.round(54*v/max)}px"></i>${v}</span></td>`).join('')}<td class="tot"></td></tr></tfoot>`;
+}
 function heatmap(){
   const B=base();
   const M=CATS.map(([c])=>PHASES.map(p=>B.filter(x=>(x.category||[]).includes(c)&&(x.phases||[]).includes(p)).length));
@@ -716,26 +813,75 @@ function heatmap(){
   CATS.forEach(([c,short],i)=>{
     h+=`<tr class="${tot[i]?'':'zero'}"><th scope="row" title="${esc(c)}"><span class="long">${esc(c)}</span><span class="short">${esc(short)}</span></th>`;
     PHASES.forEach((p,j)=>{
-      const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.cat===c&&S.phase===p;
+      const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.hcell.includes(c+'|'+p);
       h+=`<td class="cell"><button type="button" class="${v?'':'z'}${pc>55?' dk':''}${sel?' sel':''}" style="--p:${pc}%" data-c="${esc(c)}" data-p="${esc(p)}" ${v?'':'disabled'} aria-pressed="${sel}" aria-label="${esc(c)}, ${esc(p)}: ${v} companies">${v||'·'}</button></td>`;
     });
     h+=`<td class="tot"><span class="rbar"><i style="width:${Math.round(70*tot[i]/tmax)}px"></i>${tot[i]}</span></td></tr>`;
   });
-  $('#heatmap').innerHTML=h+'</tbody>';
-  $('#hm-note').textContent=(S.cust||S.q)?`Showing ${B.length} companies that match ${[S.cust&&('customer “'+S.cust+'”'),S.q&&('search “'+S.q+'”')].filter(Boolean).join(' and ')}.`:'';
-  $('#heatmap').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{
-    const same=S.cat===b.dataset.c&&S.phase===b.dataset.p;
-    S.cat=same?'':b.dataset.c;S.phase=same?'':b.dataset.p;$('#cat').value=S.cat;$('#phase').value=S.phase;update();
-    if(!same)document.getElementById('directory').scrollIntoView();
+  $('#heatmap').innerHTML=h+'</tbody>'+colTotals(PHASES.map(p=>B.filter(x=>(x.phases||[]).includes(p)).length),'All categories');
+  $('#hm-note').textContent=B.length<D.length?`Counts follow the other filters (${B.length} companies).`:'';
+  $('#heatmap').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{toggle('hcell',b.dataset.c+'|'+b.dataset.p);update()});
+}
+
+// example phase lengths in months for the illustrative schedule
+const PH_MONTHS=[8,10,9,18,10],PH_TINY=['Plan','Design','Precon','Build','Ops'];
+/* each selected phase gets a ranked list of its categories, and each category opens into subcategories.
+   A company counts once per list, so the rows add up to the phase total. */
+const phOpen=new Set();
+const mainCatOf=x=>comboKey(x).split('|')[0];
+const phRow=(name,n,max,color)=>`<span class="nm">${esc(name)}</span><span class="t"><i style="width:${Math.max(2,Math.round(n/max*100))}%;background:${color}"></i></span><b>${n}</b>`;
+function phDetail(B){
+  const picked=PHASES.filter(p=>S.phase.includes(p));
+  $('#ph-detail').innerHTML=picked.length?picked.map(p=>{
+    const list=B.filter(x=>(x.phases||[]).includes(p));
+    const cats=CATS.map(([c],i)=>({c,color:`var(--c${i+1})`,xs:list.filter(x=>mainCatOf(x)===c)})).filter(o=>o.xs.length).sort((a,b)=>b.xs.length-a.xs.length);
+    const max=Math.max(1,...cats.map(o=>o.xs.length));
+    return `<section><h4 class="label">${esc(p)} · ${list.length}</h4>${cats.map(o=>{
+      const key=p+'|'+o.c,open=phOpen.has(key),subs=SUBS[o.c]||[],first=x=>subs.find(v=>(x.subcategory||[]).includes(v))||'';
+      const rows=open?[...subs,''].map(v=>({v,n:o.xs.filter(x=>first(x)===v).length})).filter(r=>r.n).sort((a,b)=>b.n-a.n):[];
+      return `<button type="button" class="phr" data-k="${esc(key)}" aria-expanded="${open}">${phRow((open?'▾ ':'▸ ')+o.c,o.xs.length,max,o.color)}</button>`
+        +rows.map(r=>`<div class="phr sub">${phRow(r.v||'No subcategory here',r.n,max,o.color)}</div>`).join('')}).join('')||'<p class="label">No companies match.</p>'}</section>`}).join('')
+    :'<p class="label">Select a phase above to see its categories.</p>';
+  $('#ph-detail').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;phOpen.has(k)?phOpen.delete(k):phOpen.add(k);phDetail(B);
+    $(`#ph-detail [data-k="${CSS.escape(k)}"]`).focus({preventScroll:true})});
+}
+function phaseBars(){
+  const B=D.filter(x=>matches(x,['phase','combo']));
+  const n=PHASES.map(p=>B.filter(x=>(x.phases||[]).includes(p)).length),max=Math.max(1,...n);
+  let at=0;
+  $('#phasebars').style.gridTemplateColumns=PH_MONTHS.map(m=>`minmax(0,${m}fr)`).join(' ');
+  $('#phasebars').innerHTML=PHASES.map((p,i)=>{const start=at;at+=PH_MONTHS[i];
+    const on=S.phase.includes(p);
+    return `<button type="button" class="gph${on?' sel':''}" data-p="${esc(p)}" aria-pressed="${on}" aria-label="${esc(p)}: ${n[i]} companies">
+      <span class="col"><b>${n[i]}</b><i style="height:${Math.round(n[i]/max*150)}px"></i></span>
+      <span class="task"><span class="long">${esc(p==='Planning & Feasibility'?'Planning':p)}</span><span class="short">${PH_TINY[i]}</span></span>
+      <span class="when">${i===PHASES.length-1?`M${start}+`:`M${start}–${at}`}</span></button>`}).join('');
+  $('#phasebars').querySelectorAll('button').forEach(b=>b.onclick=()=>{toggle('phase',b.dataset.p);update()});
+  phDetail(B);
+}
+
+const CG_SHORT={Owners:'Own',Design:'Des',Builders:'Bld',Trades:'Trd',Suppliers:'Sup',Consumers:'Home'};
+function custMatrix(){
+  const B=D.filter(x=>matches(x,['cat','cust','combo','ccell'])),G=Object.keys(CUST_GROUPS);
+  const M=CATS.map(([c])=>G.map(g=>B.filter(x=>(x.category||[]).includes(c)&&hasCust(x,'group:'+g)).length));
+  const max=Math.max(1,...M.flat());
+  let h=`<caption class="sr">Number of companies for each category and customer group</caption><thead><tr><th class="corner" scope="col"><span class="sr">Category</span></th>${G.map(g=>`<th scope="col"><span class="long">${g}</span><span class="short">${CG_SHORT[g]||g}</span></th>`).join('')}<th class="tot" scope="col">All customers</th></tr></thead><tbody>`;
+  const tot=CATS.map(([c])=>B.filter(x=>(x.category||[]).includes(c)).length),tmax=Math.max(1,...tot);
+  CATS.forEach(([c,short],i)=>{
+    h+=`<tr><th scope="row" title="${esc(c)}"><span class="long">${esc(c)}</span><span class="short">${esc(short)}</span></th>`+G.map((g,j)=>{
+      const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.ccell.includes(c+'|group:'+g);
+      return `<td class="cell"><button type="button" class="${v?'':'z'}${pc>55?' dk':''}${sel?' sel':''}" style="--p:${pc}%" data-c="${esc(c)}" data-g="group:${g}" ${v?'':'disabled'} aria-pressed="${sel}" aria-label="${esc(c)}, ${g}: ${v} companies">${v||'·'}</button></td>`}).join('')+`<td class="tot"><span class="rbar"><i style="width:${Math.round(70*tot[i]/tmax)}px"></i>${tot[i]}</span></td></tr>`;
   });
+  $('#custmx').innerHTML=h+'</tbody>'+colTotals(G.map(g=>B.filter(x=>hasCust(x,'group:'+g)).length),'All categories');
+  $('#custmx').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{toggle('ccell',b.dataset.c+'|'+b.dataset.g);update()});
 }
 
 /* Fig. 3: UpSet plot of exact category combinations. Counts follow search, customer and phase filters. */
 const CAT_ORDER=CATS.map(c=>c[0]),shortCat=c=>(CATS.find(k=>k[0]===c)||[c,c])[1];
 const comboKey=x=>[...(x.category||[])].sort((a,b)=>CAT_ORDER.indexOf(a)-CAT_ORDER.indexOf(b)).join('|');
 function upset(){
-  const host=$('#upset');const q=S.q.toLowerCase();
-  const B=D.filter(x=>(!S.cust||(x.customer||[]).includes(S.cust))&&(!S.phase||(x.phases||[]).includes(S.phase))&&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q)));
+  const host=$('#upset');
+  const B=D.filter(x=>matches(x,['cat','combo']));
   const m=new Map();B.forEach(x=>{const k=comboKey(x);if(k)m.set(k,(m.get(k)||0)+1)});
   let combos=[...m].map(([k,n])=>({k,sets:k.split('|'),n})).sort((a,b)=>b.n-a.n||a.sets.length-b.sets.length);
   const MAXC=24,hidden=combos.length-MAXC;combos=combos.slice(0,MAXC);
@@ -751,7 +897,7 @@ function upset(){
     const n=setN(c),bw=(R-36)*n/maxS;s+=`<rect class="sb" x="${W-R+8}" y="${y+rh*.3}" width="${bw}" height="${rh*.4}"/><text x="${W-R+14+bw}" y="${y+rh/2+4}">${n}</text>`});
   s+=`<text x="${L}" y="12">Companies with exactly this combination</text>`;
   combos.forEach((o,j)=>{
-    const cx=L+j*cw+cw/2,bh=(top-40)*o.n/maxN,sel=S.combo===o.k;
+    const cx=L+j*cw+cw/2,bh=(top-40)*o.n/maxN,sel=S.combo.includes(o.k);
     const ys=o.sets.map(c=>top+rows.indexOf(c)*rh+rh/2);
     s+=`<g class="col${sel?' sel':''}" tabindex="0" role="button" aria-pressed="${sel}" data-k="${esc(o.k)}" aria-label="${esc(o.sets.join(' + '))}: ${o.n} companies">
       <rect class="hit" x="${L+j*cw}" y="20" width="${cw}" height="${H-20}"/>
@@ -762,35 +908,58 @@ function upset(){
     </g>`;
   });
   host.innerHTML=s+'</svg>';
-  $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are not shown. `:'')+((S.cust||S.phase||S.q)?`Counts follow the current customer, phase and search filters (${B.length} companies).`:'');
-  host.querySelectorAll('.col').forEach(g=>{const go=()=>{S.combo=S.combo===g.dataset.k?'':g.dataset.k;update();if(S.combo)document.getElementById('directory').scrollIntoView()};
+  $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are not shown. `:'')+(B.length<D.length?`Counts follow the other filters (${B.length} companies).`:'');
+  host.querySelectorAll('.col').forEach(g=>{const go=()=>{toggle('combo',g.dataset.k);update()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 
 /* {D} directory table */
-const FILTER_KEYS=['q','cat','cust','phase','combo'];
-function matchAll(x){const q=S.q.toLowerCase();return (!S.combo||comboKey(x)===S.combo)&&(!S.cat||(x.category||[]).includes(S.cat))&&(!S.cust||(x.customer||[]).includes(S.cust))&&(!S.phase||(x.phases||[]).includes(S.phase))
+const FILTER_KEYS=['q',...LISTS];
+const COUNTRY_ALIAS={USA:'United States',US:'United States',UK:'United Kingdom'};
+const countryOf=x=>{const c=(x.hq||'').split(',').pop().trim();return COUNTRY_ALIAS[c]||c};
+const hasCust=(x,v)=>v.startsWith('group:')?(x.customer||[]).some(c=>CUST_GROUPS[v.slice(6)]?.includes(c)):(x.customer||[]).includes(v);
+/* does a company pass every active filter, ignoring the keys a figure uses as its own axes */
+function matches(x,skip=[]){
+  const any=(k,test)=>skip.includes(k)||!S[k].length||S[k].some(test);
+  const has=(f,v)=>(x[f]||[]).includes(v),q=skip.includes('q')?'':S.q.toLowerCase();
+  const cell=(v,test)=>{const [c,o]=v.split('|');return has('category',c)&&test(o)};
+  return any('combo',v=>comboKey(x)===v)&&any('cat',v=>has('category',v))&&any('sub',v=>has('subcategory',v))
+    &&any('cust',v=>hasCust(x,v))&&any('phase',v=>has('phases',v))&&any('country',v=>countryOf(x)===v)
+    &&any('hcell',v=>cell(v,p=>has('phases',p)))&&any('ccell',v=>cell(v,g=>hasCust(x,g)))
     &&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q))}
+const matchAll=x=>matches(x);
 /* floating pill: shows every active filter and lets it be removed from wherever the page is scrolled to */
-const FB_LABEL={cat:'Category',cust:'Customer',phase:'Phase',q:'Search',combo:'Only'};
-const FB_SEL={q:'#q',cat:'#cat',cust:'#cust',phase:'#phase'};
+const FB_LABEL={country:'Country',hcell:'Phase cell',ccell:'Customer cell',cat:'Category',sub:'Subcategory',cust:'Customer',phase:'Phase',q:'Search',combo:'Only'};
+const comboName=v=>v.split('|').map(shortCat).join(' + ');
+function filterName(k,v){
+  if(k==='q')return '“'+v+'”';
+  if(k==='combo')return comboName(v);
+  if(k==='cust')return custName(v);
+  if(k==='hcell'||k==='ccell'){const [c,o]=v.split('|');return shortCat(c)+' × '+custName(o)}
+  return v;
+}
 function filterBar(){
-  const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k]);
+  const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k].length);
+  const chips=keys.flatMap(k=>[].concat(S[k]).map(v=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(filterName(k,v))}<button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove ${esc(filterName(k,v))}">✕</button></span>`));
   if(!keys.length){el.classList.remove('show');return}
-  const val=k=>k==='combo'?S.combo.split('|').map(shortCat).join(' + '):k==='q'?'“'+S.q+'”':S[k];
-  el.innerHTML=`<span class="fb-t">Filter added</span>`+keys.map(k=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(val(k))}<button type="button" data-k="${k}" aria-label="Remove ${FB_LABEL[k].toLowerCase()} filter">✕</button></span>`).join('')+(keys.length>1?`<button type="button" class="fb-all">Clear all</button>`:'');
+  el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips.join('')}</div><div class="fb-actions">${chips.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
   el.classList.add('show');
 }
+const custName=v=>v.startsWith('group:')?'All '+v.slice(6):v;
+function removeFilter(k,v){if(k==='q'){S.q='';$('#q').value=''}else toggle(k,v);update()}
+/* keep the chart being used in the same spot while figures around it redraw */
+let anchor=null;
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,e=>{anchor=e.target.closest&&e.target.closest('main section.block, .hero')},true));
 $('#filterbar').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('fb-all'))return $('#clear').click();
-  const k=b.dataset.k;S[k]='';if(FB_SEL[k])$(FB_SEL[k]).value='';update();
+  removeFilter(b.dataset.k,b.dataset.v);
 });
 function render(){
   const f=D.filter(matchAll);
   f.sort((a,b)=>String(a[sortK]||'').localeCompare(String(b[sortK]||''))*dir);
-  const active=FILTER_KEYS.some(k=>S[k]);
-  $('#count').innerHTML=(active?`Showing ${f.length} of ${D.length} companies`:`${D.length} companies`)+(S.combo?`<span class="chipf">Only: ${esc(S.combo.split('|').map(shortCat).join(' + '))}</span>`:'');
+  const active=FILTER_KEYS.some(k=>S[k].length);
+  $('#count').innerHTML=(active?`Showing ${f.length} of ${D.length} companies`:`${D.length} companies`)+(S.combo.length?`<span class="chipf">Only: ${esc(S.combo.map(comboName).join(' or '))}</span>`:'');
   $('#clear').hidden=!active;
   filterBar();
   document.querySelectorAll('th[data-k]').forEach(th=>{th.querySelector('.arr')?.remove();if(th.dataset.k===sortK)th.insertAdjacentHTML('beforeend',`<span class="arr"> ${dir>0?'↑':'↓'}</span>`)});
