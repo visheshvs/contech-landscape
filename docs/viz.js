@@ -83,7 +83,7 @@ function showTip(e,html){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoun
   let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
 document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&e.pointerType!=='touch')showTip(e,el.dataset.tip);else tip.hidden=true});
 document.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
-const tipFor=x=>{const f=x.fu;return `<b>${esc(x.company)}</b>${esc(f.stage)}${f.usd?' · '+fmtUSD(f.usd):''}${f.date?' · '+fmtMon(f.date):''}${f.total?`<br>Total raised ${f.partial?'at least ':''}${fmtUSD(f.total)}`:''}<br>${esc(x.hq||'')}`};
+const tipFor=x=>{const f=x.fu;return `<b>${esc(x.company)}</b>${esc(f.round?.stage||f.stage)}${(f.round?.usd||f.usd)?' · '+fmtUSD(f.round?.usd||f.usd):''}${(f.round?.date||f.date)?' · '+fmtMon(f.round?.date||f.date):''}${f.total?`<br>Total raised ${f.partial?'at least ':''}${fmtUSD(f.total)}`:''}<br>${esc(x.hq||'')}`};
 const totalText=f=>f.total?`${f.partial?'At least ':''}${fmtUSD(f.total)}`:'';
 
 /* ---------- company drawer ---------- */
@@ -160,19 +160,20 @@ $('#mm-png').onclick=async()=>{
 /* ---------- Fig. 5 funding dot plot (pay-gap chart style) ---------- */
 function fundingFig(){
   const host=$('#fd'),mode=$('#fd-plot').value,grp=$('#fd-group').value;
+  const stg=x=>x.fu.round?.stage||x.fu.stage; // colour and stage follow the latest funding round, not a later acquisition
   const val=x=>mode==='total'?x.fu.total:mode==='usd'?x.fu.round?.usd:(x.fu.round?.date?+x.fu.round.date:null);
   const all=D.filter(x=>val(x)!=null);
   const missing=D.length-all.length;
   const sel=$('#fd-round'),round=sel.value;
-  sel.innerHTML='<option value="">All rounds</option>'+STAGES.filter(st=>st===round||all.some(x=>x.fu.stage===st)).map(st=>`<option>${esc(st)}</option>`).join('');
+  sel.innerHTML='<option value="">All rounds</option>'+STAGES.filter(st=>st===round||all.some(x=>stg(x)===st)).map(st=>`<option>${esc(st)}</option>`).join('');
   sel.value=round;
-  const rows=round?all.filter(x=>x.fu.stage===round):all;
-  const key=x=>grp==='cat'?firstCat(x):grp==='stage'?x.fu.stage:region(x);
+  const rows=round?all.filter(x=>stg(x)===round):all;
+  const key=x=>grp==='cat'?firstCat(x):grp==='stage'?stg(x):region(x);
   const order=grp==='cat'?CATS.map(c=>c[0]):grp==='stage'?STAGES:REGIONS;
   const groups=order.map(g=>({g,xs:rows.filter(x=>key(x)===g).sort((a,b)=>val(b)-val(a))})).filter(o=>o.xs.length);
   const W=Math.max(320,host.clientWidth),narrow=W<760,L=narrow?118:250,R=narrow?16:30,top=50,rh=21,gh=30;
   const H=top+groups.reduce((s,o)=>s+gh+o.xs.length*rh,0)+10;
-  const used=STAGES.filter(st=>rows.some(x=>x.fu.stage===st));
+  const used=STAGES.filter(st=>rows.some(x=>stg(x)===st));
   $('#fd-key').innerHTML=used.map(st=>`<span><i style="background:${STAGE_COLOR[st]}"></i>${esc(st)}</span>`).join('');
   $('#fd-note').textContent=`${missing} companies have no ${mode==='date'?'dated round':'disclosed amount'} and are not shown.${mode==='total'?' Totals add up every disclosed round; where some rounds have no amount, the total is a floor.':''}`;
   if(!rows.length){host.innerHTML=`<p class="label">No ${esc(round)} companies have a ${mode==='date'?'date':'disclosed amount'}.</p>`;return}
@@ -190,8 +191,8 @@ function fundingFig(){
     s+=`<line class="sep" x1="0" x2="${W}" y1="${y+4}" y2="${y+4}"/><text class="grp" x="${L-10}" y="${y+gh-8}" text-anchor="end">${esc(narrow&&grp==='cat'?shortCat(o.g):o.g)}</text>`;y+=gh;
     o.xs.forEach(x=>{const cx=sx(val(x)),cy=y+rh/2,on=matchAll(x);
       s+=`<text class="nm" x="${L-10}" y="${cy+4}" text-anchor="end">${esc(trunc(x.company,narrow?15:30))}</text>
-      <g class="pt${on?'':' off'}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(x.fu.stage)}, ${mode==='date'?fmtMon(new Date(val(x))):fmtUSD(val(x))}">
-        <line class="stem" x1="${L}" x2="${cx}" y1="${cy}" y2="${cy}"/><circle cx="${cx}" cy="${cy}" r="6" fill="${STAGE_COLOR[x.fu.stage]}"/></g>`;
+      <g class="pt${on?'':' off'}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(stg(x))}, ${mode==='date'?fmtMon(new Date(val(x))):fmtUSD(val(x))}">
+        <line class="stem" x1="${L}" x2="${cx}" y1="${cy}" y2="${cy}"/><circle cx="${cx}" cy="${cy}" r="6" fill="${STAGE_COLOR[stg(x)]}"/></g>`;
       y+=rh});
   });
   host.innerHTML=s+'</svg>';
@@ -201,8 +202,9 @@ $('#fd-plot').onchange=fundingFig;$('#fd-round').onchange=fundingFig;$('#fd-grou
 /* ---------- Fig. 6 funding stairs (high-jump style) ---------- */
 function stairsFig(){
   const host=$('#stairs-fig'),ST=['Pre-seed','Seed','Series A','Series B','Series C+'];
-  // one pole per disclosed round, so a company can stand on several steps
-  const xs=D.flatMap(x=>x.fu.events.length?x.fu.events.filter(e=>e.usd&&ST.includes(e.stage)).map(e=>({x,e})):(x.fu.round?.usd&&ST.includes(x.fu.round.stage)?[{x,e:x.fu.round}]:[]));
+  // latest: one pole per company; all: one pole per disclosed round, so a company can stand on several steps
+  const every=$('#st-mode').value==='all',ok=e=>e&&e.usd&&ST.includes(e.stage);
+  const xs=D.flatMap(x=>every&&x.fu.events.length?x.fu.events.filter(ok).map(e=>({x,e})):(ok(x.fu.round)?[{x,e:x.fu.round}]:[]));
   const st=ST.map(g=>({g,xs:xs.filter(o=>o.e.stage===g).sort((a,b)=>a.e.usd-b.e.usd)})).filter(o=>o.xs.length);
   const top=30,plotH=300,y0=top+plotH,nameH=120,H=y0+nameH,gapS=1.4,slots=xs.length+gapS*(st.length-1);
   const W=Math.max(760,host.clientWidth,slots*12+70),sw=(W-70)/slots; // at least 12px a pole so names don't collide
@@ -225,9 +227,10 @@ function stairsFig(){
   s+=`<line x1="0" x2="${W-60}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="1.5"/>`;
   host.innerHTML=s+'</svg>';
   stairsNav();
-  const cos=new Set(xs.map(o=>o.x.company)).size;$('#st-note').textContent=`${xs.length} rounds from ${cos} companies. ${D.length-cos} companies have no disclosed amount for a standard round and are left out.`;
+  const cos=new Set(xs.map(o=>o.x.company)).size;$('#st-note').textContent=`${every?`${xs.length} rounds from ${cos} companies`:`${cos} companies`}. ${D.length-cos} companies have no disclosed amount for a standard round and are left out.`;
 }
 
+$('#st-mode').onchange=stairsFig;
 const stWrap=$('#st-wrap'),stBtns=[...document.querySelectorAll('#st-nav button')];
 function stairsNav(){
   const max=stWrap.scrollWidth-stWrap.clientWidth;

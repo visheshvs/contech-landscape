@@ -383,16 +383,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.4}</div><div>
       <h2>Who raised what</h2>
-      <p>How much each company has raised, grouped like a pay-gap chart. Plot the total raised to date, the size of the latest round, or when that round closed, and switch how the rows are grouped.</p>
+      <p>The latest disclosed round for each company, grouped like a pay-gap chart. Switch what the dots show: the size of that round, when it closed, or the total raised to date. Dot colour is always the stage of the latest round. You can also change how the rows are grouped.</p>
     </div></div>
     <div class="controls fd-controls">
-      <label class="field"><span class="label">Plot by</span><select id="fd-plot"><option value="total">Total raised to date (USD, log scale)</option><option value="usd">Latest round size (USD, log scale)</option><option value="date">Date of latest round</option></select></label>
+      <label class="field"><span class="label">Plot by</span><select id="fd-plot"><option value="usd">Latest round size (USD, log scale)</option><option value="date">Date of latest round</option><option value="total">Total raised to date (USD, log scale)</option></select></label>
       <label class="field"><span class="label">Group by</span><select id="fd-group"><option value="cat">Main category</option><option value="stage">Funding stage</option><option value="region">Region</option></select></label>
       <label class="field"><span class="label">Round</span><select id="fd-round"><option value="">All rounds</option></select></label>
       <div class="fd-key label" id="fd-key"></div>
     </div>
     <div class="fd-wrap" id="fd"></div>
-    <p class="label fig-note">Fig. 6 — One dot per company, under its first-listed category, coloured by its latest stage. Acquisitions and other ownership deals are not counted as money raised. Amounts in other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></p>
+    <p class="label fig-note">Fig. 6 — One dot per company, under its first-listed category, coloured by the stage of its latest round, whichever measure is plotted. Acquisitions and other ownership deals are not counted as money raised. Amounts in other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></p>
   </div>
 </section>
 
@@ -400,14 +400,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.5}</div><div>
       <h2>Climbing the funding stairs</h2>
-      <p>Each pole is one disclosed round, standing on its stage; its height is the amount raised in that round. A company that raised several rounds stands on several steps. The shaded steps mark each stage's median, so the staircase shows how round sizes grow from pre-seed to Series C and beyond.</p>
+      <p>Each pole is a company, standing on its latest disclosed funding stage; its height is the amount raised in that round. Switch to every disclosed round and a company that raised several times stands on several steps. The shaded steps mark each stage's median, so the staircase shows how round sizes grow from pre-seed to Series C and beyond.</p>
     </div></div>
+    <div class="controls fd-controls">
+      <label class="field"><span class="label">Show</span><select id="st-mode"><option value="latest">Latest disclosed round</option><option value="all">Every disclosed round</option></select></label>
+    </div>
     <div class="st-nav" id="st-nav">
       <button type="button" class="btn" data-d="-1" aria-label="Scroll stairs left">← Earlier</button>
       <button type="button" class="btn" data-d="1" aria-label="Scroll stairs right">Later →</button>
     </div>
     <div class="st-wrap" id="st-wrap"><div id="stairs-fig"></div></div>
-    <p class="label fig-note">Fig. 7 — Every disclosed round by stage, log scale. Only rounds with a disclosed amount are shown. <span id="st-note"></span></p>
+    <p class="label fig-note">Fig. 7 — Round size by stage, log scale: each company's latest disclosed round, or every disclosed round. Only rounds with a disclosed amount are shown. <span id="st-note"></span></p>
   </div>
 </section>
 
