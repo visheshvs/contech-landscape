@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
 <title>ConTech Landscape — AECO technology directory</title>
 <meta name="description" content="An open, weekly-updated directory of technology companies across architecture, engineering, construction and operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -573,6 +574,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
 (function(){
   const root=document.documentElement,sc=$('#scene'),btn=$('#theme');
   let rot=0,t1,t2;
+  // tab icon matches the sky: sun by day, moon by night
+  const SUN=$('#favicon').getAttribute('href'),MOON="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c2a25'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f1efe6'/%3E%3C/svg%3E";
   btn.setAttribute('aria-pressed','false');
   btn.onclick=()=>{
     const toDark=root.dataset.theme!=='dark';
@@ -582,6 +585,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
     rot-=180;sc.style.setProperty('--rot',rot);
     if(!still)root.classList.add(toDark?'night-in':'day-in');
     root.dataset.theme=toDark?'dark':'light';
+    $('#favicon').href=toDark?MOON:SUN;
     btn.setAttribute('aria-pressed',String(toDark));
     clearTimeout(t1);clearTimeout(t2);
     t1=setTimeout(()=>root.classList.remove('theming'),still?800:5200);
