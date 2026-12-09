@@ -173,6 +173,9 @@ section.block{padding:88px 0 40px}
 .hm td.tot{padding-left:10px;vertical-align:middle}
 .hm .rbar{display:flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--ink-2)}
 .hm .rbar i{display:block;height:10px;background:var(--ground)}
+.hm tfoot td{vertical-align:top}
+.hm .cbar{display:flex;flex-direction:column;align-items:center;gap:4px;font:400 12px var(--mono);color:var(--ink-2);padding-top:4px}
+.hm .cbar i{display:block;width:min(40px,60%);background:var(--ground)}
 .hm-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;margin-top:16px}
 .hm-foot p{margin:0;max-width:70ch}
 .hm-key{display:flex;align-items:center;gap:4px}.hm-key span{margin:0 6px}
@@ -257,20 +260,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:12px 18px;font:400 12.5px var(--mono);transition:opacity .2s,transform .2s;z-index:30;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.filterbar{position:fixed;left:50%;bottom:22px;z-index:40;transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;background:var(--ink);color:var(--paper);padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:400 12px/1.3 var(--mono);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.filterbar{position:fixed;left:50%;bottom:22px;z-index:40;transform:translate(-50%,24px);opacity:0;visibility:hidden;width:min(1176px,calc(100vw - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--ink);color:var(--paper);padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:400 12px/1.3 var(--mono);transition:opacity .25s,transform .25s,visibility 0s .25s}
 .filterbar.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s}
 .filterbar .fb-t{letter-spacing:.12em;text-transform:uppercase;font-size:10.5px;opacity:.7}
 .filterbar .fb-chip{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--paper) 16%,transparent);border-radius:999px;padding:3px 4px 3px 11px}
 .filterbar .fb-chip b{font-weight:500;opacity:.7}
 .filterbar button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:22px;height:22px;border-radius:50%;line-height:1}
+.filterbar .fb-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.filterbar .fb-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.filterbar .fb-view{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:999px;padding:7px 16px;white-space:nowrap}
+.filterbar .fb-view:hover,.filterbar .fb-view:focus-visible{background:var(--ground);color:var(--on-ground);outline:none}
 .filterbar button:hover,.filterbar button:focus-visible{background:color-mix(in srgb,var(--paper) 25%,transparent);outline:none}
 .filterbar .fb-all{width:auto;padding:0 10px;height:22px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.filterbar{border-radius:18px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){.filterbar,.filterbar.show{transition:none}}
-.figf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:30px;margin:0 0 14px;font:400 12px var(--mono)}
-.figf .fb-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);border-radius:999px;padding:3px 4px 3px 11px}
-.figf .fb-chip b{font-weight:500;color:var(--ink-2)}
-.figf button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:22px;height:22px;border-radius:50%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -309,7 +312,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <figure class="skyline" id="skyline" style="margin:0" aria-describedby="figcap"></figure>
   </div>
 </section>
-<div class="wrap"><p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet. Click a building to filter the data by that category; click it again to clear.</p><div class="figf"></div></div>
+<div class="wrap"><p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet. Click a building to filter the data by that category; click it again to clear.</p></div>
 
 <main>
 <section class="block viz" id="lifecycle" data-title="Where the tools sit in a project">
@@ -318,10 +321,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Where the tools sit in a project</h2>
       <p>Each row is a category and each column a project phase. The stronger the shade, the more companies offer that kind of tool for that phase. Companies span several categories and phases, so they count in every cell they belong to.</p>
     </div></div>
-    <div class="figf"></div>
     <h3 class="label">Companies per phase</h3>
-    <div class="hbars phbars" id="phasebars"></div>
-    <p class="label fig-note">Fig. 2 — Companies serving each project phase. Select a bar to filter by it.</p>
+    <div class="gantt" id="phasebars"></div>
+    <p class="label fig-note">Fig. 2 — Companies serving each phase of an illustrative project; phase lengths are examples only. Select a phase to filter by it.</p>
     <h3 class="label">Category by phase</h3>
     <div class="hm-wrap">
       <table class="hm" id="heatmap" aria-describedby="hm-cap"></table>
@@ -339,7 +341,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Who the tools are for</h2>
       <p>Each row is a category and each column a customer group. A company counts in every cell it belongs to.</p>
     </div></div>
-    <div class="figf"></div>
     <div class="hm-wrap"><table class="hm" id="custmx" aria-describedby="cm-cap"></table></div>
     <p class="label fig-note" id="cm-cap">Fig. 4 — Companies by category and customer group. Select a cell to filter by it.</p>
   </div>
@@ -351,7 +352,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>How categories combine</h2>
       <p>Most companies sit in more than one category. Each column is one exact combination; the bar above it counts the companies with that combination and nothing else. Dots below show which categories are in it, and the bars on the right show each category's total.</p>
     </div></div>
-    <div class="figf"></div>
     <div class="up-wrap"><div id="upset"></div></div>
     <p class="label fig-note" id="up-cap">Fig. 5 — Exact category combinations, an UpSet plot. Select a column to filter by it. <span id="up-note"></span></p>
   </div>
@@ -380,26 +380,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Climbing the funding stairs</h2>
       <p>Each pole is a company, standing on its latest funding stage; its height is the amount raised in that round. The shaded steps mark each stage's median, so the staircase shows how round sizes grow from pre-seed to Series B.</p>
     </div></div>
-    <div class="st-wrap"><div id="stairs-fig"></div></div>
+    <div class="st-nav" id="st-nav">
+      <button type="button" class="btn" data-d="-1" aria-label="Scroll stairs left">← Earlier</button>
+      <button type="button" class="btn" data-d="1" aria-label="Scroll stairs right">Later →</button>
+    </div>
+    <div class="st-wrap" id="st-wrap"><div id="stairs-fig"></div></div>
     <p class="label fig-note">Fig. 7 — Latest round size by stage, log scale. Only companies with a disclosed amount are shown. <span id="st-note"></span></p>
   </div>
 </section>
 
-<section class="block viz" id="timeline" data-title="Week by week">
+<section class="block viz" id="timeline" data-title="Who raised when">
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.6}</div><div>
-      <h2>Week by week</h2>
-      <p>The directory as it grows, or when companies were last funded. By date added, each row is a week; by date of funding, each row is a month, grouped by year. Columns are regions and colour is the main category. Toggle categories with the tags.</p>
+      <h2>Who raised when</h2>
+      <p>Each company's latest funding round or deal, by year and region, coloured by main category. Select a year to open it into months. Toggle categories with the tags.</p>
     </div></div>
     <div class="tl-panel">
-      <div class="tl-mode" id="tl-mode" role="group" aria-label="Timeline dates">
-        <button type="button" data-m="added" aria-pressed="true">Date added</button>
-        <button type="button" data-m="funded" aria-pressed="false">Date of funding</button>
-      </div>
       <div class="tl-tags" id="tl-tags"></div>
       <div class="tl-wrap"><div id="tl"></div></div>
     </div>
-    <p class="label fig-note">Fig. 8 — Companies by date and headquarters region. <span id="tl-note"></span></p>
+    <p class="label fig-note">Fig. 8 — Latest round or deal by date and headquarters region. <span id="tl-note"></span></p>
   </div>
 </section>
 
@@ -409,7 +409,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Where they are and who they serve</h2>
       <p>Headquarters countries and the customers these companies build for, for the current filters. Select a bar to filter everything else on the page.</p>
     </div></div>
-    <div class="figf"></div>
     <div class="geo-grid">
       <div><h3 class="label">Headquarters</h3><div class="hbars" id="geo-c"></div></div>
       <div><h3 class="label">Customers served</h3><div class="hbars" id="geo-u"></div></div>
@@ -427,8 +426,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div></div>
     <div class="mm-bar"><span class="label" id="mm-count"></span><button type="button" class="btn" id="mm-png">Download as image</button></div>
     <ul class="mm-key label" aria-label="Legend">
-      <li><i class="k-new">AB</i>Added this week</li>
-      <li><i>AB</i>Added earlier</li>
       <li class="k-off"><i>AB</i>Faded: doesn't match the current filters</li>
       <li><i class="k-empty"></i>Dashed box: no companies yet</li>
     </ul>
@@ -786,6 +783,11 @@ function placeScene(){
    so you can ask e.g. "what do general contractors get in preconstruction?" */
 const PH_SHORT={'Planning & Feasibility':'Planning','Design':'Design','Preconstruction':'Precon','Construction':'Build','Operations':'Ops'};
 const base=()=>D.filter(x=>matches(x,['cat','phase','combo']));
+/* bars under a grid: companies per column, each counted once */
+function colTotals(n,label){
+  const max=Math.max(1,...n);
+  return `<tfoot><tr><th scope="row"><span class="sr">${label}</span></th>${n.map(v=>`<td><span class="cbar"><i style="height:${Math.round(54*v/max)}px"></i>${v}</span></td>`).join('')}<td class="tot"></td></tr></tfoot>`;
+}
 function heatmap(){
   const B=base();
   const M=CATS.map(([c])=>PHASES.map(p=>B.filter(x=>(x.category||[]).includes(c)&&(x.phases||[]).includes(p)).length));
@@ -802,7 +804,7 @@ function heatmap(){
     });
     h+=`<td class="tot"><span class="rbar"><i style="width:${Math.round(70*tot[i]/tmax)}px"></i>${tot[i]}</span></td></tr>`;
   });
-  $('#heatmap').innerHTML=h+'</tbody>';
+  $('#heatmap').innerHTML=h+'</tbody>'+colTotals(PHASES.map(p=>B.filter(x=>(x.phases||[]).includes(p)).length),'All categories');
   $('#hm-note').textContent=(S.cust||S.q)?`Showing ${B.length} companies that match ${[S.cust&&('customer “'+custName(S.cust)+'”'),S.q&&('search “'+S.q+'”')].filter(Boolean).join(' and ')}.`:'';
   $('#heatmap').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{
     const same=S.cat===b.dataset.c&&S.phase===b.dataset.p;
@@ -810,10 +812,18 @@ function heatmap(){
   });
 }
 
+// example phase lengths in months for the illustrative schedule
+const PH_MONTHS=[8,10,9,18,10],PH_TINY=['Plan','Design','Precon','Build','Ops'];
 function phaseBars(){
   const B=D.filter(x=>matches(x,['phase','combo']));
   const n=PHASES.map(p=>B.filter(x=>(x.phases||[]).includes(p)).length),max=Math.max(1,...n);
-  $('#phasebars').innerHTML=PHASES.map((p,i)=>`<button type="button" class="hbar${S.phase===p?' sel':''}" data-p="${esc(p)}" aria-pressed="${S.phase===p}"><span>${esc(p)}</span><span class="t"><i style="width:${Math.round(n[i]/max*100)}%;max-width:calc(100% - 30px)"></i>${n[i]}</span></button>`).join('');
+  let at=0;
+  $('#phasebars').style.gridTemplateColumns=PH_MONTHS.map(m=>`minmax(0,${m}fr)`).join(' ');
+  $('#phasebars').innerHTML=PHASES.map((p,i)=>{const start=at;at+=PH_MONTHS[i];
+    return `<button type="button" class="gph${S.phase===p?' sel':''}" data-p="${esc(p)}" aria-pressed="${S.phase===p}" aria-label="${esc(p)}: ${n[i]} companies">
+      <span class="col"><b>${n[i]}</b><i style="height:${Math.round(n[i]/max*150)}px"></i></span>
+      <span class="task"><span class="long">${esc(p==='Planning & Feasibility'?'Planning':p)}</span><span class="short">${PH_TINY[i]}</span></span>
+      <span class="when">${i===PHASES.length-1?`M${start}+`:`M${start}–${at}`}</span></button>`}).join('');
   $('#phasebars').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.phase=S.phase===b.dataset.p?'':b.dataset.p;$('#phase').value=S.phase;update()});
 }
 
@@ -822,13 +832,14 @@ function custMatrix(){
   const B=D.filter(x=>matches(x,['cat','cust','combo'])),G=Object.keys(CUST_GROUPS);
   const M=CATS.map(([c])=>G.map(g=>B.filter(x=>(x.category||[]).includes(c)&&hasCust(x,'group:'+g)).length));
   const max=Math.max(1,...M.flat());
-  let h=`<caption class="sr">Number of companies for each category and customer group</caption><thead><tr><th class="corner" scope="col"><span class="sr">Category</span></th>${G.map(g=>`<th scope="col"><span class="long">${g}</span><span class="short">${CG_SHORT[g]||g}</span></th>`).join('')}</tr></thead><tbody>`;
+  let h=`<caption class="sr">Number of companies for each category and customer group</caption><thead><tr><th class="corner" scope="col"><span class="sr">Category</span></th>${G.map(g=>`<th scope="col"><span class="long">${g}</span><span class="short">${CG_SHORT[g]||g}</span></th>`).join('')}<th class="tot" scope="col">All customers</th></tr></thead><tbody>`;
+  const tot=CATS.map(([c])=>B.filter(x=>(x.category||[]).includes(c)).length),tmax=Math.max(1,...tot);
   CATS.forEach(([c,short],i)=>{
     h+=`<tr><th scope="row" title="${esc(c)}"><span class="long">${esc(c)}</span><span class="short">${esc(short)}</span></th>`+G.map((g,j)=>{
       const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.cat===c&&S.cust==='group:'+g;
-      return `<td class="cell"><button type="button" class="${v?'':'z'}${pc>55?' dk':''}${sel?' sel':''}" style="--p:${pc}%" data-c="${esc(c)}" data-g="group:${g}" ${v?'':'disabled'} aria-pressed="${sel}" aria-label="${esc(c)}, ${g}: ${v} companies">${v||'·'}</button></td>`}).join('')+'</tr>';
+      return `<td class="cell"><button type="button" class="${v?'':'z'}${pc>55?' dk':''}${sel?' sel':''}" style="--p:${pc}%" data-c="${esc(c)}" data-g="group:${g}" ${v?'':'disabled'} aria-pressed="${sel}" aria-label="${esc(c)}, ${g}: ${v} companies">${v||'·'}</button></td>`}).join('')+`<td class="tot"><span class="rbar"><i style="width:${Math.round(70*tot[i]/tmax)}px"></i>${tot[i]}</span></td></tr>`;
   });
-  $('#custmx').innerHTML=h+'</tbody>';
+  $('#custmx').innerHTML=h+'</tbody>'+colTotals(G.map(g=>B.filter(x=>hasCust(x,'group:'+g)).length),'All categories');
   $('#custmx').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{
     const same=S.cat===b.dataset.c&&S.cust===b.dataset.g;
     S.cat=same?'':b.dataset.c;S.cust=same?'':b.dataset.g;$('#cat').value=S.cat;$('#cust').value=S.cust;update();
@@ -889,15 +900,12 @@ function filterBar(){
   const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k]);
   const val=k=>k==='combo'?S.combo.split('|').map(shortCat).join(' + '):k==='q'?'“'+S.q+'”':k==='cust'?custName(S.cust):S[k];
   const chips=keys.map(k=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(val(k))}<button type="button" data-k="${k}" aria-label="Remove ${FB_LABEL[k].toLowerCase()} filter">✕</button></span>`).join('');
-  const n=D.filter(matchAll).length;
-  document.querySelectorAll('.figf').forEach(f=>f.innerHTML=keys.length?`${chips}<a href="#directory">View ${n} in directory ↓</a>`:'');
   if(!keys.length){el.classList.remove('show');return}
-  el.innerHTML=`<span class="fb-t">Filter added</span>`+chips+(keys.length>1?`<button type="button" class="fb-all">Clear all</button>`:'');
+  el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips}</div><div class="fb-actions">${keys.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
   el.classList.add('show');
 }
 const custName=v=>v.startsWith('group:')?'All '+v.slice(6):v;
 function removeFilter(k){S[k]='';if(FB_SEL[k])$(FB_SEL[k]).value='';update()}
-document.addEventListener('click',e=>{const b=e.target.closest('.figf button');if(b)removeFilter(b.dataset.k)},true);
 /* keep the chart being used in the same spot while figures around it redraw */
 let anchor=null;
 ['pointerdown','keydown'].forEach(t=>document.addEventListener(t,e=>{anchor=e.target.closest&&e.target.closest('main section.block, .hero')},true));

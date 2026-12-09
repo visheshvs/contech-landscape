@@ -19,13 +19,11 @@
 .mm-tiles{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
 .tile{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);background:var(--paper);padding:4px 9px 4px 4px;cursor:pointer;font:400 13px var(--slab);color:var(--ink);transition:opacity .2s,border-color .15s}
 .tile i{display:grid;place-items:center;width:22px;height:22px;background:var(--paper-2);font:500 10px var(--mono);font-style:normal;color:var(--ink)}
-.tile.new i{background:var(--ground);color:#2b2b2b}
 .tile:hover,.tile:focus-visible{border-color:var(--ink);outline:none}
 .tile.off{opacity:.22}
 .mm-key{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:0 0 14px;padding:0}
 .mm-key li{display:flex;align-items:center;gap:7px}
 .mm-key i{display:grid;place-items:center;width:22px;height:22px;background:var(--paper-2);font:500 10px var(--mono);color:var(--ink)}
-.mm-key .k-new{background:var(--ground);color:#2b2b2b}
 .mm-key .k-off i{opacity:.22}
 .mm-key .k-empty{background:none;border:1.5px dashed var(--ink-2)}
 
@@ -52,6 +50,9 @@
 /* ---------- Fig. 6 funding stairs ---------- */
 .st-wrap{overflow-x:auto;background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 85%,var(--paper)) 0%,var(--sky) 100%);padding:28px 20px 10px}
 #stairs-fig{min-width:760px}
+.st-nav{display:flex;justify-content:flex-end;gap:12px;margin-bottom:12px}
+.st-nav[hidden]{display:none}
+.st-nav .btn:disabled{opacity:.35;cursor:default;border-color:var(--ink)}
 .st text{font:400 10px var(--mono);fill:var(--ink)}
 .st .stg{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .st .step{fill:color-mix(in srgb,var(--paper) 55%,transparent)}
@@ -71,9 +72,6 @@
 .tl-tags button[aria-pressed="false"]{background:transparent;color:#8d877b;box-shadow:inset 0 0 0 1px #3b3830}
 .tl-tags .all{background:transparent;color:#ece6d8;box-shadow:inset 0 0 0 1px #6b675e}
 .tl-wrap{overflow-x:auto}
-.tl-mode{display:flex;gap:6px;margin-bottom:12px}
-.tl-mode button{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:0;padding:6px 11px;cursor:pointer;background:transparent;color:#ece6d8;box-shadow:inset 0 0 0 1px #6b675e}
-.tl-mode button[aria-pressed="true"]{background:#ece6d8;color:#141311}
 #tl{min-width:640px}
 .tl text{font:400 11px var(--mono);fill:#a8a294}
 .tl .col{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:#ece6d8}
@@ -88,8 +86,21 @@
 .geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .geo-grid h3{margin:0 0 12px}
 .hbars{display:flex;flex-direction:column;gap:3px}
-.phbars{margin-top:8px}
 #lifecycle h3{margin:24px 0 8px}
+#phasebars+.fig-note{margin-bottom:64px}
+.gantt{display:grid;gap:0 3px;margin-top:16px}
+.gph{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);font:400 11px var(--mono)}
+.gph .col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:176px;border-bottom:1.5px solid var(--ink)}
+.gph .col b{font-weight:500}
+.gph .col i{display:block;width:min(46px,70%);background:var(--ink);transition:height .3s,background .15s}
+.gph .task{background:var(--paper-2);border-left:3px solid var(--ink);padding:9px 6px;text-align:left;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.gph .when{text-align:left;color:var(--ink-2);font-size:10px}
+.gph .short{display:none}
+.gph:hover .col i,.gph:focus-visible .col i{background:var(--accent)}
+.gph.sel .col i,.gph.sel .task{background:var(--ground);color:var(--on-ground)}
+.gph:focus{outline:none}.gph:focus-visible .task{outline:2px solid var(--accent)}
+@media (max-width:1100px){.gph .long{display:none}.gph .short{display:inline}}
+@media (max-width:640px){.gph .task{padding:8px 2px;letter-spacing:0;font-size:9px;border-left-width:2px}.gph .when{font-size:8px}}
 .hbar{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;align-items:center;background:none;border:0;padding:3px 0;cursor:pointer;text-align:left;font:300 14px var(--slab);color:var(--ink)}
 .hbar span:first-child{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hbar .t{display:flex;align-items:center;gap:8px;font:400 11px var(--mono);color:var(--ink-2)}
@@ -133,3 +144,8 @@
   .drawer dd{margin-bottom:12px}
   .phases span{font-size:8.5px;letter-spacing:0;padding:6px 1px}
 }
+.tl .yr{cursor:pointer}
+.tl .yr text{font:500 12px var(--mono);fill:#ece6d8}
+.tl .yr rect{fill:transparent}
+.tl .yr:hover rect,.tl .yr:focus-visible rect{fill:#2c2a25}
+.tl .yr:focus{outline:none}

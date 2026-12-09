@@ -110,7 +110,7 @@ function mapFig(){
     const xs=D.filter(x=>(x.category||[]).includes(c)).sort((a,b)=>a.company.localeCompare(b.company));
     if(!xs.length)return `<section class="mm-box empty" aria-label="${esc(c)}: no companies yet"><h3>${esc(c)}<b>0</b></h3><div class="none">No companies yet. <a href="#submit">Suggest one</a>.</div></section>`;
     return `<section class="mm-box" aria-label="${esc(c)}"><h3>${esc(c)}<b>${xs.length}</b></h3><div class="mm-tiles">${xs.map(x=>{const o=on.has(x.company);
-      return `<button type="button" class="tile${isNew(x)?' new':''}${o?'':' off'}" data-co="${slug(x.company)}" title="${esc(x.company)} — open profile"><i aria-hidden="true">${esc(initials(x.company))}</i>${esc(x.company)}</button>`}).join('')}</div></section>`;
+      return `<button type="button" class="tile${o?'':' off'}" data-co="${slug(x.company)}" title="${esc(x.company)} — open profile"><i aria-hidden="true">${esc(initials(x.company))}</i>${esc(x.company)}</button>`}).join('')}</div></section>`;
   }).join('');
   shown=on.size;
   $('#mm-count').textContent=shown===D.length?`${D.length} companies across ${new Set(D.flatMap(x=>x.category||[])).size} categories`:`${shown} of ${D.length} companies match the filters`;
@@ -192,55 +192,74 @@ function stairsFig(){
   });
   s+=`<line x1="0" x2="${W-60}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="1.5"/>`;
   host.innerHTML=s+'</svg>';
+  stairsNav();
   const other=D.length-xs.length;$('#st-note').textContent=`${other} companies are left out: no disclosed amount, a non-standard round, or acquired.`;
 }
 
-/* ---------- Fig. 7 week-by-week timeline (alert-chart style) ---------- */
-const tlOn=new Set();let tlInit=false,tlMode='added';
-const monday=d=>{const t=new Date(d+'T00:00:00');const w=(t.getDay()+6)%7;t.setDate(t.getDate()-w);return t};
+const stWrap=$('#st-wrap'),stBtns=[...document.querySelectorAll('#st-nav button')];
+function stairsNav(){
+  const max=stWrap.scrollWidth-stWrap.clientWidth;
+  $('#st-nav').hidden=max<2;
+  stBtns.forEach(b=>b.disabled=+b.dataset.d<0?stWrap.scrollLeft<2:stWrap.scrollLeft>max-2);
+}
+stBtns.forEach(b=>b.onclick=()=>stWrap.scrollBy({left:+b.dataset.d*stWrap.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+stWrap.addEventListener('scroll',stairsNav,{passive:true});
+
+/* ---------- Fig. 8 who raised when (alert-chart style) ---------- */
+const tlOn=new Set(),tlOpen=new Set();let tlInit=false;
 function timelineFig(){
-  const host=$('#tl'),xs=D.filter(x=>x.date_added);
+  const host=$('#tl'),xs=D.filter(x=>x.fu.date);
   const cats=CATS.map(c=>c[0]).filter(c=>xs.some(x=>mainCat(x)===c));
   if(!tlInit){cats.forEach(c=>tlOn.add(c));tlInit=true}
   $('#tl-tags').innerHTML=`<button type="button" class="all" data-a="all">All</button><button type="button" class="all" data-a="none">None</button>`+
     cats.map(c=>`<button type="button" style="--c:${catColor(c)}" aria-pressed="${tlOn.has(c)}" data-c="${esc(c)}">${esc(shortCat(c))}</button>`).join('');
   $('#tl-tags').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='all')cats.forEach(c=>tlOn.add(c));else if(b.dataset.a==='none')tlOn.clear();else tlOn.has(b.dataset.c)?tlOn.delete(b.dataset.c):tlOn.add(b.dataset.c);timelineFig()});
-  const funded=tlMode==='funded',pts=funded?xs.filter(x=>x.fu.date):xs;
-  const regs=REGIONS.filter(r=>pts.some(x=>region(x)===r));
-  // one key per row; funding rows sort by year then month, with "month not given" (12) last
-  const keyOf=funded?x=>x.fu.date.getFullYear()*100+(x.fu.month??12):x=>+monday(x.date_added);
-  let keys;
-  if(funded)keys=[...new Set(pts.map(keyOf))].sort((a,b)=>a-b);
-  else{const ds=pts.map(x=>x.date_added).sort(),last=monday(ds[ds.length-1]);keys=[];for(let t=monday(ds[0]);t<=last;t.setDate(t.getDate()+7))keys.push(+t)}
-  const label=k=>!funded?new Date(k).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):k%100===12?'No month':new Date(2000,k%100,1).toLocaleDateString('en-GB',{month:'short'});
-  const W=Math.max(640,host.clientWidth),L=funded?96:78,top=34,cw=(W-L)/regs.length,gap=9,perLine=Math.max(4,Math.floor((cw-16)/gap));
-  const cell=(k,r)=>pts.filter(x=>keyOf(x)===k&&region(x)===r).sort((a,b)=>CATS.findIndex(k=>k[0]===mainCat(a))-CATS.findIndex(k=>k[0]===mainCat(b))||a.company.localeCompare(b.company));
-  const rows=keys.map((k,i)=>({k,head:funded&&(!i||Math.floor(keys[i-1]/100)!==Math.floor(k/100))?24:0,h:Math.max(14,Math.max(...regs.map(r=>Math.ceil(cell(k,r).length/perLine)))*gap+6)}));
-  const H=top+rows.reduce((a,o)=>a+o.h+o.head,0)+16;
-  let s=NS(W,H,'tl',funded?'Latest funding or deal per month by region':'Companies added per week by region');
-  regs.forEach((r,j)=>{s+=`<text class="col" x="${L+j*cw+cw/2}" y="16" text-anchor="middle">${esc(r)}</text>`});
-  s+=`<line class="axis" x1="${L-14}" x2="${L-14}" y1="${top}" y2="${H-8}"/>`;
-  let y=top,prevMonth=-1;
-  rows.forEach(({k,head,h})=>{
-    if(head){s+=`<text class="col" x="0" y="${y+17}">${Math.floor(k/100)}</text>`;y+=head}
-    const n=regs.reduce((a,r)=>a+cell(k,r).length,0),m=funded?k:new Date(k).getMonth();
-    s+=`<line class="rule" x1="${L-10}" x2="${W}" y1="${y}" y2="${y}"/>`;
-    if(n||m!==prevMonth){s+=`<text x="${L-20}" y="${y+11}" text-anchor="end">${label(k)}</text>`;prevMonth=m}
-    regs.forEach((r,j)=>{const cs=cell(k,r),cx0=L+j*cw+cw/2;
+  const regs=REGIONS.filter(r=>xs.some(x=>region(x)===r));
+  const years=[...new Set(xs.map(x=>x.fu.date.getFullYear()))].sort((a,b)=>a-b);
+  const W=Math.max(640,host.clientWidth),L=96,top=34,cw=(W-L)/regs.length,gap=9,perLine=Math.max(4,Math.floor((cw-16)/gap));
+  const order=(a,b)=>CATS.findIndex(k=>k[0]===mainCat(a))-CATS.findIndex(k=>k[0]===mainCat(b))||a.company.localeCompare(b.company);
+  let body='',y=top;
+  // one row of dots, split into region columns
+  const row=list=>{
+    const cells=regs.map(r=>list.filter(x=>region(x)===r).sort(order));
+    cells.forEach((cs,j)=>{const cx0=L+j*cw+cw/2;
       cs.forEach((x,i)=>{const line=Math.floor(i/perLine),inLine=Math.min(perLine,cs.length-line*perLine),pos=i%perLine;
-        const cx=cx0+(pos-(inLine-1)/2)*gap,cy=y+8+line*gap,c=mainCat(x),on=tlOn.has(c)&&matchAll(x);
-        const when=funded?x.fu.raw:'Added '+x.date_added;
-        const mark=funded&&x.fu.deal?`<path d="M${cx},${cy-4.8}L${cx+4.8},${cy}L${cx},${cy+4.8}L${cx-4.8},${cy}Z" fill="${catColor(c)}"/>`:`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${catColor(c)}"/>`;
-        s+=`<g class="dotg${on?'':' off'}" tabindex="${on?0:-1}" role="button" data-co="${slug(x.company)}" data-tip="${esc(`<b>${esc(x.company)}</b>${esc(c)}<br>${esc(when)} · ${esc(x.hq||'')}`)}" aria-label="${esc(x.company)}, ${esc(when)}">${mark}</g>`})});
-    y+=h;
+        const cx=cx0+(pos-(inLine-1)/2)*gap,cy=y+11+line*gap,c=mainCat(x),on=tlOn.has(c)&&matchAll(x);
+        const mark=x.fu.deal?`<path d="M${cx},${cy-4.8}L${cx+4.8},${cy}L${cx},${cy+4.8}L${cx-4.8},${cy}Z" fill="${catColor(c)}"/>`:`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${catColor(c)}"/>`;
+        body+=`<g class="dotg${on?'':' off'}" tabindex="${on?0:-1}" role="button" data-co="${slug(x.company)}" data-x="${cx}" data-y="${cy}" data-tip="${esc(`<b>${esc(x.company)}</b>${esc(c)}<br>${esc(x.fu.raw)} · ${esc(x.hq||'')}`)}" aria-label="${esc(x.company)}, ${esc(x.fu.raw)}">${mark}</g>`})});
+    y+=Math.max(22,Math.max(...cells.map(c=>Math.ceil(c.length/perLine)))*gap+14);
+  };
+  years.forEach(yr=>{
+    const list=xs.filter(x=>x.fu.date.getFullYear()===yr),open=tlOpen.has(yr);
+    body+=`<line class="axis" x1="0" x2="${W}" y1="${y}" y2="${y}"/><g class="yr" tabindex="0" role="button" aria-expanded="${open}" data-y="${yr}" aria-label="${yr}: ${list.length} companies"><rect x="0" y="${y+1}" width="${L-6}" height="20"/><text x="4" y="${y+15}">${open?'▾':'▸'} ${yr}</text></g>`;
+    if(!open){row(list);return}
+    y+=22;
+    [...new Set(list.map(x=>x.fu.month??12))].sort((a,b)=>a-b).forEach(m=>{
+      body+=`<line class="rule" x1="${L-10}" x2="${W}" y1="${y}" y2="${y}"/><text x="${L-14}" y="${y+14}" text-anchor="end">${m===12?'No month':new Date(2000,m,1).toLocaleDateString('en-GB',{month:'short'})}</text>`;
+      row(list.filter(x=>(x.fu.month??12)===m));
+    });
   });
-  host.innerHTML=s+'</svg>';
-  const main="Colour shows each company's main category (the earliest in lifecycle order).";
-  $('#tl-note').textContent=funded
-    ?`${main} Circles are funding rounds; diamonds are acquisitions, listings and ownership deals. Only months with entries are shown. ${xs.length-pts.length} companies with no date are left out.`
-    :`${main} Dates are when a company was added to the directory, not founded. ${keys.length} weeks shown.`;
+  const H=y+8;
+  let s=NS(W,H,'tl','Latest funding or deal by year and region');
+  regs.forEach((r,j)=>{s+=`<text class="col" x="${L+j*cw+cw/2}" y="16" text-anchor="middle">${esc(r)}</text>`});
+  host.innerHTML=s+body+'</svg>';
+  host.querySelectorAll('.yr').forEach(g=>{const go=()=>tlToggle(+g.dataset.y);
+    g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  $('#tl-note').textContent=`Colour shows each company's main category (the earliest in lifecycle order). Circles are funding rounds; diamonds are acquisitions, listings and ownership deals. Only months with entries are shown. ${D.length-xs.length} companies with no date are left out.`;
 }
-$('#tl-mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{tlMode=b.dataset.m;$('#tl-mode').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));timelineFig()});
+/* open or close a year, then glide every dot from where it was to where it now is */
+function tlToggle(yr){
+  const host=$('#tl'),spots=()=>new Map([...host.querySelectorAll('.dotg')].map(g=>[g.dataset.co,g]));
+  const before=new Map([...spots()].map(([k,g])=>[k,[+g.dataset.x,+g.dataset.y]])),h0=host.offsetHeight;
+  tlOpen.has(yr)?tlOpen.delete(yr):tlOpen.add(yr);
+  timelineFig();
+  host.querySelector(`.yr[data-y="${yr}"]`).focus({preventScroll:true});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const t={duration:700,easing:'cubic-bezier(.4,0,.2,1)'};
+  spots().forEach((g,k)=>{const p=before.get(k);if(!p)return;const dx=p[0]-g.dataset.x,dy=p[1]-g.dataset.y;
+    if(dx||dy)g.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],t)});
+  host.animate([{height:h0+'px'},{height:host.offsetHeight+'px'}],t);
+}
 
 /* ---------- Fig. 8 geography & customers + downloads ---------- */
 let custAll=false;
