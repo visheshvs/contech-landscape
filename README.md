@@ -26,7 +26,7 @@ Category (pick 1-3, from the list below):
 Subcategory (e.g. Quantity takeoff, Bid & tender management):
 Customers (e.g. General Contractor, Architect, Owner / Developer, Trade - Electrical):
 Project phases (Planning & Feasibility / Design / Preconstruction / Construction / Operations):
-Latest funding (round, amount, date), if public:
+Funding rounds (round, amount, date, lead investors), if public:
 Your name and role:
 ```
 
@@ -42,11 +42,28 @@ Submissions are checked against the company's own website and LinkedIn page befo
 | `subcategory` | One or more specific product types (list below) |
 | `customer` | Who buys or uses it (list below) |
 | `phases` | Project phases served: Planning & Feasibility, Design, Preconstruction, Construction, Operations |
-| `funding` | Most recent public funding (round, amount) |
+| `funding` | Short summary of the most recent public round or deal (kept for compatibility) |
+| `total_raised_usd` | Total disclosed funding raised to date, in US dollars: the sum of every disclosed round, or the company's own reported total if that is higher. Acquisitions, listings, majority buyouts and debt are not counted. Empty when nothing is disclosed |
+| `funding_events` | Full funding history, oldest first (JSON only; see below) |
 | `hq` | Headquarters (city, country) |
 | `website` | Company website |
 | `linkedin` | Company LinkedIn page |
 | `date_added` | Date added to this directory (YYYY-MM-DD) |
+
+### Funding events
+
+`funding_events` in the JSON, and [`data/funding_events.csv`](data/funding_events.csv) with one row per event:
+
+| Field | Meaning |
+|---|---|
+| `date` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; empty if unknown |
+| `type` | Pre-seed, Seed, Series A, Series B, Series C, Series D+, Growth, Strategic, Venture, Convertible / SAFE, Angel, Grant, Debt, Acquisition, IPO / listing, PE / majority investment |
+| `round` | The round as announced, e.g. "Series A extension" |
+| `amount`, `currency` | Amount in the announced currency (ISO code); empty if undisclosed |
+| `amount_usd` | Approximate US dollars at fixed rates (EUR 1.08, GBP 1.27, CAD 0.72, AUD 0.65, JPY 0.0066, CNY 0.14) |
+| `investors` | Investors named in the announcement, lead first |
+| `acquirer` | The buyer, for acquisitions |
+| `note`, `source` | Short context, and a link to the announcement |
 
 ### Categories
 - Design & Engineering
