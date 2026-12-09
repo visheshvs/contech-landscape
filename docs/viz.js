@@ -27,14 +27,16 @@ const FX={'$':1,'USD':1,'A$':.65,'AUD':.65,'CAD':.72,'EUR':1.08,'€':1.08,'GBP'
 const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
 function parseFunding(raw){
   const t=(raw||'').trim(),l=t.toLowerCase();
+  // many entries lead with the amount ("$10M Series B"), so drop it before reading the round name
+  const r=l.replace(/^~?(a\$|cad|aud|usd|eur|gbp|jpy|\$|€|£|¥)\s*[\d.,]+\s*[kmb]\b\s*(\([^)]*\$[^)]*\)\s*)?/,'');
   let stage;
   if(!t)stage='Not disclosed';
   else if(/^(acquired|public|subsidiary)/.test(l))stage='Acquired or public';
-  else if(/^pre-?seed/.test(l))stage='Pre-seed';
-  else if(/^(pre-)?series a\b/.test(l))stage='Series A';
-  else if(/^series b\b/.test(l))stage='Series B';
-  else if(/^series [c-z]\b/.test(l))stage='Series C+';
-  else if(/^seed/.test(l))stage='Seed';
+  else if(/^pre-?seed/.test(r))stage='Pre-seed';
+  else if(/^(pre-)?series a\b/.test(r))stage='Series A';
+  else if(/^series b\b/.test(r))stage='Series B';
+  else if(/^series [c-z]\b/.test(r))stage='Series C+';
+  else if(/^seed/.test(r))stage='Seed';
   else stage='Other round';
   let usd=null;
   const m=t.match(/(A\$|AUD|CAD\s*\$?|USD|EUR|€|GBP|£|JPY|¥|\$)\s*([\d.,]+)\s*([KMB])\b/i);
@@ -170,8 +172,8 @@ function stairsFig(){
   const host=$('#stairs-fig'),ST=['Pre-seed','Seed','Series A','Series B','Series C+'];
   const xs=D.filter(x=>x.fu.usd&&ST.includes(x.fu.stage));
   const st=ST.map(g=>({g,xs:xs.filter(x=>x.fu.stage===g).sort((a,b)=>a.fu.usd-b.fu.usd)})).filter(o=>o.xs.length);
-  const W=Math.max(760,host.clientWidth),top=30,plotH=300,y0=top+plotH,nameH=120,H=y0+nameH,gapS=1.4;
-  const slots=xs.length+gapS*(st.length-1),sw=(W-70)/slots;
+  const top=30,plotH=300,y0=top+plotH,nameH=120,H=y0+nameH,gapS=1.4,slots=xs.length+gapS*(st.length-1);
+  const W=Math.max(760,host.clientWidth,slots*12+70),sw=(W-70)/slots; // at least 12px a pole so names don't collide
   const lo=Math.min(...xs.map(x=>x.fu.usd))*.7,hi=Math.max(...xs.map(x=>x.fu.usd))*1.2,a=Math.log10(lo),b=Math.log10(hi);
   const sy=v=>y0-(Math.log10(v)-a)/(b-a)*plotH;
   let s=NS(W,H,'st','Funding stairs');
