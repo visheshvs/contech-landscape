@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09: Weekly update (57 added, 2 updated; 357 companies total)
+- Added: Aarden, Aircad, Arcol, Arkio, Bimrock AI, BuildArc, Caelus Space, Carno, Chaos, Conduit AEC, Design Master, Emulate Cities, Gradient Dynamics, h2x, Habitable, Hardline, Hvakr, Koncrete, Kreo, LEMOS, LightTable, LynxCraft, Mango, MeltPlan, Mercator AI, Now Vision, Piper AI, PlanHub, PlanSwift (ConstructConnect), Procore, ProcurePro, Prolo, Protiv, Qbiq, Qonic, QuoteToMe, Rabbet, RayCAD, RIB Software International, RollingDot, Rosetta Risk Management, Sage Group (LON: SGE), Scalera, Siteline, StructShare, Structsoft MWF (Graitec), Surfaice, Tenderd, That Open Company, The Link, Togal.AI, TruBuild, Trustup, Urbanflow, Vind AI, Waldek Technologies (Gauzilla), Zebel.
+- Updated: Finch, Soil Connect.
+
 ## 2026-12-08: Weekly update (67 added, 6 updated; 300 companies total)
 - Added: Buildcheck, Helonic, Iconic, Kahua, Kuro, Monograph, Motif, Msuite, Nido, Nonlinear, nPlan, OneCrew, Pearl Edison, PillarPlus, PinPoint Analytics, Plancraft, Podium, Powerplay, Prefab, Probis, ProEst, Protio, Provision, Quotr, Rebar, Rebuild, Remi, revitalyze, Roofr, RSMeans Data (Gordian), Snaptrude, Sodex Innovations, STACK Construction Technologies, Stonal, Structured AI, StruxHub, Tangible, Teleo, Terabase, Terria, The Build Chain, Tough Leaf, TraceAir, Track3D, Trayd, Trestle, Trimble (NAS: TRMB), TRUEBUILT, Twindo, Ultimarii, Unusuals, Valtor Solutions, VAPAR, Veyor Digital, Viability, Visoid, Volve, VRcollab, vyzn, Willow, Workorb, Wyre AI, XBuild, Xergy, XKool (小库科技), Zen Intelligence, Zero RFI.
 - Updated: Archiboost AI, Document Crunch, InspectMind AI, Nomic, Pulley, SewerAI.
