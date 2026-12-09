@@ -257,6 +257,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .filterbar .fb-all{width:auto;padding:0 10px;height:22px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.filterbar{border-radius:18px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){.filterbar,.filterbar.show{transition:none}}
+.figf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:30px;margin:0 0 14px;font:400 12px var(--mono)}
+.figf .fb-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);border-radius:999px;padding:3px 4px 3px 11px}
+.figf .fb-chip b{font-weight:500;color:var(--ink-2)}
+.figf button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;width:22px;height:22px;border-radius:50%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -295,7 +299,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <figure class="skyline" id="skyline" style="margin:0" aria-describedby="figcap"></figure>
   </div>
 </section>
-<div class="wrap"><p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet. Click a building to filter the data by that category; click it again to clear.</p></div>
+<div class="wrap"><p class="fig-cap label" id="figcap">Fig. 1 — One building per category, in lifecycle order, one floor per company. Open steel frames are companies added this week; dashed plots are categories with none yet. Click a building to filter the data by that category; click it again to clear.</p><div class="figf"></div></div>
 
 <main>
 <section class="block viz" id="lifecycle" data-title="Where the tools sit in a project">
@@ -304,11 +308,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Where the tools sit in a project</h2>
       <p>Each row is a category and each column a project phase. The stronger the shade, the more companies offer that kind of tool for that phase. Companies span several categories and phases, so they count in every cell they belong to.</p>
     </div></div>
+    <div class="figf"></div>
     <div class="hm-wrap">
       <table class="hm" id="heatmap" aria-describedby="hm-cap"></table>
     </div>
     <div class="hm-foot">
-      <p class="label" id="hm-cap">Fig. 2 — Companies by category and phase. Select a cell to see those companies in the directory. <span id="hm-note"></span></p>
+      <p class="label" id="hm-cap">Fig. 2 — Companies by category and phase. Select a cell to filter by it. <span id="hm-note"></span></p>
       <div class="hm-key label" aria-hidden="true"><span>Fewer</span><i style="--p:12%"></i><i style="--p:34%"></i><i style="--p:56%"></i><i style="--p:78%"></i><i style="--p:100%"></i><span>More</span></div>
     </div>
   </div>
@@ -320,8 +325,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>How categories combine</h2>
       <p>Most companies sit in more than one category. Each column is one exact combination; the bar above it counts the companies with that combination and nothing else. Dots below show which categories are in it, and the bars on the right show each category's total.</p>
     </div></div>
+    <div class="figf"></div>
     <div class="up-wrap"><div id="upset"></div></div>
-    <p class="label fig-note" id="up-cap">Fig. 3 — Exact category combinations, an UpSet plot. Select a column to see those companies in the directory. <span id="up-note"></span></p>
+    <p class="label fig-note" id="up-cap">Fig. 3 — Exact category combinations, an UpSet plot. Select a column to filter by it. <span id="up-note"></span></p>
   </div>
 </section>
 
@@ -373,6 +379,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Where they are and who they serve</h2>
       <p>Headquarters countries and the customers these companies build for, for the current filters. Select a bar to filter everything else on the page.</p>
     </div></div>
+    <div class="figf"></div>
     <div class="geo-grid">
       <div><h3 class="label">Headquarters</h3><div class="hbars" id="geo-c"></div></div>
       <div><h3 class="label">Customers served</h3><div class="hbars" id="geo-u"></div></div>
@@ -586,7 +593,11 @@ function init(){
   facts();skyline();heatmap();upset();render();window.vizInit&&vizInit();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{skyline();upset();window.vizResize&&vizResize()},120)});
 }
-function update(){writeURL();render();skyline();heatmap();upset();window.vizUpdate&&vizUpdate()}
+function update(){
+  const a=anchor,top=a&&a.getBoundingClientRect().top;
+  writeURL();render();skyline();heatmap();upset();window.vizUpdate&&vizUpdate();
+  if(a){const d=a.getBoundingClientRect().top-top;if(d)scrollBy({top:d,behavior:'instant'})}
+}
 const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const isNew=x=>x.date_added&&(Date.now()-new Date(x.date_added+'T00:00:00'))<NEW_DAYS*864e5;
@@ -733,7 +744,6 @@ function heatmap(){
   $('#heatmap').querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{
     const same=S.cat===b.dataset.c&&S.phase===b.dataset.p;
     S.cat=same?'':b.dataset.c;S.phase=same?'':b.dataset.p;$('#cat').value=S.cat;$('#phase').value=S.phase;update();
-    if(!same)document.getElementById('directory').scrollIntoView();
   });
 }
 
@@ -770,7 +780,7 @@ function upset(){
   });
   host.innerHTML=s+'</svg>';
   $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are not shown. `:'')+((S.cust||S.phase||S.q)?`Counts follow the current customer, phase and search filters (${B.length} companies).`:'');
-  host.querySelectorAll('.col').forEach(g=>{const go=()=>{S.combo=S.combo===g.dataset.k?'':g.dataset.k;update();if(S.combo)document.getElementById('directory').scrollIntoView()};
+  host.querySelectorAll('.col').forEach(g=>{const go=()=>{S.combo=S.combo===g.dataset.k?'':g.dataset.k;update()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 
@@ -783,15 +793,24 @@ const FB_LABEL={cat:'Category',cust:'Customer',phase:'Phase',q:'Search',combo:'O
 const FB_SEL={q:'#q',cat:'#cat',cust:'#cust',phase:'#phase'};
 function filterBar(){
   const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k]);
+  const val=k=>k==='combo'?S.combo.split('|').map(shortCat).join(' + '):k==='q'?'“'+S.q+'”':k==='cust'?custName(S.cust):S[k];
+  const chips=keys.map(k=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(val(k))}<button type="button" data-k="${k}" aria-label="Remove ${FB_LABEL[k].toLowerCase()} filter">✕</button></span>`).join('');
+  const n=D.filter(matchAll).length;
+  document.querySelectorAll('.figf').forEach(f=>f.innerHTML=keys.length?`${chips}<a href="#directory">View ${n} in directory ↓</a>`:'');
   if(!keys.length){el.classList.remove('show');return}
-  const val=k=>k==='combo'?S.combo.split('|').map(shortCat).join(' + '):k==='q'?'“'+S.q+'”':S[k];
-  el.innerHTML=`<span class="fb-t">Filter added</span>`+keys.map(k=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(val(k))}<button type="button" data-k="${k}" aria-label="Remove ${FB_LABEL[k].toLowerCase()} filter">✕</button></span>`).join('')+(keys.length>1?`<button type="button" class="fb-all">Clear all</button>`:'');
+  el.innerHTML=`<span class="fb-t">Filter added</span>`+chips+(keys.length>1?`<button type="button" class="fb-all">Clear all</button>`:'');
   el.classList.add('show');
 }
+const custName=v=>v;
+function removeFilter(k){S[k]='';if(FB_SEL[k])$(FB_SEL[k]).value='';update()}
+document.addEventListener('click',e=>{const b=e.target.closest('.figf button');if(b)removeFilter(b.dataset.k)},true);
+/* keep the chart being used in the same spot while figures around it redraw */
+let anchor=null;
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,e=>{anchor=e.target.closest&&e.target.closest('main section.block, .hero')},true));
 $('#filterbar').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('fb-all'))return $('#clear').click();
-  const k=b.dataset.k;S[k]='';if(FB_SEL[k])$(FB_SEL[k]).value='';update();
+  removeFilter(b.dataset.k);
 });
 function render(){
   const f=D.filter(matchAll);
