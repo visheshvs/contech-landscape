@@ -30,7 +30,7 @@ function parseFunding(raw){
   // many entries lead with the amount ("$10M Series B"), so drop it before reading the round name
   const r=l.replace(/^~?(a\$|cad|aud|usd|eur|gbp|jpy|\$|€|£|¥)\s*[\d.,]+\s*[kmb]\b\s*(\([^)]*\$[^)]*\)\s*)?/,'');
   let stage;
-  if(!t)stage='Not disclosed';
+  if(!t||/^(not disclosed|undisclosed$)/.test(l))stage='Not disclosed';
   else if(/^(acquired|public|subsidiary)/.test(l))stage='Acquired or public';
   else if(/^pre-?seed/.test(r))stage='Pre-seed';
   else if(/^(pre-)?series a\b/.test(r))stage='Series A';
