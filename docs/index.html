@@ -417,6 +417,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="controls">
       <label class="field search"><span class="label">Search</span><input id="q" placeholder="Company, product, subcategory, city…"></label>
       <label class="field"><span class="label">Category</span><select id="cat"><option value="">All categories</option></select></label>
+      <label class="field"><span class="label">Subcategory</span><select id="sub"><option value="">All subcategories</option></select></label>
       <label class="field"><span class="label">Customer</span><select id="cust"><option value="">All customers</option></select></label>
       <label class="field"><span class="label">Phase</span><select id="phase"><option value="">All phases</option></select></label>
     </div>
@@ -503,6 +504,24 @@ const CATS=[
  ['Data AI & Integration Platforms','Data & AI'],
 ];
 const PHASES=['Planning & Feasibility','Design','Preconstruction','Construction','Operations'];
+// Subcategories grouped as in the README.
+const SUBS={
+ 'Design & Engineering':['BIM authoring','Model coordination & clash','Generative & automated design','Engineering analysis','Permitting & code review'],
+ 'Preconstruction & Estimating':['Site selection & feasibility','Conceptual estimating','Quantity takeoff','Detailed estimating','5D / model-based estimating','Cost data & benchmarking','Preconstruction platform'],
+ 'Bidding & Procurement':['Bid & tender management','Subcontractor prequalification','Procurement & quoting','Proposal generation'],
+ 'Project Management & Controls':['Project management suite','Cost management & controls','Change order management','Scheduling & planning','Risk & forecasting','Documents RFIs & submittals'],
+ 'Field Operations & Jobsite':['Reality capture & progress','Inspections & QA/QC','Daily logs & field reporting','Equipment & fleet','Construction robotics software'],
+ 'Construction Finance & Payments':['Payments & pay apps','Lending & draws','Construction accounting & ERP','Insurance & surety'],
+ 'Offsite & Industrialized Construction':['Prefab & modular'],
+ 'Supply Chain & Materials Commerce':['Materials marketplace','Logistics & delivery'],
+ 'Property & Asset Management':['Facility & maintenance','Property management','Digital twin'],
+ 'Real Estate Development & Investment':['Development & underwriting'],
+ 'Smart Buildings & Facilities':['Building systems & IoT'],
+ 'Sustainability & Compliance':['Energy & carbon','Embodied carbon & LCA','Regulatory & compliance'],
+ 'Workforce & Safety':['Safety & EHS','Workforce & labor','Training'],
+ 'Data AI & Integration Platforms':['AI agents & copilots','Data integration & APIs','Analytics & BI'],
+ 'Residential & trades':['Residential builder software','Trade business management'],
+};
 
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -570,7 +589,7 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
 
 /* data + state (filters live in the URL so views can be shared) */
 let D=[],sortK='date_added',dir=-1;
-const S={q:'',cat:'',cust:'',phase:'',combo:'',company:''};
+const S={q:'',cat:'',sub:'',cust:'',phase:'',combo:'',company:''};
 const NEW_DAYS=8;
 function readURL(){const p=new URLSearchParams(location.search);for(const k in S)S[k]=p.get(k)||''}
 function writeURL(){const p=new URLSearchParams();for(const k in S)if(S[k])p.set(k,S[k]);const qs=p.toString();history.replaceState(null,'',(qs?'?'+qs:location.pathname)+location.hash)}
@@ -581,14 +600,17 @@ const uniq=k=>[...new Set(D.flatMap(x=>x[k]||[]))].sort();
 function init(){
   readURL();
   CATS.forEach(([c])=>$('#cat').add(new Option(c,c)));
+  const have=new Set(uniq('subcategory')),listed=new Set(Object.values(SUBS).flat());
+  Object.entries({...SUBS,Other:[...have].filter(v=>!listed.has(v))}).forEach(([g,list])=>{
+    const o=document.createElement('optgroup');o.label=g;list.filter(v=>have.has(v)).forEach(v=>o.append(new Option(v,v)));if(o.children.length)$('#sub').append(o)});
   uniq('customer').forEach(a=>$('#cust').add(new Option(a,a)));
   PHASES.forEach(a=>$('#phase').add(new Option(a,a)));
   const last=D.map(x=>x.date_added).filter(Boolean).sort().pop();
   if(last){$('#asof').textContent='Last updated '+fmtDate(last)+'.';$('#foot-asof').textContent='Data as of '+last}
-  $('#q').value=S.q;$('#cat').value=S.cat;$('#cust').value=S.cust;$('#phase').value=S.phase;
+  $('#q').value=S.q;$('#cat').value=S.cat;$('#sub').value=S.sub;$('#cust').value=S.cust;$('#phase').value=S.phase;
   const bind=(sel,k)=>$(sel).addEventListener('input',e=>{S[k]=e.target.value;update()});
-  bind('#q','q');bind('#cat','cat');bind('#cust','cust');bind('#phase','phase');
-  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]='');['#q','#cat','#cust','#phase'].forEach(s=>$(s).value='');update()};
+  bind('#q','q');bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');
+  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]='');['#q','#cat','#sub','#cust','#phase'].forEach(s=>$(s).value='');update()};
   document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortK===k?-dir:(k==='date_added'?-1:1);sortK=k;render()});
   facts();skyline();heatmap();upset();render();window.vizInit&&vizInit();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{skyline();upset();window.vizResize&&vizResize()},120)});
@@ -722,7 +744,7 @@ function placeScene(){
 /* Fig. 2: category x phase heatmap. Counts follow the search and customer filters,
    so you can ask e.g. "what do general contractors get in preconstruction?" */
 const PH_SHORT={'Planning & Feasibility':'Planning','Design':'Design','Preconstruction':'Precon','Construction':'Build','Operations':'Ops'};
-function base(){const q=S.q.toLowerCase();return D.filter(x=>(!S.cust||(x.customer||[]).includes(S.cust))&&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q)))}
+const base=()=>D.filter(x=>matches(x,['cat','phase','combo']));
 function heatmap(){
   const B=base();
   const M=CATS.map(([c])=>PHASES.map(p=>B.filter(x=>(x.category||[]).includes(c)&&(x.phases||[]).includes(p)).length));
@@ -751,8 +773,8 @@ function heatmap(){
 const CAT_ORDER=CATS.map(c=>c[0]),shortCat=c=>(CATS.find(k=>k[0]===c)||[c,c])[1];
 const comboKey=x=>[...(x.category||[])].sort((a,b)=>CAT_ORDER.indexOf(a)-CAT_ORDER.indexOf(b)).join('|');
 function upset(){
-  const host=$('#upset');const q=S.q.toLowerCase();
-  const B=D.filter(x=>(!S.cust||(x.customer||[]).includes(S.cust))&&(!S.phase||(x.phases||[]).includes(S.phase))&&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q)));
+  const host=$('#upset');
+  const B=D.filter(x=>matches(x,['cat','combo']));
   const m=new Map();B.forEach(x=>{const k=comboKey(x);if(k)m.set(k,(m.get(k)||0)+1)});
   let combos=[...m].map(([k,n])=>({k,sets:k.split('|'),n})).sort((a,b)=>b.n-a.n||a.sets.length-b.sets.length);
   const MAXC=24,hidden=combos.length-MAXC;combos=combos.slice(0,MAXC);
@@ -785,12 +807,18 @@ function upset(){
 }
 
 /* {D} directory table */
-const FILTER_KEYS=['q','cat','cust','phase','combo'];
-function matchAll(x){const q=S.q.toLowerCase();return (!S.combo||comboKey(x)===S.combo)&&(!S.cat||(x.category||[]).includes(S.cat))&&(!S.cust||(x.customer||[]).includes(S.cust))&&(!S.phase||(x.phases||[]).includes(S.phase))
+const FILTER_KEYS=['q','cat','sub','cust','phase','combo'];
+const hasCust=(x,v)=>(x.customer||[]).includes(v);
+/* does a company pass every active filter, ignoring the keys a figure uses as its own axes */
+function matches(x,skip=[]){
+  const f=k=>skip.includes(k)?'':S[k],q=f('q').toLowerCase();
+  return (!f('combo')||comboKey(x)===S.combo)&&(!f('cat')||(x.category||[]).includes(S.cat))&&(!f('sub')||(x.subcategory||[]).includes(S.sub))
+    &&(!f('cust')||hasCust(x,S.cust))&&(!f('phase')||(x.phases||[]).includes(S.phase))
     &&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q))}
+const matchAll=x=>matches(x);
 /* floating pill: shows every active filter and lets it be removed from wherever the page is scrolled to */
-const FB_LABEL={cat:'Category',cust:'Customer',phase:'Phase',q:'Search',combo:'Only'};
-const FB_SEL={q:'#q',cat:'#cat',cust:'#cust',phase:'#phase'};
+const FB_LABEL={cat:'Category',sub:'Subcategory',cust:'Customer',phase:'Phase',q:'Search',combo:'Only'};
+const FB_SEL={q:'#q',cat:'#cat',sub:'#sub',cust:'#cust',phase:'#phase'};
 function filterBar(){
   const el=$('#filterbar'),keys=FILTER_KEYS.filter(k=>S[k]);
   const val=k=>k==='combo'?S.combo.split('|').map(shortCat).join(' + '):k==='q'?'“'+S.q+'”':k==='cust'?custName(S.cust):S[k];
