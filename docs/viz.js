@@ -238,7 +238,7 @@ function geoFig(){
   const shownU=custAll?us:us.slice(0,12);
   $('#geo-u').innerHTML=bars(shownU,S.cust,'cust')+(us.length>12?`<button type="button" class="clear label" id="u-more" style="margin-top:8px;align-self:flex-start">${custAll?'Show fewer':'Show all '+us.length}</button>`:'');
   $('#u-more')&&($('#u-more').onclick=()=>{custAll=!custAll;geoFig()});
-  document.querySelectorAll('.hbar').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+  document.querySelectorAll('#geo .hbar').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
     if(b.dataset.kind==='country'){S.q=S.q===v?'':v;$('#q').value=S.q}else{S.cust=S.cust===v?'':v;$('#cust').value=S.cust}update()});
   $('#dl-count').textContent=F.length===D.length?`All ${D.length} companies`:`${F.length} filtered companies`;
 }

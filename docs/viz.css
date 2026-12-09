@@ -85,6 +85,8 @@
 .geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .geo-grid h3{margin:0 0 12px}
 .hbars{display:flex;flex-direction:column;gap:3px}
+.phbars{margin-top:8px}
+#lifecycle h3{margin:24px 0 8px}
 .hbar{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;align-items:center;background:none;border:0;padding:3px 0;cursor:pointer;text-align:left;font:300 14px var(--slab);color:var(--ink)}
 .hbar span:first-child{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hbar .t{display:flex;align-items:center;gap:8px;font:400 11px var(--mono);color:var(--ink-2)}

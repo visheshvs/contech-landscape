@@ -309,11 +309,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Each row is a category and each column a project phase. The stronger the shade, the more companies offer that kind of tool for that phase. Companies span several categories and phases, so they count in every cell they belong to.</p>
     </div></div>
     <div class="figf"></div>
+    <h3 class="label">Companies per phase</h3>
+    <div class="hbars phbars" id="phasebars"></div>
+    <p class="label fig-note">Fig. 2 — Companies serving each project phase. Select a bar to filter by it.</p>
+    <h3 class="label">Category by phase</h3>
     <div class="hm-wrap">
       <table class="hm" id="heatmap" aria-describedby="hm-cap"></table>
     </div>
     <div class="hm-foot">
-      <p class="label" id="hm-cap">Fig. 2 — Companies by category and phase. Select a cell to filter by it. <span id="hm-note"></span></p>
+      <p class="label" id="hm-cap">Fig. 3 — Companies by category and phase. Select a cell to filter by it. <span id="hm-note"></span></p>
       <div class="hm-key label" aria-hidden="true"><span>Fewer</span><i style="--p:12%"></i><i style="--p:34%"></i><i style="--p:56%"></i><i style="--p:78%"></i><i style="--p:100%"></i><span>More</span></div>
     </div>
   </div>
@@ -327,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div></div>
     <div class="figf"></div>
     <div class="up-wrap"><div id="upset"></div></div>
-    <p class="label fig-note" id="up-cap">Fig. 3 — Exact category combinations, an UpSet plot. Select a column to filter by it. <span id="up-note"></span></p>
+    <p class="label fig-note" id="up-cap">Fig. 4 — Exact category combinations, an UpSet plot. Select a column to filter by it. <span id="up-note"></span></p>
   </div>
 </section>
 
@@ -344,7 +348,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="fd-key label" id="fd-key"></div>
     </div>
     <div class="fd-wrap" id="fd"></div>
-    <p class="label fig-note">Fig. 4 — Latest disclosed round per company. Each company appears once, under its first-listed category. Amounts in other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></p>
+    <p class="label fig-note">Fig. 5 — Latest disclosed round per company. Each company appears once, under its first-listed category. Amounts in other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></p>
   </div>
 </section>
 
@@ -355,7 +359,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Each pole is a company, standing on its latest funding stage; its height is the amount raised in that round. The shaded steps mark each stage's median, so the staircase shows how round sizes grow from pre-seed to Series B.</p>
     </div></div>
     <div class="st-wrap"><div id="stairs-fig"></div></div>
-    <p class="label fig-note">Fig. 5 — Latest round size by stage, log scale. Only companies with a disclosed amount are shown. <span id="st-note"></span></p>
+    <p class="label fig-note">Fig. 6 — Latest round size by stage, log scale. Only companies with a disclosed amount are shown. <span id="st-note"></span></p>
   </div>
 </section>
 
@@ -369,7 +373,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="tl-tags" id="tl-tags"></div>
       <div class="tl-wrap"><div id="tl"></div></div>
     </div>
-    <p class="label fig-note">Fig. 6 — Companies by week added to the directory (not founding date) and headquarters region. <span id="tl-note"></span></p>
+    <p class="label fig-note">Fig. 7 — Companies by week added to the directory (not founding date) and headquarters region. <span id="tl-note"></span></p>
   </div>
 </section>
 
@@ -385,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><h3 class="label">Customers served</h3><div class="hbars" id="geo-u"></div></div>
     </div>
     <div class="dl"><span class="label" id="dl-count"></span><button type="button" class="btn" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
-    <p class="label fig-note">Fig. 7 — Counts follow every filter on the page. Downloads contain exactly the companies currently shown in the directory.</p>
+    <p class="label fig-note">Fig. 8 — Counts follow every filter on the page. Downloads contain exactly the companies currently shown in the directory.</p>
   </div>
 </section>
 
@@ -403,7 +407,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><i class="k-empty"></i>Dashed box: no companies yet</li>
     </ul>
     <div class="mm" id="mm"></div>
-    <p class="label fig-note">Fig. 8 — The ConTech market map. A company appears once in each category it belongs to.</p>
+    <p class="label fig-note">Fig. 9 — The ConTech market map. A company appears once in each category it belongs to.</p>
   </div>
 </section>
 
@@ -612,12 +616,12 @@ function init(){
   bind('#q','q');bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');
   $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]='');['#q','#cat','#sub','#cust','#phase'].forEach(s=>$(s).value='');update()};
   document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortK===k?-dir:(k==='date_added'?-1:1);sortK=k;render()});
-  facts();skyline();heatmap();upset();render();window.vizInit&&vizInit();
+  facts();skyline();phaseBars();heatmap();upset();render();window.vizInit&&vizInit();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{skyline();upset();window.vizResize&&vizResize()},120)});
 }
 function update(){
   const a=anchor,top=a&&a.getBoundingClientRect().top;
-  writeURL();render();skyline();heatmap();upset();window.vizUpdate&&vizUpdate();
+  writeURL();render();skyline();phaseBars();heatmap();upset();window.vizUpdate&&vizUpdate();
   if(a){const d=a.getBoundingClientRect().top-top;if(d)scrollBy({top:d,behavior:'instant'})}
 }
 const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -767,6 +771,13 @@ function heatmap(){
     const same=S.cat===b.dataset.c&&S.phase===b.dataset.p;
     S.cat=same?'':b.dataset.c;S.phase=same?'':b.dataset.p;$('#cat').value=S.cat;$('#phase').value=S.phase;update();
   });
+}
+
+function phaseBars(){
+  const B=D.filter(x=>matches(x,['phase','combo']));
+  const n=PHASES.map(p=>B.filter(x=>(x.phases||[]).includes(p)).length),max=Math.max(1,...n);
+  $('#phasebars').innerHTML=PHASES.map((p,i)=>`<button type="button" class="hbar${S.phase===p?' sel':''}" data-p="${esc(p)}" aria-pressed="${S.phase===p}"><span>${esc(p)}</span><span class="t"><i style="width:${Math.round(n[i]/max*100)}%;max-width:calc(100% - 30px)"></i>${n[i]}</span></button>`).join('');
+  $('#phasebars').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.phase=S.phase===b.dataset.p?'':b.dataset.p;$('#phase').value=S.phase;update()});
 }
 
 /* Fig. 3: UpSet plot of exact category combinations. Counts follow search, customer and phase filters. */
