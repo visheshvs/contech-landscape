@@ -817,11 +817,12 @@ function phaseBars(){
   $('#phasebars').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.phase=S.phase===b.dataset.p?'':b.dataset.p;$('#phase').value=S.phase;update()});
 }
 
+const CG_SHORT={Owners:'Own',Design:'Des',Builders:'Bld',Trades:'Trd',Suppliers:'Sup',Consumers:'Home'};
 function custMatrix(){
   const B=D.filter(x=>matches(x,['cat','cust','combo'])),G=Object.keys(CUST_GROUPS);
   const M=CATS.map(([c])=>G.map(g=>B.filter(x=>(x.category||[]).includes(c)&&hasCust(x,'group:'+g)).length));
   const max=Math.max(1,...M.flat());
-  let h=`<caption class="sr">Number of companies for each category and customer group</caption><thead><tr><th class="corner" scope="col"><span class="sr">Category</span></th>${G.map(g=>`<th scope="col">${g}</th>`).join('')}</tr></thead><tbody>`;
+  let h=`<caption class="sr">Number of companies for each category and customer group</caption><thead><tr><th class="corner" scope="col"><span class="sr">Category</span></th>${G.map(g=>`<th scope="col"><span class="long">${g}</span><span class="short">${CG_SHORT[g]||g}</span></th>`).join('')}</tr></thead><tbody>`;
   CATS.forEach(([c,short],i)=>{
     h+=`<tr><th scope="row" title="${esc(c)}"><span class="long">${esc(c)}</span><span class="short">${esc(short)}</span></th>`+G.map((g,j)=>{
       const v=M[i][j],pc=v?Math.round(12+88*v/max):0,sel=S.cat===c&&S.cust==='group:'+g;
