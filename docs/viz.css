@@ -71,6 +71,9 @@
 .tl-tags button[aria-pressed="false"]{background:transparent;color:#8d877b;box-shadow:inset 0 0 0 1px #3b3830}
 .tl-tags .all{background:transparent;color:#ece6d8;box-shadow:inset 0 0 0 1px #6b675e}
 .tl-wrap{overflow-x:auto}
+.tl-mode{display:flex;gap:6px;margin-bottom:12px}
+.tl-mode button{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:0;padding:6px 11px;cursor:pointer;background:transparent;color:#ece6d8;box-shadow:inset 0 0 0 1px #6b675e}
+.tl-mode button[aria-pressed="true"]{background:#ece6d8;color:#141311}
 #tl{min-width:640px}
 .tl text{font:400 11px var(--mono);fill:#a8a294}
 .tl .col{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:#ece6d8}
@@ -78,7 +81,7 @@
 .tl .rule{stroke:#2c2a25;stroke-width:1}
 .tl .dotg{cursor:pointer}
 .tl .dotg:focus{outline:none}
-.tl .dotg:hover circle,.tl .dotg:focus-visible circle{stroke:#ece6d8;stroke-width:2}
+.tl .dotg:hover :is(circle,path),.tl .dotg:focus-visible :is(circle,path){stroke:#ece6d8;stroke-width:2}
 .tl .dotg.off{opacity:.12}
 
 /* ---------- Fig. 8 geography & customers ---------- */

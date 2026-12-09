@@ -379,13 +379,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.6}</div><div>
       <h2>Week by week</h2>
-      <p>The directory as it grows. Each row is a week, each column a region, and each dot a company added that week, coloured by its main category. Toggle categories with the tags.</p>
+      <p>The directory as it grows, or when companies were last funded. By date added, each row is a week; by date of funding, each row is a month, grouped by year. Columns are regions and colour is the main category. Toggle categories with the tags.</p>
     </div></div>
     <div class="tl-panel">
+      <div class="tl-mode" id="tl-mode" role="group" aria-label="Timeline dates">
+        <button type="button" data-m="added" aria-pressed="true">Date added</button>
+        <button type="button" data-m="funded" aria-pressed="false">Date of funding</button>
+      </div>
       <div class="tl-tags" id="tl-tags"></div>
       <div class="tl-wrap"><div id="tl"></div></div>
     </div>
-    <p class="label fig-note">Fig. 8 — Companies by week added to the directory (not founding date) and headquarters region. <span id="tl-note"></span></p>
+    <p class="label fig-note">Fig. 8 — Companies by date and headquarters region. <span id="tl-note"></span></p>
   </div>
 </section>
 

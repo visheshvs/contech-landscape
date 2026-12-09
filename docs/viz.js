@@ -40,10 +40,11 @@ function parseFunding(raw){
   const m=t.match(/(A\$|AUD|CAD\s*\$?|USD|EUR|€|GBP|£|JPY|¥|\$)\s*([\d.,]+)\s*([KMB])\b/i);
   if(m){const cur=m[1].replace(/\s*\$$/,'').trim().toUpperCase()||'$',k=cur==='CAD'?'CAD':(FX[cur]!=null?cur:m[1]);
     const mult={K:1e3,M:1e6,B:1e9}[m[3].toUpperCase()];usd=parseFloat(m[2].replace(/,/g,''))*mult*(FX[k]??1)}
-  let date=null;const dm=t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})/i);
-  if(dm)date=new Date(+dm[2],MON[dm[1].toLowerCase()],15);
+  let date=null,month=null;const dm=t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})/i);
+  if(dm){month=MON[dm[1].toLowerCase()];date=new Date(+dm[2],month,15)}
   else{const y=t.match(/\b(19|20)\d\d\b/);if(y)date=new Date(+y[0],6,1)}
-  return {stage,usd,date,raw:t};
+  const deal=/^(acquired|public|subsidiary|pe-backed)/.test(l); // ownership change or listing, not a funding round
+  return {stage,usd,date,month,deal,raw:t};
 }
 const fmtUSD=v=>v==null?'':v>=1e9?`$${(v/1e9).toFixed(1)}B`:v>=1e6?`$${(v/1e6).toFixed(v<1e7?1:0).replace(/\.0$/,'')}M`:`$${Math.round(v/1e3)}K`;
 const fmtMon=d=>d?d.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';
@@ -193,7 +194,7 @@ function stairsFig(){
 }
 
 /* ---------- Fig. 7 week-by-week timeline (alert-chart style) ---------- */
-const tlOn=new Set();let tlInit=false;
+const tlOn=new Set();let tlInit=false,tlMode='added';
 const monday=d=>{const t=new Date(d+'T00:00:00');const w=(t.getDay()+6)%7;t.setDate(t.getDate()-w);return t};
 function timelineFig(){
   const host=$('#tl'),xs=D.filter(x=>x.date_added);
@@ -202,30 +203,42 @@ function timelineFig(){
   $('#tl-tags').innerHTML=`<button type="button" class="all" data-a="all">All</button><button type="button" class="all" data-a="none">None</button>`+
     cats.map(c=>`<button type="button" style="--c:${catColor(c)}" aria-pressed="${tlOn.has(c)}" data-c="${esc(c)}">${esc(shortCat(c))}</button>`).join('');
   $('#tl-tags').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='all')cats.forEach(c=>tlOn.add(c));else if(b.dataset.a==='none')tlOn.clear();else tlOn.has(b.dataset.c)?tlOn.delete(b.dataset.c):tlOn.add(b.dataset.c);timelineFig()});
-  const regs=REGIONS.filter(r=>xs.some(x=>region(x)===r));
-  const first=monday(xs.map(x=>x.date_added).sort()[0]),last=monday(xs.map(x=>x.date_added).sort().pop());
-  const weeks=[];for(let t=new Date(first);t<=last;t.setDate(t.getDate()+7))weeks.push(new Date(t));
-  const W=Math.max(640,host.clientWidth),L=78,top=34,cw=(W-L)/regs.length,gap=9,perLine=Math.max(4,Math.floor((cw-16)/gap));
-  const cell=(w,r)=>xs.filter(x=>+monday(x.date_added)===+w&&region(x)===r).sort((a,b)=>CATS.findIndex(k=>k[0]===mainCat(a))-CATS.findIndex(k=>k[0]===mainCat(b))||a.company.localeCompare(b.company));
-  const rowH=weeks.map(w=>Math.max(14,Math.max(...regs.map(r=>Math.ceil(cell(w,r).length/perLine)))*gap+6));
-  const H=top+rowH.reduce((a,b)=>a+b,0)+16;
-  let s=NS(W,H,'tl','Companies added per week by region');
+  const funded=tlMode==='funded',pts=funded?xs.filter(x=>x.fu.date):xs;
+  const regs=REGIONS.filter(r=>pts.some(x=>region(x)===r));
+  // one key per row; funding rows sort by year then month, with "month not given" (12) last
+  const keyOf=funded?x=>x.fu.date.getFullYear()*100+(x.fu.month??12):x=>+monday(x.date_added);
+  let keys;
+  if(funded)keys=[...new Set(pts.map(keyOf))].sort((a,b)=>a-b);
+  else{const ds=pts.map(x=>x.date_added).sort(),last=monday(ds[ds.length-1]);keys=[];for(let t=monday(ds[0]);t<=last;t.setDate(t.getDate()+7))keys.push(+t)}
+  const label=k=>!funded?new Date(k).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):k%100===12?'No month':new Date(2000,k%100,1).toLocaleDateString('en-GB',{month:'short'});
+  const W=Math.max(640,host.clientWidth),L=funded?96:78,top=34,cw=(W-L)/regs.length,gap=9,perLine=Math.max(4,Math.floor((cw-16)/gap));
+  const cell=(k,r)=>pts.filter(x=>keyOf(x)===k&&region(x)===r).sort((a,b)=>CATS.findIndex(k=>k[0]===mainCat(a))-CATS.findIndex(k=>k[0]===mainCat(b))||a.company.localeCompare(b.company));
+  const rows=keys.map((k,i)=>({k,head:funded&&(!i||Math.floor(keys[i-1]/100)!==Math.floor(k/100))?24:0,h:Math.max(14,Math.max(...regs.map(r=>Math.ceil(cell(k,r).length/perLine)))*gap+6)}));
+  const H=top+rows.reduce((a,o)=>a+o.h+o.head,0)+16;
+  let s=NS(W,H,'tl',funded?'Latest funding or deal per month by region':'Companies added per week by region');
   regs.forEach((r,j)=>{s+=`<text class="col" x="${L+j*cw+cw/2}" y="16" text-anchor="middle">${esc(r)}</text>`});
   s+=`<line class="axis" x1="${L-14}" x2="${L-14}" y1="${top}" y2="${H-8}"/>`;
   let y=top,prevMonth=-1;
-  weeks.forEach((w,k)=>{
-    const n=regs.reduce((a,r)=>a+cell(w,r).length,0);
+  rows.forEach(({k,head,h})=>{
+    if(head){s+=`<text class="col" x="0" y="${y+17}">${Math.floor(k/100)}</text>`;y+=head}
+    const n=regs.reduce((a,r)=>a+cell(k,r).length,0),m=funded?k:new Date(k).getMonth();
     s+=`<line class="rule" x1="${L-10}" x2="${W}" y1="${y}" y2="${y}"/>`;
-    if(n||w.getMonth()!==prevMonth){s+=`<text x="${L-20}" y="${y+11}" text-anchor="end">${w.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</text>`;prevMonth=w.getMonth()}
-    regs.forEach((r,j)=>{const cs=cell(w,r),cx0=L+j*cw+cw/2;
+    if(n||m!==prevMonth){s+=`<text x="${L-20}" y="${y+11}" text-anchor="end">${label(k)}</text>`;prevMonth=m}
+    regs.forEach((r,j)=>{const cs=cell(k,r),cx0=L+j*cw+cw/2;
       cs.forEach((x,i)=>{const line=Math.floor(i/perLine),inLine=Math.min(perLine,cs.length-line*perLine),pos=i%perLine;
         const cx=cx0+(pos-(inLine-1)/2)*gap,cy=y+8+line*gap,c=mainCat(x),on=tlOn.has(c)&&matchAll(x);
-        s+=`<g class="dotg${on?'':' off'}" tabindex="${on?0:-1}" role="button" data-co="${slug(x.company)}" data-tip="${esc(`<b>${esc(x.company)}</b>${esc(c)}<br>Added ${x.date_added} · ${esc(x.hq||'')}`)}" aria-label="${esc(x.company)}, added ${x.date_added}"><circle cx="${cx}" cy="${cy}" r="3.6" fill="${catColor(c)}"/></g>`})});
-    y+=rowH[k];
+        const when=funded?x.fu.raw:'Added '+x.date_added;
+        const mark=funded&&x.fu.deal?`<path d="M${cx},${cy-4.8}L${cx+4.8},${cy}L${cx},${cy+4.8}L${cx-4.8},${cy}Z" fill="${catColor(c)}"/>`:`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${catColor(c)}"/>`;
+        s+=`<g class="dotg${on?'':' off'}" tabindex="${on?0:-1}" role="button" data-co="${slug(x.company)}" data-tip="${esc(`<b>${esc(x.company)}</b>${esc(c)}<br>${esc(when)} · ${esc(x.hq||'')}`)}" aria-label="${esc(x.company)}, ${esc(when)}">${mark}</g>`})});
+    y+=h;
   });
   host.innerHTML=s+'</svg>';
-  $('#tl-note').textContent=`Colour shows each company's main category (the earliest in lifecycle order). ${weeks.length} weeks shown.`;
+  const main="Colour shows each company's main category (the earliest in lifecycle order).";
+  $('#tl-note').textContent=funded
+    ?`${main} Circles are funding rounds; diamonds are acquisitions, listings and ownership deals. Only months with entries are shown. ${xs.length-pts.length} companies with no date are left out.`
+    :`${main} Dates are when a company was added to the directory, not founded. ${keys.length} weeks shown.`;
 }
+$('#tl-mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{tlMode=b.dataset.m;$('#tl-mode').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));timelineFig()});
 
 /* ---------- Fig. 8 geography & customers + downloads ---------- */
 let custAll=false;
