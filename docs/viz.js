@@ -346,18 +346,12 @@ window.totalLabel=x=>x.total_raised_usd?`${(x.funding_events||[]).some(e=>RAISED
 if(typeof D!=='undefined'&&D.length)window.vizInit();
 })();
 
-/* ---------- caption info buttons: hover, focus, click or Enter/Space open the longer note; Escape closes ---------- */
+/* ---------- caption notes: click or Enter/Space unfolds the longer note under the figure; one at a time; Escape closes ---------- */
 (function(){
   const tipOf=b=>document.getElementById(b.getAttribute('aria-controls'));
   const set=(b,open)=>{b.setAttribute('aria-expanded',open);tipOf(b).classList.toggle('open',open)};
   const closeAll=except=>document.querySelectorAll('.info[aria-expanded="true"]').forEach(b=>{if(b!==except)set(b,false)});
   document.addEventListener('click',e=>{const b=e.target.closest('.info');
-    if(b){closeAll(b);set(b,b.getAttribute('aria-expanded')!=='true');return}
-    if(!e.target.closest('.info-tip'))closeAll()});
+    if(b){closeAll(b);set(b,b.getAttribute('aria-expanded')!=='true')}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.info[aria-expanded="true"]');if(o){set(o,false);o.focus()}}});
-  document.querySelectorAll('.figcap').forEach(f=>{const b=f.querySelector('.info');let pinned=false;
-    f.addEventListener('mouseenter',()=>{if(b.getAttribute('aria-expanded')!=='true'){closeAll(b);set(b,true);pinned=false}else pinned=true});
-    f.addEventListener('mouseleave',()=>{if(!pinned&&document.activeElement!==b)set(b,false)});
-    b.addEventListener('focus',()=>{closeAll(b);set(b,true)});
-    b.addEventListener('blur',()=>setTimeout(()=>{if(!f.matches(':hover'))set(b,false)},150))});
 })();
