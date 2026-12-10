@@ -1,4 +1,15 @@
 company,date,type,round,amount,currency,amount_usd,investors,acquirer,note,source
+CONXAI,2022-01,Seed,Seed,2700000,EUR,2916000,Earlybird (UNI-X Fund); Pi Labs; A/O Proptech; Argonautic Ventures,,,https://www.munich-startup.de/78983/conxai-seed/
+CONXAI,2026-04-07,Venture,Financing round,5000000,EUR,5400000,BayBG Venture Capital; Capricorn Partners,,Existing investors also participated,https://capricorn.be/en/news_items/conxai-scales-agentic-ai-to-automate-complex-construction-workflows-with-fresh-capital-from-baybg-and-capricorn-partners
+Bedrock Robotics,2025-07,Series A,Seed + Series A,80000000,USD,80000000,Eclipse; 8VC,,"Announced together at launch from stealth; Eclipse led the seed, 8VC the Series A",https://builtin.com/articles/bedrock-robotics-launches-80m-20250717
+Bedrock Robotics,2026-02-04,Series B,Series B,270000000,USD,270000000,CapitalG; Valor Atreides AI Fund; Xora Innovation; 8VC; Eclipse; Emergence Capital; Perry Creek Capital; NVentures; Tishman Speyer; MIT; Georgian; Incharge Capital; C4 Ventures,,,https://siliconangle.com/2026/02/04/bedrock-robotics-raises-270m-scale-autonomous-construction-fleets/
+Bedrock Robotics,2026-10-26,Series C,Series C,600000000,USD,600000000,CapitalG; Emergence Capital; US Innovative Technology Fund; Bessemer Venture Partners; Temasek; 8VC; Georgian; Valor Equity Partners; Xora; Eclipse; Perry Creek Capital; Nvidia,,$4.1B post-money valuation,https://techcrunch.com/2026/10/26/this-startups-self-driving-excavators-help-dig-up-600m-in-new-funding/
+CivilGrid,2026-08-27,Series A,Series A,26000000,USD,26000000,Spark Capital; Afore; A*; Ford Street Ventures; SNR; Energy Impact Partners,,,https://techcrunch.com/2026/08/27/this-former-pge-engineer-is-building-a-google-maps-for-the-underground/
+Wint,2025-12,Strategic,Strategic investment,,,,Grosvenor,,Amount not disclosed,https://www.prnewswire.com/il/news-releases/wint-raises-36-million-in-series-d-funding-to-scale-ai-powered-water-intelligence-globally-302873443.html
+Wint,2026-09-09,Series D+,Series D,36000000,USD,36000000,LIP Ventures; Inven Capital,,Co-led,https://www.prnewswire.com/il/news-releases/wint-raises-36-million-in-series-d-funding-to-scale-ai-powered-water-intelligence-globally-302873443.html
+Dream,2026-10-29,Seed,Seed,17000000,USD,17000000,Andreessen Horowitz; SV Angel; XYZ; Zigg Capital,,Emerged from stealth,https://techcrunch.com/2026/10/29/ex-palantir-execs-launch-dream-with-17m-from-a16z-to-build-ai-world-models-for-construction/
+Solvera,2026-10-15,Pre-seed,Pre-seed,6300000,USD,6300000,Seedcamp; Construct Venture; Inception Fund; Momentum; Obos Ventures; PSV Tech; Sondo; The Nordic Web Ventures,,,https://tech.eu/2026/10/15/solvera-raises-63m-to-scale-the-ai-native-engineering-firm//
+Consigli,2025-11,Acquisition,Acquisition,,,,,AECOM,Price reported at about NOK 4bn (~$390M) by Dagens Naeringsliv; not confirmed by the companies,https://aecmag.com/ai/aecom-acquires-ai-start-up-consigli/
 Now Vision,2026-11,Pre-seed,Pre-seed,2000000,EUR,2160000,,,,
 Hvakr,2024,Pre-seed,Accelerator,,,,Techstars,,,
 Hardline,2026-05,Pre-seed,Pre-seed,2000000,USD,2000000,,,,
@@ -18,6 +29,25 @@ Conduit AEC,2026-12,Pre-seed,Pre-seed,100000,USD,100000,NXT Activate,,,
 Carno,2026-11,Pre-seed,Pre-seed,500000,GBP,635000,,,,
 BuildArc,2026-12,Pre-seed,Pre-seed,100000,USD,100000,NXT Activate,,,
 Aarden,2026-11,Venture,Venture round,8000000,USD,8000000,,,,
+Viboo,2023-09-14,Seed,Seed,1600000,EUR,1728000,High-Tech Gruenderfonds; Swisscom Ventures; Rainmaking Impact,,Announced as CHF 1.5M,https://tech.eu/2023/09/14/swiss-viboo-secures-chf-15m-to-reduce-building-energy/
+Viboo,2025-10-01,Seed,Seed,3300000,EUR,3564000,Realyze Ventures; Zuercher Kantonalbank,,,https://tech.eu/2025/10/01/swiss-based-viboo-raises-eur33m-for-german-market-entry/
+Specter Automation,2023-01-31,Seed,Seed,2700000,EUR,2916000,TechVision Fund; LBBW Venture Capital; xdeck Ventures,,,https://tech.eu/2023/01/31/cologne-construction-tech-startup-specter-automation-raises/
+Specter Automation,2025-03-26,Seed,Seed extension,5000000,EUR,5400000,Shilling VC; Almaz Capital; PAWAO; TechVision Fund; LBBW Venture Capital; xdeck Ventures,,Reported as over EUR 5M,https://siliconcanals.com/specter-automation-raises-e5m-in-seed-round/
+Cronvall,2025-11-13,Venture,Funding round,3900000,EUR,4212000,Greencode Ventures; Stephen Industries; Innovestor,,,https://tech.eu/2025/11/13/cronvall-secures-eur39m-to-scale-smarter-industrial-procurement-across-europe/
+Cactus,2025-11-05,Seed,Seed,7000000,USD,7000000,Wellington Management; Y Combinator; Pelion Venture Partners; Rebel Fund,,,https://www.prnewswire.com/news-releases/cactus-raises-7m-seed-round-to-launch-ai-copilot-for-home-service-businesses-302605470.html
+Synaps,2025-02-05,Pre-seed,Pre-launch round,1400000,EUR,1512000,Martin Mueller; Fredrik Bjork; Austrian Research Promotion Agency (FFG),,Angels plus public research funding,https://tech.eu/2025/02/05/synaps-emerges-from-stealth-mode-with/
+Synaps,2026-04-30,Pre-seed,Pre-seed,3600000,USD,3600000,Plug and Play; Fil Rouge Capital,,,https://thenextweb.com/news/synaps-3-6m-pre-seed-ai-architecture-exclusive
+CalcTree,2025-07-07,Pre-seed,Pre-seed,3800000,AUD,2470000,Foundamental; Kungari; Suffolk Technologies; Antler,,Reported as A$3.8M (about EUR 2.3M),https://aecmag.com/news/foundamental-vc-leads-investment-in-calctree/
+Kraaft,2023-10,Seed,Seed,3200000,EUR,3456000,Chalfen Ventures; Stride VC; OSS Ventures; Thibaud Elziere; Charles Songhurst,,,https://www.eu-startups.com/2023/10/paris-based-kraaft-raises-e3-2-million-to-build-super-messaging-app-for-the-construction-industry/
+Kraaft,2025-01-22,Series A,Series A,13000000,EUR,14040000,Dawn Capital; Brick & Mortar Ventures; Chalfen Ventures; Stride VC; OSS Ventures,,,https://www.kraaft.co/en/articles/kraaft-raises-eu13m-series-a-to-scale-super-app-for-the-construction-industry
+Geolava,2024-09,Pre-seed,Pre-seed,,,,Nvidia Inception; Plug and Play,,Amount not disclosed,https://coverager.com/geolava-raises-pre-seed-funding/
+Geolava,2025-07,Seed,Seed,4300000,USD,4300000,,,Investors not disclosed,https://www.trysignalbase.com/news/funding/geolava-raises-43m-seed-round-to-revolutionize-built-environment-intelligence
+C.Scale,2025-11-05,Pre-seed,Pre-seed,2000000,USD,2000000,Wireframe Ventures; Active Impact Investments,,Co-led,https://impactalpha.com/c-scale-raises-2-million-to-connect-building-designers-with-low-carbon-product-suppliers/
+Dextall,2025-07-08,Series A,Series A,15000000,USD,15000000,L+M Development Partners; Essence Development; Simpson Strong-Tie; Winklevoss Capital,,,https://commercialobserver.com/2025/07/ai-dextall-series-a/
+VeroSkills,2025-10-29,Seed,Series Seed,5300000,USD,5300000,Yonder Ventures; Circadian Ventures; Motivate Ventures; Colchuck; Tony Summerville,,,https://www.gunder.com/en/news-insights/client-news/veroskills-announces-5-3-million-dollar-series-seed-financing
+Govstream.ai,2025-12-04,Seed,Seed,3600000,USD,3600000,47th Street Partners; Nellore Capital; Ascend; Kevin Merritt; Andreas Huber,,,https://geekwire.com/2025/seattle-area-startup-govstream-ai-raises-3-6m-to-improve-city-permitting-processes-using-ai
+Opteam,2025-01-15,Pre-seed,Pre-seed,,,,Plus VC; Dar Ventures; SIAC Ventures; Oraseya Capital,,Amount not disclosed,https://www.wamda.com/en/2025/01/uae-based-contech-opteam-raises-pre-seed-round-led-plus-vc
+Spacial,2025-10-28,Seed,Seed,10000000,USD,10000000,TLV Partners; Mango Capital; Re Angels; HTV,,,https://www.prnewswire.com/news-releases/spacial-raises-10m-seed-round-to-automate-engineering--permits-in-residential-construction-with-ai-302596457.html
 Zen Intelligence,2025-10,Series A,Series A,10000000,USD,10000000,,,,
 Xergy,2024-03,Series A,Series A,3900000,USD,3900000,,,,
 XBuild,2026-01,Series A,Series A,19000000,USD,19000000,,,,
@@ -40,6 +70,7 @@ TraceAir,2024-06,Venture,,25000000,USD,25000000,,,,
 Tough Leaf,2024-07,Series A,Series A,4500000,USD,4500000,,,,
 The Build Chain,2024-06,Venture,,2100000,USD,2100000,,,,
 Terria,2024-12,Seed,Seed,3000000,USD,3000000,,,,
+Tenna,2025-12,Acquisition,Acquisition,,,,,Deere & Company,Terms not disclosed; expected to close by Feb 2026; Tenna keeps operating under its own name,https://finance.yahoo.com/news/john-deere-agrees-buy-us-094108662.html
 Teleo,2024-11,Series A,Series A extension,7000000,USD,7000000,,,,
 StruxHub,2025-01,Seed,Seed,4000000,USD,4000000,,,,
 Structured AI,2026-06,Seed,Seed,4200000,USD,4200000,,,,
@@ -106,6 +137,7 @@ Evercam,2022-10,Series A,Series A,8000000,EUR,8640000,,,,
 Euclid Power,2025-09,Series A,Series A,20000000,USD,20000000,,,,
 Enlaye,,Seed,Seed,5000000,USD,5000000,,,,
 Endra,2025-12,Seed,Seed,20000000,USD,20000000,,,,
+Endra,2026-06-01,Series A,Series A,50000000,USD,50000000,Andreessen Horowitz,,Followed by the Planlabs acquisition (Sep 2026),https://a16z.com/announcement/investing-in-endra/
 Eli Technologies,2024-02,Seed,Seed,6800000,USD,6800000,,,,
 DroneDeploy,2025-09,Venture,,15000000,USD,15000000,,,,
 doinstruct,2025-03,Series A,Series A,19000000,USD,19000000,,,,
@@ -172,6 +204,10 @@ Sodex Innovations,2026-07,Series A,Series A,4000000,EUR,4320000,,,,
 Prolo,2026-07,Seed,Seed,4200000,GBP,5334000,,,,
 Guthrie AI,2026-07,Seed,Seed,4000000,USD,4000000,,,,
 Agave,2026-07,Series A,Series A,15000000,USD,15000000,,,,
+Sysdyne Technologies,2024-10-03,Growth,Strategic growth investment,,,,Insight Partners,,Amount not disclosed,https://www.insightpartners.com/ideas/sysdyne-technologies-secures-strategic-growth-investment-from-insight-partners/
+LeanCon,2025-12-01,Seed,Seed,6000000,USD,6000000,Ibex Investors; Fusion VC; Newman Architects; TCA LA; Connecticut Innovations; Siegel Capital,,Angels from construction and real estate also joined,https://www.ynetnews.com/business/article/sjjkkno11wx
+Materialspace,2026-01-27,Seed,Seed,7000000,USD,7000000,StageOne Ventures; SecretChord Ventures; Timber Grove Ventures; Maccabee Ventures; GC Ventures,,"Co-led by StageOne, SecretChord and Timber Grove",https://www.calcalistech.com/ctechnews/article/by9nzxuuwg
+Temelion,2025-09-16,Seed,Seed,3200000,EUR,3456000,360Capital; ISAI Build Venture; SE Ventures; Kima Ventures,,,https://tech.eu/2025/09/16/temelion-brings-in-eur32m-to-streamline-pre-construction-with-ai/
 Zero RFI,2026-03,Seed,Seed,13800000,USD,13800000,,,,
 Zebel,,Pre-seed,Pre-seed,,,,,,,
 XKool (小库科技),,Strategic,Strategic round,,,,,,Several hundred million RMB,

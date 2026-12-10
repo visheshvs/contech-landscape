@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 (update 2): Weekly update (26 added, 2 updated; 383 companies total)
+- Added: Ageiro, Bedrock Robotics, C.Scale, CalcTree, Cactus, CivilGrid, CONXAI, Consigli, Cronvall, Dextall, Dream, Geolava, Govstream.ai, Kraaft, LeanCon, Materialspace, Opteam, Solvera, Spacial, Specter Automation, Synaps, Sysdyne Technologies, Temelion, VeroSkills, Viboo, Wint.
+- Updated: Endra (new funding event: Series A, Jun 2026), Tenna (new funding event: acquired by Deere & Company, Dec 2025).
+- Added funding histories for the newly listed companies (36 funding events in this update).
+
 ## 2026-12-09: Weekly update (57 added, 2 updated; 357 companies total)
 - Added: Aarden, Aircad, Arcol, Arkio, Bimrock AI, BuildArc, Caelus Space, Carno, Chaos, Conduit AEC, Design Master, Emulate Cities, Gradient Dynamics, h2x, Habitable, Hardline, Hvakr, Koncrete, Kreo, LEMOS, LightTable, LynxCraft, Mango, MeltPlan, Mercator AI, Now Vision, Piper AI, PlanHub, PlanSwift (ConstructConnect), Procore, ProcurePro, Prolo, Protiv, Qbiq, Qonic, QuoteToMe, Rabbet, RayCAD, RIB Software International, RollingDot, Rosetta Risk Management, Sage Group (LON: SGE), Scalera, Siteline, StructShare, Structsoft MWF (Graitec), Surfaice, Tenderd, That Open Company, The Link, Togal.AI, TruBuild, Trustup, Urbanflow, Vind AI, Waldek Technologies (Gauzilla), Zebel.
 - Updated: Finch, Soil Connect.

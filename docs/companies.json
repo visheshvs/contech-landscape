@@ -1,5 +1,441 @@
 [
   {
+    "company": "CONXAI",
+    "description": "Agentic AI platform for construction and AEC firms that pulls cost, risk and progress information out of documents, drawings, CAD files and site imagery, and lets teams set up automated reporting and document workflows without coding.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Documents RFIs & submittals",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Venture, EUR 5M, Apr 2026",
+    "total_raised_usd": 8316000,
+    "funding_events": [
+      {
+        "date": "2022-01",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2700000,
+        "currency": "EUR",
+        "amount_usd": 2916000,
+        "investors": [
+          "Earlybird (UNI-X Fund)",
+          "Pi Labs",
+          "A/O Proptech",
+          "Argonautic Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.munich-startup.de/78983/conxai-seed/"
+      },
+      {
+        "date": "2026-04-07",
+        "type": "Venture",
+        "round": "Financing round",
+        "amount": 5000000,
+        "currency": "EUR",
+        "amount_usd": 5400000,
+        "investors": [
+          "BayBG Venture Capital",
+          "Capricorn Partners"
+        ],
+        "acquirer": "",
+        "note": "Existing investors also participated",
+        "source": "https://capricorn.be/en/news_items/conxai-scales-agentic-ai-to-automate-complex-construction-workflows-with-fresh-capital-from-baybg-and-capricorn-partners"
+      }
+    ],
+    "hq": "Munich, Germany",
+    "website": "https://www.conxai.com",
+    "linkedin": "https://www.linkedin.com/company/conxai/",
+    "date_added": "2026-12-10"
+  },
+  {
+    "company": "Ageiro",
+    "description": "London-based AECO data platform that pulls project information from common data environments such as Procore, Aconex, Forma and SharePoint into a cited knowledge base, and runs agents that watch for spec changes, estimate inconsistencies, pricing gaps and potential claim events.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Data integration & APIs",
+      "Documents RFIs & submittals",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer",
+      "Owner's Rep / PM"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "London, UK",
+    "website": "https://ageiro.global",
+    "linkedin": "",
+    "date_added": "2026-12-09"
+  },
+  {
+    "company": "Bedrock Robotics",
+    "description": "Retrofits existing excavators and other heavy equipment with an autonomy kit and operating software so the machines can carry out earthmoving on construction sites with less operator input.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Construction robotics software",
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Series C, $600M, Oct 2026",
+    "total_raised_usd": 950000000,
+    "funding_events": [
+      {
+        "date": "2025-07",
+        "type": "Series A",
+        "round": "Seed + Series A",
+        "amount": 80000000,
+        "currency": "USD",
+        "amount_usd": 80000000,
+        "investors": [
+          "Eclipse",
+          "8VC"
+        ],
+        "acquirer": "",
+        "note": "Announced together at launch from stealth; Eclipse led the seed, 8VC the Series A",
+        "source": "https://builtin.com/articles/bedrock-robotics-launches-80m-20250717"
+      },
+      {
+        "date": "2026-02-04",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 270000000,
+        "currency": "USD",
+        "amount_usd": 270000000,
+        "investors": [
+          "CapitalG",
+          "Valor Atreides AI Fund",
+          "Xora Innovation",
+          "8VC",
+          "Eclipse",
+          "Emergence Capital",
+          "Perry Creek Capital",
+          "NVentures",
+          "Tishman Speyer",
+          "MIT",
+          "Georgian",
+          "Incharge Capital",
+          "C4 Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://siliconangle.com/2026/02/04/bedrock-robotics-raises-270m-scale-autonomous-construction-fleets/"
+      },
+      {
+        "date": "2026-10-26",
+        "type": "Series C",
+        "round": "Series C",
+        "amount": 600000000,
+        "currency": "USD",
+        "amount_usd": 600000000,
+        "investors": [
+          "CapitalG",
+          "Emergence Capital",
+          "US Innovative Technology Fund",
+          "Bessemer Venture Partners",
+          "Temasek",
+          "8VC",
+          "Georgian",
+          "Valor Equity Partners",
+          "Xora",
+          "Eclipse",
+          "Perry Creek Capital",
+          "Nvidia"
+        ],
+        "acquirer": "",
+        "note": "$4.1B post-money valuation",
+        "source": "https://techcrunch.com/2026/10/26/this-startups-self-driving-excavators-help-dig-up-600m-in-new-funding/"
+      }
+    ],
+    "hq": "San Francisco, US",
+    "website": "https://bedrockrobotics.com",
+    "linkedin": "https://www.linkedin.com/company/bedrock-robotics/",
+    "date_added": "2026-12-09"
+  },
+  {
+    "company": "CivilGrid",
+    "description": "Civil design platform that gathers utility, environmental and geotechnical records onto one shared map, requests records from asset owners, flags conflicts and exports basemaps with a log of each record's origin.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Engineering analysis",
+      "Data integration & APIs"
+    ],
+    "customer": [
+      "Civil Engineer",
+      "Public Agency",
+      "Owner's Rep / PM",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Series A, $26M, Aug 2026",
+    "total_raised_usd": 26000000,
+    "funding_events": [
+      {
+        "date": "2026-08-27",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 26000000,
+        "currency": "USD",
+        "amount_usd": 26000000,
+        "investors": [
+          "Spark Capital",
+          "Afore",
+          "A*",
+          "Ford Street Ventures",
+          "SNR",
+          "Energy Impact Partners"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://techcrunch.com/2026/08/27/this-former-pge-engineer-is-building-a-google-maps-for-the-underground/"
+      }
+    ],
+    "hq": "San Francisco, US",
+    "website": "https://civilgrid.com",
+    "linkedin": "https://www.linkedin.com/company/civilgrid",
+    "date_added": "2026-12-09"
+  },
+  {
+    "company": "Wint",
+    "description": "Water management system that pairs IoT meters and AI leak detection with automatic shut-off valves to prevent water damage and cut consumption in commercial buildings and on construction sites.",
+    "category": [
+      "Smart Buildings & Facilities",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Building systems & IoT",
+      "Energy & carbon"
+    ],
+    "customer": [
+      "Facility / Property Manager",
+      "Owner / Developer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Series D, $36M, Sep 2026",
+    "total_raised_usd": 36000000,
+    "funding_events": [
+      {
+        "date": "2025-12",
+        "type": "Strategic",
+        "round": "Strategic investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Grosvenor"
+        ],
+        "acquirer": "",
+        "note": "Amount not disclosed",
+        "source": "https://www.prnewswire.com/il/news-releases/wint-raises-36-million-in-series-d-funding-to-scale-ai-powered-water-intelligence-globally-302873443.html"
+      },
+      {
+        "date": "2026-09-09",
+        "type": "Series D+",
+        "round": "Series D",
+        "amount": 36000000,
+        "currency": "USD",
+        "amount_usd": 36000000,
+        "investors": [
+          "LIP Ventures",
+          "Inven Capital"
+        ],
+        "acquirer": "",
+        "note": "Co-led",
+        "source": "https://www.prnewswire.com/il/news-releases/wint-raises-36-million-in-series-d-funding-to-scale-ai-powered-water-intelligence-globally-302873443.html"
+      }
+    ],
+    "hq": "Tel Aviv, Israel",
+    "website": "https://wint.ai",
+    "linkedin": "https://www.linkedin.com/company/Wint-waterintelligence/",
+    "date_added": "2026-12-09"
+  },
+  {
+    "company": "Dream",
+    "description": "Builds AI models trained on building and permit data that generate structurally grounded designs for commercial buildings such as offices, retail and data centres, and serves as architect of record on projects in California and Texas.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Generative & automated design",
+      "BIM authoring",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Architect",
+      "General Contractor"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "Seed, $17M, Oct 2026",
+    "total_raised_usd": 17000000,
+    "funding_events": [
+      {
+        "date": "2026-10-29",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 17000000,
+        "currency": "USD",
+        "amount_usd": 17000000,
+        "investors": [
+          "Andreessen Horowitz",
+          "SV Angel",
+          "XYZ",
+          "Zigg Capital"
+        ],
+        "acquirer": "",
+        "note": "Emerged from stealth",
+        "source": "https://techcrunch.com/2026/10/29/ex-palantir-execs-launch-dream-with-17m-from-a16z-to-build-ai-world-models-for-construction/"
+      }
+    ],
+    "hq": "United States",
+    "website": "https://dreamhq.com",
+    "linkedin": "",
+    "date_added": "2026-12-09"
+  },
+  {
+    "company": "Solvera",
+    "description": "Oslo-based engineering firm that delivers MEP and sprinkler design for buildings, with AI agents doing routine design work and licensed engineers reviewing and signing off each deliverable.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Engineering analysis",
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Design-Builder",
+      "Architect"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Pre-seed, $6.3M, Oct 2026",
+    "total_raised_usd": 6300000,
+    "funding_events": [
+      {
+        "date": "2026-10-15",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 6300000,
+        "currency": "USD",
+        "amount_usd": 6300000,
+        "investors": [
+          "Seedcamp",
+          "Construct Venture",
+          "Inception Fund",
+          "Momentum",
+          "Obos Ventures",
+          "PSV Tech",
+          "Sondo",
+          "The Nordic Web Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://tech.eu/2026/10/15/solvera-raises-63m-to-scale-the-ai-native-engineering-firm//"
+      }
+    ],
+    "hq": "Oslo, Norway",
+    "website": "https://solvera.ai",
+    "linkedin": "",
+    "date_added": "2026-12-09"
+  },
+  {
+    "company": "Consigli",
+    "description": "Norwegian developer of an AI engineering agent that automates MEP load calculations, technical-room sizing and installation design, and checks tender and handover documents for gaps. It became part of AECOM in late 2025.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Engineering analysis",
+      "Generative & automated design",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "MEP Engineer",
+      "Owner / Developer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Acquired by AECOM (Nov 2025)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-11",
+        "type": "Acquisition",
+        "round": "Acquisition",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "AECOM",
+        "note": "Price reported at about NOK 4bn (~$390M) by Dagens Naeringsliv; not confirmed by the companies",
+        "source": "https://aecmag.com/ai/aecom-acquires-ai-start-up-consigli/"
+      }
+    ],
+    "hq": "Oslo, Norway",
+    "website": "https://consigli.no",
+    "linkedin": "https://www.linkedin.com/company/consigli-as/",
+    "date_added": "2026-12-09"
+  },
+  {
     "company": "That Open Company",
     "description": "Maintains open-source libraries for working with IFC and BIM data in the browser, including web-ifc and the Fragments format, and sells That Open Platform, a usage-priced browser suite for model hosting, clash coordination, BIM authoring and drawing production.",
     "category": [
@@ -1050,6 +1486,693 @@
     "date_added": "2026-12-05"
   },
   {
+    "company": "Viboo",
+    "description": "Cloud building management system that retrofits wirelessly onto existing heating systems and smart thermostats and uses AI to learn and pre-emptively control heating to cut energy use.",
+    "category": [
+      "Smart Buildings & Facilities"
+    ],
+    "subcategory": [
+      "Building systems & IoT"
+    ],
+    "customer": [
+      "Facility / Property Manager",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "Seed, EUR 3.3M, Oct 2025",
+    "total_raised_usd": 5292000,
+    "funding_events": [
+      {
+        "date": "2023-09-14",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1600000,
+        "currency": "EUR",
+        "amount_usd": 1728000,
+        "investors": [
+          "High-Tech Gruenderfonds",
+          "Swisscom Ventures",
+          "Rainmaking Impact"
+        ],
+        "acquirer": "",
+        "note": "Announced as CHF 1.5M",
+        "source": "https://tech.eu/2023/09/14/swiss-viboo-secures-chf-15m-to-reduce-building-energy/"
+      },
+      {
+        "date": "2025-10-01",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3300000,
+        "currency": "EUR",
+        "amount_usd": 3564000,
+        "investors": [
+          "Realyze Ventures",
+          "Zuercher Kantonalbank"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://tech.eu/2025/10/01/swiss-based-viboo-raises-eur33m-for-german-market-entry/"
+      }
+    ],
+    "hq": "Switzerland",
+    "website": "https://viboo.io",
+    "linkedin": "https://www.linkedin.com/company/viboo-intelligent-buildings/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Specter Automation",
+    "description": "Digital lookahead planning tool for construction sites that helps site teams coordinate short-term work plans between trades.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Scheduling & planning"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Seed extension, EUR 5M, Mar 2025",
+    "total_raised_usd": 8316000,
+    "funding_events": [
+      {
+        "date": "2023-01-31",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2700000,
+        "currency": "EUR",
+        "amount_usd": 2916000,
+        "investors": [
+          "TechVision Fund",
+          "LBBW Venture Capital",
+          "xdeck Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://tech.eu/2023/01/31/cologne-construction-tech-startup-specter-automation-raises/"
+      },
+      {
+        "date": "2025-03-26",
+        "type": "Seed",
+        "round": "Seed extension",
+        "amount": 5000000,
+        "currency": "EUR",
+        "amount_usd": 5400000,
+        "investors": [
+          "Shilling VC",
+          "Almaz Capital",
+          "PAWAO",
+          "TechVision Fund",
+          "LBBW Venture Capital",
+          "xdeck Ventures"
+        ],
+        "acquirer": "",
+        "note": "Reported as over EUR 5M",
+        "source": "https://siliconcanals.com/specter-automation-raises-e5m-in-seed-round/"
+      }
+    ],
+    "hq": "Cologne, Germany",
+    "website": "https://specter-automation.com",
+    "linkedin": "https://www.linkedin.com/company/specter-automation/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Cronvall",
+    "description": "Procurement marketplace linking industrial and construction buyers with verified suppliers, aggregating inventory, live pricing and availability to streamline ordering.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Materials marketplace",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "EUR 3.9M round, Nov 2025",
+    "total_raised_usd": 4212000,
+    "funding_events": [
+      {
+        "date": "2025-11-13",
+        "type": "Venture",
+        "round": "Funding round",
+        "amount": 3900000,
+        "currency": "EUR",
+        "amount_usd": 4212000,
+        "investors": [
+          "Greencode Ventures",
+          "Stephen Industries",
+          "Innovestor"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://tech.eu/2025/11/13/cronvall-secures-eur39m-to-scale-smarter-industrial-procurement-across-europe/"
+      }
+    ],
+    "hq": "Finland",
+    "website": "https://www.cronvall.com",
+    "linkedin": "https://www.linkedin.com/company/cronvall/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Cactus",
+    "description": "AI assistant for home-service businesses that handles inbound calls, qualifies leads, follows up by text and email, and books jobs for plumbing, HVAC and electrical firms.",
+    "category": [
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Plumbing",
+      "Trade - Mechanical / HVAC",
+      "Trade - Electrical"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "Seed, $7M, Nov 2025",
+    "total_raised_usd": 7000000,
+    "funding_events": [
+      {
+        "date": "2025-11-05",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 7000000,
+        "currency": "USD",
+        "amount_usd": 7000000,
+        "investors": [
+          "Wellington Management",
+          "Y Combinator",
+          "Pelion Venture Partners",
+          "Rebel Fund"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.prnewswire.com/news-releases/cactus-raises-7m-seed-round-to-launch-ai-copilot-for-home-service-businesses-302605470.html"
+      }
+    ],
+    "hq": "San Francisco, United States",
+    "website": "https://www.oncactus.com",
+    "linkedin": "https://www.linkedin.com/company/oncactus/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Synaps",
+    "description": "Vienna-based startup building a collaborative, AI-assisted design canvas for architects, aimed at early building design and drawing work now done in tools like AutoCAD.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Architect"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "Pre-seed, $3.6M, Apr 2026",
+    "total_raised_usd": 5112000,
+    "funding_events": [
+      {
+        "date": "2025-02-05",
+        "type": "Pre-seed",
+        "round": "Pre-launch round",
+        "amount": 1400000,
+        "currency": "EUR",
+        "amount_usd": 1512000,
+        "investors": [
+          "Martin Mueller",
+          "Fredrik Bjork",
+          "Austrian Research Promotion Agency (FFG)"
+        ],
+        "acquirer": "",
+        "note": "Angels plus public research funding",
+        "source": "https://tech.eu/2025/02/05/synaps-emerges-from-stealth-mode-with/"
+      },
+      {
+        "date": "2026-04-30",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 3600000,
+        "currency": "USD",
+        "amount_usd": 3600000,
+        "investors": [
+          "Plug and Play",
+          "Fil Rouge Capital"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://thenextweb.com/news/synaps-3-6m-pre-seed-ai-architecture-exclusive"
+      }
+    ],
+    "hq": "Vienna, Austria",
+    "website": "https://www.synaps.app",
+    "linkedin": "https://www.linkedin.com/company/synapsapp",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "CalcTree",
+    "description": "Calculation management workspace for engineers that keeps calculations, templates and reference documents together and uses AI to check new work against them, as a more traceable alternative to spreadsheets and Mathcad.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Engineering analysis"
+    ],
+    "customer": [
+      "Structural Engineer",
+      "Civil Engineer",
+      "MEP Engineer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "Pre-seed, A$3.8M, Jul 2025",
+    "total_raised_usd": 2470000,
+    "funding_events": [
+      {
+        "date": "2025-07-07",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 3800000,
+        "currency": "AUD",
+        "amount_usd": 2470000,
+        "investors": [
+          "Foundamental",
+          "Kungari",
+          "Suffolk Technologies",
+          "Antler"
+        ],
+        "acquirer": "",
+        "note": "Reported as A$3.8M (about EUR 2.3M)",
+        "source": "https://aecmag.com/news/foundamental-vc-leads-investment-in-calctree/"
+      }
+    ],
+    "hq": "Australia",
+    "website": "https://www.calctree.com",
+    "linkedin": "https://www.linkedin.com/company/calctree/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Kraaft",
+    "description": "Messaging app built for construction site teams, bringing chat, photos and task coordination into one mobile tool for field and office staff.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Daily logs & field reporting",
+      "Project management suite"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Series A, EUR 13M, Jan 2025",
+    "total_raised_usd": 17496000,
+    "funding_events": [
+      {
+        "date": "2023-10",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3200000,
+        "currency": "EUR",
+        "amount_usd": 3456000,
+        "investors": [
+          "Chalfen Ventures",
+          "Stride VC",
+          "OSS Ventures",
+          "Thibaud Elziere",
+          "Charles Songhurst"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.eu-startups.com/2023/10/paris-based-kraaft-raises-e3-2-million-to-build-super-messaging-app-for-the-construction-industry/"
+      },
+      {
+        "date": "2025-01-22",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 13000000,
+        "currency": "EUR",
+        "amount_usd": 14040000,
+        "investors": [
+          "Dawn Capital",
+          "Brick & Mortar Ventures",
+          "Chalfen Ventures",
+          "Stride VC",
+          "OSS Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.kraaft.co/en/articles/kraaft-raises-eu13m-series-a-to-scale-super-app-for-the-construction-industry"
+      }
+    ],
+    "hq": "Paris, France",
+    "website": "https://www.kraaft.co",
+    "linkedin": "https://fr.linkedin.com/company/kraaftfrance",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Geolava",
+    "description": "Builds a model of the built environment from satellite, aerial and geospatial data that tracks how buildings and other assets change over time and predicts deterioration, for investors, infrastructure owners and public agencies.",
+    "category": [
+      "Property & Asset Management",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Facility & maintenance",
+      "Regulatory & compliance"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Investor / Lender",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "Seed, $4.3M, Jul 2025",
+    "total_raised_usd": 4300000,
+    "funding_events": [
+      {
+        "date": "2024-09",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Nvidia Inception",
+          "Plug and Play"
+        ],
+        "acquirer": "",
+        "note": "Amount not disclosed",
+        "source": "https://coverager.com/geolava-raises-pre-seed-funding/"
+      },
+      {
+        "date": "2025-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4300000,
+        "currency": "USD",
+        "amount_usd": 4300000,
+        "investors": [],
+        "acquirer": "",
+        "note": "Investors not disclosed",
+        "source": "https://www.trysignalbase.com/news/funding/geolava-raises-43m-seed-round-to-revolutionize-built-environment-intelligence"
+      }
+    ],
+    "hq": "San Francisco, US",
+    "website": "https://www.geolava.com",
+    "linkedin": "https://www.linkedin.com/company/geolava/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "C.Scale",
+    "description": "Free design-integrated life cycle assessment tool that lets building design teams predict, compare and report embodied and whole-life carbon from concept onward, search low-carbon products and connect to BIM through Tally.",
+    "category": [
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Embodied carbon & LCA"
+    ],
+    "customer": [
+      "Architect",
+      "Owner / Developer",
+      "Structural Engineer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "Pre-seed, $2M, Nov 2025",
+    "total_raised_usd": 2000000,
+    "funding_events": [
+      {
+        "date": "2025-11-05",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 2000000,
+        "currency": "USD",
+        "amount_usd": 2000000,
+        "investors": [
+          "Wireframe Ventures",
+          "Active Impact Investments"
+        ],
+        "acquirer": "",
+        "note": "Co-led",
+        "source": "https://impactalpha.com/c-scale-raises-2-million-to-connect-building-designers-with-low-carbon-product-suppliers/"
+      }
+    ],
+    "hq": "San Francisco, United States",
+    "website": "https://cscale.io",
+    "linkedin": "https://www.linkedin.com/company/c-scale/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Dextall",
+    "description": "Makes prefabricated wall panels with windows and cladding built in, for new buildings and retrofits, and offers design software that generates drawings, installation guides and bills of materials. It has also released a Revit-based facade design tool.",
+    "category": [
+      "Offsite & Industrialized Construction",
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Prefab & modular",
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Architect",
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series A, $15M, Jul 2025",
+    "total_raised_usd": 15000000,
+    "funding_events": [
+      {
+        "date": "2025-07-08",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 15000000,
+        "currency": "USD",
+        "amount_usd": 15000000,
+        "investors": [
+          "L+M Development Partners",
+          "Essence Development",
+          "Simpson Strong-Tie",
+          "Winklevoss Capital"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://commercialobserver.com/2025/07/ai-dextall-series-a/"
+      }
+    ],
+    "hq": "New York, United States",
+    "website": "https://www.dextall.com",
+    "linkedin": "https://www.linkedin.com/company/dextall/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "VeroSkills",
+    "description": "AI hiring platform for blue-collar and skilled-trade roles that screens and matches workers so construction and industrial employers can fill field positions quickly.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Workforce & labor",
+      "Training"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Seed, $5.3M, Oct 2025",
+    "total_raised_usd": 5300000,
+    "funding_events": [
+      {
+        "date": "2025-10-29",
+        "type": "Seed",
+        "round": "Series Seed",
+        "amount": 5300000,
+        "currency": "USD",
+        "amount_usd": 5300000,
+        "investors": [
+          "Yonder Ventures",
+          "Circadian Ventures",
+          "Motivate Ventures",
+          "Colchuck",
+          "Tony Summerville"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.gunder.com/en/news-insights/client-news/veroskills-announces-5-3-million-dollar-series-seed-financing"
+      }
+    ],
+    "hq": "Alabama, US",
+    "website": "https://veroskills.com",
+    "linkedin": "https://www.linkedin.com/company/veroskills/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Govstream.ai",
+    "description": "AI-native permitting software for city and county governments, with an applicant-facing guide, back-office assistance for application review, and a hub that brings together GIS, codes and correspondence. It aims to shorten permit timelines for builders.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Permitting & code review"
+    ],
+    "customer": [
+      "Public Agency",
+      "Owner / Developer",
+      "General Contractor",
+      "Architect"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Seed, $3.6M, Dec 2025",
+    "total_raised_usd": 3600000,
+    "funding_events": [
+      {
+        "date": "2025-12-04",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3600000,
+        "currency": "USD",
+        "amount_usd": 3600000,
+        "investors": [
+          "47th Street Partners",
+          "Nellore Capital",
+          "Ascend",
+          "Kevin Merritt",
+          "Andreas Huber"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://geekwire.com/2025/seattle-area-startup-govstream-ai-raises-3-6m-to-improve-city-permitting-processes-using-ai"
+      }
+    ],
+    "hq": "Seattle, United States",
+    "website": "https://www.govstream.ai",
+    "linkedin": "https://www.linkedin.com/company/govstream/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Opteam",
+    "description": "Project controls tool for contractors that collects progress, photos and delay reasons from site crews over WhatsApp, syncs them to Primavera P6 schedules, checks schedule quality and builds delay records and reports.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Scheduling & planning",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Pre-seed, undisclosed, Jan 2025",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-01-15",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Plus VC",
+          "Dar Ventures",
+          "SIAC Ventures",
+          "Oraseya Capital"
+        ],
+        "acquirer": "",
+        "note": "Amount not disclosed",
+        "source": "https://www.wamda.com/en/2025/01/uae-based-contech-opteam-raises-pre-seed-round-led-plus-vc"
+      }
+    ],
+    "hq": "Dubai, United Arab Emirates",
+    "website": "https://www.opteam.ai",
+    "linkedin": "https://www.linkedin.com/company/opteamai/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Spacial",
+    "description": "Converts residential architectural drawings into 3D, code-compliant structural and MEP plans with conflict checks and engineer sign-off, to speed up engineering and permitting for home builders and developers.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Permitting & code review"
+    ],
+    "customer": [
+      "Architect",
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Seed, $10M, Oct 2025",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2025-10-28",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [
+          "TLV Partners",
+          "Mango Capital",
+          "Re Angels",
+          "HTV"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.prnewswire.com/news-releases/spacial-raises-10m-seed-round-to-automate-engineering--permits-in-residential-construction-with-ai-302596457.html"
+      }
+    ],
+    "hq": "Palo Alto, US",
+    "website": "https://spacial.io",
+    "linkedin": "https://www.linkedin.com/company/spacialio/",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Zen Intelligence",
     "description": "AI site management service (zenshot) that structures job site conditions from 360-degree video and tracks schedule, safety and quality changes over time.",
     "category": [
@@ -2052,9 +3175,22 @@
       "Construction",
       "Operations"
     ],
-    "funding": "Not disclosed",
+    "funding": "Acquired by Deere & Company (Dec 2025)",
     "total_raised_usd": null,
-    "funding_events": [],
+    "funding_events": [
+      {
+        "date": "2025-12",
+        "type": "Acquisition",
+        "round": "Acquisition",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Deere & Company",
+        "note": "Terms not disclosed; expected to close by Feb 2026; Tenna keeps operating under its own name",
+        "source": "https://finance.yahoo.com/news/john-deere-agrees-buy-us-094108662.html"
+      }
+    ],
     "hq": "New Jersey, United States",
     "website": "https://www.tenna.com/",
     "linkedin": "https://www.linkedin.com/company/tenna",
@@ -5277,8 +6413,8 @@
       "Design",
       "Preconstruction"
     ],
-    "funding": "$20M Seed (Dec 2025)",
-    "total_raised_usd": 20000000,
+    "funding": "Series A, $50M, Jun 2026",
+    "total_raised_usd": 70000000,
     "funding_events": [
       {
         "date": "2025-12",
@@ -5291,6 +6427,20 @@
         "acquirer": "",
         "note": "",
         "source": ""
+      },
+      {
+        "date": "2026-06-01",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 50000000,
+        "currency": "USD",
+        "amount_usd": 50000000,
+        "investors": [
+          "Andreessen Horowitz"
+        ],
+        "acquirer": "",
+        "note": "Followed by the Planlabs acquisition (Sep 2026)",
+        "source": "https://a16z.com/announcement/investing-in-endra/"
       }
     ],
     "hq": "Sweden",
@@ -8244,6 +9394,200 @@
     "website": "https://www.useagave.com",
     "linkedin": "https://www.linkedin.com/company/agave-api/",
     "date_added": "2026-07-21"
+  },
+  {
+    "company": "Sysdyne Technologies",
+    "description": "Cloud software suite for ready-mix concrete and construction materials producers covering batching, dispatch, delivery tracking, sales, pricing and billing; it added Slabstack's pricing and CRM tools in late 2025.",
+    "category": [
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Logistics & delivery",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "Supplier / Manufacturer",
+      "Trade - Concrete"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Growth investment from Insight Partners (Oct 2024)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024-10-03",
+        "type": "Growth",
+        "round": "Strategic growth investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Insight Partners"
+        ],
+        "acquirer": "",
+        "note": "Amount not disclosed",
+        "source": "https://www.insightpartners.com/ideas/sysdyne-technologies-secures-strategic-growth-investment-from-insight-partners/"
+      }
+    ],
+    "hq": "Stamford, United States",
+    "website": "https://sysdynetechnologies.com",
+    "linkedin": "https://www.linkedin.com/company/sysdyne-technologies",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "LeanCon",
+    "description": "AI preconstruction planning tool that takes an RFP plus a BIM model or 2D drawings and simulates build logic to generate alternative execution plans, including schedule, crews and cranes, logistics, budget and cash-flow forecasts.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Preconstruction platform",
+      "Scheduling & planning",
+      "5D / model-based estimating",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer",
+      "Design-Builder"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Preconstruction"
+    ],
+    "funding": "Seed, $6M, Dec 2025",
+    "total_raised_usd": 6000000,
+    "funding_events": [
+      {
+        "date": "2025-12-01",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 6000000,
+        "currency": "USD",
+        "amount_usd": 6000000,
+        "investors": [
+          "Ibex Investors",
+          "Fusion VC",
+          "Newman Architects",
+          "TCA LA",
+          "Connecticut Innovations",
+          "Siegel Capital"
+        ],
+        "acquirer": "",
+        "note": "Angels from construction and real estate also joined",
+        "source": "https://www.ynetnews.com/business/article/sjjkkno11wx"
+      }
+    ],
+    "hq": "Tel Aviv, Israel",
+    "website": "https://www.leancon.ai",
+    "linkedin": "https://www.linkedin.com/company/leancon",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Materialspace",
+    "description": "AI platform for interior fit-out work on large projects that reads architectural plans, produces material takeoffs, and links supplier catalogs and pricing so vendors and contractors can quote and bid on interior packages.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement",
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Procurement & quoting",
+      "Materials marketplace"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Drywall / Interiors",
+      "Trade - Painting / Finishes",
+      "Supplier / Manufacturer",
+      "Distributor",
+      "Interior Designer"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, $7M, Jan 2026",
+    "total_raised_usd": 7000000,
+    "funding_events": [
+      {
+        "date": "2026-01-27",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 7000000,
+        "currency": "USD",
+        "amount_usd": 7000000,
+        "investors": [
+          "StageOne Ventures",
+          "SecretChord Ventures",
+          "Timber Grove Ventures",
+          "Maccabee Ventures",
+          "GC Ventures"
+        ],
+        "acquirer": "",
+        "note": "Co-led by StageOne, SecretChord and Timber Grove",
+        "source": "https://www.calcalistech.com/ctechnews/article/by9nzxuuwg"
+      }
+    ],
+    "hq": "Tel Aviv, Israel",
+    "website": "https://materialspace.io",
+    "linkedin": "",
+    "date_added": "2026-07-15"
+  },
+  {
+    "company": "Temelion",
+    "description": "French AI platform for building engineering and design firms that supports go/no-go bid decisions, drafts technical proposals, compares contractor bids and produces cost estimates.",
+    "category": [
+      "Design & Engineering",
+      "Bidding & Procurement",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Engineering analysis",
+      "Bid & tender management",
+      "Proposal generation",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "MEP Engineer",
+      "Structural Engineer",
+      "Civil Engineer",
+      "Owner's Rep / PM"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Seed, EUR 3.2M, Sep 2025",
+    "total_raised_usd": 3456000,
+    "funding_events": [
+      {
+        "date": "2025-09-16",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3200000,
+        "currency": "EUR",
+        "amount_usd": 3456000,
+        "investors": [
+          "360Capital",
+          "ISAI Build Venture",
+          "SE Ventures",
+          "Kima Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://tech.eu/2025/09/16/temelion-brings-in-eur32m-to-streamline-pre-construction-with-ai/"
+      }
+    ],
+    "hq": "Paris, France",
+    "website": "https://temelion.ai",
+    "linkedin": "",
+    "date_added": "2026-07-15"
   },
   {
     "company": "Zero RFI",
