@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10: Weekly update (0 added, 2 updated; 383 companies total)
+- Updated: Bluebeam (new funding event: acquired by Nemetschek Group, Oct 2014), ConstructConnect (new funding event: acquired by Roper Technologies, Oct 2016).
+
 ## 2026-12-09 (update 2): Weekly update (26 added, 2 updated; 383 companies total)
 - Added: Ageiro, Bedrock Robotics, C.Scale, CalcTree, Cactus, CivilGrid, CONXAI, Consigli, Cronvall, Dextall, Dream, Geolava, Govstream.ai, Kraaft, LeanCon, Materialspace, Opteam, Solvera, Spacial, Specter Automation, Synaps, Sysdyne Technologies, Temelion, VeroSkills, Viboo, Wint.
 - Updated: Endra (new funding event: Series A, Jun 2026), Tenna (new funding event: acquired by Deere & Company, Dec 2025).

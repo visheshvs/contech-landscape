@@ -14148,9 +14148,22 @@
     "phases": [
       "Preconstruction"
     ],
-    "funding": "Subsidiary of Roper Technologies",
+    "funding": "Acquired by Roper Technologies (Oct 2016)",
     "total_raised_usd": null,
-    "funding_events": [],
+    "funding_events": [
+      {
+        "date": "2016-10",
+        "type": "Acquisition",
+        "round": "Acquisition",
+        "amount": 632000000,
+        "currency": "USD",
+        "amount_usd": 632000000,
+        "investors": [],
+        "acquirer": "Roper Technologies",
+        "note": "",
+        "source": "https://www.constructiondive.com/news/roper-technologies-buys-constructconnect-as-construction-tech-investments-g/430081"
+      }
+    ],
     "hq": "Cincinnati, United States",
     "website": "https://www.constructconnect.com",
     "linkedin": "https://www.linkedin.com/company/constructconnect",
@@ -14781,9 +14794,22 @@
       "Preconstruction",
       "Construction"
     ],
-    "funding": "Subsidiary of Nemetschek Group",
+    "funding": "Acquired by Nemetschek Group (Oct 2014)",
     "total_raised_usd": null,
-    "funding_events": [],
+    "funding_events": [
+      {
+        "date": "2014-10",
+        "type": "Acquisition",
+        "round": "Acquisition",
+        "amount": 100000000,
+        "currency": "USD",
+        "amount_usd": 100000000,
+        "investors": [],
+        "acquirer": "Nemetschek Group",
+        "note": "",
+        "source": "https://www.architectmagazine.com/mergers-and-acquisitions/nemetschek-acquires-bluebeam-software-for-100-million_o.aspx"
+      }
+    ],
     "hq": "Pasadena, United States",
     "website": "https://www.bluebeam.com",
     "linkedin": "https://www.linkedin.com/company/bluebeam-inc",
