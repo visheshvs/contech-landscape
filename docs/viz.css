@@ -4,7 +4,21 @@
   --c1:#c9a046;--c2:#b5654a;--c3:#7f9a8c;--c4:#5f7896;--c5:#8d6a91;--c6:#a39a5a;--c7:#c98a5b;
   --c8:#6f8f6a;--c9:#9b7b56;--c10:#4f8a8b;--c11:#b0805f;--c12:#857a9e;--c13:#a8a07e;--c14:#d0b071;
 }
-.fig-note{margin:16px 0 0;max-width:80ch}
+.fig-note{margin:0;max-width:none}
+.figcap{position:relative;margin-top:16px}
+.figcap p{display:flex;align-items:center;gap:10px}
+.cap-t{text-transform:none;letter-spacing:.02em;font-size:13px}
+.info{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink-2);background:transparent;color:var(--ink-2);font:italic 600 13px/1 var(--slab);cursor:pointer;padding:0;display:grid;place-items:center}
+.info:hover,.info[aria-expanded="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.info:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.info-tip{position:absolute;z-index:30;left:0;top:calc(100% + 6px);width:min(640px,100%);box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:12px 14px;font:300 14px/1.5 var(--slab);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.info-tip[hidden]{display:none}
+.fig-div{border:0;border-top:1px solid var(--rule);margin:40px 0 8px}
+.ax-x,.ax-y{margin:6px 0 0;font-size:10px}
+.hm .axr th{padding:0 0 4px}
+.hm .axt{font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.hm thead th.corner .axt{display:block;text-align:right;padding-right:14px}
+.up .axl{stroke:var(--ink);stroke-width:1}
 .btn.sm{padding:8px 12px;font-size:11px}
 
 /* ---------- Fig. 2 market map ---------- */
@@ -87,7 +101,7 @@
 .geo-grid h3{margin:0 0 12px}
 .hbars{display:flex;flex-direction:column;gap:3px}
 #lifecycle h3{margin:24px 0 8px}
-#phasebars+.fig-note{margin-bottom:64px}
+
 .gantt{display:grid;gap:0 3px;margin-top:16px}
 .ph-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px 40px;margin-top:20px}
 .ph-detail h4{margin:0 0 8px;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:6px}
