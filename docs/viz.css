@@ -8,11 +8,13 @@
 .figcap{position:relative;margin-top:16px}
 .figcap p{display:flex;align-items:center;gap:10px}
 .cap-t{text-transform:none;letter-spacing:.02em;font-size:13px}
-.info{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink-2);background:transparent;color:var(--ink-2);font:italic 600 13px/1 var(--slab);cursor:pointer;padding:0;display:grid;place-items:center}
-.info:hover,.info[aria-expanded="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.info{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--rule);background:var(--paper-2);color:var(--ink-2);font:italic 500 13px/1 var(--slab);cursor:pointer;padding:0;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.info:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.08)}
+.info[aria-expanded="true"]{background:var(--ground);border-color:var(--ground);color:var(--on-ground,var(--ink))}
 .info:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.info-tip{position:absolute;z-index:30;left:0;top:calc(100% + 6px);width:min(640px,100%);box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:12px 14px;font:300 14px/1.5 var(--slab);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.info-tip[hidden]{display:none}
+.info-tip{position:absolute;z-index:30;left:0;top:calc(100% + 6px);width:min(640px,100%);box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-left:3px solid var(--ground);border-radius:4px;padding:12px 16px;font:300 14px/1.55 var(--slab);box-shadow:0 10px 28px rgba(0,0,0,.16);opacity:0;visibility:hidden;transform:translateY(-6px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility 0s .22s}
+.info-tip.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .22s ease,transform .22s ease}
+@media (prefers-reduced-motion:reduce){.info-tip,.info{transition:none}}
 .fig-div{border:0;border-top:1px solid var(--rule);margin:40px 0 8px}
 .ax-x,.ax-y{margin:6px 0 0;font-size:10px}
 .hm .axr th{padding:0 0 4px}

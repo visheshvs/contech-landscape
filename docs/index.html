@@ -333,7 +333,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <figure class="skyline" id="skyline" style="margin:0" aria-describedby="figcap"></figure>
   </div>
 </section>
-<div class="wrap"><div class="figcap"><p class="label fig-cap"><span class="cap-t" id="figcap">Fig. 1 — One building per category, one floor per company.</span><button type="button" class="info" aria-label="More about Fig. 1" aria-expanded="false" aria-describedby="cap1-tip" aria-controls="cap1-tip">i</button></p><div class="info-tip" id="cap1-tip" role="tooltip" hidden>Buildings follow lifecycle order. Open steel frames are companies added this week, and dashed plots are categories with none yet. Click a building to filter the whole page by that category, and click it again to clear.</div></div></div>
+<div class="wrap"><div class="figcap"><p class="label fig-cap"><span class="cap-t" id="figcap">Fig. 1 — Each building is a category of tool; each floor is a company.</span><button type="button" class="info" aria-label="More about Fig. 1" aria-expanded="false" aria-describedby="cap1-tip" aria-controls="cap1-tip">i</button></p><div class="info-tip" id="cap1-tip" role="tooltip">Each building is a category of tool, such as design, estimating or field operations. Buildings follow project lifecycle order. Open steel frames are companies added this week, and dashed plots are categories with none yet. Click a building to filter the whole page by that category, and click it again to clear.</div></div></div>
 
 <main>
 <section class="block viz" id="lifecycle" data-title="Where the tools sit in a project">
@@ -343,18 +343,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Each row is a category and each column a project phase. The stronger the shade, the more companies offer that kind of tool for that phase. Companies span several categories and phases, so they count in every cell they belong to.</p>
     </div></div>
     <h3 class="label">Companies per phase</h3>
-    <p class="label ax-y">Companies ↑</p>
     <div class="gantt" id="phasebars"></div>
-    <p class="label ax-x">Project phase, on an example timeline (M = month) →</p>
+    <p class="label ax-x">Project phase →</p>
     <div class="ph-detail" id="ph-detail" aria-live="polite"></div>
-    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 2 — Companies serving each project phase.</span><button type="button" class="info" aria-label="More about Fig. 2" aria-expanded="false" aria-describedby="cap2-tip" aria-controls="cap2-tip">i</button></p><div class="info-tip" id="cap2-tip" role="tooltip" hidden>Phase lengths are examples only. A company can serve several phases, so it counts in each one. Select a phase to filter and list its categories, where a company counts once, under its first category in lifecycle order.</div></div>
+    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 2 — Companies serving each project phase.</span><button type="button" class="info" aria-label="More about Fig. 2" aria-expanded="false" aria-describedby="cap2-tip" aria-controls="cap2-tip">i</button></p><div class="info-tip" id="cap2-tip" role="tooltip">Phase lengths are examples only. A company can serve several phases, so it counts in each one. Select a phase to filter and list its categories, where a company counts once, under its first category in lifecycle order.</div></div>
     <hr class="fig-div">
     <h3 class="label">Category by phase</h3>
     <div class="hm-wrap">
       <table class="hm" id="heatmap" aria-describedby="hm-cap"></table>
     </div>
     <div class="hm-foot">
-      <div class="figcap"><p class="label "><span class="cap-t" id="hm-cap">Fig. 3 — Companies by category and project phase.</span><button type="button" class="info" aria-label="More about Fig. 3" aria-expanded="false" aria-describedby="cap3-tip" aria-controls="cap3-tip">i</button></p><div class="info-tip" id="cap3-tip" role="tooltip" hidden>Darker cells hold more companies. A company counts in every cell it belongs to, so rows and columns do not add up to the total. Select a cell to filter by it. <span id="hm-note"></span></div></div>
+      <div class="figcap"><p class="label "><span class="cap-t" id="hm-cap">Fig. 3 — Companies by category and project phase.</span><button type="button" class="info" aria-label="More about Fig. 3" aria-expanded="false" aria-describedby="cap3-tip" aria-controls="cap3-tip">i</button></p><div class="info-tip" id="cap3-tip" role="tooltip">Darker cells hold more companies. A company counts in every cell it belongs to, so rows and columns do not add up to the total. Select a cell to filter by it. <span id="hm-note"></span></div></div>
       <div class="hm-key label" aria-hidden="true"><span>Fewer</span><i style="--p:12%"></i><i style="--p:34%"></i><i style="--p:56%"></i><i style="--p:78%"></i><i style="--p:100%"></i><span>More</span></div>
     </div>
   </div>
@@ -368,7 +367,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div></div>
     <h3 class="label">Category by customer group</h3>
     <div class="hm-wrap"><table class="hm" id="custmx" aria-describedby="cm-cap"></table></div>
-    <div class="figcap"><p class="label fig-note"><span class="cap-t" id="cm-cap">Fig. 4 — Companies by category and customer group.</span><button type="button" class="info" aria-label="More about Fig. 4" aria-expanded="false" aria-describedby="cap4-tip" aria-controls="cap4-tip">i</button></p><div class="info-tip" id="cap4-tip" role="tooltip" hidden>Darker cells hold more companies. A company counts in every cell it belongs to. Select a cell to filter by it, and add more cells to compare.</div></div>
+    <div class="figcap"><p class="label fig-note"><span class="cap-t" id="cm-cap">Fig. 4 — Companies by category and customer group.</span><button type="button" class="info" aria-label="More about Fig. 4" aria-expanded="false" aria-describedby="cap4-tip" aria-controls="cap4-tip">i</button></p><div class="info-tip" id="cap4-tip" role="tooltip">Darker cells hold more companies. A company counts in every cell it belongs to. Select a cell to filter by it, and add more cells to compare.</div></div>
   </div>
 </section>
 
@@ -380,7 +379,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div></div>
     <h3 class="label">Category combinations</h3>
     <div class="up-wrap"><div id="upset"></div></div>
-    <div class="figcap"><p class="label fig-note"><span class="cap-t" id="up-cap">Fig. 5 — How many companies share each category combination.</span><button type="button" class="info" aria-label="More about Fig. 5" aria-expanded="false" aria-describedby="cap5-tip" aria-controls="cap5-tip">i</button></p><div class="info-tip" id="cap5-tip" role="tooltip" hidden>This is an UpSet plot. Each column is one exact combination, and its bar counts companies with that combination and nothing else. The bars on the right are each category's total. Select a column to filter by it. <span id="up-note"></span></div></div>
+    <div class="figcap"><p class="label fig-note"><span class="cap-t" id="up-cap">Fig. 5 — How many companies share each category combination.</span><button type="button" class="info" aria-label="More about Fig. 5" aria-expanded="false" aria-describedby="cap5-tip" aria-controls="cap5-tip">i</button></p><div class="info-tip" id="cap5-tip" role="tooltip">This is an UpSet plot. Each column is one exact combination, and its bar counts companies with that combination and nothing else. The bars on the right are each category's total. Select a column to filter by it. <span id="up-note"></span></div></div>
   </div>
 </section>
 
@@ -398,7 +397,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <h3 class="label">Funding by company</h3>
     <div class="fd-wrap" id="fd"></div>
-    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 6 — <span id="fd-cap"></span></span><button type="button" class="info" aria-label="More about Fig. 6" aria-expanded="false" aria-describedby="cap6-tip" aria-controls="cap6-tip">i</button></p><div class="info-tip" id="cap6-tip" role="tooltip" hidden>One dot per company, under its first-listed category. Colour is always the stage of the latest round. Acquisitions and other ownership deals are not counted as money raised. Other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></div></div>
+    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 6 — <span id="fd-cap"></span></span><button type="button" class="info" aria-label="More about Fig. 6" aria-expanded="false" aria-describedby="cap6-tip" aria-controls="cap6-tip">i</button></p><div class="info-tip" id="cap6-tip" role="tooltip">One dot per company, under its first-listed category. Colour is always the stage of the latest round. Acquisitions and other ownership deals are not counted as money raised. Other currencies are converted to US dollars at fixed approximate rates. <span id="fd-note"></span></div></div>
   </div>
 </section>
 
@@ -417,7 +416,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <h3 class="label">Round size by stage</h3>
     <div class="st-wrap" id="st-wrap"><div id="stairs-fig"></div></div>
-    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 7 — <span id="st-cap"></span></span><button type="button" class="info" aria-label="More about Fig. 7" aria-expanded="false" aria-describedby="cap7-tip" aria-controls="cap7-tip">i</button></p><div class="info-tip" id="cap7-tip" role="tooltip" hidden>The vertical scale is logarithmic, so each gridline is a larger multiple, not an equal step. Only rounds with a disclosed amount appear. Shaded steps mark each stage's median. <span id="st-note"></span></div></div>
+    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 7 — <span id="st-cap"></span></span><button type="button" class="info" aria-label="More about Fig. 7" aria-expanded="false" aria-describedby="cap7-tip" aria-controls="cap7-tip">i</button></p><div class="info-tip" id="cap7-tip" role="tooltip">The vertical scale is logarithmic, so each gridline is a larger multiple, not an equal step. Only rounds with a disclosed amount appear. Shaded steps mark each stage's median. <span id="st-note"></span></div></div>
   </div>
 </section>
 
@@ -432,7 +431,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="tl-tags" id="tl-tags"></div>
       <div class="tl-wrap"><div id="tl"></div></div>
     </div>
-    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 8 — Funding rounds and deals by date and region.</span><button type="button" class="info" aria-label="More about Fig. 8" aria-expanded="false" aria-describedby="cap8-tip" aria-controls="cap8-tip">i</button></p><div class="info-tip" id="cap8-tip" role="tooltip" hidden>Circles are funding rounds. Diamonds are acquisitions, listings and ownership deals. <span id="tl-note"></span> For most companies only the latest round is recorded, so do not read the dots as a funding trend.</div></div>
+    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 8 — Funding rounds and deals by date and region.</span><button type="button" class="info" aria-label="More about Fig. 8" aria-expanded="false" aria-describedby="cap8-tip" aria-controls="cap8-tip">i</button></p><div class="info-tip" id="cap8-tip" role="tooltip">Circles are funding rounds. Diamonds are acquisitions, listings and ownership deals. <span id="tl-note"></span> For most companies only the latest round is recorded, so do not read the dots as a funding trend.</div></div>
   </div>
 </section>
 
@@ -447,7 +446,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><h3 class="label">Customers served</h3><div class="hbars" id="geo-u"></div><p class="label ax-x">Number of companies →</p></div>
     </div>
     <div class="dl"><span class="label" id="dl-count"></span><button type="button" class="btn" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-events">Funding events CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
-    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 9 — Headquarters and customers, for the current filters.</span><button type="button" class="info" aria-label="More about Fig. 9" aria-expanded="false" aria-describedby="cap9-tip" aria-controls="cap9-tip">i</button></p><div class="info-tip" id="cap9-tip" role="tooltip" hidden>Select a bar to filter the rest of the page. The CSV, JSON and funding events downloads contain exactly the companies now shown in the directory.</div></div>
+    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 9 — Headquarters and customers, for the current filters.</span><button type="button" class="info" aria-label="More about Fig. 9" aria-expanded="false" aria-describedby="cap9-tip" aria-controls="cap9-tip">i</button></p><div class="info-tip" id="cap9-tip" role="tooltip">Select a bar to filter the rest of the page. The CSV, JSON and funding events downloads contain exactly the companies now shown in the directory.</div></div>
   </div>
 </section>
 
@@ -463,7 +462,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><i class="k-empty"></i>Dashed box: no companies yet</li>
     </ul>
     <div class="mm" id="mm"></div>
-    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 10 — Every company, filed under each of its categories.</span><button type="button" class="info" aria-label="More about Fig. 10" aria-expanded="false" aria-describedby="cap10-tip" aria-controls="cap10-tip">i</button></p><div class="info-tip" id="cap10-tip" role="tooltip" hidden>A company with several categories appears in each one. Faded companies do not match the current filters, and dashed boxes are categories with no companies yet.</div></div>
+    <div class="figcap"><p class="label fig-note"><span class="cap-t">Fig. 10 — Every company, filed under each of its categories.</span><button type="button" class="info" aria-label="More about Fig. 10" aria-expanded="false" aria-describedby="cap10-tip" aria-controls="cap10-tip">i</button></p><div class="info-tip" id="cap10-tip" role="tooltip">A company with several categories appears in each one. Faded companies do not match the current filters, and dashed boxes are categories with no companies yet.</div></div>
   </div>
 </section>
 
@@ -525,7 +524,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="filterbar" id="filterbar" role="status" aria-live="polite" aria-label="Active filters"></div>
-<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="tip" id="tip" role="tooltip"></div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dr-name" tabindex="-1"></aside>
 
@@ -739,7 +738,7 @@ function facts(){
     .map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('');
 }
 
-/* Fig. 1: construction skyline. One building per category, one floor per company.
+/* Fig. 1: construction skyline. Each building is a category of tool; each floor is a company.
    Floors for companies added this week are bare steel frames; the busiest sites get tower cranes. */
 function skyline(){
   const host=$('#skyline');host.querySelector('svg')?.remove();
@@ -911,7 +910,7 @@ function phaseBars(){
     return `<button type="button" class="gph${on?' sel':''}" data-p="${esc(p)}" aria-pressed="${on}" aria-label="${esc(p)}: ${n[i]} companies">
       <span class="col"><b>${n[i]}</b><i style="height:${Math.round(n[i]/max*150)}px"></i></span>
       <span class="task"><span class="long">${esc(p==='Planning & Feasibility'?'Planning':p)}</span><span class="short">${PH_TINY[i]}</span></span>
-      <span class="when">${i===PHASES.length-1?`M${start}+`:`M${start}–${at}`}</span></button>`}).join('');
+      </button>`}).join('');
   $('#phasebars').querySelectorAll('button').forEach(b=>b.onclick=()=>{toggle('phase',b.dataset.p);update()});
   phDetail(B);
 }
@@ -951,7 +950,7 @@ function upset(){
   rows.forEach((c,i)=>{const y=top+i*rh;if(i%2==0)s+=`<rect class="band" x="0" y="${y}" width="${W}" height="${rh}"/>`;
     s+=`<text class="rowlab" x="${L-12}" y="${y+rh/2+5}" text-anchor="end">${esc(narrow?shortCat(c):c)}</text>`;
     const n=setN(c),bw=(R-36)*n/maxS;s+=`<rect class="sb" x="${W-R+8}" y="${y+rh*.3}" width="${bw}" height="${rh*.4}"/><text x="${W-R+14+bw}" y="${y+rh/2+4}">${n}</text>`});
-  s+=`<text x="${L}" y="12">Companies with exactly this combination ↑</text><text x="${W-R+8}" y="${top-8}">Total companies →</text><line class="axl" x1="${L}" x2="${W-R-4}" y1="${top-8}" y2="${top-8}"/><text x="${L-6}" y="${top-4}" text-anchor="end">0</text><text x="${L}" y="${H-6}">Category combination (dots show which categories) →</text><text class="rowlab" x="${L-12}" y="${top-14}" text-anchor="end" style="font-size:11px;fill:var(--ink-2)">Category ↓</text>`;
+  s+=`<text x="${L}" y="12">Companies with exactly this combination ↑</text><text x="${W-R+8}" y="${top-8}">Total companies →</text><line class="axl" x1="${L}" x2="${W-R-4}" y1="${top-8}" y2="${top-8}"/><text x="${L}" y="${H-6}">Category combination (dots show which categories) →</text><text x="${L-12}" y="${top-14}" text-anchor="end">Category ↓</text>`;
   combos.forEach((o,j)=>{
     const cx=L+j*cw+cw/2,bh=(top-40)*o.n/maxN,sel=S.combo.includes(o.k);
     const ys=o.sets.map(c=>top+rows.indexOf(c)*rh+rh/2);
