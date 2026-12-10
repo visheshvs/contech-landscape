@@ -678,7 +678,7 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
 })();
 
 /* data + state (filters live in the URL so views can be shared) */
-let D=[],sortK='date_added',dir=-1;
+let D=[],sortK='company',dir=1;
 // every filter except search holds a list: picks within one filter widen it, different filters narrow each other
 const LISTS=['cat','sub','cust','phase','combo','country','hcell','ccell'],SEP='~';
 const S={q:'',company:''};LISTS.forEach(k=>S[k]=[]);
