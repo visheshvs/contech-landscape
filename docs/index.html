@@ -62,8 +62,11 @@ a{color:var(--accent);text-underline-offset:3px}
 .hero-cta{display:inline-block;text-decoration:none}
 .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .hero-btns .btn{padding:12px 13px;letter-spacing:.06em;white-space:nowrap}
+.hsearch{flex:0 1 190px;min-width:0;margin-left:0}
+.hsearch input{width:100%;font:400 12px var(--mono);padding:6px 10px;border:1px solid var(--rule);border-radius:14px;background:transparent;color:var(--ink)}
+.hsearch input:focus{outline:none;border-color:var(--ink)}
 .theme{background:none;border:1px solid var(--rule);color:var(--ink-2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;flex:none}
-@media (max-width:640px){.brand{display:none}.top nav{margin-left:0;gap:16px}}
+@media (max-width:640px){.brand{display:none}.top nav{margin-left:0;gap:16px}.top .wrap{gap:12px}.hsearch{flex-basis:110px}}
 
 /* ---------- Hero: data skyline ---------- */
 .hero{position:relative;background:var(--hero-sky);overflow:hidden}
@@ -195,8 +198,16 @@ section.block{padding:88px 0 40px}
 
 /* ---------- Fig. 3 UpSet ---------- */
 .up-wrap{overflow-x:auto;margin:0 -4px}
-#upset{min-width:600px;padding:0 4px}
-#upset svg{display:block;width:100%;overflow:visible}
+#upset{min-width:600px;padding:0 4px;display:grid}
+#upset svg{display:block;overflow:visible}
+.up-mid{overflow-x:auto;overflow-y:hidden}
+.up .more{cursor:pointer}
+.up .more .mb{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.up .more path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.up .more text{fill:var(--ink-2);font-size:10px;letter-spacing:.1em}
+.up .more:hover .mb,.up .more:focus-visible .mb{fill:var(--ink)}
+.up .more:hover path,.up .more:focus-visible path{stroke:var(--paper)}
+.up .more:focus{outline:none}
 .up text{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
 .up .rowlab{font-family:var(--slab);font-size:14px;fill:var(--ink)}
 .up .band{fill:var(--paper-2)}
@@ -305,6 +316,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#submit" data-sec="submit"><b>{D}</b> Add a company</a>
       <a href="#about" data-sec="about"><b>{E}</b> About</a>
     </nav>
+    <label class="hsearch"><span class="sr">Search companies</span><input id="hq" type="search" placeholder="Search companies…" autocomplete="off"></label>
     <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
 </header>
@@ -378,6 +390,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Most companies sit in more than one category. Each column is one exact combination; the bar above it counts the companies with that combination and nothing else. Dots below show which categories are in it, and the bars on the right show each category's total.</p>
     </div></div>
     <h3 class="label">Category combinations</h3>
+    <div class="st-nav" id="up-nav" hidden>
+      <button type="button" class="btn" data-d="-1" aria-label="Scroll combinations left, towards the most common">← More common</button>
+      <button type="button" class="btn" data-d="1" aria-label="Scroll combinations right, towards the rarest">Rarer →</button>
+    </div>
     <div class="up-wrap"><div id="upset"></div></div>
     <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap5-tip" aria-controls="cap5-tip"><span class="cap-t" id="up-cap">Fig. 5 — How many companies share each category combination.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap5-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Each column is one exact combination of categories. Its bar counts companies with that combination and nothing else.</dd><dt>Method</dt><dd>This is an UpSet plot. The bars on the right are each category's total. Select a column to filter by it.</dd><dt>Caveat</dt><dd>Each company appears in exactly one column. <span id="up-note"></span></dd></dl></div></div></div></div>
   </div>
@@ -716,13 +732,19 @@ function init(){
   if(last){$('#asof').textContent='Last updated '+fmtDate(last)+'.';$('#foot-asof').textContent='Data as of '+last}
   $('#q').value=S.q;syncSelects();
   const bind=(sel,k)=>$(sel).addEventListener('input',e=>{const v=e.target.value;S[k]=k==='q'?v:v?[v]:[];update()});
-  bind('#q','q');bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');
+  bind('#q','q');
+  $('#hq').value=S.q;const toDir=()=>{const d=$('#directory');scrollTo({top:d.getBoundingClientRect().top+scrollY-56,behavior:'instant'})};
+  $('#hq').addEventListener('input',e=>{S.q=e.target.value;$('#q').value=S.q;update();
+    const d=$('#directory');if(S.q&&d){const t=d.getBoundingClientRect().top;if(t<30||t>130){toDir();requestAnimationFrame(toDir)}}});
+  $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();toDir()}});
+bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');
   $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]=k==='q'?'':[]);$('#q').value='';update()};
   document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortK===k?-dir:(k==='date_added'?-1:1);sortK=k;render()});
   facts();skyline();phaseBars();heatmap();custMatrix();upset();render();window.vizInit&&vizInit();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{skyline();upset();window.vizResize&&vizResize()},120)});
 }
 function update(){
+  if(document.activeElement!==$('#hq'))$('#hq').value=S.q;
   const a=anchor,top=a&&a.getBoundingClientRect().top;
   syncSelects();writeURL();render();skyline();phaseBars();heatmap();custMatrix();upset();window.vizUpdate&&vizUpdate();
   if(a){const d=a.getBoundingClientRect().top-top;if(d)scrollBy({top:d,behavior:'instant'})}
@@ -934,36 +956,55 @@ function custMatrix(){
 /* Fig. 3: UpSet plot of exact category combinations. Counts follow search, customer and phase filters. */
 const CAT_ORDER=CATS.map(c=>c[0]),shortCat=c=>(CATS.find(k=>k[0]===c)||[c,c])[1];
 const comboKey=x=>[...(x.category||[])].sort((a,b)=>CAT_ORDER.indexOf(a)-CAT_ORDER.indexOf(b)).join('|');
+let upAll=false;
 function upset(){
   const host=$('#upset');
   const B=D.filter(x=>matches(x,['cat','combo']));
   const m=new Map();B.forEach(x=>{const k=comboKey(x);if(k)m.set(k,(m.get(k)||0)+1)});
   let combos=[...m].map(([k,n])=>({k,sets:k.split('|'),n})).sort((a,b)=>b.n-a.n||a.sets.length-b.sets.length);
-  const MAXC=24,hidden=combos.length-MAXC;combos=combos.slice(0,MAXC);
+  const MAXC=24,total=combos.length,hidden=upAll?0:Math.max(0,total-MAXC);if(!upAll)combos=combos.slice(0,MAXC);
   const rows=CAT_ORDER.filter(c=>combos.some(o=>o.sets.includes(c)));
   const setN=c=>B.filter(x=>(x.category||[]).includes(c)).length;
-  const W=Math.max(600,host.clientWidth),narrow=W<760;
+  const HW=Math.max(600,host.clientWidth),narrow=HW<760;
   const L=narrow?110:300,R=narrow?60:110,top=150,rh=narrow?26:28,H=top+rows.length*rh+34;
-  const k=Math.max(1,combos.length),cw=(W-L-R)/k,r=Math.max(3,Math.min(7,cw*.28));
+  const AW=total>MAXC?92:0,midW=HW-L-R;
+  const cw=upAll?Math.max(24,(midW-AW)/Math.max(1,combos.length)):(midW-AW)/Math.max(1,combos.length),Wm=Math.max(midW,combos.length*cw+AW);
+  const r=Math.max(3,Math.min(7,cw*.28));
   const maxN=Math.max(1,...combos.map(o=>o.n)),maxS=Math.max(1,...rows.map(setN));
-  let s=`<svg class="up" viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-labelledby="up-cap">`;
-  rows.forEach((c,i)=>{const y=top+i*rh;if(i%2==0)s+=`<rect class="band" x="0" y="${y}" width="${W}" height="${rh}"/>`;
-    s+=`<text class="rowlab" x="${L-12}" y="${y+rh/2+5}" text-anchor="end">${esc(narrow?shortCat(c):c)}</text>`;
-    const n=setN(c),bw=(R-36)*n/maxS;s+=`<rect class="sb" x="${W-R+8}" y="${y+rh*.3}" width="${bw}" height="${rh*.4}"/><text x="${W-R+14+bw}" y="${y+rh/2+4}">${n}</text>`});
-  s+=`<text x="${L}" y="12">Companies with exactly this combination ↑</text><text x="${W-R+8}" y="${top-8}">Total companies →</text><line class="axl" x1="${L}" x2="${W-R-4}" y1="${top-8}" y2="${top-8}"/><text x="${L}" y="${H-6}">Category combination (dots show which categories) →</text><text x="${L-12}" y="${top-14}" text-anchor="end">Category ↓</text>`;
+  const bands=w=>rows.map((c,i)=>i%2==0?`<rect class="band" x="0" y="${top+i*rh}" width="${w}" height="${rh}"/>`:'').join('');
+  /* left: category names, middle: the combination columns (scrolls sideways), right: category totals */
+  let sl=`<svg class="up" width="${L}" height="${H}" aria-hidden="true">${bands(L)}`;
+  rows.forEach((c,i)=>{const y=top+i*rh;sl+=`<text class="rowlab" x="${L-12}" y="${y+rh/2+5}" text-anchor="end">${esc(narrow?shortCat(c):c)}</text>`});
+  sl+=`<text x="${L-12}" y="${top-14}" text-anchor="end">Category ↓</text></svg>`;
+  let sr=`<svg class="up" width="${R}" height="${H}" aria-hidden="true">${bands(R)}`;
+  rows.forEach((c,i)=>{const y=top+i*rh,n=setN(c),bw=(R-36)*n/maxS;sr+=`<rect class="sb" x="8" y="${y+rh*.3}" width="${bw}" height="${rh*.4}"/><text x="${14+bw}" y="${y+rh/2+4}">${n}</text>`});
+  sr+=`<text x="8" y="${top-8}">Total companies →</text></svg>`;
+  let s=`<svg class="up" viewBox="0 0 ${Wm} ${H}" width="${Wm}" height="${H}" role="group" aria-labelledby="up-cap">${bands(Wm)}`;
+  s+=`<text x="4" y="12">Companies with exactly this combination ↑</text><line class="axl" x1="0" x2="${Wm-4}" y1="${top-8}" y2="${top-8}"/><text x="4" y="${H-6}">Category combination (dots show which categories) →</text>`;
   combos.forEach((o,j)=>{
-    const cx=L+j*cw+cw/2,bh=(top-40)*o.n/maxN,sel=S.combo.includes(o.k);
+    const cx=j*cw+cw/2,bh=(top-40)*o.n/maxN,sel=S.combo.includes(o.k);
     const ys=o.sets.map(c=>top+rows.indexOf(c)*rh+rh/2);
     s+=`<g class="col${sel?' sel':''}" tabindex="0" role="button" aria-pressed="${sel}" data-k="${esc(o.k)}" aria-label="${esc(o.sets.join(' + '))}: ${o.n} companies">
-      <rect class="hit" x="${L+j*cw}" y="20" width="${cw}" height="${H-20}"/>
+      <rect class="hit" x="${j*cw}" y="20" width="${cw}" height="${H-20}"/>
       <rect class="ib" x="${cx-cw*.32}" y="${top-8-bh}" width="${cw*.64}" height="${bh}"/>
       <text class="v" x="${cx}" y="${top-14-bh}" text-anchor="middle">${o.n}</text>
       ${o.sets.length>1?`<line class="link" x1="${cx}" x2="${cx}" y1="${Math.min(...ys)}" y2="${Math.max(...ys)}"/>`:''}
       ${rows.map((c,i)=>`<circle class="dot${o.sets.includes(c)?' on':''}" cx="${cx}" cy="${top+i*rh+rh/2}" r="${r}"/>`).join('')}
     </g>`;
   });
-  host.innerHTML=s+'</svg>';
-  $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are not shown. `:'')+(B.length<D.length?`Counts follow the other filters (${B.length} companies).`:'');
+  if(AW){const x0=combos.length*cw+AW/2,cy=top-62;
+    s+=`<g class="more" tabindex="0" role="button" aria-expanded="${upAll}" aria-label="${upAll?'Show only the most common combinations':`Show ${total-MAXC} more combinations`}"><rect class="mb" x="${x0-17}" y="${cy-14}" width="34" height="28"/><path d="${upAll?`M${x0+8} ${cy}H${x0-8}M${x0-3} ${cy-5}L${x0-8} ${cy}L${x0-3} ${cy+5}`:`M${x0-8} ${cy}H${x0+8}M${x0+3} ${cy-5}L${x0+8} ${cy}L${x0+3} ${cy+5}`}"/><text x="${x0}" y="${cy+30}" text-anchor="middle">${upAll?'FEWER':`+${total-MAXC} MORE`}</text></g>`}
+  const keepX=host.querySelector('.up-mid')?.scrollLeft||0;
+  host.innerHTML=`<div class="up-l">${sl}</div><div class="up-mid">${s}</svg></div><div class="up-r">${sr}</div>`;
+  host.style.gridTemplateColumns=`${L}px minmax(0,1fr) ${R}px`;
+  $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are hidden; use the arrow at the end of the chart to show them. `:(upAll&&total>MAXC?`All ${total} combinations are shown; scroll sideways to see them. `:''))+(B.length<D.length?`Counts follow the other filters (${B.length} companies).`:'');
+  const mid=host.querySelector('.up-mid'),nav=$('#up-nav');if(upAll)mid.scrollLeft=keepX;const nb=[...nav.querySelectorAll('button')];
+  const upNav=()=>{const max=mid.scrollWidth-mid.clientWidth;nav.hidden=!upAll||max<2;
+    nb.forEach(b=>b.disabled=+b.dataset.d<0?mid.scrollLeft<2:mid.scrollLeft>max-2)};
+  nb.forEach(b=>b.onclick=()=>mid.scrollBy({left:+b.dataset.d*mid.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  mid.addEventListener('scroll',upNav,{passive:true});upNav();
+  const flip=()=>{upAll=!upAll;upset()};
+  host.querySelectorAll('.more').forEach(g=>{g.onclick=flip;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}});
   host.querySelectorAll('.col').forEach(g=>{const go=()=>{toggle('combo',g.dataset.k);update()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
