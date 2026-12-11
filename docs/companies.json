@@ -1,5 +1,56 @@
 [
   {
+    "company": "Active Estimating",
+    "description": "A full-cycle construction cost intelligence platform that carries an estimate from conceptual budget through design changes to cost tracking and closeout, instead of restarting it at each phase. It combines parametric early-stage estimating, BIM-driven estimate updates and continuous cost and risk tracking, alongside estimating services, and works with existing estimating tools. The company reports up to 70% faster estimate updates and $80K+ saved per estimate (vendor-stated, unverified).",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement",
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Conceptual estimating",
+      "Quantity takeoff",
+      "Detailed estimating",
+      "5D / model-based estimating",
+      "Cost data & benchmarking",
+      "Preconstruction platform",
+      "Bid & tender management",
+      "Subcontractor prequalification",
+      "Cost management & controls",
+      "Change order management",
+      "Risk & forecasting",
+      "AI agents & copilots",
+      "Data integration & APIs",
+      "Analytics & BI"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "Facility / Property Manager",
+      "Architect",
+      "General Contractor",
+      "Construction Manager",
+      "Design-Builder",
+      "Trade - Drywall / Interiors",
+      "Trade - Glazing",
+      "Trade - Painting / Finishes"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Davis, CA, USA",
+    "website": "https://activeestimating.com",
+    "linkedin": "https://www.linkedin.com/company/active-estimating/",
+    "date_added": "2026-12-10"
+  },
+  {
     "company": "CONXAI",
     "description": "Agentic AI platform for construction and AEC firms that pulls cost, risk and progress information out of documents, drawings, CAD files and site imagery, and lets teams set up automated reporting and document workflows without coding.",
     "category": [
