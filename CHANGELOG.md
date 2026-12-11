@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (update 2): Weekly update (86 added, 0 updated; 469 companies total)
+- Added: Archetype AI, Asseti, Automated Architecture (AUAR), Bandhoo, Billd, Billy, BiltOn, BoondManager, Bright Spaces, Brik, BRKZ, BuildBuddy, Buildnow, BuildPass, Buildpeer, Chalkstring, Checkfirst, Cintoo, Cleopatra Enterprise, CLT Toolbox, Coast, Cogna, Collov AI, Condoit, ConnectedWorks, ConstructionClock, CostWaves, CraftBank, Crafthunt, CTA Smart, Dataform Lab, DataMesh, Datch, Deep Space, Didimi, Faraday, Findable, Freeda, Fuel Me, Fyld, GAMMA AR, Gendo, Giatec, Gropyus, HammerTech, Heat Geek, Hiboo, Kaya AI, Mastt, Matrak, Meisterwerk, Mia Share, Mobile GIS Services, Mode, Mura, My Digital Buildings, MySite, Navatech, Neara, Nuqlea, ObraLink, OnStation, Ontraccr, Polycam, PowerGem, Predium, Prokeep, Propcorn, Raptor Maps, Renterra, Reonic, ResVR, Revizto, Rock Rabbit, Sensorita, Shepherd, Sitemetric, SmartSuite, Soil Link, SureCam, SymTerra, Terial, Trunk Tools, Urbint, Visibuild, Xoi.
+- Added funding history for Checkfirst, ConstructionClock, BoondManager, Renterra (new: Series A, Jan 2026), Fyld (new: Series B, Feb 2026), PowerGem (new: growth investment, May 2026), Condoit and ResVR (11 funding events in this update).
+
 ## 2026-12-10: Weekly update (0 added, 2 updated; 383 companies total)
 - Updated: Bluebeam (new funding event: acquired by Nemetschek Group, Oct 2014), ConstructConnect (new funding event: acquired by Roper Technologies, Oct 2016).
 

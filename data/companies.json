@@ -8523,6 +8523,2427 @@
     "date_added": "2026-12-03"
   },
   {
+    "company": "Archetype AI",
+    "description": "Builds a foundation model for sensor and time-series data from the physical world, queried in natural language, plus a toolkit for customers to build their own agents. Construction is one early application area, such as site safety and weather-delay prediction.",
+    "category": [
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Analytics & BI"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$35M Series A (Nov 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "California, United States",
+    "website": "https://www.archetypeai.io/",
+    "linkedin": "https://www.linkedin.com/company/archetype-ai/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Asseti",
+    "description": "AI asset management platform that uses drone and imagery-based digital replicas of infrastructure and property to spot faults such as pavement cracks and leaks and prioritise maintenance.",
+    "category": [
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Facility & maintenance",
+      "Digital twin"
+    ],
+    "customer": [
+      "Facility / Property Manager",
+      "Owner / Developer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "Reported 2024 round (amount unverified)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "https://www.asseti.co/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Automated Architecture (AUAR)",
+    "description": "Develops robotic micro-factories and design software to produce timber housing components locally, aiming at lower-carbon, customisable homes.",
+    "category": [
+      "Offsite & Industrialized Construction"
+    ],
+    "subcategory": [
+      "Prefab & modular"
+    ],
+    "customer": [
+      "Homebuilder",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Construction"
+    ],
+    "funding": "£5.1M (~$6.7M) Seed (Jun 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "London, UK",
+    "website": "https://auar.io/",
+    "linkedin": "https://www.linkedin.com/company/auar/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Bandhoo",
+    "description": "Indian construction platform serving large contractors with procurement and project reporting, small contractors with finding work, and laborers with job matching.",
+    "category": [
+      "Bidding & Procurement",
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Procurement & quoting",
+      "Workforce & labor"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "~$0.9M (Mar 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "India",
+    "website": "https://www.bandhoo.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Billd",
+    "description": "Provides working-capital financing to commercial subcontractors, including extended-term material financing and advances on pay applications.",
+    "category": [
+      "Construction Finance & Payments"
+    ],
+    "subcategory": [
+      "Payments & pay apps",
+      "Lending & draws"
+    ],
+    "customer": [
+      "Trade - Other",
+      "Supplier / Manufacturer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$7.3M (Nov 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Texas, United States",
+    "website": "https://billd.com/",
+    "linkedin": "https://www.linkedin.com/company/billdco/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Billy",
+    "description": "Construction insurance platform combining compliance-document collection and tracking software with an insurance marketplace informed by that data.",
+    "category": [
+      "Construction Finance & Payments"
+    ],
+    "subcategory": [
+      "Insurance & surety"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$4.5M (Apr 2023)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, United States",
+    "website": "https://billyforinsurance.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "BiltOn",
+    "description": "Construction operations and risk software for owners and general contractors covering automated time tracking for payroll, daily logs and facial-recognition workforce verification.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Daily logs & field reporting",
+      "Workforce & labor"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$15M Series B (Oct 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, United States",
+    "website": "https://bilton.tech",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "BoondManager",
+    "description": "A French business-management and ERP suite for consulting and engineering service firms, covering project follow-up, invoicing, prospecting and expense tracking.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Cost management & controls"
+    ],
+    "customer": [
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "EUR 32M (Mar 2024)",
+    "total_raised_usd": 34560000,
+    "funding_events": [
+      {
+        "date": "2024-03",
+        "type": "Growth",
+        "round": "Growth round",
+        "amount": 32000000,
+        "currency": "EUR",
+        "amount_usd": 34560000,
+        "investors": [],
+        "acquirer": "",
+        "note": "Investors not verified; round type inferred",
+        "source": "https://www.lemondeinformatique.fr/actualites/lire-l-editeur-brestois-d-erp-boondmanager-leve-32-meteuro-93108.html"
+      }
+    ],
+    "hq": "France",
+    "website": "https://www.boondmanager.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Bright Spaces",
+    "description": "Turns 2D floor plans into interactive 3D models of office space so owners, architects and developers can review layouts and agree on designs before fit-out or leasing.",
+    "category": [
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Digital twin"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Architect",
+      "Interior Designer",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Operations"
+    ],
+    "funding": "EUR 2M Bridge (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "London, United Kingdom",
+    "website": "https://brightspaces.tech/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Brik",
+    "description": "An Indonesian platform where construction businesses order building materials online and have them delivered, with expansion aimed at Southeast Asia.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Materials marketplace",
+      "Logistics & delivery",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$10M Pre-Series A (May 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Indonesia",
+    "website": "https://brik.id/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "BRKZ",
+    "description": "A Saudi marketplace where contractors and manufacturers buy building materials and equipment with transparent pricing, plus financing options for purchases.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Materials marketplace",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$8M Series A2 (Feb 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Saudi Arabia",
+    "website": "https://brkz.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "BuildBuddy",
+    "description": "UK procurement tool that searches suppliers online for construction materials and presents the best-priced options with delivery terms for buyers to compare and order.",
+    "category": [
+      "Bidding & Procurement",
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Procurement & quoting",
+      "Materials marketplace"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Homebuilder"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "GBP 1M (Jun 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "United Kingdom",
+    "website": "https://www.buildbuddy.co.uk/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Buildnow",
+    "description": "Saudi buy-now-pay-later and credit platform for construction materials, giving contractors flexible payment terms while paying small suppliers upfront.",
+    "category": [
+      "Construction Finance & Payments",
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Payments & pay apps",
+      "Materials marketplace"
+    ],
+    "customer": [
+      "General Contractor",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$9.7M Seed (Feb 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Saudi Arabia",
+    "website": "https://www.buildnow.sa/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "BuildPass",
+    "description": "Australian construction management software covering site access and induction, safety, quality assurance and asset records, with AI features to cut admin.",
+    "category": [
+      "Project Management & Controls",
+      "Workforce & Safety",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Safety & EHS",
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$7.5M Seed (Oct 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "https://www.buildpass.ai",
+    "linkedin": "https://www.linkedin.com/company/buildpass",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Buildpeer",
+    "description": "Construction management platform for Latin American builders that organizes project documents, schedules and inspections across more than ten linked modules.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Scheduling & planning"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer",
+      "Homebuilder"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$2.5M Seed (Dec 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Mexico",
+    "website": "https://www.buildpeer.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Chalkstring",
+    "description": "Cloud-based estimating software for contractors in the UK market, acquired in 2026 by Eque2 to anchor a cloud estimating platform.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Detailed estimating"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Acquired by Eque2 (2026)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "United Kingdom",
+    "website": "https://chalkstring.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Checkfirst",
+    "description": "Software for running remote inspections and audits, with scheduling and compliance support, used by teams including construction firms.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$1.5M Pre-Seed (May 2024)",
+    "total_raised_usd": 1500000,
+    "funding_events": [
+      {
+        "date": "2024-05-08",
+        "type": "Seed",
+        "round": "Pre-seed",
+        "amount": 1500000,
+        "currency": "USD",
+        "amount_usd": 1500000,
+        "investors": [
+          "Olisipo Way",
+          "Hiero VC",
+          "Notion Capital"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://techcrunch.com/2024/05/08/checkfirst-raises-1-5m-pre-seed-applying-ai-to-remote-inspections-and-audits"
+      }
+    ],
+    "hq": "Portugal",
+    "website": "https://www.checkfirst.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Cintoo",
+    "description": "Cloud reality-capture platform for AEC that manages laser scan and point-cloud data for BIM workflows such as design-versus-as-built comparison and remote site navigation.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Reality capture & progress"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer",
+      "Architect"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "EUR 37M Series B (Nov 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "United States",
+    "website": "https://cintoo.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Cleopatra Enterprise",
+    "description": "Cost engineering and project controls software for capital projects, covering budgets, commitments and cost reporting.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Cost management & controls",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "General Contractor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://cleopatraenterprise.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "CLT Toolbox",
+    "description": "Software for designing mass timber structures, helping structural engineers model cross-laminated timber elements and source timber sustainably.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Engineering analysis"
+    ],
+    "customer": [
+      "Structural Engineer",
+      "Architect"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "$1M (May 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "https://clttoolbox.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Coast",
+    "description": "Fintech offering fuel cards and a real-time spend platform for fleet and field-expense management at field-service and contracting businesses.",
+    "category": [
+      "Construction Finance & Payments"
+    ],
+    "subcategory": [
+      "Payments & pay apps"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Plumbing",
+      "Trade - Mechanical / HVAC",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$40M (Jul 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, United States",
+    "website": "https://coastpay.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Cogna",
+    "description": "UK company that uses AI to let non-technical domain experts in physical industries, including construction and civil engineering, describe a problem and receive a custom working software tool within weeks.",
+    "category": [
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Data integration & APIs"
+    ],
+    "customer": [
+      "General Contractor",
+      "Civil Engineer",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$15M Series A (Nov 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "London, United Kingdom",
+    "website": "https://www.cogna.co/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Collov AI",
+    "description": "AI-driven home design and furnishing visualization tools that generate styled room and layout concepts for designers and home owners.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Interior Designer",
+      "Homeowner",
+      "Remodeler",
+      "Homebuilder"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "$10M Series A (Mar 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "California, United States",
+    "website": "https://collov.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Condoit",
+    "description": "Software for electrical contractors that supports remote infrastructure assessment, design and analysis, with a field app for the build stage.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Daily logs & field reporting",
+      "Engineering analysis"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$4.25M Seed (Apr 2024)",
+    "total_raised_usd": 4250000,
+    "funding_events": [
+      {
+        "date": "2024-04-22",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 4250000,
+        "currency": "USD",
+        "amount_usd": 4250000,
+        "investors": [
+          "The Westly Group",
+          "Fontinalis Partners",
+          "Navitas Capital",
+          "C2 Ventures",
+          "Southwire"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.constructiondive.com/press-release/20240417-condoit-secures-425m-to-build-better-software-for-electricians-1/"
+      }
+    ],
+    "hq": "Alabama, United States",
+    "website": "https://condoit.io/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "ConnectedWorks",
+    "description": "Tool for construction sites that analyzes vehicle and machinery production cycles in real time and predicts incidents or bottlenecks, launched by the consultancy Sngular.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$6.5M investment from Sngular (Dec 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Spain",
+    "website": "https://connectedworks.sngular.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "ConstructionClock",
+    "description": "Mobile time tracking and attendance app that clocks crews in and out by geolocation to feed payroll, with earned-wage-access planned.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Workforce & labor"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$1.4M (CAD 2M) Seed (Dec 2025)",
+    "total_raised_usd": 1440000,
+    "funding_events": [
+      {
+        "date": "2025-12-08",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2000000,
+        "currency": "CAD",
+        "amount_usd": 1440000,
+        "investors": [
+          "Trillick Ventures",
+          "M25"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://betakit.com/from-sawdust-to-seed-round-constructionclock-scales-from-winnipeg/"
+      }
+    ],
+    "hq": "Canada",
+    "website": "https://supercrew.com",
+    "linkedin": "https://www.linkedin.com/company/constructionclock/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "CostWaves",
+    "description": "Construction cost estimating tool listed in AEC software directories.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Detailed estimating"
+    ],
+    "customer": [
+      "General Contractor"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://costwaves.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "CraftBank",
+    "description": "Japanese construction business management platform that includes an ordering marketplace linking general contractors with subcontractors, plus related back-office tools.",
+    "category": [
+      "Project Management & Controls",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Cost management & controls",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "¥3.8B (~$24.7M) Series B (Oct 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Tokyo, Japan",
+    "website": "https://corp.craft-bank.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Crafthunt",
+    "description": "Recruitment and job-matching platform for construction, using an algorithm to pair skilled workers with site roles across Europe.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Workforce & labor"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "€3M (~$3.1M) (Jun 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Germany",
+    "website": "https://crafthunt.app/en",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "CTA Smart",
+    "description": "Brazilian company that pairs a fuel-monitoring device with an online dashboard so fleet operators can track and control diesel use across vehicles and machinery. Its civil construction segment targets contractors managing heavy equipment fuel.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "General Contractor",
+      "Equipment Rental"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$3M (Jul 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Brazil",
+    "website": "https://site.ctasmart.com.br/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Dataform Lab",
+    "description": "Software for offsite construction manufacturers to design, simulate and compare automated production-line layouts before building them. Used by makers of timber and steel panel and volumetric systems.",
+    "category": [
+      "Offsite & Industrialized Construction"
+    ],
+    "subcategory": [
+      "Prefab & modular"
+    ],
+    "customer": [
+      "Supplier / Manufacturer",
+      "Design-Builder"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "$1.4M (Jun 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "United Kingdom",
+    "website": "https://www.dataformlab.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "DataMesh",
+    "description": "Industrial extended-reality and digital twin software that overlays 3D models onto the real environment for training, remote guidance and collaboration. It also markets guidance tools for construction work.",
+    "category": [
+      "Property & Asset Management",
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Digital twin",
+      "Training"
+    ],
+    "customer": [
+      "General Contractor",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Singapore",
+    "website": "https://datamesh.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Datch",
+    "description": "Voice-driven AI assistant that lets field and plant workers dictate inspection and maintenance data hands-free, turning speech into structured records. Used mainly on industrial and energy sites.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC",
+      "Daily logs & field reporting"
+    ],
+    "customer": [
+      "Facility / Property Manager",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$15M Series A (Aug 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, United States",
+    "website": "https://datch.io/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Deep Space",
+    "description": "Australian AI platform that pulls together construction project data from different systems to flag quality and compliance issues early and suggest corrective actions. Integrates with common construction management tools.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Risk & forecasting",
+      "Data integration & APIs"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "https://www.deepspacegroup.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Didimi",
+    "description": "Information management and digital twin platform that lets design disciplines exchange models in any format and edit them in their own authoring tools. Targets interoperability problems between BIM software.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Model coordination & clash",
+      "Data integration & APIs"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Construction"
+    ],
+    "funding": "$0.9M Pre-seed (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "London, United Kingdom",
+    "website": "https://www.didimi.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Faraday",
+    "description": "Training and certification platform that prepares people for skilled-trade careers such as HVAC, electrical, plumbing and solar, and links them to employers who sponsor training.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Training",
+      "Workforce & labor"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$3.3M (Dec 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, US",
+    "website": "https://faradaycareers.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Findable",
+    "description": "AI document platform that gathers scattered building files into one searchable, structured repository and flags gaps in required documentation, serving construction and real estate teams.",
+    "category": [
+      "Project Management & Controls",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals",
+      "Facility & maintenance"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "€9M Series A (Sep 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Norway",
+    "website": "https://findable.ai",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Freeda",
+    "description": "AI plan-review service that checks architectural drawings for inconsistencies, regulatory non-compliance and brand-standard deviations, combining automation with expert review.",
+    "category": [
+      "Design & Engineering",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Permitting & code review",
+      "Regulatory & compliance"
+    ],
+    "customer": [
+      "Architect",
+      "Owner / Developer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "€3.4M (Nov 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "France",
+    "website": "https://freeda.so",
+    "linkedin": "https://www.linkedin.com/company/freedaso/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Fuel Me",
+    "description": "Online ordering and management platform for bulk fuel delivery, aimed at fleet-heavy enterprises including construction contractors.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Logistics & delivery",
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "General Contractor",
+      "Equipment Rental"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$18M Series A (Mar 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Chicago, United States",
+    "website": "https://fuel.me/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Fyld",
+    "description": "Field-work platform that turns video and audio from crews into live workflows, risk assessments and analytics dashboards to cut paperwork and improve safety.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Daily logs & field reporting",
+      "Safety & EHS"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Series B, $41M, Feb 2026",
+    "total_raised_usd": 51000000,
+    "funding_events": [
+      {
+        "date": "2024-10-30",
+        "type": "Growth",
+        "round": "Growth capital",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [
+          "NatWest"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://tech.eu/2024/10/30/fyld-secures-10m-in-funding-from-natwest/"
+      },
+      {
+        "date": "2026-02-17",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 41000000,
+        "currency": "USD",
+        "amount_usd": 41000000,
+        "investors": [
+          "Energy Impact Partners",
+          "Partech"
+        ],
+        "acquirer": "",
+        "note": "Currency assumed USD",
+        "source": "https://www.wateronline.com/doc/fyld-raises-m-series-b-to-accelerate-the-delivery-of-large-scale-infrastructure-projects-with-ai-0001"
+      }
+    ],
+    "hq": "London, United Kingdom",
+    "website": "https://fyld.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "GAMMA AR",
+    "description": "Augmented reality tool that overlays BIM models on the construction site so teams can compare as-built work to design and review layouts before building.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Reality capture & progress",
+      "Model coordination & clash"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Strategic investment from Autodesk, amount undisclosed (Nov 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Luxembourg",
+    "website": "https://gamma-ar.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Gendo",
+    "description": "Generative AI tool for architects and designers that turns design models and sketches into rendered visualizations in minutes rather than weeks.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Generative & automated design"
+    ],
+    "customer": [
+      "Architect",
+      "Interior Designer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "£4.3M Seed (Nov 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "London, United Kingdom",
+    "website": "https://www.gendo.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Giatec",
+    "description": "Concrete monitoring company pairing wireless in-slab sensors with a software platform that reports temperature and strength in real time and uses AI to tune mixes.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC",
+      "Analytics & BI"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Concrete",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$17.5M (Oct 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Canada",
+    "website": "https://giatecscientific.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Gropyus",
+    "description": "Residential developer-builder that plans and delivers multi-family timber buildings using digital planning and industrial prefabrication, with a digital building operating system for the finished properties.",
+    "category": [
+      "Offsite & Industrialized Construction"
+    ],
+    "subcategory": [
+      "Prefab & modular"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Investor / Lender",
+      "Homebuilder"
+    ],
+    "phases": [
+      "Design",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$100M (Oct 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Austria",
+    "website": "https://www.gropyus.com/en",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "HammerTech",
+    "description": "Construction safety, compliance and site-operations software covering contractor onboarding, inductions, site access and safety workflows.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Safety & EHS",
+      "Workforce & labor"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$70M (Jul 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "https://www.hammertech.com/en-us/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Heat Geek",
+    "description": "Training and community for heating engineers focused on heat pumps, with digital tools for surveying and system design.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Training"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing"
+    ],
+    "phases": [
+      "Design",
+      "Construction"
+    ],
+    "funding": "$4.6M Seed (Mar 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "United Kingdom",
+    "website": "https://www.heatgeek.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Hiboo",
+    "description": "Data platform that gathers sensor and telematics data from construction equipment to support utilisation, waste reduction and predictive maintenance for contractors and rental companies.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Equipment & fleet",
+      "Analytics & BI"
+    ],
+    "customer": [
+      "General Contractor",
+      "Equipment Rental"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$9.5M (Jan 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "France",
+    "website": "https://www.hiboo.io/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Kaya AI",
+    "description": "AI platform for construction supply chains and procurement, aimed at helping project teams source and track materials, notably on data centre builds.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Logistics & delivery",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$5.3M Pre-Seed (2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, US",
+    "website": "https://usekaya.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Mastt",
+    "description": "Capital project management software for owners and project managers covering cost control, risk, contracts, reporting and forecasting across the project lifecycle.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Cost management & controls",
+      "Risk & forecasting",
+      "Change order management"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "Public Agency"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://www.mastt.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Matrak",
+    "description": "Mobile and web tool for tracking construction materials and related site tasks, with a listed Autodesk integration.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Logistics & delivery",
+      "Daily logs & field reporting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$2.9M (May 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "https://matrak.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Meisterwerk",
+    "description": "Cloud app for small and mid-sized craft and trade businesses to handle planning, coordination and information exchange across jobs.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Other",
+      "Remodeler"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "€6M (Jul 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Germany",
+    "website": "https://en.meisterwerk.app",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Mia Share",
+    "description": "Payment and collections platform for trade and technical schools, offering students income-based and zero-interest payment plans plus invoicing tools.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Training"
+    ],
+    "customer": [
+      "Trade - Other"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "$6.5M (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Wyoming, United States",
+    "website": "https://www.miashare.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Mobile GIS Services",
+    "description": "Geospatial software for utility operators that helps flag risks such as nearby construction activity close to buried cables or power lines, with add-ins for ArcGIS.",
+    "category": [
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Analytics & BI"
+    ],
+    "customer": [
+      "General Contractor",
+      "Civil Engineer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "GBP 600K (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "United Kingdom",
+    "website": "https://mgiss.co.uk/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Mode",
+    "description": "AI and IoT data platform that connects sensors and cameras to give real-time monitoring and an AI assistant for physical operations such as construction sites and building management.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Analytics & BI",
+      "Reality capture & progress"
+    ],
+    "customer": [
+      "General Contractor",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$5.3M (Mar 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "California, United States",
+    "website": "https://www.tinkermode.com/",
+    "linkedin": "https://www.linkedin.com/company/mode-ai-inc/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Mura",
+    "description": "Order-to-cash automation tool that helps HVAC and field-service operators invoice and get paid faster.",
+    "category": [
+      "Construction Finance & Payments"
+    ],
+    "subcategory": [
+      "Payments & pay apps",
+      "Construction accounting & ERP"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$4.5M Seed (May 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, United States",
+    "website": "https://www.mura.co/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "My Digital Buildings",
+    "description": "Captures spatial data of existing buildings and delivers it as point clouds, 2D plans, BIM models and virtual tours.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Reality capture & progress",
+      "Digital twin"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Facility / Property Manager",
+      "Architect",
+      "General Contractor"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Operations"
+    ],
+    "funding": "EUR 2M (Sep 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Paris, France",
+    "website": "mydigitalbuildings.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "MySite",
+    "description": "Community and stakeholder engagement software for infrastructure and development projects, used through design, approvals and construction to gather public feedback.",
+    "category": [
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Regulatory & compliance"
+    ],
+    "customer": [
+      "Public Agency",
+      "Civil Engineer",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Construction"
+    ],
+    "funding": "Undisclosed investment (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "https://www.mysite.com.au/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Navatech",
+    "description": "AI-driven health, safety and worker-welfare tools for construction that capture data through conversational, chat-style interfaces.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Safety & EHS"
+    ],
+    "customer": [
+      "General Contractor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$750K Seed (Sep 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "United Arab Emirates",
+    "website": "https://navatechgroup.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Neara",
+    "description": "Builds digital twins of power and utility networks that let operators model safety and reliability risk and plan grid upgrades.",
+    "category": [
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Digital twin"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Civil Engineer",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Design",
+      "Operations"
+    ],
+    "funding": "$31M Series C (Nov 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "http://www.neara.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Nuqlea",
+    "description": "B2B construction marketplace linking builders, manufacturers, finance providers and logistics firms, with project management and order and delivery tracking.",
+    "category": [
+      "Supply Chain & Materials Commerce",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Materials marketplace",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$750K Seed extension (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Argentina",
+    "website": "https://www.nuqlea.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "ObraLink",
+    "description": "Construction monitoring platform that tracks concrete curing to estimate strength in real time on site.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Concrete"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Chile",
+    "website": "https://obralink.com/en",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "OnStation",
+    "description": "Location-based project record for heavy highway work, tracking by stationing from bid through closeout.",
+    "category": [
+      "Project Management & Controls",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Daily logs & field reporting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Public Agency",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$8.5M Series A (Jun 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Ohio, US",
+    "website": "https://www.onstationapp.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Ontraccr",
+    "description": "Construction management and process automation software for contractors.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Cost management & controls"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$1.2M (Mar 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Canada",
+    "website": "https://www.ontraccr.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Polycam",
+    "description": "3D capture app that turns phone LiDAR and camera scans into models, including tools for scanning multi-storey spaces on building sites.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Reality capture & progress"
+    ],
+    "customer": [
+      "General Contractor",
+      "Architect",
+      "Remodeler",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Construction"
+    ],
+    "funding": "$18M Series A (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "California, United States",
+    "website": "https://poly.cam/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "PowerGem",
+    "description": "Modeling software and technical services that help utilities, grid operators and engineering firms assess transmission grid capacity and reliability.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Engineering analysis"
+    ],
+    "customer": [
+      "MEP Engineer",
+      "Civil Engineer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "Growth investment from General Atlantic, undisclosed (May 2026)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024-03-13",
+        "type": "Growth",
+        "round": "Strategic growth investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "TA Associates"
+        ],
+        "acquirer": "",
+        "note": "Amount not disclosed",
+        "source": "https://www.businesswire.com/news/home/20240313548394/en/PowerGEM-Welcomes-Strategic-Growth-Investment-from-TA"
+      },
+      {
+        "date": "2026-05-14",
+        "type": "Growth",
+        "round": "Strategic growth investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "General Atlantic",
+          "TA Associates"
+        ],
+        "acquirer": "",
+        "note": "Amount not disclosed; announced alongside acquisition of Telos Energy",
+        "source": "https://businesswire.com/news/home/20260514171551/en/PowerGEM-Secures-Strategic-Growth-Investment-from-General-Atlantic-and-Announces-Acquisition-of-Telos-Energy"
+      }
+    ],
+    "hq": "New York, United States",
+    "website": "https://power-gem.co/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Predium",
+    "description": "German platform that builds digital twins of building portfolios from existing data, AI and satellite imagery, then models renovation scenarios with costs and subsidies to prioritise investment.",
+    "category": [
+      "Property & Asset Management",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Digital twin",
+      "Energy & carbon"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Investor / Lender",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Operations"
+    ],
+    "funding": "EUR 13M Series A (Dec 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Germany",
+    "website": "https://www.predium.de/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Prokeep",
+    "description": "Customer communication platform for distributors serving HVAC, plumbing, roofing and lumber trades, with shared texting inbox, relationship management and broadcast messaging.",
+    "category": [
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Materials marketplace",
+      "Trade business management"
+    ],
+    "customer": [
+      "Distributor",
+      "Supplier / Manufacturer",
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Trade - Roofing"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$25M Series A (Nov 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New Orleans, United States",
+    "website": "https://prokeep.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Propcorn",
+    "description": "Austrian tool that analyses building plans and legal zoning rules for a chosen address to estimate how much can be built on a plot.",
+    "category": [
+      "Real Estate Development & Investment",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Development & underwriting",
+      "Site selection & feasibility"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Investor / Lender",
+      "Architect"
+    ],
+    "phases": [
+      "Planning & Feasibility"
+    ],
+    "funding": "EUR 600K Pre-Seed (Sep 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Austria",
+    "website": "https://propcorn.ai",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Raptor Maps",
+    "description": "Software platform for solar projects that uses drone and sensor imagery to track build progress and asset health across a plant's life.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Reality capture & progress",
+      "Digital twin"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$35M Series C (Dec 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Boston, United States",
+    "website": "http://www.raptormaps.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Renterra",
+    "description": "Software for equipment rental businesses covering inventory, customer management and analytics, with a focus on construction equipment renters.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "Equipment Rental"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Series A, $9M, Jan 2026",
+    "total_raised_usd": 12000000,
+    "funding_events": [
+      {
+        "date": "2024-04-16",
+        "type": "Venture",
+        "round": "New funding",
+        "amount": 3000000,
+        "currency": "USD",
+        "amount_usd": 3000000,
+        "investors": [
+          "Bienville Capital",
+          "Iron Prairie Ventures",
+          "Alaris Capital"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://prnewswire.com/news-releases/renterra-announces-3-million-in-new-funding-to-expand-its-modern-operating-system-for-the-equipment-rental-industry-302118752.html"
+      },
+      {
+        "date": "2026-01-21",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 9000000,
+        "currency": "USD",
+        "amount_usd": 9000000,
+        "investors": [
+          "Avenue Growth Partners"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://builtin.com/articles/renterra-raises-9m-series-a-hiring-20260121"
+      }
+    ],
+    "hq": "Chicago, United States",
+    "website": "https://getrenterra.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Reonic",
+    "description": "Planning and workflow software for small installers of heat pumps, solar and similar green-tech systems.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series B, €40M, Dec 2026",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Germany",
+    "website": "https://reonic.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "ResVR",
+    "description": "Visualization platform for home builders and developers that lets buyers explore floor plans and pick options and upgrades.",
+    "category": [
+      "Real Estate Development & Investment"
+    ],
+    "subcategory": [
+      "Development & underwriting",
+      "Residential builder software"
+    ],
+    "customer": [
+      "Homebuilder",
+      "Owner / Developer",
+      "Homeowner"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "CAD 1.7M Seed (Jun 2024)",
+    "total_raised_usd": 1224000,
+    "funding_events": [
+      {
+        "date": "2024-06-06",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1700000,
+        "currency": "CAD",
+        "amount_usd": 1224000,
+        "investors": [
+          "Weave VC"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://business.mammothtimes.com/mammothtimes/article/gnwcq-2024-6-6-resvr-announces-oversubscribed-financing-seed-round-of-17m-cad-to-expand-visualization-software-for-homebuilders"
+      }
+    ],
+    "hq": "Canada",
+    "website": "https://resvr.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Revizto",
+    "description": "Coordination platform that brings BIM, 2D and issue tracking together so design and construction teams can review models and resolve clashes.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Model coordination & clash"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Minority investment from Summit Partners, amount undisclosed (Jul 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Switzerland",
+    "website": "https://revizto.com/en/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Rock Rabbit",
+    "description": "Tool that simplifies applying for heat pump rebates and incentives, used by contractors, homeowners and incentive-program administrators.",
+    "category": [
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Regulatory & compliance",
+      "Energy & carbon"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC",
+      "Homeowner",
+      "Public Agency"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$3.1M Seed (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "California, United States",
+    "website": "https://www.rockrabbit.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Sensorita",
+    "description": "Uses sensors and digital twins to give waste management firms visibility into construction and demolition waste.",
+    "category": [
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Analytics & BI"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$3.3M (Jul 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Norway",
+    "website": "https://www.sensorita.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Shepherd",
+    "description": "Insurance provider focused on builders and construction projects.",
+    "category": [
+      "Construction Finance & Payments"
+    ],
+    "subcategory": [
+      "Insurance & surety"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$13.5M Series A (Feb 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "San Francisco, United States",
+    "website": "https://shepherdinsurance.com/",
+    "linkedin": "https://linkedin.com/company/withshepherd",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Sitemetric",
+    "description": "Construction management software with a dedicated offering for project owners, covering project tracking and reporting.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Undisclosed (Feb 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Texas, United States",
+    "website": "https://www.sitemetric.com",
+    "linkedin": "https://www.linkedin.com/company/sitemetric",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "SmartSuite",
+    "description": "Configurable no-code work management platform with ready-made templates for construction operations such as projects, subcontractors and field tracking.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$13M Series A (Mar 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "California, US",
+    "website": "https://www.smartsuite.com",
+    "linkedin": "https://www.linkedin.com/company/hellosmartsuite/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Soil Link",
+    "description": "Online trading platform in the UK for surplus soils and aggregates, connecting parties that have material to move with those who need it.",
+    "category": [
+      "Supply Chain & Materials Commerce"
+    ],
+    "subcategory": [
+      "Materials marketplace"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Sitework / Civil",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Seed, undisclosed (May 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "United Kingdom",
+    "website": "https://www.soil-link.co.uk/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "SureCam",
+    "description": "Vehicle camera and telematics provider that offers fleet tracking and driver monitoring for construction companies.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Equipment & fleet"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Sitework / Civil",
+      "Equipment Rental"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$36M (Jan 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Missouri, US",
+    "website": "https://www.surecam.com",
+    "linkedin": "https://uk.linkedin.com/company/surecamglobal",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "SymTerra",
+    "description": "Construction software that gathers live data from a contractor's project tools into a single overview of project status.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Project management suite",
+      "Analytics & BI"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$1.4M (Oct 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "UK",
+    "website": "https://symterra.com",
+    "linkedin": "https://uk.linkedin.com/company/symterra",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Terial",
+    "description": "AI-driven workflow automation software aimed at commercial contractors.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Project management suite"
+    ],
+    "customer": [
+      "General Contractor"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$3M (Mar 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, USA",
+    "website": "https://terial.com",
+    "linkedin": "https://www.linkedin.com/company/terial-inc/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Trunk Tools",
+    "description": "AI assistant for contractors that lets teams ask questions of project drawings, specs and field documents and automates routine jobsite documentation.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Documents RFIs & submittals"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "$40M Series B (Jul 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, USA",
+    "website": "https://trunk.tools",
+    "linkedin": "https://www.linkedin.com/company/trunktools/",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Urbint",
+    "description": "Predictive-risk software for utilities and infrastructure field work; its site now redirects to a larger utility-technology vendor, suggesting an acquisition.",
+    "category": [
+      "Workforce & Safety"
+    ],
+    "subcategory": [
+      "Safety & EHS"
+    ],
+    "customer": [
+      "Public Agency",
+      "Trade - Sitework / Civil"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$35M Growth equity (Oct 2024); site redirects to Itron (possible acquisition)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Miami, United States",
+    "website": "https://www.urbint.com/",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Visibuild",
+    "description": "Construction quality and handover management app used on site to run inspections and sign-offs (profile from app store and review listings; own site not reviewed).",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "$6.6M (Dec 2024)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Australia",
+    "website": "https://visibuild.com",
+    "linkedin": "",
+    "date_added": "2026-12-03"
+  },
+  {
+    "company": "Xoi",
+    "description": "Field service software that lets technicians document jobs with photos and video and share them with customers, integrating with contractor business systems.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Daily logs & field reporting",
+      "Trade business management"
+    ],
+    "customer": [
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Trade - Electrical"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "$230M (Feb 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Nashville, United States",
+    "website": "https://xoi.io",
+    "linkedin": "https://www.linkedin.com/company/xoi-technologies/",
+    "date_added": "2026-12-03"
+  },
+  {
     "company": "Tendos",
     "description": "AI platform for building materials manufacturers that finds relevant tenders, reads bills of quantities and specifications, matches requirements to the product catalog and drafts quotes and orders in the manufacturer's CRM and ERP.",
     "category": [
