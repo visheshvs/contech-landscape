@@ -65,7 +65,6 @@ a{color:var(--accent);text-underline-offset:3px}
 .hsearch{flex:0 1 190px;min-width:0;margin-left:0}
 .hsearch input{width:100%;font:400 12px var(--mono);padding:6px 10px;border:1px solid var(--rule);border-radius:14px;background:transparent;color:var(--ink)}
 .hsearch input:focus{outline:none;border-color:var(--ink)}
-.up-more{margin-top:14px}
 .theme{background:none;border:1px solid var(--rule);color:var(--ink-2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;flex:none}
 @media (max-width:640px){.brand{display:none}.top nav{margin-left:0;gap:16px}.top .wrap{gap:12px}.hsearch{flex-basis:110px}}
 
@@ -203,10 +202,11 @@ section.block{padding:88px 0 40px}
 #upset svg{display:block;overflow:visible}
 .up-mid{overflow-x:auto;overflow-y:hidden}
 .up .more{cursor:pointer}
-.up .more circle{fill:var(--paper);stroke:var(--accent);stroke-width:1.5}
-.up .more path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.up .more text{fill:var(--accent)}
-.up .more:hover circle,.up .more:focus-visible circle{fill:color-mix(in srgb,var(--accent) 14%,var(--paper))}
+.up .more .mb{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.up .more path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.up .more text{fill:var(--ink-2);font-size:10px;letter-spacing:.1em}
+.up .more:hover .mb,.up .more:focus-visible .mb{fill:var(--ink)}
+.up .more:hover path,.up .more:focus-visible path{stroke:var(--paper)}
 .up .more:focus{outline:none}
 .up text{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
 .up .rowlab{font-family:var(--slab);font-size:14px;fill:var(--ink)}
@@ -391,7 +391,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div></div>
     <h3 class="label">Category combinations</h3>
     <div class="up-wrap"><div id="upset"></div></div>
-    <button type="button" class="btn up-more" id="up-more" hidden aria-expanded="false"></button>
     <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap5-tip" aria-controls="cap5-tip"><span class="cap-t" id="up-cap">Fig. 5 — How many companies share each category combination.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap5-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Each column is one exact combination of categories. Its bar counts companies with that combination and nothing else.</dd><dt>Method</dt><dd>This is an UpSet plot. The bars on the right are each category's total. Select a column to filter by it.</dd><dt>Caveat</dt><dd>Each company appears in exactly one column. <span id="up-note"></span></dd></dl></div></div></div></div>
   </div>
 </section>
@@ -989,14 +988,12 @@ function upset(){
       ${rows.map((c,i)=>`<circle class="dot${o.sets.includes(c)?' on':''}" cx="${cx}" cy="${top+i*rh+rh/2}" r="${r}"/>`).join('')}
     </g>`;
   });
-  if(AW){const x0=combos.length*cw+AW/2,cy=top-70;
-    s+=`<g class="more" tabindex="0" role="button" aria-expanded="${upAll}" aria-label="${upAll?'Show only the most common combinations':`Show ${total-MAXC} more combinations`}"><circle cx="${x0}" cy="${cy}" r="27"/><path d="${upAll?`M${x0+14} ${cy}H${x0-14}M${x0-6} ${cy-8}L${x0-14} ${cy}L${x0-6} ${cy+8}`:`M${x0-14} ${cy}H${x0+14}M${x0+6} ${cy-8}L${x0+14} ${cy}L${x0+6} ${cy+8}`}"/><text x="${x0}" y="${cy+46}" text-anchor="middle">${upAll?'fewer':`+${total-MAXC} more`}</text></g>`}
+  if(AW){const x0=combos.length*cw+AW/2,cy=top-62;
+    s+=`<g class="more" tabindex="0" role="button" aria-expanded="${upAll}" aria-label="${upAll?'Show only the most common combinations':`Show ${total-MAXC} more combinations`}"><rect class="mb" x="${x0-17}" y="${cy-14}" width="34" height="28"/><path d="${upAll?`M${x0+8} ${cy}H${x0-8}M${x0-3} ${cy-5}L${x0-8} ${cy}L${x0-3} ${cy+5}`:`M${x0-8} ${cy}H${x0+8}M${x0+3} ${cy-5}L${x0+8} ${cy}L${x0+3} ${cy+5}`}"/><text x="${x0}" y="${cy+30}" text-anchor="middle">${upAll?'FEWER':`+${total-MAXC} MORE`}</text></g>`}
   host.innerHTML=`<div class="up-l">${sl}</div><div class="up-mid">${s}</svg></div><div class="up-r">${sr}</div>`;
   host.style.gridTemplateColumns=`${L}px minmax(0,1fr) ${R}px`;
   $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are hidden; use the arrow at the end of the chart to show them. `:(upAll&&total>MAXC?`All ${total} combinations are shown; scroll sideways to see them. `:''))+(B.length<D.length?`Counts follow the other filters (${B.length} companies).`:'');
-  const mb=$('#up-more');mb.hidden=total<=MAXC;mb.setAttribute('aria-expanded',upAll);
-  mb.textContent=upAll?`← Show only the ${MAXC} most common`:`Show all ${total} combinations →`;
-  const flip=()=>{upAll=!upAll;upset()};mb.onclick=flip;
+  const flip=()=>{upAll=!upAll;upset()};
   host.querySelectorAll('.more').forEach(g=>{g.onclick=flip;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}});
   host.querySelectorAll('.col').forEach(g=>{const go=()=>{toggle('combo',g.dataset.k);update()};
     g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
