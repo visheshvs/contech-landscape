@@ -390,6 +390,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Most companies sit in more than one category. Each column is one exact combination; the bar above it counts the companies with that combination and nothing else. Dots below show which categories are in it, and the bars on the right show each category's total.</p>
     </div></div>
     <h3 class="label">Category combinations</h3>
+    <div class="st-nav" id="up-nav" hidden>
+      <button type="button" class="btn" data-d="-1" aria-label="Scroll combinations left, towards the most common">← More common</button>
+      <button type="button" class="btn" data-d="1" aria-label="Scroll combinations right, towards the rarest">Rarer →</button>
+    </div>
     <div class="up-wrap"><div id="upset"></div></div>
     <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap5-tip" aria-controls="cap5-tip"><span class="cap-t" id="up-cap">Fig. 5 — How many companies share each category combination.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap5-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Each column is one exact combination of categories. Its bar counts companies with that combination and nothing else.</dd><dt>Method</dt><dd>This is an UpSet plot. The bars on the right are each category's total. Select a column to filter by it.</dd><dt>Caveat</dt><dd>Each company appears in exactly one column. <span id="up-note"></span></dd></dl></div></div></div></div>
   </div>
@@ -990,9 +994,15 @@ function upset(){
   });
   if(AW){const x0=combos.length*cw+AW/2,cy=top-62;
     s+=`<g class="more" tabindex="0" role="button" aria-expanded="${upAll}" aria-label="${upAll?'Show only the most common combinations':`Show ${total-MAXC} more combinations`}"><rect class="mb" x="${x0-17}" y="${cy-14}" width="34" height="28"/><path d="${upAll?`M${x0+8} ${cy}H${x0-8}M${x0-3} ${cy-5}L${x0-8} ${cy}L${x0-3} ${cy+5}`:`M${x0-8} ${cy}H${x0+8}M${x0+3} ${cy-5}L${x0+8} ${cy}L${x0+3} ${cy+5}`}"/><text x="${x0}" y="${cy+30}" text-anchor="middle">${upAll?'FEWER':`+${total-MAXC} MORE`}</text></g>`}
+  const keepX=host.querySelector('.up-mid')?.scrollLeft||0;
   host.innerHTML=`<div class="up-l">${sl}</div><div class="up-mid">${s}</svg></div><div class="up-r">${sr}</div>`;
   host.style.gridTemplateColumns=`${L}px minmax(0,1fr) ${R}px`;
   $('#up-note').textContent=(hidden>0?`${hidden} rarer combinations are hidden; use the arrow at the end of the chart to show them. `:(upAll&&total>MAXC?`All ${total} combinations are shown; scroll sideways to see them. `:''))+(B.length<D.length?`Counts follow the other filters (${B.length} companies).`:'');
+  const mid=host.querySelector('.up-mid'),nav=$('#up-nav');if(upAll)mid.scrollLeft=keepX;const nb=[...nav.querySelectorAll('button')];
+  const upNav=()=>{const max=mid.scrollWidth-mid.clientWidth;nav.hidden=!upAll||max<2;
+    nb.forEach(b=>b.disabled=+b.dataset.d<0?mid.scrollLeft<2:mid.scrollLeft>max-2)};
+  nb.forEach(b=>b.onclick=()=>mid.scrollBy({left:+b.dataset.d*mid.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  mid.addEventListener('scroll',upNav,{passive:true});upNav();
   const flip=()=>{upAll=!upAll;upset()};
   host.querySelectorAll('.more').forEach(g=>{g.onclick=flip;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}});
   host.querySelectorAll('.col').forEach(g=>{const go=()=>{toggle('combo',g.dataset.k);update()};
