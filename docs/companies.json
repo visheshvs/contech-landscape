@@ -1,5 +1,2395 @@
 [
   {
+    "company": "AItenders",
+    "description": "AI platform that reads tender documents, helps teams draft compliant bid responses, and tracks contract commitments through delivery, aimed at large construction and infrastructure bidders.",
+    "category": [
+      "Bidding & Procurement",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Proposal generation",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Design-Builder",
+      "Civil Engineer"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Reverse takeover and $2.4M private placement, CSE listing, Jul 2026",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-07-31",
+        "type": "IPO / listing",
+        "round": "Reverse takeover + non-brokered private placement (subscription receipts), CSE: BIDS",
+        "amount": 2400000,
+        "currency": "CAD",
+        "amount_usd": 1728000,
+        "investors": [],
+        "acquirer": "",
+        "note": "Listed on Canadian Securities Exchange via RTO of eXeBlock Technology; amount reported as $2.4M, currency assumed CAD",
+        "source": "https://dealroom.co/news/142512-frances-aitenders-goes-public-in-canada-via-reverse-takeover-raises-2-4m/"
+      }
+    ],
+    "hq": "Saint-Étienne, France",
+    "website": "https://www.aitenders.com/",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "ALICE Technologies",
+    "description": "Generative scheduling platform that simulates many construction sequencing and resourcing options so large contractors can plan, bid and build with less risk.",
+    "category": [
+      "Project Management & Controls",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Scheduling & planning",
+      "Risk & forecasting",
+      "Preconstruction platform"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series B, $30M, Jun 2022",
+    "total_raised_usd": 38000000,
+    "funding_events": [
+      {
+        "date": "2019-10-29",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 8000000,
+        "currency": "USD",
+        "amount_usd": 8000000,
+        "investors": [
+          "Merus Capital",
+          "Foundamental",
+          "Blackhorn Ventures",
+          "Lightspeed Venture Partners"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.constructiondive.com/news/2-ai-based-construction-platforms-receive-millions-in-funding/566170/"
+      },
+      {
+        "date": "2022-06-13",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 30000000,
+        "currency": "USD",
+        "amount_usd": 30000000,
+        "investors": [
+          "Vanedge Capital",
+          "Bouygues",
+          "Gaingels",
+          "GRID Capital",
+          "JLL Spark",
+          "MetaPlanet",
+          "Future Ventures",
+          "Merus Capital",
+          "Rising Tide"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.constructiondive.com/press-release/20220609-alice-technologies-raises-30m-series-b-funding-round"
+      }
+    ],
+    "hq": "Menlo Park, United States",
+    "website": "https://www.alicetechnologies.com/",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Alloovium",
+    "description": "Document intelligence layer for contractors that answers questions from project documents with sentence-level citations and checks paperwork against the builder's management system.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Y Combinator S26, $500K, Jul 2026",
+    "total_raised_usd": 578000,
+    "funding_events": [
+      {
+        "date": "2026-02",
+        "type": "Pre-seed",
+        "round": "Startmate Summer '26 cohort",
+        "amount": 120000,
+        "currency": "AUD",
+        "amount_usd": 78000,
+        "investors": [
+          "Startmate"
+        ],
+        "acquirer": "",
+        "note": "Accelerator investment per article; a separate unverified pre-seed over $1M also reported",
+        "source": "https://runtimewire.com/article/alloovium-construction-ai-cited-compliance-workflows"
+      },
+      {
+        "date": "2026-07",
+        "type": "Pre-seed",
+        "round": "Y Combinator Summer 2026",
+        "amount": 500000,
+        "currency": "USD",
+        "amount_usd": 500000,
+        "investors": [
+          "Y Combinator"
+        ],
+        "acquirer": "",
+        "note": "YC S26 batch; launch post July 2026",
+        "source": "https://runtimewire.com/article/alloovium-construction-ai-cited-compliance-workflows"
+      }
+    ],
+    "hq": "San Francisco, United States",
+    "website": "https://www.alloovium.com/en",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Anyset AI",
+    "description": "AI-native software that turns specification books into submittal and closeout logs, collects subcontractor turnover documents, and gives owners a handover portal; built by the team behind Airtasks.",
+    "category": [
+      "Project Management & Controls",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals",
+      "Digital twin"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer",
+      "Facility / Property Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Backed by Gutter Capital; round not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "California, United States",
+    "website": "https://www.anyset.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "ArchiLabs",
+    "description": "AI tooling that automates BIM and MEP design work, originally pitched as a copilot for architects and homebuilders and now positioned around data center project design.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "BIM authoring",
+      "Generative & automated design",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Architect",
+      "MEP Engineer",
+      "Homebuilder",
+      "Trade - Mechanical / HVAC",
+      "Trade - Electrical"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Seed, $500K, Dec 2024",
+    "total_raised_usd": 500000,
+    "funding_events": [
+      {
+        "date": "2024-12-01",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 500000,
+        "currency": "USD",
+        "amount_usd": 500000,
+        "investors": [
+          "Y Combinator",
+          "Bob Meese",
+          "Yury Mazanik"
+        ],
+        "acquirer": "",
+        "note": "Y Combinator Fall 2024 batch",
+        "source": "https://startupintros.com/news/2024-12-01-archilabs-seed"
+      }
+    ],
+    "hq": "San Francisco, United States",
+    "website": "https://archilabs.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Arctis AI",
+    "description": "AI agents that pull construction contracts into one hub, surfacing obligations, risks, payment terms and dependencies for commercial and project teams.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Cost management & controls",
+      "Change order management",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Pre-seed, EUR 1M, Jan 2026",
+    "total_raised_usd": 1080000,
+    "funding_events": [
+      {
+        "date": "2026-01-27",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 1000000,
+        "currency": "EUR",
+        "amount_usd": 1080000,
+        "investors": [
+          "PT1",
+          "EWOR",
+          "Superangels",
+          "Alexander Schwörer",
+          "Sebastian Johnston",
+          "Christian Vollmann",
+          "Daniel Bronk",
+          "Christian Marquart"
+        ],
+        "acquirer": "",
+        "note": "Reported as EUR 1M / $1M+",
+        "source": "https://tech.eu/2026/01/27/1m-raise-for-arctis-ai-the-construction-focused-ai-startup-led-by-former-fencing-champion-dila-ekrem/"
+      }
+    ],
+    "hq": "Munich, Germany",
+    "website": "https://arctisai.com/",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "AutoSitu",
+    "description": "AI agents that review plan sets against zoning, building and fire rules and past reviewer comments to flag likely issues before permit submission; also touches constructability and takeoff.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Permitting & code review",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Public Agency",
+      "Architect",
+      "Civil Engineer",
+      "Owner / Developer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Y Combinator W26, amount not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-01",
+        "type": "Venture",
+        "round": "Y Combinator Winter 2026",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Y Combinator"
+        ],
+        "acquirer": "",
+        "note": "YC W26 batch; amount undisclosed",
+        "source": "https://ycombinator.com/companies/autositu"
+      }
+    ],
+    "hq": "",
+    "website": "https://autositu.com/",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "BidBlox",
+    "description": "Multi-agent AI platform for infrastructure and construction preconstruction that automates bid analysis, risk flagging, procurement support and materials price benchmarking.",
+    "category": [
+      "Bidding & Procurement",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Procurement & quoting",
+      "Cost data & benchmarking"
+    ],
+    "customer": [
+      "General Contractor",
+      "Civil Engineer",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Pre-seed (Antler), amount not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": null,
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Antler"
+        ],
+        "acquirer": "",
+        "note": "Amount and date undisclosed; reported in Aug 2025 article",
+        "source": "https://betakit.com/markham-tech-bidblox-ai/"
+      }
+    ],
+    "hq": "Markham, Canada",
+    "website": "https://www.bidblox.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Bidflow",
+    "description": "AI copilot that automates takeoff, estimating and bid preparation for electrical contractors and similar trades. Early-stage Y Combinator company.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "General Contractor"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed (Y Combinator, 2025)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, United States",
+    "website": "https://usebidflow.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Bluerithm",
+    "description": "Cloud platform for managing building commissioning, equipment tracking, test and balance, issues and closeout on commercial and mission-critical projects, with AI-assisted checklist setup.",
+    "category": [
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "MEP Engineer",
+      "Trade - Mechanical / HVAC",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Seed, undisclosed, Jul 2021",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2021-07-08",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Undisclosed private investors"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://bluerithm.com/bluerithm-closes-funding-round/"
+      }
+    ],
+    "hq": "",
+    "website": "https://bluerithm.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Boon AI",
+    "description": "AI platform that automates repetitive preconstruction work such as takeoff, estimating and bid management, plugging into contractors' existing workflows.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "California, United States",
+    "website": "https://getboon.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Building Passport",
+    "description": "Digitises and centralises a building's key records so landlords, tenants and regulators can find compliance and asset data in one place.",
+    "category": [
+      "Property & Asset Management",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Facility & maintenance",
+      "Regulatory & compliance"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Facility / Property Manager",
+      "Public Agency"
+    ],
+    "phases": [
+      "Operations"
+    ],
+    "funding": "Accelerator (REACH UK, Sep 2024); amount not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://buildingpassport.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "BuildSync",
+    "description": "AI tool that reads construction submittals, extracts product data and checks it against project specifications, working inside Procore and Trimble.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Architect"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://buildsync.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Cascade",
+    "description": "AI platform that tracks upcoming and active public and private projects and predicts likely winners from past tender data, helping AEC firms spot and pursue work early.",
+    "category": [
+      "Bidding & Procurement",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Analytics & BI"
+    ],
+    "customer": [
+      "Architect",
+      "Civil Engineer",
+      "Structural Engineer",
+      "MEP Engineer",
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Preconstruction"
+    ],
+    "funding": "Seed, $3.5M, Jul 2026",
+    "total_raised_usd": 3500000,
+    "funding_events": [
+      {
+        "date": "2026-07-22",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3500000,
+        "currency": "USD",
+        "amount_usd": 3500000,
+        "investors": [
+          "Andreessen Horowitz Speedrun",
+          "Ada Ventures",
+          "Snowball VC"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://techcrunch.com/2026/07/22/cascade-raises-3-5m-to-help-construction-firms-find-and-win-projects/"
+      }
+    ],
+    "hq": "",
+    "website": "https://usecascade.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "CIM Build",
+    "description": "Early-stage Australian startup (founded 2025) offering project software and document management tools for construction teams.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals",
+      "Project management suite"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Sydney, Australia",
+    "website": "https://cim.build",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Civils.ai",
+    "description": "AI tool that reads PDF drawings and project documents to automate quantity takeoffs and flag discrepancies, aimed at civil and groundworks contractors.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Sitework / Civil",
+      "Civil Engineer"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Pre-seed, undisclosed, 2023",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2023",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Atlas",
+          "Antler",
+          "Iterative"
+        ],
+        "acquirer": "",
+        "note": "Amount undisclosed",
+        "source": "https://civils.ai/about"
+      }
+    ],
+    "hq": "Singapore, Singapore",
+    "website": "https://civils.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Closeout Pro",
+    "description": "Closeout and handover platform that tracks O&M manuals, warranties, as-builts and commissioning data, with QR codes on equipment and an AI assistant that pulls closeout requirements from specs.",
+    "category": [
+      "Project Management & Controls",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals",
+      "Facility & maintenance"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://closeout-pro.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "CodeComply AI",
+    "description": "AI platform that checks uploaded building plans against code and links flagged items to the relevant code section, speeding permit plan review for architects, reviewers and jurisdictions.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Permitting & code review"
+    ],
+    "customer": [
+      "Architect",
+      "Public Agency",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Seed, $2M, Jan 2025",
+    "total_raised_usd": 2000000,
+    "funding_events": [
+      {
+        "date": "2025-01-16",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2000000,
+        "currency": "USD",
+        "amount_usd": 2000000,
+        "investors": [
+          "Govo Venture Partners",
+          "Lightning Capital",
+          "Gil Dezer",
+          "Jon Fels"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://refreshmiami.com/news/with-2m-in-tow-ai-startup-codecomply-ai-aims-to-accelerate-construction-approvals-and-reshape-compliance-checks/"
+      }
+    ],
+    "hq": "Miami, United States",
+    "website": "https://codecomply.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Cogram",
+    "description": "Y Combinator W22 startup building AI-native tools for architects and engineers to replace dated design and documentation software.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Generative & automated design",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "Civil Engineer"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "Pre-seed, undisclosed, Jan 2022",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, United States",
+    "website": "https://cogram.com",
+    "linkedin": "https://linkedin.com/company/cogramai",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Constrik",
+    "description": "Spanish startup building an AI platform for contractors to analyze BIM and BC3 data, estimate and price projects, assign trades, and automate tender preparation and evaluation.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "5D / model-based estimating",
+      "Detailed estimating",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "General Contractor",
+      "Design-Builder"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Pre-seed, EUR 350K, Oct 2026",
+    "total_raised_usd": 378000,
+    "funding_events": [
+      {
+        "date": "2026-10-15",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 350000,
+        "currency": "EUR",
+        "amount_usd": 378000,
+        "investors": [
+          "Plus Partners"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://dealroom.co/news/162907-spains-constrik-raises-350k-pre-seed-to-bring-ai-to-construction-firms/"
+      }
+    ],
+    "hq": "Spain",
+    "website": "",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "CxPlanner",
+    "description": "Commissioning software for test planning, checklists, punch lists and reporting across buildings, data centers and process plants, with AI checklist generation.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC",
+      "Facility & maintenance"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer",
+      "Facility / Property Manager",
+      "MEP Engineer",
+      "Trade - Mechanical / HVAC"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Strategic investment, undisclosed, Dec 2024",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2024-12-16",
+        "type": "Strategic",
+        "round": "Strategic investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Compounding Capital"
+        ],
+        "acquirer": "",
+        "note": "US expansion; amount undisclosed",
+        "source": "https://cxplanner.com/blog/CxPlanner-Secures-Strategic-Investment-from-Compounding-Capital-to-Fuel-US-Expansion"
+      }
+    ],
+    "hq": "Copenhagen, Denmark",
+    "website": "https://cxplanner.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Downtobid",
+    "description": "AI bidding software for commercial general contractors and subcontractors, covering bid leveling, a planroom and a subcontractor network. Positions itself as an alternative to bid networks like BuildingConnected.",
+    "category": [
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Seed, $3.4M, Sep 2024",
+    "total_raised_usd": 3400000,
+    "funding_events": [
+      {
+        "date": "2024-09-05",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3400000,
+        "currency": "USD",
+        "amount_usd": 3400000,
+        "investors": [
+          "Uncommon Capital",
+          "Bedrock Capital"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://downtobid.com/blog/september-2024-press-release"
+      }
+    ],
+    "hq": "Los Angeles, United States",
+    "website": "https://downtobid.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Facility Grid",
+    "description": "Cloud software for building commissioning and operational readiness, tracking and verifying systems and equipment from construction through handover.",
+    "category": [
+      "Property & Asset Management",
+      "Field Operations & Jobsite"
+    ],
+    "subcategory": [
+      "Facility & maintenance",
+      "Inspections & QA/QC"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Facility / Property Manager",
+      "MEP Engineer"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Growth investment, undisclosed, Aug 2025",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-08-12",
+        "type": "PE / majority investment",
+        "round": "Growth investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Nexa Equity"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.businesswire.com/news/home/20250812197767/en/Facility-Grid-a-Leading-Commissioning-and-Operational-Readiness-Software-Provider-Receives-Growth-Investment-from-Nexa-Equity"
+      }
+    ],
+    "hq": "Brookline, United States",
+    "website": "https://www.facilitygrid.com",
+    "linkedin": "https://linkedin.com/company/facilitygrid",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "FlowManual",
+    "description": "AI back-office platform for general and MEP contractors, doing takeoffs from drawings, drawing comparison, bid leveling and contract review.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Mechanical / HVAC",
+      "Trade - Electrical",
+      "Trade - Plumbing"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Y Combinator S26, amount not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "San Francisco, United States",
+    "website": "https://flowmanual.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Foresight",
+    "description": "Cloud platform that ingests Primavera P6, MS Project or Excel schedules for megaprojects and uses machine learning to forecast completion dates and delay risk.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Scheduling & planning",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Public Agency",
+      "Owner's Rep / PM"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Series A, $25M, Mar 2026",
+    "total_raised_usd": 25000000,
+    "funding_events": [
+      {
+        "date": "2026-03-19",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 25000000,
+        "currency": "USD",
+        "amount_usd": 25000000,
+        "investors": [
+          "Macquarie Capital Venture Capital",
+          "Creandum",
+          "ISAI Build",
+          "i2bf Global Ventures",
+          "Somersault Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://pulse2.com/foresight-25-million-raised-for-ai-infrastructure-project-delivery-platform-expansion/amp/"
+      }
+    ],
+    "hq": "New York, United States",
+    "website": "https://www.foresight.works",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Fresco",
+    "description": "AI takeoff and estimating tool for Division 8 scope (doors, frames, hardware), also pitched as an AI scribe for construction documentation.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed (Y Combinator F24)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "San Francisco, United States",
+    "website": "https://fresco-ai.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Hoppa",
+    "description": "AI platform that classifies project documents, extracts metadata and checks ISO 19650 compliance to move information between BIM and project management systems and into handover.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Data integration & APIs",
+      "Digital twin"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "General Contractor",
+      "Facility / Property Manager",
+      "Architect"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Pre-seed, undisclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://hoppa.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Humance",
+    "description": "Builds and integrates custom AI agents for construction teams that review project documents, flag conflicts and prepare next steps inside existing tools.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Documents RFIs & submittals"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Not disclosed (Y Combinator)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Seoul, South Korea",
+    "website": "https://www.humance.tech",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Ichi",
+    "description": "AI QA/QC for architects that scans drawing sets and specs for gaps and cross-sheet conflicts, checks against ICC codes, and reviews submittals and RFIs during construction administration.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Permitting & code review"
+    ],
+    "customer": [
+      "Architect",
+      "Public Agency",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design",
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://ichiplan.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Karmen",
+    "description": "AI assistant for construction project managers that builds baseline schedules from project documents and keeps them updated as plans change, with some help on admin items like RFIs and change order tracking. A very small Y Combinator Fall 2024 company.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Scheduling & planning",
+      "Change order management",
+      "Documents RFIs & submittals"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Not disclosed (Y Combinator F24 batch)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "San Francisco, United States",
+    "website": "https://www.karmenai.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Klava AI",
+    "description": "AI tool that compares contractor bids in construction tenders, from the bill of quantities through award documents, and flags gaps in contract preambles that tend to turn into change orders. Appears to be a solo-founder product launched in May 2026.",
+    "category": [
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM",
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://app.klavaai.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Klutch AI",
+    "description": "Builds AI agents that run construction workflows such as permit and zoning review, site data capture, vendor scoring and warranty issues, reachable by WhatsApp, SMS and email. Works standalone or on top of the contractor's existing tools.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Documents RFIs & submittals"
+    ],
+    "customer": [
+      "General Contractor",
+      "Homebuilder",
+      "Construction Manager",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Seed, $8M, Jun 2025",
+    "total_raised_usd": 8000000,
+    "funding_events": [
+      {
+        "date": "2025-06-26",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 8000000,
+        "currency": "USD",
+        "amount_usd": 8000000,
+        "investors": [
+          "Bling Capital",
+          "Bain Capital Ventures",
+          "Brick and Mortar Ventures",
+          "Original Capital",
+          "Anthology Fund"
+        ],
+        "acquirer": "",
+        "note": "Emerged from stealth with the round",
+        "source": "https://www.geekwire.com/2025/seattle-startup-klutch-raises-8m-to-bring-ai-coworkers-to-construction-sites/"
+      }
+    ],
+    "hq": "Seattle, United States",
+    "website": "https://klutch.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "KonstructIQ",
+    "description": "Financial management software for general contractors and residential builders covering estimates, budgets, bills, change orders and bank-linked payments, with daily logs and client requests. Priced per contractor, free for subs and clients.",
+    "category": [
+      "Project Management & Controls",
+      "Construction Finance & Payments",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Cost management & controls",
+      "Change order management",
+      "Payments & pay apps",
+      "Detailed estimating",
+      "Residential builder software"
+    ],
+    "customer": [
+      "General Contractor",
+      "Homebuilder",
+      "Remodeler"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, $4.8M, Apr 2026 (SEC Form D)",
+    "total_raised_usd": 4783000,
+    "funding_events": [
+      {
+        "date": "2026-04-24",
+        "type": "Seed",
+        "round": "Seed (SEC Form D)",
+        "amount": 4783106,
+        "currency": "USD",
+        "amount_usd": 4783000,
+        "investors": [
+          "Xplorer Capital"
+        ],
+        "acquirer": "",
+        "note": "Form D filed 2026-05-01, first sale 2026-04-24, target $6.0M; investor per CB Insights listing; CB Insights shows total raised about $8.28M",
+        "source": "https://innolope.com/pulse/funding/6a21eaccad395cc135adc70d"
+      }
+    ],
+    "hq": "Palo Alto, United States",
+    "website": "https://konstructiq.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Lumi AI",
+    "description": "Agentic analytics platform that lets teams ask questions of their enterprise data in plain language and surfaces insights proactively; originally sold to retail and consumer goods firms. Newforma bought it in late 2026 to power its project-data AI assistant, and the Lumi brand is being retired.",
+    "category": [
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Analytics & BI",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Architect",
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Construction"
+    ],
+    "funding": "Acquired by Newforma (Oct 2026)",
+    "total_raised_usd": 3700000,
+    "funding_events": [
+      {
+        "date": "2025-03",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3700000,
+        "currency": "USD",
+        "amount_usd": 3700000,
+        "investors": [],
+        "acquirer": "",
+        "note": "AgFunder is a disclosed investor; lead not verified",
+        "source": "https://agfundernews.com/lumi-ai-nets-3-7m-to-counter-dashboard-anarchy-and-unlock-supply-chain-insights-with-natural-language-prompts"
+      },
+      {
+        "date": "2026-10-21",
+        "type": "Acquisition",
+        "round": "Acquisition",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [],
+        "acquirer": "Newforma",
+        "note": "Terms not disclosed; Lumi tech to extend Newforma Vojo, Lumi name to be retired",
+        "source": "https://www.constructiondive.com/news/newforma-acquires-lumi-ai/833635/"
+      }
+    ],
+    "hq": "Toronto, Canada",
+    "website": "https://www.lumi-ai.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Makeoff",
+    "description": "AI estimating and bid-review software for commercial and industrial electrical contractors that reads full plan sets, flags hidden scope and conflicts, checks against electrical code and automates material takeoff and pricing comparisons.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Procurement & quoting"
+    ],
+    "customer": [
+      "Trade - Electrical"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Undisclosed amount, Launch NY, Oct 2026",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026-10-29",
+        "type": "Venture",
+        "round": "Investment (undisclosed)",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Launch NY",
+          "Radial Ventures"
+        ],
+        "acquirer": "",
+        "note": "Amount undisclosed; Radial Ventures is a venture studio backed by the 43North Foundation",
+        "source": "https://dealroom.co/news/168878-buffalos-makeoff-lands-launch-ny-backing-as-it-chases-national-bid-revie/"
+      }
+    ],
+    "hq": "Buffalo, United States",
+    "website": "",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Muro AI",
+    "description": "AI agents for architecture, engineering and construction firms that automate pre-construction chores such as quantity takeoff, bid leveling, scoping, go/no-go decisions and proposal drafting, with CRM and project-tool integrations and an on-premise option.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Bid & tender management",
+      "Proposal generation"
+    ],
+    "customer": [
+      "General Contractor",
+      "Architect",
+      "MEP Engineer",
+      "Civil Engineer"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "New York, United States",
+    "website": "https://muro.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Neuron Factory",
+    "description": "AI-native preconstruction platform built on a knowledge graph linking documents, teams and decisions, used to analyze risk, read drawings, flag discrepancies and draft scopes of work. Backed by Trimble and Suffolk Technologies among others.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Preconstruction platform"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Strategic round, undisclosed, Apr 2026",
+    "total_raised_usd": 6000000,
+    "funding_events": [
+      {
+        "date": "2025-05-28",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 6000000,
+        "currency": "USD",
+        "amount_usd": 6000000,
+        "investors": [
+          "Activant Capital",
+          "Colle Capital",
+          "Karman Ventures",
+          "Punch Capital",
+          "Filip Cordeel"
+        ],
+        "acquirer": "",
+        "note": "Cordeel Group first pilot customer",
+        "source": "https://finance.yahoo.com/news/neuron-factory-raises-seed-funding-130727524.html"
+      },
+      {
+        "date": "2026-04",
+        "type": "Strategic",
+        "round": "Strategic investment round",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Zacua Ventures",
+          "Trimble Inc.",
+          "Suffolk Technologies",
+          "Imad Ventures",
+          "Colle Capital"
+        ],
+        "acquirer": "",
+        "note": "Amount undisclosed",
+        "source": "https://www.mofo.com/resources/news/260401-mofo-advises-neuron-factory"
+      }
+    ],
+    "hq": "",
+    "website": "https://neuronfactory.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Northspyre",
+    "description": "Cloud platform for real estate developers and owner's reps that tracks project budgets, invoices, contracts and change orders, with automation and forecasting layered on top.",
+    "category": [
+      "Project Management & Controls",
+      "Real Estate Development & Investment"
+    ],
+    "subcategory": [
+      "Cost management & controls",
+      "Change order management",
+      "Development & underwriting"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Series B, $25M, Feb 2022",
+    "total_raised_usd": 32500000,
+    "funding_events": [
+      {
+        "date": "2020-05-12",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 7500000,
+        "currency": "USD",
+        "amount_usd": 7500000,
+        "investors": [
+          "Craft Ventures",
+          "Tamarisc Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.businesswire.com/news/home/20200512005475/en/"
+      },
+      {
+        "date": "2022-02-11",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 25000000,
+        "currency": "USD",
+        "amount_usd": 25000000,
+        "investors": [
+          "CRV",
+          "Craft Ventures",
+          "Tamarisc Ventures",
+          "Des Traynor"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.businesswire.com/news/home/20220211005112/en"
+      }
+    ],
+    "hq": "New York, United States",
+    "website": "https://www.northspyre.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Part3",
+    "description": "Construction administration platform that keeps project documents, RFIs, submittals and team collaboration in one place, starting with design firms and expanding toward owners and contractors.",
+    "category": [
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals",
+      "Project management suite"
+    ],
+    "customer": [
+      "Architect",
+      "Structural Engineer",
+      "MEP Engineer",
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Construction"
+    ],
+    "funding": "Seed, C$2.8M, Jul 2023",
+    "total_raised_usd": 2466000,
+    "funding_events": [
+      {
+        "date": "2022",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 625000,
+        "currency": "CAD",
+        "amount_usd": 450000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": "https://betakit.com/part3-serves-north-american-construction-mega-projects-with-new-funding-the-vision-is-bigger/"
+      },
+      {
+        "date": "2023-07",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2800000,
+        "currency": "CAD",
+        "amount_usd": 2016000,
+        "investors": [
+          "Chicago Ventures",
+          "Graphite Ventures",
+          "Capital Angel Network"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://betakit.com/part3-serves-north-american-construction-mega-projects-with-new-funding-the-vision-is-bigger/"
+      }
+    ],
+    "hq": "Toronto, Canada",
+    "website": "https://www.part3.io",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "PataBid",
+    "description": "AI estimating tool (Quantify) that builds takeoffs and estimates from drawings for electrical, mechanical, fire protection and plumbing contractors, sold as an annual license.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "Trade - Electrical",
+      "Trade - Mechanical / HVAC",
+      "Trade - Plumbing",
+      "Trade - Fire Protection"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Pre-seed, $2M, Oct 2026",
+    "total_raised_usd": 2000000,
+    "funding_events": [
+      {
+        "date": "2026-10-21",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 2000000,
+        "currency": "USD",
+        "amount_usd": 2000000,
+        "investors": [
+          "Graphite Ventures",
+          "Sprout Fund",
+          "Bluesky Equities",
+          "Inverted Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://betakit.com/patabid-raises-2-million-to-expand-ai-construction-estimator/"
+      }
+    ],
+    "hq": "Calgary, Canada",
+    "website": "https://www.patabid.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Permitify",
+    "description": "AI co-pilot for municipal plan reviewers that checks submitted building plans against code to speed up permit issuance.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Permitting & code review"
+    ],
+    "customer": [
+      "Public Agency"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "Y Combinator W25 (amount not disclosed)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-01",
+        "type": "Seed",
+        "round": "Y Combinator W25",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Y Combinator"
+        ],
+        "acquirer": "",
+        "note": "Y Combinator W25 batch; amount undisclosed",
+        "source": "https://www.ycombinator.com/companies/permitify"
+      }
+    ],
+    "hq": "Salt Lake City, United States",
+    "website": "https://permitify.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "plan0",
+    "description": "Uses vision models to read architectural plans and produce construction cost estimates in minutes, plus cost analytics drawn from historical and live project data for developers, investors and contractors.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Conceptual estimating",
+      "Quantity takeoff",
+      "Cost data & benchmarking"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Investor / Lender",
+      "General Contractor"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Y Combinator S26 (amount not disclosed)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2026",
+        "type": "Seed",
+        "round": "Y Combinator S26",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Y Combinator"
+        ],
+        "acquirer": "",
+        "note": "Y Combinator Spring 2026 batch; amount undisclosed",
+        "source": "https://www.ycombinator.com/companies/plan0-ai"
+      }
+    ],
+    "hq": "",
+    "website": "https://plan0.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "PlanChecker AI",
+    "description": "AI platform that scans building plans for code issues before permit submission and also offers automated takeoffs and material estimates, aimed at architects, engineers, developers and city reviewers.",
+    "category": [
+      "Design & Engineering",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Permitting & code review",
+      "Quantity takeoff"
+    ],
+    "customer": [
+      "Architect",
+      "Civil Engineer",
+      "Owner / Developer",
+      "Public Agency"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Los Angeles, United States",
+    "website": "https://planchecker.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "PlanRadar",
+    "description": "Mobile and web field management platform for documenting defects, tasks, inspections and handovers on construction and real estate projects, with floor plan and BIM model support.",
+    "category": [
+      "Field Operations & Jobsite",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Inspections & QA/QC",
+      "Daily logs & field reporting",
+      "Facility & maintenance"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer",
+      "Facility / Property Manager",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Series B, $69M, Jan 2022",
+    "total_raised_usd": 101400000,
+    "funding_events": [
+      {
+        "date": "2020-03",
+        "type": "Series A",
+        "round": "Series A",
+        "amount": 30000000,
+        "currency": "EUR",
+        "amount_usd": 32400000,
+        "investors": [],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.eu-startups.com/2020/03/vienna-based-planradar-snaps-up-e30-million-series-a-to-digitalise-construction-and-real-estate/"
+      },
+      {
+        "date": "2022-01-20",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 69000000,
+        "currency": "USD",
+        "amount_usd": 69000000,
+        "investors": [
+          "Insight Partners",
+          "Quadrille Capital",
+          "Cavalry Ventures",
+          "Headline",
+          "Berliner Volksbank Ventures",
+          "aws Gründerfonds",
+          "Proptech1",
+          "Russmedia",
+          "GR Capital"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.insightpartners.com/ideas/planradar-raises-69m-to-digitize-global-construction-and-real-estate-industry/"
+      }
+    ],
+    "hq": "Vienna, Austria",
+    "website": "https://www.planradar.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "PlanSmartAI",
+    "description": "Pre-submission validation tool from 2BuildAI that checks building plans for documentation gaps, zoning conflicts and code risks before permit review to cut resubmittals.",
+    "category": [
+      "Design & Engineering"
+    ],
+    "subcategory": [
+      "Permitting & code review"
+    ],
+    "customer": [
+      "Architect",
+      "Owner / Developer",
+      "General Contractor"
+    ],
+    "phases": [
+      "Design"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Kansas City, United States",
+    "website": "https://plansmart.2build.ai/",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Primepoint",
+    "description": "AI platform that reads construction drawings and ties each element to related schedules, specs and project documents, flagging discrepancies and automating first-pass review. Includes a chat assistant for project questions and integrates with common project management tools.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Permitting & code review",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, $10M, Apr 2026",
+    "total_raised_usd": 10000000,
+    "funding_events": [
+      {
+        "date": "2026-04-13",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 10000000,
+        "currency": "USD",
+        "amount_usd": 10000000,
+        "investors": [
+          "Penny Jar Capital",
+          "NextView Ventures",
+          "Navitas Capital",
+          "GS Futures",
+          "Aglaé Ventures",
+          "Yann LeCun"
+        ],
+        "acquirer": "",
+        "note": "Two tranches: $4M co-led by Penny Jar and NextView, $6M led by Navitas",
+        "source": "https://theaiinsider.tech/2026/04/14/primepoint-closes-10m-seed-round-to-advance-intelligence-platform-that-reads-and-understands-construction-drawings/"
+      }
+    ],
+    "hq": "San Mateo, United States",
+    "website": "https://primepoint.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "reebuild",
+    "description": "Vienna-based AI back-office platform for construction and real estate that automatically matches delivery notes, invoices and order confirmations. Site foremen can photograph delivery notes by mobile app.",
+    "category": [
+      "Construction Finance & Payments",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Construction accounting & ERP",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Owner / Developer",
+      "Supplier / Manufacturer"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Seed, €3M, Oct 2026",
+    "total_raised_usd": 3240000,
+    "funding_events": [
+      {
+        "date": "2026-10-13",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3000000,
+        "currency": "EUR",
+        "amount_usd": 3240000,
+        "investors": [
+          "Fortino Ventures",
+          "Rise PropTech Fund",
+          "Curiosity VC",
+          "Hansmann Family Office"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.startbase.com/news/reebuild-holt-sich-3-millionen-euro-fuer-ki-automatisierung-in-der-baubranche/"
+      }
+    ],
+    "hq": "Vienna, Austria",
+    "website": "https://reebuild.com",
+    "linkedin": "https://at.linkedin.com/company/ree-build",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Rudus",
+    "description": "AI takeoff and estimating tool for concrete subcontractors that detects footings, walls, columns and slabs on structural PDFs and turns them into priced line items for concrete, formwork and rebar.",
+    "category": [
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Detailed estimating"
+    ],
+    "customer": [
+      "Trade - Concrete"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Y Combinator Spring 2026 (amount not disclosed)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "San Francisco, United States",
+    "website": "https://rudus.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Searchdoc",
+    "description": "Korean startup applying AI search and agent workflows to large technical documents and drawings for construction and EPC firms. Founded in 2025 by engineers from large tech companies.",
+    "category": [
+      "Project Management & Controls",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "General Contractor",
+      "Design-Builder"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, ~$2.1M incl. $750K equity, Apr 2026",
+    "total_raised_usd": 2100000,
+    "funding_events": [
+      {
+        "date": "2026-04-28",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2100000,
+        "currency": "USD",
+        "amount_usd": 2100000,
+        "investors": [
+          "Asia2G",
+          "FuturePlay"
+        ],
+        "acquirer": "",
+        "note": "About $2.1M total: $750K seed equity plus $1.35M via Korea Credit Guarantee Fund startup program",
+        "source": "https://en.wowtale.net/2026/04/28/233983/"
+      }
+    ],
+    "hq": "Seoul, South Korea",
+    "website": "https://searchdoc.ai",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Shovels",
+    "description": "Aggregates building permit records from over 20,000 US jurisdictions into a searchable dataset and API, used for lead generation and demand sensing by companies selling to contractors and property owners.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Data integration & APIs",
+      "Analytics & BI",
+      "Cost data & benchmarking"
+    ],
+    "customer": [
+      "General Contractor",
+      "Remodeler",
+      "Supplier / Manufacturer",
+      "Distributor"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Preconstruction"
+    ],
+    "funding": "Seed, $5M, Jun 2025",
+    "total_raised_usd": 6500000,
+    "funding_events": [
+      {
+        "date": "2025-06-10",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [
+          "Base10 Partners"
+        ],
+        "acquirer": "",
+        "note": "Total funding reported as $6.5M",
+        "source": "https://commercialobserver.com/2025/06/shovels-proptech-permits/"
+      }
+    ],
+    "hq": "Lafayette, United States",
+    "website": "https://www.shovels.ai",
+    "linkedin": "https://www.linkedin.com/company/shovels",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Specset",
+    "description": "Seattle startup whose AI reads whole projects and cross-checks specs, drawings, RFIs and submittals to surface conflicts and compliance gaps, using a project knowledge graph.",
+    "category": [
+      "Design & Engineering",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Permitting & code review",
+      "Documents RFIs & submittals"
+    ],
+    "customer": [
+      "General Contractor",
+      "Architect",
+      "Construction Manager"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Seattle, United States",
+    "website": "https://specset.com",
+    "linkedin": "https://www.linkedin.com/company/specset",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Struck",
+    "description": "Amsterdam AI platform that helps architects, developers and municipalities navigate building regulations, with a building-code library and a permit-exemption checker, moving toward automated design compliance checks.",
+    "category": [
+      "Design & Engineering",
+      "Sustainability & Compliance"
+    ],
+    "subcategory": [
+      "Permitting & code review",
+      "Regulatory & compliance"
+    ],
+    "customer": [
+      "Architect",
+      "Owner / Developer",
+      "Public Agency",
+      "General Contractor"
+    ],
+    "phases": [
+      "Planning & Feasibility",
+      "Design"
+    ],
+    "funding": "Seed, €2M, Nov 2025",
+    "total_raised_usd": 2268000,
+    "funding_events": [
+      {
+        "date": "2024-05-22",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 100000,
+        "currency": "EUR",
+        "amount_usd": 108000,
+        "investors": [
+          "Antler"
+        ],
+        "acquirer": "",
+        "note": "Plus EUR 150K Rabobank innovation loan",
+        "source": "https://siliconcanals.com/struck-exits-stealth-mode-with-250k/"
+      },
+      {
+        "date": "2025-11-06",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 2000000,
+        "currency": "EUR",
+        "amount_usd": 2160000,
+        "investors": [
+          "Value Factory Ventures",
+          "Antler"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://tech.eu/2025/11/06/struck-raises-eur2-million-to-simplify-building-compliance-with-ai/"
+      }
+    ],
+    "hq": "Amsterdam, Netherlands",
+    "website": "https://struck.eu",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Struction",
+    "description": "Preconstruction tool for general contractors that turns drawings and specs into scopes of work, RFIs, risks, scope gaps and derived quantities, each traceable to its source sheet.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Bidding & Procurement"
+    ],
+    "subcategory": [
+      "Quantity takeoff",
+      "Preconstruction platform",
+      "Bid & tender management"
+    ],
+    "customer": [
+      "General Contractor"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Seed, $5M, Dec 2025",
+    "total_raised_usd": 5000000,
+    "funding_events": [
+      {
+        "date": "2025-12",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 5000000,
+        "currency": "USD",
+        "amount_usd": 5000000,
+        "investors": [
+          "Spider Capital",
+          "Eniac Ventures",
+          "Gradient"
+        ],
+        "acquirer": "",
+        "note": "Month approximate (a tracker lists a $5.1M round on 2025-12-29)",
+        "source": "https://www.eniac.vc/writings/struction-raises-a-5m-seed-round-and-launches-preconstruction-map-for-general-contractors"
+      }
+    ],
+    "hq": "Denver, United States",
+    "website": "https://struction.co",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Structo",
+    "description": "Invoice and pay-application management software for construction owners, developers and owner's reps. It checks submitted invoices against contracts, change orders and backup, then routes them through approvals to accounts payable.",
+    "category": [
+      "Construction Finance & Payments",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Payments & pay apps",
+      "Cost management & controls"
+    ],
+    "customer": [
+      "Owner / Developer",
+      "Owner's Rep / PM"
+    ],
+    "phases": [
+      "Construction"
+    ],
+    "funding": "Not disclosed (backers: Brick & Mortar Ventures, Hustle Fund, MFG Invest)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "",
+    "website": "https://structo.ai",
+    "linkedin": "https://www.linkedin.com/company/91456059/",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Tektome",
+    "description": "AI design review platform that checks drawings and project documents against codes, client briefs and internal standards, tracing each finding to its source clause. Spun out of Japanese AI firm Incubit.",
+    "category": [
+      "Design & Engineering",
+      "Data AI & Integration Platforms"
+    ],
+    "subcategory": [
+      "Permitting & code review",
+      "AI agents & copilots"
+    ],
+    "customer": [
+      "Architect",
+      "General Contractor",
+      "Structural Engineer",
+      "MEP Engineer"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Tokyo, Japan",
+    "website": "https://tektome.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Telamont",
+    "description": "AI platform that cross-checks construction drawings, specifications, contracts and addenda to surface technical and contractual conflicts before they turn into RFIs or change orders. Teams triage the flagged risks on boards and can draft notices and RFIs.",
+    "category": [
+      "Preconstruction & Estimating",
+      "Project Management & Controls"
+    ],
+    "subcategory": [
+      "Preconstruction platform",
+      "Risk & forecasting"
+    ],
+    "customer": [
+      "General Contractor",
+      "Construction Manager",
+      "Owner / Developer",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Y Combinator Fall 2026 batch (amount not disclosed)",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Quebec City, Canada",
+    "website": "https://telamont.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Tenderhub",
+    "description": "Cloud AI tool for estimators that reviews tender documents for contradictions between bill of quantities, contract and drawings, and for gaps likely to cause change orders. Priced per uploaded page.",
+    "category": [
+      "Bidding & Procurement",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Preconstruction platform"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Not disclosed",
+    "total_raised_usd": null,
+    "funding_events": [],
+    "hq": "Austria",
+    "website": "https://tenderhub.tech",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "TwinKnowledge",
+    "description": "AI agents that read construction documents and specifications to catch scope conflicts and speed up decisions across design and construction workflows.",
+    "category": [
+      "Data AI & Integration Platforms",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "AI agents & copilots",
+      "Preconstruction platform"
+    ],
+    "customer": [
+      "Architect",
+      "General Contractor",
+      "Owner / Developer"
+    ],
+    "phases": [
+      "Design",
+      "Preconstruction",
+      "Construction"
+    ],
+    "funding": "Seed, $3.7M, Apr 2025",
+    "total_raised_usd": 3700000,
+    "funding_events": [
+      {
+        "date": "2025-04-06",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3700000,
+        "currency": "USD",
+        "amount_usd": 3700000,
+        "investors": [
+          "Camber Creek",
+          "Great Wave Ventures"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://pulse2.com/twinknowledge-3-7-million-seed-closed-for-ai-based-insights-platform/"
+      }
+    ],
+    "hq": "New York, United States",
+    "website": "https://twinknowledge.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Tyce",
+    "description": "AI software for contractor preconstruction and bidding that links drawings, specs, addenda and trade bids into one queryable model. It flags scope gaps and risky terms, supports takeoff and bid levelling, and drafts proposals.",
+    "category": [
+      "Bidding & Procurement",
+      "Preconstruction & Estimating"
+    ],
+    "subcategory": [
+      "Bid & tender management",
+      "Proposal generation",
+      "Quantity takeoff",
+      "Detailed estimating"
+    ],
+    "customer": [
+      "General Contractor",
+      "Trade - Other"
+    ],
+    "phases": [
+      "Preconstruction"
+    ],
+    "funding": "Pre-seed, C$2.8M, Oct 2026",
+    "total_raised_usd": 2016000,
+    "funding_events": [
+      {
+        "date": "2026-10-22",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 2800000,
+        "currency": "CAD",
+        "amount_usd": 2016000,
+        "investors": [
+          "BDC Thrive Venture Fund",
+          "MaRS Investment Accelerator Fund"
+        ],
+        "acquirer": "",
+        "note": "",
+        "source": "https://www.fasken.com/en/experience/2026/10/tyce-raises-c2-8-million-in-pre-seed-financing"
+      }
+    ],
+    "hq": "Toronto, Canada",
+    "website": "https://www.tyce.ai",
+    "linkedin": "https://www.linkedin.com/company/tyce",
+    "date_added": "2026-12-15"
+  },
+  {
+    "company": "Zutec",
+    "description": "Long-established SaaS for managing building data, documents, quality and handover records for contractors, housebuilders, developers and asset owners. Formerly operated as BuildData Group brands.",
+    "category": [
+      "Project Management & Controls",
+      "Property & Asset Management"
+    ],
+    "subcategory": [
+      "Documents RFIs & submittals",
+      "Facility & maintenance"
+    ],
+    "customer": [
+      "General Contractor",
+      "Homebuilder",
+      "Owner / Developer",
+      "Facility / Property Manager"
+    ],
+    "phases": [
+      "Construction",
+      "Operations"
+    ],
+    "funding": "Debt refinancing by Pictet Asset Management, Aug 2025 (amount not disclosed)",
+    "total_raised_usd": null,
+    "funding_events": [
+      {
+        "date": "2025-08-11",
+        "type": "Debt",
+        "round": "Strategic recapitalisation (debt facilities)",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Pictet Asset Management"
+        ],
+        "acquirer": "",
+        "note": "Refinances existing debt and funds M&A, product and AI investment; amount undisclosed",
+        "source": "https://markets.financialcontent.com/pennwell.dental/article/getnews-2025-8-11-zutec-secures-strategic-recapitalisation-by-pictet-asset-management"
+      }
+    ],
+    "hq": "London, United Kingdom",
+    "website": "https://www.zutec.com",
+    "linkedin": "",
+    "date_added": "2026-12-15"
+  },
+  {
     "company": "Active Estimating",
     "description": "A full-cycle construction cost intelligence platform that carries an estimate from conceptual budget through design changes to cost tracking and closeout, instead of restarting it at each phase. It combines parametric early-stage estimating, BIM-driven estimate updates and continuous cost and risk tracking, alongside estimating services, and works with existing estimating tools. The company reports up to 70% faster estimate updates and $80K+ saved per estimate (vendor-stated, unverified).",
     "category": [

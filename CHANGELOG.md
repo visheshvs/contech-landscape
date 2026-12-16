@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15: Weekly update (60 added, 0 updated; 530 companies total)
+- Added: AItenders, ALICE Technologies, Alloovium, Anyset AI, ArchiLabs, Arctis AI, AutoSitu, BidBlox, Bidflow, Bluerithm, Boon AI, BuildSync, Building Passport, CIM Build, Cascade, Civils.ai, Closeout Pro, CodeComply AI, Cogram, Constrik, CxPlanner, Downtobid, Facility Grid, FlowManual, Foresight, Fresco, Hoppa, Humance, Ichi, Karmen, Klava AI, Klutch AI, KonstructIQ, Lumi AI, Makeoff, Muro AI, Neuron Factory, Northspyre, Part3, PataBid, Permitify, PlanChecker AI, PlanRadar, PlanSmartAI, Primepoint, Rudus, Searchdoc, Shovels, Specset, Struck, Struction, Structo, Tektome, Telamont, Tenderhub, TwinKnowledge, Tyce, Zutec, plan0, reebuild.
+- Funding events added: 44 across 36 of the new companies.
+
 ## 2026-12-10 (update 3): Added Active Estimating (470 companies total)
 - Added: Active Estimating.
 
