@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* theme: saved choice (shared by every page) else the system setting; set before first paint */
+(function(){var t;try{t=localStorage.getItem('contech-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
 <title>How to use ConTech Landscape, and what the data shows</title>
@@ -134,9 +138,13 @@ footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 32px 48px;fo
 <footer><span>Created and managed by <a href="https://www.visheshvs.com/about" target="_blank" rel="noopener">Vishesh Vikram Singh</a>. <a href="https://github.com/visheshvs/contech-landscape" target="_blank" rel="noopener">Source on GitHub</a></span><span>Data as of 2026-12-10</span></footer>
 <script>
 const root=document.documentElement,$=s=>document.querySelector(s);
-// theme: starts light, like the main site; the tab icon follows
+// theme: follows the system until a choice is made, then the same choice is used on every page; the tab icon follows
 const SUN=$('#favicon').getAttribute('href'),MOON="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c2a25'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f1efe6'/%3E%3C/svg%3E";
-$('#theme').onclick=()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';$('#favicon').href=dark?MOON:SUN;$('#theme').setAttribute('aria-pressed',dark)};
+function setTheme(dark){root.dataset.theme=dark?'dark':'light';$('#favicon').href=dark?MOON:SUN;$('#theme').setAttribute('aria-pressed',dark)}
+setTheme(root.dataset.theme==='dark');
+$('#theme').onclick=()=>{const d=root.dataset.theme!=='dark';try{localStorage.setItem('contech-theme',d?'dark':'light')}catch(e){}setTheme(d)};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('contech-theme')}catch(_){}if(!s)setTheme(e.matches)});
+addEventListener('storage',e=>{if(e.key==='contech-theme'&&e.newValue)setTheme(e.newValue==='dark')});
 // section tracker
 const heads=[...document.querySelectorAll('main h2, main h3')],toc=$('#toc'),dashes=$('#toc-dashes'),panel=$('#toc-panel');
 const label=h=>[...h.childNodes].filter(n=>!n.classList?.contains('idx')).map(n=>n.textContent).join('');
