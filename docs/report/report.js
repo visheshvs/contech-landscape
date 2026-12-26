@@ -2,8 +2,8 @@
    Everything is computed in the browser from ../companies.json, so the report follows the weekly data.
    Sections (Notion tickets YE26-xx): A1 funding by category, A2 top receivers, A3/B7 investors (waiting on
    backfill), A4 totals, A5 deep dives, A6 crowding, A7 growth, B1 capital vs crowding, B2 stage mix,
-   B3 median round, B4 acquirers, B5 time between rounds, B6 geography, B8 AI split, B9 undisclosed,
-   B10 customers, B11 mega-rounds, B12 methods, PDF export. */
+   B3 median round, B4 acquirers, B5 time between rounds, B6 geography, B8 technology split, B9 undisclosed,
+   B10 customers, B11 mega-rounds, B12 methods, B13 robotics, PDF export. */
 (function(){
 'use strict';
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -58,7 +58,10 @@ const STAGES=[
  {k:'Series B',types:['Series B'],c:'var(--c2)'},
  {k:'Series C+ / growth',types:['Series C','Series D+','Growth'],c:'var(--c5)'},
  {k:'Unlabelled venture',types:['Venture','Strategic'],c:'var(--c4)'}];
-/* B8: any company that is in the AI subcategory or describes itself with AI terms. Broad on purpose. */
+/* B8, B13: technology type, one group per company, set in Notion (technology_type). Robotics wins when a company is both.
+   A company with no type yet falls back to the broad AI rule: in the AI subcategory, or describes itself with AI terms. */
+const ROBO='Robotics / Physical AI';
+const TECH=[{k:'AI',c:'var(--c10)'},{k:ROBO,c:'var(--c2)'},{k:'Non-AI',c:'var(--rule)'}];
 const AI_RE=/\b(AI|A\.I\.|LLMs?|GenAI)\b|artificial intelligence|machine learning|computer vision|generative|neural/i;
 
 /* ---------- state ---------- */
@@ -98,6 +101,9 @@ const country=x=>{const c=(x.hq||'').split(',').pop().trim();return COUNTRY_ALIA
 const city=x=>{const p=(x.hq||'').split(',');return p.length>1?p[0].trim():''};
 const groupsOf=x=>Object.keys(CUST_GROUPS).filter(g=>(x.customer||[]).some(c=>CUST_GROUPS[g].includes(c)));
 const isAI=x=>(x.subcategory||[]).includes('AI agents & copilots')||AI_RE.test(x.description||'');
+const techOf=x=>x.technology_type||(isAI(x)?'AI':'Non-AI');
+const inTech=(list,k)=>list.filter(e=>techOf(e.x)===k);
+const techParts=(list,f,fmt)=>TECH.map(t=>({k:t.k,c:t.c,v:sum(inTech(list,t.k),f),fmt}));
 const stageOf=t=>STAGES.find(s=>s.types.includes(t))?.k||'Unlabelled venture';
 const mi=d=>d&&d.length>=7?(+d.slice(0,4))*12+(+d.slice(5,7)-1):null;
 
@@ -120,7 +126,7 @@ const fm=v=>{if(v==null||isNaN(v))return '–';const a=Math.abs(v),sg=v<0?'−':
 const nf=v=>Math.round(v).toLocaleString('en-US');
 const pl=(n,w)=>`${nf(n)} ${w}${Math.round(n)===1?'':'s'}`;
 const cos_=n=>`${nf(n)} ${Math.round(n)===1?'co':'cos'}`;
-const pc=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+const pc=(a,b)=>!b?'–':a>0&&a/b<.005?'under 1%':Math.round(a/b*100)+'%';
 function delta(a,b,unit=''){if(S.year-1<DENSE_FROM)return `<span class="d">${S.year-1} records too sparse to compare</span>`;if(!b)return '<span class="d">no prior year to compare</span>';const d=(a-b)/b*100;
   return `<span class="d ${d>=0?'up':'down'}">${d>=0?'▲ +':'▼ −'}${Math.abs(Math.round(d))}%${unit} vs ${S.year-1}</span>`}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -245,15 +251,18 @@ function renderYear(){
     bars(GR.map(r=>({label:esc(r.g),v:r.usd,color:'var(--c3)',text:`${fm(r.usd)} · ${cos_(r.cos.size)}`,tip:tipAttr(r.g,CUST_GROUPS[r.g].join(', '))}))),
     'Customer groups from the directory\'s customer field. A tool sold to several groups counts in full for each, so the bars add up to more than the total.');
 
-  /* B8 AI vs non-AI */
-  const ai=R.filter(e=>isAI(e.x)),aiP=RP.filter(e=>isAI(e.x));
-  h+=fig('y-b8','B8',`AI vs non-AI funding, ${Y}`,
-    `Companies that describe themselves as AI-driven raised <b>${pc(sum(ai,e=>e.usd),usd)}</b> of disclosed dollars in ${Y} (${pc(sum(aiP,e=>e.usd),usdP)} in ${P}) and took ${pc(ai.length,R.length)} of rounds.`,
-    legend([['AI-driven','var(--c10)'],['Other','var(--rule)']])+mixRows([
-      {label:'$ '+P,ctx:P<DENSE_FROM,note:fm(usdP),parts:[{k:'AI-driven',c:'var(--c10)',v:sum(aiP,e=>e.usd),fmt:fm},{k:'Other',c:'var(--rule)',v:usdP-sum(aiP,e=>e.usd),fmt:fm}]},
-      {label:'$ '+Y,note:fm(usd),parts:[{k:'AI-driven',c:'var(--c10)',v:sum(ai,e=>e.usd),fmt:fm},{k:'Other',c:'var(--rule)',v:usd-sum(ai,e=>e.usd),fmt:fm}]},
-      {label:'Rounds',note:nf(R.length),parts:[{k:'AI-driven',c:'var(--c10)',v:ai.length},{k:'Other',c:'var(--rule)',v:R.length-ai.length}]}]),
-    'A company counts as AI-driven if it is in the "AI agents &amp; copilots" subcategory or its description mentions AI, machine learning, computer vision or generative tools. The rule is deliberately broad.');
+  /* B8 technology split */
+  const tu=(l,k)=>sum(inTech(l,k),e=>e.usd);
+  h+=fig('y-b8','B8',`AI, robotics and non-AI funding, ${Y}`,
+    `AI companies raised <b>${pc(tu(R,'AI'),usd)}</b> of disclosed dollars in ${Y} (${pc(tu(RP,'AI'),usdP)} in ${P}) and robotics companies <b>${pc(tu(R,ROBO),usd)}</b> (${pc(tu(RP,ROBO),usdP)} in ${P}). By number of rounds, AI took ${pc(inTech(R,'AI').length,R.length)} and robotics ${pc(inTech(R,ROBO).length,R.length)}.`,
+    legend(TECH.map(t=>[t.k,t.c]))+mixRows([
+      {label:'$ '+P,ctx:P<DENSE_FROM,note:fm(usdP),parts:techParts(RP,e=>e.usd,fm)},
+      {label:'$ '+Y,note:fm(usd),parts:techParts(R,e=>e.usd,fm)},
+      {label:'Rounds',note:nf(R.length),parts:techParts(R,()=>1)}]),
+    'Each company is in one group, so the shares add up to 100%. A company that is both AI and robotics counts as robotics. AI is deliberately broad: any company that presents itself as using AI. See Methods.');
+
+  /* B13 robotics */
+  h+=renderRobotics(Y,R,usd);
 
   /* B9 undisclosed rate */
   const UR=[...byCat(EV.filter(e=>isRound(e)&&e.y===Y)).values()].filter(c=>c.n).sort((a,b)=>b.undis/b.n-a.undis/a.n);
@@ -268,6 +277,19 @@ function renderYear(){
 
   $('#year-body').innerHTML=h;
   $('#print-head').textContent=`ConTech Landscape · ${Y} year-end report${cur?' (year to date)':''} · data as of ${longDate(ASOF)} · ${location.origin}${location.pathname}?year=${Y}`;
+}
+
+/* ---------- robotics (B13) ---------- */
+function renderRobotics(Y,R,usd){
+  const cos=D.filter(x=>techOf(x)===ROBO),rb=inTech(R,ROBO),ru=sum(rb,e=>e.usd),C=[...byCompany(rb).values()].sort((a,b)=>b.usd-a.usd||b.n-a.n),top=C[0];
+  const big=rb.filter(e=>e.usd).sort((a,b)=>b.usd-a.usd).slice(0,10),quiet=cos.filter(x=>!C.some(o=>o.x===x)).map(x=>x.company).sort((a,b)=>a.localeCompare(b));
+  const lead=C.length>1&&ru&&top.usd>=ru*.5?` <b>${esc(top.x.company)}</b> alone raised ${fm(top.usd)}, ${pc(top.usd,ru)} of that; without it, robotics raised ${fm(ru-top.usd)}.`:'';
+  return fig('y-b13','B13',`Robotics and physical AI, ${Y}`,
+    rb.length?`Robotics companies raised <b>${fm(ru)}</b> in ${Y}, ${pc(ru,usd)} of all disclosed funding, across ${pl(rb.length,'round')}.${lead}${outWord()}`:`No robotics rounds are recorded for ${Y}.${outWord()}`,
+    `<h4>Robotics funding by year</h4>${stackCols(TREND_YEARS,[{k:ROBO,c:'var(--c2)',vals:TREND_YEARS.map(y=>sum(inTech(roundsIn(y),ROBO),e=>e.usd))}],fm,{H:240})}`+
+    (big.length?`<h4>Biggest rounds of ${Y}</h4><div class="scroll"><table><tr><th>Company</th><th>Round</th><th>Date</th><th class="n">Amount</th></tr>${big.map(e=>`<tr><td>${co(e.co)}<span class="sub">${esc(e.x.hq||'')}</span></td><td>${esc(e.round)}</td><td class="muted">${fd(e.date)}</td><td class="n">${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">${fm(e.usd)}</a>`:fm(e.usd)}</td></tr>`).join('')}</table></div>`:'')+
+    (C.length?`<h4>The companies behind them</h4><div class="scroll"><table><tr><th>Company</th><th>What it does</th><th class="n">Raised in ${Y}</th></tr>${C.map(o=>`<tr><td>${co(o.x.company)}</td><td>${esc(o.x.description||'')}</td><td class="n">${o.usd?fm(o.usd):'<span class="muted">undisclosed</span>'}</td></tr>`).join('')}</table></div>`:''),
+    `${cos.length} companies in the directory count as robotics: those whose machines do or move physical work, plus drone and scanning companies that also work with robots.${quiet.length?` No ${Y} round counted here for ${quiet.map(esc).join(', ')}.`:''}`);
 }
 
 /* ---------- investors (A3, B7) ---------- */
@@ -357,9 +379,9 @@ function renderTrends(){
     'Share of funding rounds by stage, counting undisclosed rounds.');
 
   /* B8 AI share over years */
-  h+=fig('t-b8','B8','AI-driven share of funding by year','',
-    legend([['AI-driven','var(--c10)'],['Other','var(--rule)']])+mixRows(YS.map((y,i)=>{const t=sum(RY[i],e=>e.usd),a=sum(RY[i].filter(e=>isAI(e.x)),e=>e.usd);return {label:String(y),ctx:y<DENSE_FROM,note:pc(a,t),parts:[{k:'AI-driven',c:'var(--c10)',v:a,fmt:fm},{k:'Other',c:'var(--rule)',v:t-a,fmt:fm}]}})),
-    'Share of disclosed dollars. AI-driven is defined in Methods.')+`</div>`;
+  h+=fig('t-b8','B8','Funding by technology type and year','',
+    legend(TECH.map(t=>[t.k,t.c]))+mixRows(YS.map((y,i)=>({label:String(y),ctx:y<DENSE_FROM,note:fm(sum(RY[i],e=>e.usd)),parts:techParts(RY[i],e=>e.usd,fm)}))),
+    'Share of disclosed dollars. Each company is in one group; the three are defined in Methods.')+`</div>`;
 
   /* B3 median by stage and year */
   h+=fig('t-b3','B3','Median round size by stage and year','Medians resist the pull of a few very large rounds.',
@@ -481,7 +503,7 @@ function renderGaps(){
    METHODS (B12)
    ========================================================= */
 function renderMethods(){
-  const R=EV.filter(isRound),un=EV.filter(e=>!e.date),A=EV.filter(e=>e.type==='Acquisition'),ai=D.filter(isAI);
+  const R=EV.filter(isRound),un=EV.filter(e=>!e.date),A=EV.filter(e=>e.type==='Acquisition'),tn=k=>nf(D.filter(x=>techOf(x)===k).length);
   const old=EV.filter(e=>e.y&&e.y<TREND_YEARS[0]).length;
   $('#methods-body').innerHTML=`
   <p>This report describes the <b>${nf(D.length)} companies in the ConTech Landscape directory</b> as of ${longDate(ASOF)}, and the ${nf(EV.length)} funding rounds and deals recorded for them. It is not a census of the whole market: a round only counts if the company is in the directory.</p>
@@ -502,7 +524,10 @@ function renderMethods(){
    <li><b>Uneven coverage by year.</b> The directory was first built from recent funding lists, so our history is dense only from ${DENSE_FROM}. Earlier years are shown lighter, as context. Comparisons are fair between ${DENSE_FROM} and later years only.</li>
    <li><b>${new Date().getFullYear()===+ASOF.slice(0,4)?`${ASOF.slice(0,4)} is year to date`:'The latest year may be incomplete'}</b>, and rounds are often announced months after they close.</li>
    <li><b>Date added is not founding date.</b> It is when a company entered this directory. New-entrant charts use the founded year instead, known for ${D.filter(x=>x.founded).length} of ${D.length} companies.</li>
-   <li><b>AI-driven companies.</b> ${ai.length} companies count as AI-driven because they are in the "AI agents &amp; copilots" subcategory or their description mentions AI, machine learning, computer vision or generative tools. The rule is broad on purpose: any company that presents itself as using AI counts.</li>
+   <li><b>Technology type.</b> Every company is in exactly one of three groups, so shares add up to 100%.
+    <b>Robotics / Physical AI</b> (${tn(ROBO)} companies): its robots or autonomous machines do or move physical work, or it is a drone or scanning company that also works with robots. This group wins when a company is also AI.
+    <b>AI</b> (${tn('AI')}): any other company that presents itself as using AI, machine learning, computer vision or generative tools. This is broad on purpose.
+    <b>Non-AI</b> (${tn('Non-AI')}): everyone else.</li>
    <li><b>Investors.</b> ${pc(R.filter(e=>e.inv.length).length,R.length)} of rounds name their investors. Funder charts count only those rounds, and names are taken as announced, so a fund and its parent can appear separately.</li>
    <li><b>Small numbers.</b> A category with a few rounds can swing on one deal. Growth charts require at least ${MIN_ROUNDS} rounds, and medians from fewer than 5 rounds are greyed.</li>
   </ul>

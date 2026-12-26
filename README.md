@@ -40,6 +40,7 @@ Submissions are checked against the company's own website and LinkedIn page befo
 | `description` | One or two plain-language sentences on what they do |
 | `category` | One or more high-level categories (list below) |
 | `subcategory` | One or more specific product types (list below) |
+| `technology_type` | One of `AI`, `Robotics / Physical AI` or `Non-AI`. AI is broad: any company that presents itself as using AI. Robotics means its machines do or move physical work, or it is a drone or scanning company that also works with robots; robotics wins when a company is both |
 | `customer` | Who buys or uses it (list below) |
 | `phases` | Project phases served: Planning & Feasibility, Design, Preconstruction, Construction, Operations |
 | `funding` | Short summary of the most recent public round or deal (kept for compatibility) |

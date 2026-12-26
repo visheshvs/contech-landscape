@@ -100,6 +100,7 @@ function openDrawer(id,push=true){
     <dl>
       <dt>Categories</dt><dd>${tags(x.category,'cat')}</dd>
       <dt>Subcategories</dt><dd>${tags(x.subcategory)||'—'}</dd>
+      ${x.technology_type?`<dt>Technology</dt><dd>${tags([x.technology_type],'tech')}</dd>`:''}
       <dt>Customers</dt><dd>${tags(x.customer,'cust')||'—'}</dd>
       <dt>Phases</dt><dd><div class="phases">${PHASES.map(p=>`<span class="${(x.phases||[]).includes(p)?'on':''}">${esc(p==='Planning & Feasibility'?'Planning':p==='Preconstruction'?'Precon':p)}</span>`).join('')}</div></dd>
       <dt>Total raised</dt><dd>${totalText(f)||'Not disclosed'}${f.total?'<br><span class="label">Sum of disclosed rounds, in USD</span>':''}</dd>
@@ -398,8 +399,8 @@ function geoFig(){
   document.querySelectorAll('#geo .hbar').forEach(b=>b.onclick=()=>{toggle(b.dataset.kind,b.dataset.v);update()});
   $('#dl-count').textContent=F.length===D.length?`All ${D.length} companies`:`${F.length} filtered companies`;
 }
-const COLS=['company','description','category','subcategory','customer','phases','funding','total_raised_usd','hq','website','linkedin','date_added'];
-const JCOLS=[...COLS.slice(0,8),'funding_events',...COLS.slice(8)];
+const COLS=['company','description','category','subcategory','technology_type','customer','phases','funding','total_raised_usd','hq','website','linkedin','date_added'];
+const JCOLS=[...COLS.slice(0,9),'funding_events',...COLS.slice(9)];
 const EV_COLS=['date','type','round','amount','currency','amount_usd','investors','acquirer','note','source'];
 function dl(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const stamp=()=>`contech-landscape-${new Date().toISOString().slice(0,10)}${D.filter(matchAll).length===D.length?'':'-filtered'}`;
