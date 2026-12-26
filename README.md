@@ -107,6 +107,12 @@ Submissions are checked against the company's own website and LinkedIn page befo
 - **Supply side:** Supplier / Manufacturer; Distributor; Equipment Rental
 - **Consumers:** Homeowner
 
+## Logos
+
+Each company shows a logo in the directory and on its profile, with an initials tile when none was found. Logos live in [`docs/logos/`](docs/logos/) as 128x128 WebP files named by company slug, and [`docs/logos/manifest.json`](docs/logos/manifest.json) lists the ones that exist. [`docs/logos/SOURCES.csv`](docs/logos/SOURCES.csv) records where each one came from. They are fetched from the company's own website and belong to their owners; they are not covered by the data licence below.
+
+To add logos for new companies, run `python3 -I scripts/fetch_logos.py . /tmp/logo-work` (macOS, needs `sips` and `cwebp`). Add a company's slug to `scripts/logo_exclude.txt` if a wrong logo keeps coming back. To use a logo file you have (for example one a company sends), run the same script with `--import slug=/path/to/file`; a flat background is turned white and the logo is cropped and centred to the standard.
+
 ## License
 
 Data is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "ConTech Landscape" with a link to this repo.

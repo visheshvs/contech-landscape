@@ -94,6 +94,7 @@ function openDrawer(id,push=true){
   const f=x.fu,tags=(a,k)=>(a||[]).map(v=>k?`<button type="button" class="tag tagbtn" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`:`<span class="tag s">${esc(v)}</span>`).join('');
   drawer.innerHTML=`<button type="button" class="x" aria-label="Close">✕</button>
     <span class="label">Company profile${isNew(x)?' · <span class="new">NEW</span>':''}</span>
+    ${logoHTML(x,true)}
     <h2 id="dr-name">${esc(x.company)}</h2>
     <p class="desc">${esc(x.description)||'No description yet.'}</p>
     <dl>
@@ -134,18 +135,51 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{const el=e.target.closest('[data-co]');if(el&&!drawer.contains(el)){e.preventDefault();tip.hidden=true;openDrawer(el.dataset.co)}});
 addEventListener('popstate',()=>{const p=new URLSearchParams(location.search).get('company');if(p&&p!==S.company)openDrawer(p,false);else if(!p)closeDrawer(false)});
 
-/* ---------- Fig. 2 market map ---------- */
-function mapFig(){
-  const host=$('#mm');let shown=0;const on=new Set(D.filter(matchAll).map(x=>x.company));
-  host.innerHTML=CATS.map(([c])=>{
-    const xs=D.filter(x=>(x.category||[]).includes(c)).sort((a,b)=>a.company.localeCompare(b.company));
-    if(!xs.length)return `<section class="mm-box empty" aria-label="${esc(c)}: no companies yet"><h3>${esc(c)}<b>0</b></h3><div class="none">No companies yet. <a href="#submit">Suggest one</a>.</div></section>`;
-    return `<section class="mm-box" aria-label="${esc(c)}"><h3>${esc(c)}<b>${xs.length}</b></h3><div class="mm-tiles">${xs.map(x=>{const o=on.has(x.company);
-      return `<button type="button" class="tile${o?'':' off'}" data-co="${slug(x.company)}" title="${esc(x.company)} — open profile"><i aria-hidden="true">${esc(initials(x.company))}</i>${esc(x.company)}</button>`}).join('')}</div></section>`;
-  }).join('');
-  shown=on.size;
-  $('#mm-count').textContent=shown===D.length?`${D.length} companies across ${new Set(D.flatMap(x=>x.category||[])).size} categories`:`${shown} of ${D.length} companies match the filters`;
+/* ---------- Fig. 2 market map ----------
+   Closed boxes hold logos only. Boxes in a row take widths in proportion to their company counts and share a
+   height, so each box's area follows its count. An open box takes a row of its own and shows names. */
+const mmOpen=new Set();
+const mmLogo=x=>{const s=slug(x.company);return LOGOS.has(s)
+  ?`<i class="pic" aria-hidden="true"><img src="logos/${s}.webp" alt="" width="128" height="128" loading="lazy" decoding="async"></i>`
+  :`<i aria-hidden="true">${esc(initials(x.company))}</i>`};
+/* largest first; a row closes when it holds about 7 lines of logos, or before a box would get too narrow */
+function mmRows(cats,W){
+  if(W<700)return cats.map(o=>[o]);
+  const rows=[];let row=[],sum=0;
+  cats.forEach(o=>{
+    if(row.length&&(sum>=W/26*7||row.length===5||o.xs.length/(sum+o.xs.length)*W<140)){rows.push(row);row=[];sum=0}
+    row.push(o);sum+=o.xs.length});
+  if(row.length)rows.push(row);
+  // a short last row would get far more room per company than the rest: stack it as one column of the row above
+  const tot=r=>r.reduce((s,o)=>s+o.xs.length,0);
+  let stack=[];while(rows.length>1&&tot(rows.at(-1))+tot(stack)<tot(rows.at(-2))*.45)stack=[...rows.pop(),...stack];
+  if(stack.length)rows.at(-1).push({stack});
+  return rows;
 }
+function mapFig(){
+  const host=$('#mm'),on=new Set(D.filter(matchAll).map(x=>x.company));
+  const cats=CATS.map(([c])=>({c,xs:D.filter(x=>(x.category||[]).includes(c)).sort((a,b)=>a.company.localeCompare(b.company))}))
+    .sort((a,b)=>b.xs.length-a.xs.length);
+  const box=o=>{const open=mmOpen.has(o.c),n=o.xs.length;
+    return `<section class="mm-box${open?' open':''}" style="flex-grow:${n}" aria-label="${esc(o.c)}: ${n} companies"><h3><button type="button" class="mm-h" data-mm="${esc(o.c)}" aria-expanded="${open}"><span><span class="car" aria-hidden="true">${open?'▾':'▸'}</span>&nbsp;${esc(o.c)}</span><b>${n}</b></button></h3><div class="mm-tiles">${o.xs.map(x=>
+      `<button type="button" class="tile${on.has(x.company)?'':' off'}" data-co="${slug(x.company)}" title="${esc(x.company)}" aria-label="${esc(x.company)}: open profile">${mmLogo(x)}${open?esc(x.company):''}</button>`).join('')}</div></section>`};
+  const filled=cats.filter(o=>o.xs.length),none=cats.filter(o=>!o.xs.length);
+  host.innerHTML=mmRows(filled,host.clientWidth).map(row=>{
+    const flat=row.flatMap(o=>o.stack||[o]),open=flat.filter(o=>mmOpen.has(o.c)),isShut=o=>!mmOpen.has(o.c);
+    const cells=row.map(o=>{if(!o.stack)return isShut(o)?box(o):'';
+      const st=o.stack.filter(isShut),w=st.reduce((s,x)=>s+x.xs.length+10,0);
+      return st.length?`<div class="mm-stack" style="flex-grow:${w}">${st.map(box).join('')}</div>`:''}).join('');
+    return open.map(o=>`<div class="mm-row">${box(o)}</div>`).join('')+(cells?`<div class="mm-row">${cells}</div>`:'');
+  }).join('')+(none.length?`<p class="label">No companies yet in ${none.map(o=>esc(o.c)).join(', ')}. <a href="#submit">Suggest one</a>.</p>`:'');
+  const allOpen=filled.every(o=>mmOpen.has(o.c)),all=$('#mm-all');
+  all.textContent=allOpen?'Hide all names':'Show all names';all.setAttribute('aria-pressed',allOpen);
+  $('#mm-count').textContent=on.size===D.length?`${D.length} companies across ${filled.length} categories`:`${on.size} of ${D.length} companies match the filters`;
+}
+$('#mm').addEventListener('click',e=>{const h=e.target.closest('.mm-h');if(!h)return;
+  const c=h.dataset.mm;mmOpen.has(c)?mmOpen.delete(c):mmOpen.add(c);mapFig();
+  const el=$(`#mm .mm-h[data-mm="${CSS.escape(c)}"]`);el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})});
+$('#mm-all').onclick=()=>{const open=$('#mm-all').getAttribute('aria-pressed')==='true';mmOpen.clear();if(!open)CATS.forEach(([c])=>mmOpen.add(c));mapFig()};
+let mmW=0;new ResizeObserver(()=>{const w=$('#mm').clientWidth;if(w!==mmW){mmW=w;if(D.length)mapFig()}}).observe($('#mm'));
 $('#mm-png').onclick=async()=>{
   const btn=$('#mm-png');btn.disabled=true;btn.textContent='Preparing…';
   try{
@@ -157,7 +191,10 @@ $('#mm-png').onclick=async()=>{
   btn.disabled=false;btn.textContent='Download as image';
 };
 
-/* ---------- Fig. 5 funding dot plot (pay-gap chart style) ---------- */
+/* ---------- Fig. 5 funding dot plot (pay-gap chart style) ----------
+   Groups start collapsed: one strip of dots per group. Click a group to list its companies.
+   The axis sits in its own strip that stays pinned under the top bar while the chart scrolls past. */
+const fdOpen=new Set();let fdAll=false,fdAnim=false,fdPrev=null;
 function fundingFig(){
   const host=$('#fd'),mode=$('#fd-plot').value,grp=$('#fd-group').value;
   const stg=x=>x.fu.round?.stage||x.fu.stage; // colour and stage follow the latest funding round, not a later acquisition
@@ -171,12 +208,17 @@ function fundingFig(){
   const key=x=>grp==='cat'?firstCat(x):grp==='stage'?stg(x):region(x);
   const order=grp==='cat'?CATS.map(c=>c[0]):grp==='stage'?STAGES:REGIONS;
   const groups=order.map(g=>({g,xs:rows.filter(x=>key(x)===g).sort((a,b)=>val(b)-val(a))})).filter(o=>o.xs.length);
-  const W=Math.max(320,host.clientWidth),narrow=W<760,L=narrow?118:250,R=narrow?16:30,top=50,rh=21,gh=30;
-  const H=top+groups.reduce((s,o)=>s+gh+o.xs.length*rh,0)+36;
+  const isOpen=g=>fdAll||fdOpen.has(grp+'|'+g);
+  // animation: only when a group was opened or closed, and the person has not asked for reduced motion
+  const animate=fdAnim&&!!fdPrev&&!matchMedia('(prefers-reduced-motion: reduce)').matches;fdAnim=false;
+  const fade=animate?' fd-fade':'',pos=new Map(),gpos=new Map();let gi=0;
+  const W=Math.max(320,host.clientWidth),narrow=W<760,L=narrow?118:250,R=narrow?16:30,rh=21,gh=30,ch=34,AH=46;
+  const H=groups.reduce((s,o)=>s+(isOpen(o.g)?gh+o.xs.length*rh:ch),0)+44;
   const used=STAGES.filter(st=>rows.some(x=>stg(x)===st));
   $('#fd-key').innerHTML=used.map(st=>`<span><i style="background:${STAGE_COLOR[st]}"></i>${esc(st)}</span>`).join('');
   $('#fd-cap').textContent=mode==='usd'?'Each company\'s latest disclosed round, by size.':mode==='date'?'When each company\'s latest round closed.':'Total raised to date, per company.';
   $('#fd-note').textContent=`${missing} companies have no ${mode==='date'?'dated round':'disclosed amount'} and are not shown.${mode==='total'?' Totals add up every disclosed round; where some rounds have no amount, the total is a floor.':''}`;
+  const anyOpen=groups.some(o=>isOpen(o.g)),tg=$('#fd-toggle');tg.textContent=anyOpen?'Collapse all':'Expand all';tg.setAttribute('aria-pressed',anyOpen);
   if(!rows.length){host.innerHTML=`<p class="label">No ${esc(round)} companies have a ${mode==='date'?'date':'disclosed amount'}.</p>`;return}
   const vs=rows.map(val),lo=Math.min(...vs),hi=Math.max(...vs);
   let sx,ticks,tl;
@@ -184,23 +226,56 @@ function fundingFig(){
     ticks=[2.5e5,5e5,1e6,2e6,5e6,1e7,2e7,5e7,1e8,2e8,5e8,1e9].filter(t=>t>=lo*.8&&t<=hi*1.15);if(narrow)ticks=ticks.filter(t=>[1e6,1e7,1e8].includes(t));tl=fmtUSD}
   else{const a=new Date(new Date(lo).getFullYear(),0,1),b=new Date(new Date(hi).getFullYear()+1,0,1);sx=v=>L+(v-a)/(b-a)*(W-L-R);
     ticks=[];for(let y=a.getFullYear();y<=b.getFullYear();y++)ticks.push(+new Date(y,0,1));tl=v=>new Date(v).getFullYear()}
-  let s=NS(W,H,'fd','Funding dot plot');
-  ticks.forEach(t=>{const x=sx(t);s+=`<line class="grid" x1="${x}" x2="${x}" y1="${top-8}" y2="${H}"/><text x="${x}" y="${top-14}" text-anchor="middle">${tl(t)}</text>`});
   const xl=mode==='total'?'Total raised to date, USD, log scale →':mode==='usd'?'Latest round size, USD, log scale →':'Year of latest round →';
-  s+=`<text x="${L}" y="${top-34}">${xl}</text><text x="${L-10}" y="${top-34}" text-anchor="end">${grp==='cat'?'Category':grp==='stage'?'Funding stage':'Region'} ↓</text>`;
-  ticks.forEach(t=>{const x=sx(t);s+=`<text x="${x}" y="${H-14}" text-anchor="middle">${tl(t)}</text>`});
+  // pinned axis strip
+  let ax=NS(W,AH,'fd fd-ax','Funding axis');
+  ax+=`<text x="${L}" y="14">${xl}</text><text x="${L-10}" y="14" text-anchor="end">${grp==='cat'?'Category':grp==='stage'?'Funding stage':'Region'} ↓</text>`;
+  ticks.forEach(t=>{const x=sx(t);ax+=`<text x="${x}" y="34" text-anchor="middle">${tl(t)}</text><line class="grid" x1="${x}" x2="${x}" y1="38" y2="${AH}"/>`});
+  ax+=`<line class="sep" x1="0" x2="${W}" y1="${AH-.5}" y2="${AH-.5}" style="stroke-dasharray:none;stroke:var(--rule)"/></svg>`;
+  // body
+  let s=NS(W,H,'fd','Funding dot plot');
+  ticks.forEach(t=>{const x=sx(t);s+=`<line class="grid" x1="${x}" x2="${x}" y1="0" y2="${H-30}"/><text x="${x}" y="${H-14}" text-anchor="middle">${tl(t)}</text>`});
   s+=`<text x="${L}" y="${H}">${xl}</text>`;
-  let y=top;
-  groups.forEach(o=>{
-    s+=`<line class="sep" x1="0" x2="${W}" y1="${y+4}" y2="${y+4}"/><text class="grp" x="${L-10}" y="${y+gh-8}" text-anchor="end">${esc(narrow&&grp==='cat'?shortCat(o.g):o.g)}</text>`;y+=gh;
-    o.xs.forEach(x=>{const cx=sx(val(x)),cy=y+rh/2,on=matchAll(x);
-      s+=`<text class="nm" x="${L-10}" y="${cy+4}" text-anchor="end">${esc(trunc(x.company,narrow?15:30))}</text>
-      <g class="pt${on?'':' off'}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(stg(x))}, ${mode==='date'?fmtMon(new Date(val(x))):fmtUSD(val(x))}">
-        <line class="stem" x1="${L}" x2="${cx}" y1="${cy}" y2="${cy}"/><circle cx="${cx}" cy="${cy}" r="6" fill="${STAGE_COLOR[stg(x)]}"/></g>`;
-      y+=rh});
+  const dot=(x,cx,cy,r,cls='')=>{const on=matchAll(x);pos.set(slug(x.company),[cx,cy,gi++]);return `<g class="pt${on?'':' off'}${cls}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(stg(x))}, ${mode==='date'?fmtMon(new Date(val(x))):fmtUSD(val(x))}">${cls?'':`<line class="stem${fade}" x1="${L}" x2="${cx}" y1="${cy}" y2="${cy}"/>`}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${STAGE_COLOR[stg(x)]}"/></g>`};
+  let y=0;
+  groups.forEach(o=>{const open=isOpen(o.g),nm=esc(narrow&&grp==='cat'?shortCat(o.g):o.g),n=o.xs.length;
+    const med=[...o.xs].map(val).sort((a,b)=>a-b)[n>>1];
+    gi=0;gpos.set(o.g,y);
+    s+=`<g class="gh" data-g="${esc(o.g)}"><line class="sep" x1="0" x2="${W}" y1="${y+2}" y2="${y+2}"/>`;
+    if(open){
+      s+=`<g class="grph" tabindex="0" role="button" aria-expanded="true" data-g="${esc(o.g)}"><rect x="0" y="${y+2}" width="${L-4}" height="${gh-2}" fill="transparent"/><text class="grp" x="${L-10}" y="${y+gh-8}" text-anchor="end">▾ ${nm} <tspan class="cnt">${n}</tspan></text></g></g>`;y+=gh;
+      o.xs.forEach(x=>{const cy=y+rh/2;s+=`<text class="nm${fade}" x="${L-10}" y="${cy+4}" text-anchor="end">${esc(trunc(x.company,narrow?15:30))}</text>${dot(x,sx(val(x)),cy,6)}`;y+=rh});
+    }else{const cy=y+ch/2+1;
+      s+=`<g class="grph" tabindex="0" role="button" aria-expanded="false" data-g="${esc(o.g)}"><rect x="0" y="${y+2}" width="${L-4}" height="${ch-2}" fill="transparent"/><text class="grp" x="${L-10}" y="${cy+4}" text-anchor="end">▸ ${nm} <tspan class="cnt">${n}</tspan></text></g></g>`;
+      s+=`<line class="stem${fade}" x1="${L}" x2="${W-R}" y1="${cy}" y2="${cy}"/><line class="med${fade}" x1="${sx(med)}" x2="${sx(med)}" y1="${cy-10}" y2="${cy+10}"/>`;
+      o.xs.slice().reverse().forEach(x=>{s+=dot(x,sx(val(x)),cy,5,' strip')});
+      y+=ch}
   });
-  host.innerHTML=s+'</svg>';
+  host.innerHTML=`<div class="fd-axis">${ax}</div>${s}</svg><p class="label fd-hint">Click a group name to ${anyOpen?'open or close it':'list its companies'}. The short vertical tick on a closed row marks the median.</p>`;
+  if(animate)fdPlay(host,pos,gpos);
+  fdPrev={pos,gpos};
 }
+/* slide every dot and group header from where it was to where it now is */
+function fdPlay(host,pos,gpos){
+  const els=[];
+  host.querySelectorAll('g.pt').forEach(el=>{const k=el.dataset.co,n=pos.get(k),o=fdPrev.pos.get(k);
+    if(!n)return;
+    if(o){const dx=o[0]-n[0],dy=o[1]-n[1];if(!dx&&!dy)return;el.style.transform=`translate(${dx}px,${dy}px)`}
+    else el.style.opacity='0';
+    els.push([el,Math.min(n[2]*6,180)])});
+  host.querySelectorAll('g.gh').forEach(el=>{const o=fdPrev.gpos.get(el.dataset.g),n=gpos.get(el.dataset.g);
+    if(o==null||o===n)return;el.style.transform=`translateY(${o-n}px)`;els.push([el,0])});
+  if(!els.length)return;
+  host.getBoundingClientRect(); // forces layout, which locks in the starting positions
+  els.forEach(([el,d])=>{el.style.transitionDelay=d+'ms';el.classList.add('fd-move');el.style.transform='';el.style.opacity=''});
+  setTimeout(()=>els.forEach(([el])=>{el.classList.remove('fd-move');el.style.transitionDelay=''}),900);
+}
+function fdToggleGroup(g){const k=$('#fd-group').value+'|'+g;if(fdAll){fdAll=false;$$fdGroups().forEach(x=>fdOpen.add($('#fd-group').value+'|'+x))}
+  fdOpen.has(k)?fdOpen.delete(k):fdOpen.add(k);fdAnim=true;fundingFig()}
+const $$fdGroups=()=>[...document.querySelectorAll('#fd .grph')].map(e=>e.dataset.g);
+$('#fd').addEventListener('click',e=>{const h=e.target.closest('.grph');if(h)fdToggleGroup(h.dataset.g)});
+$('#fd').addEventListener('keydown',e=>{const h=e.target.closest('.grph');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fdToggleGroup(h.dataset.g);document.querySelector(`#fd .grph[data-g="${CSS.escape(h.dataset.g)}"]`)?.focus()}});
+$('#fd-toggle').onclick=()=>{const open=$('#fd-toggle').getAttribute('aria-pressed')==='true';fdOpen.clear();fdAll=!open;fdAnim=true;fundingFig()};
 $('#fd-plot').onchange=fundingFig;$('#fd-round').onchange=fundingFig;$('#fd-group').onchange=fundingFig;
 
 /* ---------- Fig. 6 funding stairs (high-jump style) ---------- */
