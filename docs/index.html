@@ -306,7 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="viz.css">
+<link rel="stylesheet" href="viz.css?v=4">
 </head>
 <body>
 
@@ -319,6 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#directory" data-sec="directory"><b>{C}</b> Directory</a>
       <a href="#submit" data-sec="submit"><b>{D}</b> Add a company</a>
       <a href="#about" data-sec="about"><b>{E}</b> About</a>
+      <a href="report/"><b>{F}</b> Year-end report ↗</a>
     </nav>
     <label class="hsearch"><span class="sr">Search companies</span><input id="hq" type="search" placeholder="Search companies…" autocomplete="off"></label>
     <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
@@ -413,6 +414,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <label class="field"><span class="label">Plot by</span><select id="fd-plot"><option value="usd">Latest round size (USD, log scale)</option><option value="date">Date of latest round</option><option value="total">Total raised to date (USD, log scale)</option></select></label>
       <label class="field"><span class="label">Group by</span><select id="fd-group"><option value="cat">Main category</option><option value="stage">Funding stage</option><option value="region">Region</option></select></label>
       <label class="field"><span class="label">Round</span><select id="fd-round"><option value="">All rounds</option></select></label>
+      <button type="button" class="btn fd-toggle" id="fd-toggle" aria-pressed="false">Expand all</button>
       <div class="fd-key label" id="fd-key"></div>
     </div>
     <h3 class="label">Funding by company</h3>
@@ -532,6 +534,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="sec-head"><div class="idx">{E}</div><div>
       <h2>About the data</h2>
       <p>The full dataset is open under CC BY 4.0: <a href="https://github.com/visheshvs/contech-landscape/tree/main/data">data/companies.csv and companies.json</a>. Corrections are welcome through GitHub issues or the email above.</p>
+      <p>Logos are taken from each company's own website and shown only to identify the company. They belong to their owners and are not covered by the data licence. Ask us to remove or replace one through the same channels.</p>
     </div></div>
   </div>
 </section>
@@ -725,7 +728,13 @@ const NEW_DAYS=8;
 function readURL(){const p=new URLSearchParams(location.search);for(const k in S){const v=p.get(k)||'';S[k]=LISTS.includes(k)?v.split(SEP).filter(Boolean):v}}
 function writeURL(){const p=new URLSearchParams();for(const k in S)if(S[k].length)p.set(k,[].concat(S[k]).join(SEP));const qs=p.toString();history.replaceState(null,'',(qs?'?'+qs:location.pathname)+location.hash)}
 
-fetch('companies.json').then(r=>r.json()).then(d=>{D=d;init()});
+/* Logos: 128x128 WebP in docs/logos/, listed in logos/manifest.json. Companies without one get an initials tile. */
+let LOGOS=new Set();
+const initials=n=>{const w=String(n).replace(/\(.*$/,'').split(/[^A-Za-z0-9]+/).filter(Boolean);return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()};
+const logoHTML=(x,big)=>{const s=slug(x.company);return LOGOS.has(s)
+  ?`<span class="lg${big?' big':''}"><img src="logos/${s}.webp" alt="" width="128" height="128" loading="lazy" decoding="async"></span>`
+  :`<span class="lg fb${big?' big':''}" aria-hidden="true">${esc(initials(x.company))}</span>`};
+Promise.all([fetch('companies.json').then(r=>r.json()),fetch('logos/manifest.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,l])=>{D=d;LOGOS=new Set(l);init()});
 const uniq=k=>[...new Set(D.flatMap(x=>x[k]||[]))].sort();
 
 function init(){
@@ -1073,7 +1082,7 @@ function render(){
   document.querySelectorAll('th[data-k]').forEach(th=>{th.querySelector('.arr')?.remove();if(th.dataset.k===sortK)th.insertAdjacentHTML('beforeend',`<span class="arr"> ${dir>0?'↑':'↓'}</span>`)});
   const tags=(a,c='')=>(a||[]).map(n=>`<span class="tag ${c}">${esc(n)}</span>`).join('');
   $('#rows').innerHTML=f.length?f.map(x=>`<tr>
-    <td class="co"><button type="button" class="coname" data-co="${esc(slug(x.company))}">${esc(x.company)}</button>${isNew(x)?'<span class="new">NEW</span>':''}<span class="links">${safeUrl(x.website)?`<a href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website ↗</a>`:''}${safeUrl(x.linkedin)?`<a href="${esc(safeUrl(x.linkedin))}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</span></td>
+    <td class="co"><div class="coh">${logoHTML(x)}<div class="con"><button type="button" class="coname" data-co="${esc(slug(x.company))}">${esc(x.company)}</button>${isNew(x)?'<span class="new">NEW</span>':''}<span class="links">${safeUrl(x.website)?`<a href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website ↗</a>`:''}${safeUrl(x.linkedin)?`<a href="${esc(safeUrl(x.linkedin))}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</span></div></div></td>
     <td class="desc">${esc(x.description)||'—'}</td>
     <td data-h="Category">${tags(x.category)}${tags(x.subcategory,'s')}</td>
     <td data-h="Customers">${tags(x.customer,'s')}</td>
@@ -1083,6 +1092,6 @@ function render(){
     :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. <button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;
 }
 </script>
-<script src="viz.js"></script>
+<script src="viz.js?v=5"></script>
 </body>
 </html>
