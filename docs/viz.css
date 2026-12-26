@@ -162,7 +162,7 @@ button.phr:hover .nm,button.phr:focus-visible .nm{color:var(--accent);text-decor
 .hbar.sel .t i{background:var(--ground)}
 .hbar.sel span:first-child{font-weight:600}
 .hbar:focus{outline:none}
-.dl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.dl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .dl .label{margin-right:auto}
 @media (max-width:760px){.geo-grid{grid-template-columns:1fr;gap:32px}.hbar{grid-template-columns:120px 1fr}}
 

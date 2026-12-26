@@ -159,17 +159,18 @@ html.theming .hero,html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbi
 
 /* ---------- Year-end report notice ---------- */
 .notice-wrap{padding-top:40px}
-.notice{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);border-left:6px solid var(--ground);padding:22px 26px}
+.notice-wrap+section.block{padding-top:44px}
+.notice{--nb:color-mix(in srgb,var(--ground) 26%,var(--paper));display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;background:var(--nb);color:var(--ink);border-left:6px solid var(--ground);padding:22px 26px}
 .notice-text{flex:1 1 420px}
-.notice-kicker{margin:0 0 6px;color:var(--ground)}
+.notice-kicker{margin:0 0 6px;color:var(--accent)}
 .notice h2{margin:0 0 6px;font-weight:400;font-size:clamp(19px,2vw,23px);line-height:1.3}
-.notice-text p:last-child{margin:0;opacity:.8;max-width:64ch;font-size:15px}
+.notice-text p:last-child{margin:0;color:var(--ink-2);max-width:64ch;font-size:15px}
 .notice-btns{display:flex;flex-wrap:wrap;gap:10px}
-.notice-btn{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid color-mix(in srgb,var(--paper) 40%,transparent);color:var(--paper);text-decoration:none}
-.notice-btn.main{background:var(--ground);border-color:var(--ground);color:var(--on-ground,#222)}
-a.notice-btn:hover,a.notice-btn:focus-visible{border-color:var(--paper)}
+.notice-btn{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);color:var(--ink);text-decoration:none}
+.notice-btn.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+a.notice-btn:hover,a.notice-btn:focus-visible{border-color:var(--ink)}
 .notice-btn[aria-disabled="true"]{cursor:default}
-.notice-btn[aria-disabled="true"]:not(.main){opacity:.55}
+.notice-btn[aria-disabled="true"]:not(.main){opacity:.6}
 
 /* ---------- Sections ---------- */
 section.block{padding:88px 0 40px}
@@ -322,7 +323,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="viz.css?v=5">
+<link rel="stylesheet" href="viz.css?v=6">
 </head>
 <body>
 
@@ -499,8 +500,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><h3 class="label">Headquarters country</h3><div class="hbars" id="geo-c"></div><p class="label ax-x">Number of companies →</p></div>
       <div><h3 class="label">Customers served</h3><div class="hbars" id="geo-u"></div><p class="label ax-x">Number of companies →</p></div>
     </div>
-    <div class="dl"><span class="label" id="dl-count"></span><button type="button" class="btn" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-events">Funding events CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
     <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap9-tip" aria-controls="cap9-tip"><span class="cap-t">Fig. 9 — Headquarters and customers, for the current filters.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap9-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Headquarters countries and customer groups, for the current filters.</dd><dt>Method</dt><dd>Select a bar to filter the rest of the page.</dd><dt>Caveat</dt><dd>The downloads contain exactly the companies now shown in the directory.</dd></dl></div></div></div></div>
+    <div class="dl"><span class="label" id="dl-count"></span><button type="button" class="btn" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-events">Funding events CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
   </div>
 </section>
 
