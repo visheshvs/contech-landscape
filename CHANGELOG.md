@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: Technology type and funding corrections (608 companies total)
+- New field: `technology_type` (AI, Robotics / Physical AI, or Non-AI), with a directory filter and a label in the company panel.
+- Funding history corrected or sourced for 011h, Alrik, Archistar, Buildcheck, Buildxact, Constrafor, Davis, Document Crunch, Evercam, Gritt, Hero Software, Higharc, Monograph, ProcurePro, Siteline, Sodex Innovations and Terabase.
+- Funding events added: Alrik (seed), Aphex (growth investment), Gritt (pre-seed), Material Bank (Series C), Monograph (Series B), Siteline (seed, split from its Series A).
+- Removed: the 1985 Autodesk listing from both Autodesk entries.
+
 ## 2026-12-25: Removed duplicate entries (608 companies total)
 - Removed: ProQSmart (duplicate of ProQsmart), Field Materials AI (duplicate of Field Materials).
 

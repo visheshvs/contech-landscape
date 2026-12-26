@@ -10,6 +10,7 @@
       "Inspections & QA/QC",
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Structural Engineer",
@@ -63,6 +64,7 @@
       "Logistics & delivery",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Distributor",
       "Supplier / Manufacturer"
@@ -93,6 +95,7 @@
       "Conceptual estimating",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -120,6 +123,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Drywall / Interiors",
       "Trade - Concrete",
@@ -148,6 +152,7 @@
       "Prefab & modular",
       "Construction robotics software"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "Homebuilder"
     ],
@@ -194,6 +199,7 @@
       "Bid & tender management",
       "Construction accounting & ERP"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -222,6 +228,7 @@
       "Workforce & labor",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Construction Manager",
       "Owner / Developer",
@@ -251,6 +258,7 @@
       "Detailed estimating",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -292,6 +300,7 @@
     "subcategory": [
       "Model coordination & clash"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Architect",
@@ -319,6 +328,7 @@
     "subcategory": [
       "Payments & pay apps"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -378,6 +388,7 @@
       "Documents RFIs & submittals",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Architect",
@@ -454,6 +465,7 @@
       "Daily logs & field reporting",
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -548,6 +560,7 @@
       "Proposal generation",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -592,6 +605,7 @@
       "Risk & forecasting",
       "Preconstruction platform"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -662,6 +676,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -718,6 +733,7 @@
       "Documents RFIs & submittals",
       "Digital twin"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -749,6 +765,7 @@
       "Generative & automated design",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "MEP Engineer",
@@ -798,6 +815,7 @@
       "Change order management",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -848,6 +866,7 @@
       "Permitting & code review",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Architect",
@@ -895,6 +914,7 @@
       "Procurement & quoting",
       "Cost data & benchmarking"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Civil Engineer",
@@ -939,6 +959,7 @@
       "Detailed estimating",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Electrical",
       "General Contractor"
@@ -964,6 +985,7 @@
     "subcategory": [
       "Inspections & QA/QC"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -1011,6 +1033,7 @@
       "Detailed estimating",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -1038,6 +1061,7 @@
       "Facility & maintenance",
       "Regulatory & compliance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -1064,6 +1088,7 @@
     "subcategory": [
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -1092,6 +1117,7 @@
       "Bid & tender management",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Civil Engineer",
@@ -1140,6 +1166,7 @@
       "Documents RFIs & submittals",
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -1166,6 +1193,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -1211,6 +1239,7 @@
       "Documents RFIs & submittals",
       "Facility & maintenance"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -1238,6 +1267,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Public Agency",
@@ -1285,6 +1315,7 @@
       "Generative & automated design",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -1330,6 +1361,7 @@
       "Detailed estimating",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Design-Builder"
@@ -1372,6 +1404,7 @@
       "Inspections & QA/QC",
       "Facility & maintenance"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -1417,6 +1450,7 @@
       "Bid & tender management",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -1475,6 +1509,7 @@
       "Facility & maintenance",
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -1521,6 +1556,7 @@
       "Detailed estimating",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Mechanical / HVAC",
@@ -1564,6 +1600,7 @@
       "Scheduling & planning",
       "Risk & forecasting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -1611,6 +1648,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -1654,6 +1692,7 @@
       "Data integration & APIs",
       "Digital twin"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -1684,6 +1723,7 @@
       "AI agents & copilots",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -1726,6 +1766,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Public Agency",
@@ -1755,6 +1796,7 @@
       "Change order management",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -1796,6 +1838,7 @@
       "Bid & tender management",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -1825,6 +1868,7 @@
       "AI agents & copilots",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -1879,6 +1923,7 @@
       "Detailed estimating",
       "Residential builder software"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -1922,6 +1967,7 @@
       "Analytics & BI",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "General Contractor",
@@ -1982,6 +2028,7 @@
       "Detailed estimating",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Electrical"
     ],
@@ -2025,6 +2072,7 @@
       "Bid & tender management",
       "Proposal generation"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Architect",
@@ -2054,6 +2102,7 @@
       "AI agents & copilots",
       "Preconstruction platform"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -2120,6 +2169,7 @@
       "Change order management",
       "Development & underwriting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM"
@@ -2182,6 +2232,7 @@
       "Documents RFIs & submittals",
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -2246,6 +2297,7 @@
       "Detailed estimating",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -2291,6 +2343,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency"
     ],
@@ -2332,6 +2385,7 @@
       "Quantity takeoff",
       "Cost data & benchmarking"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender",
@@ -2377,6 +2431,7 @@
       "Permitting & code review",
       "Quantity takeoff"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Civil Engineer",
@@ -2408,6 +2463,7 @@
       "Daily logs & field reporting",
       "Facility & maintenance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -2477,6 +2533,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Owner / Developer",
@@ -2505,6 +2562,7 @@
       "Permitting & code review",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -2554,6 +2612,7 @@
       "Construction accounting & ERP",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -2599,6 +2658,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Concrete"
     ],
@@ -2640,6 +2700,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Design-Builder"
@@ -2686,6 +2747,7 @@
       "Analytics & BI",
       "Cost data & benchmarking"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -2731,6 +2793,7 @@
       "Permitting & code review",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Architect",
@@ -2761,6 +2824,7 @@
       "Permitting & code review",
       "Regulatory & compliance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Owner / Developer",
@@ -2822,6 +2886,7 @@
       "Preconstruction platform",
       "Bid & tender management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -2865,6 +2930,7 @@
       "Payments & pay apps",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM"
@@ -2892,6 +2958,7 @@
       "Permitting & code review",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "General Contractor",
@@ -2922,6 +2989,7 @@
       "Preconstruction platform",
       "Risk & forecasting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -2967,6 +3035,7 @@
       "Bid & tender management",
       "Preconstruction platform"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -2994,6 +3063,7 @@
       "AI agents & copilots",
       "Preconstruction platform"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "General Contractor",
@@ -3042,6 +3112,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -3085,6 +3156,7 @@
       "Documents RFIs & submittals",
       "Facility & maintenance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -3144,6 +3216,7 @@
       "Data integration & APIs",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -3183,6 +3256,7 @@
       "Documents RFIs & submittals",
       "Risk & forecasting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -3251,6 +3325,7 @@
       "Documents RFIs & submittals",
       "Risk & forecasting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -3282,6 +3357,7 @@
       "Generative & automated design",
       "Site selection & feasibility"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -3310,6 +3386,7 @@
       "Construction robotics software",
       "Equipment & fleet"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil"
@@ -3403,6 +3480,7 @@
       "Generative & automated design",
       "BIM authoring"
     ],
+    "technology_type": "AI",
     "customer": [
       "MEP Engineer"
     ],
@@ -3431,6 +3509,7 @@
       "Analytics & BI",
       "Insurance & surety"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Public Agency",
@@ -3478,6 +3557,7 @@
       "Engineering analysis",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer",
@@ -3523,6 +3603,7 @@
       "Engineering analysis",
       "Data integration & APIs"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Civil Engineer",
       "Public Agency",
@@ -3575,6 +3656,7 @@
       "Generative & automated design",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "MEP Engineer",
       "Owner / Developer",
@@ -3616,6 +3698,7 @@
       "Engineering analysis",
       "BIM authoring"
     ],
+    "technology_type": "AI",
     "customer": [
       "MEP Engineer",
       "Trade - Electrical",
@@ -3645,6 +3728,7 @@
       "BIM authoring",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -3691,6 +3775,7 @@
       "Engineering analysis",
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "MEP Engineer",
       "Trade - Plumbing",
@@ -3721,6 +3806,7 @@
       "Materials marketplace",
       "Logistics & delivery"
     ],
+    "technology_type": "AI",
     "customer": [
       "Homeowner",
       "Remodeler",
@@ -3767,6 +3853,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -3813,6 +3900,7 @@
       "Engineering analysis",
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "MEP Engineer",
       "Trade - Mechanical / HVAC"
@@ -3855,6 +3943,7 @@
       "Engineering analysis",
       "Generative & automated design"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "MEP Engineer"
     ],
@@ -3882,6 +3971,7 @@
       "Cost management & controls",
       "Scheduling & planning"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -3930,6 +4020,7 @@
       "Risk & forecasting",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -3958,6 +4049,7 @@
       "BIM authoring",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -3988,6 +4080,7 @@
       "Engineering analysis",
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -4041,6 +4134,7 @@
       "Model coordination & clash",
       "Data integration & APIs"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -4072,6 +4166,7 @@
       "Data integration & APIs",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -4113,6 +4208,7 @@
       "Building systems & IoT",
       "Energy & carbon"
     ],
+    "technology_type": "AI",
     "customer": [
       "Facility / Property Manager",
       "Owner / Developer",
@@ -4175,6 +4271,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -4221,6 +4318,7 @@
       "Development & underwriting",
       "Site selection & feasibility"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender"
@@ -4265,6 +4363,7 @@
       "BIM authoring",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -4294,6 +4393,7 @@
       "Generative & automated design",
       "BIM authoring"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer",
@@ -4325,6 +4425,7 @@
       "Site selection & feasibility",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer"
     ],
@@ -4351,6 +4452,7 @@
       "Model coordination & clash",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -4397,6 +4499,7 @@
       "Energy & carbon",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Electrical",
@@ -4444,6 +4547,7 @@
       "Data integration & APIs",
       "BIM authoring"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -4488,6 +4592,7 @@
       "Permitting & code review",
       "Development & underwriting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Owner / Developer"
@@ -4528,6 +4633,7 @@
       "Engineering analysis",
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "MEP Engineer",
       "Structural Engineer",
@@ -4573,6 +4679,7 @@
       "Site selection & feasibility",
       "Development & underwriting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -4620,6 +4727,7 @@
       "AI agents & copilots",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -4675,6 +4783,7 @@
       "Bid & tender management",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Design-Builder"
@@ -4719,6 +4828,7 @@
     "subcategory": [
       "BIM authoring"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "MEP Engineer",
       "Trade - Mechanical / HVAC",
@@ -4763,6 +4873,7 @@
       "Reality capture & progress",
       "Digital twin"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Civil Engineer",
@@ -4810,6 +4921,7 @@
       "Energy & carbon",
       "Conceptual estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Owner / Developer",
@@ -4855,6 +4967,7 @@
       "Reality capture & progress",
       "Digital twin"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -4899,6 +5012,7 @@
     "subcategory": [
       "Prefab & modular"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -4929,8 +5043,8 @@
           "Breega"
         ],
         "acquirer": "",
-        "note": "Investors source: https://www.proptechbuzz.com/news/011h-raises-20-million-sustainable-construction",
-        "source": ""
+        "note": "Checked: kept as Venture. No source found gives this round a Series A-II or B label. Investors source: https://www.proptechbuzz.com/news/011h-raises-20-million-sustainable-construction",
+        "source": "https://elreferente.es/inversiones/la-constructora-sostenible-011h-cierra-una-ronda-de-20-millones-liderada-por-ship2b-ventures-y-cdti/"
       }
     ],
     "hq": "Barcelona, Spain",
@@ -4949,6 +5063,7 @@
       "AI agents & copilots",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -4994,6 +5109,7 @@
       "Safety & EHS",
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -5038,6 +5154,7 @@
       "Energy & carbon",
       "Building systems & IoT"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homeowner",
       "Trade - Electrical"
@@ -5088,6 +5205,7 @@
       "Energy & carbon",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Electrical",
@@ -5131,6 +5249,7 @@
       "Engineering analysis",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Owner / Developer",
@@ -5173,6 +5292,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental",
@@ -5213,6 +5333,7 @@
       "Equipment & fleet",
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -5253,6 +5374,7 @@
       "Energy & carbon",
       "Regulatory & compliance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Construction Manager",
@@ -5293,6 +5415,7 @@
     "subcategory": [
       "Safety & EHS"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -5341,6 +5464,7 @@
       "Engineering analysis",
       "Embodied carbon & LCA"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -5389,6 +5513,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -5454,6 +5579,7 @@
     "subcategory": [
       "Regulatory & compliance"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -5496,6 +5622,7 @@
       "Analytics & BI",
       "Facility & maintenance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Owner / Developer",
@@ -5545,6 +5672,7 @@
       "Safety & EHS",
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -5584,6 +5712,7 @@
       "Proposal generation",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Homeowner"
@@ -5630,6 +5759,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -5669,6 +5799,7 @@
     "subcategory": [
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Distributor",
       "Supplier / Manufacturer",
@@ -5677,23 +5808,37 @@
     "phases": [
       "Construction"
     ],
-    "funding": "$8.1M (Jun 2025)",
-    "total_raised_usd": 8100000,
+    "funding": "EUR 6M (May 2025)",
+    "total_raised_usd": 7560000,
     "funding_events": [
       {
-        "date": "2025-06",
+        "date": "2024-04",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 1000000,
+        "currency": "EUR",
+        "amount_usd": 1080000,
+        "investors": [
+          "Pi Labs"
+        ],
+        "acquirer": "",
+        "note": "From tech.eu's funding database only; with the May 2025 round it adds up to the EUR 7M total reported in press",
+        "source": "https://funding.tech.eu/companies/8F3F7658-2AFF-4DC6-9391-4A0586A80857"
+      },
+      {
+        "date": "2025-05-28",
         "type": "Venture",
         "round": "",
-        "amount": 8100000,
-        "currency": "USD",
-        "amount_usd": 8100000,
+        "amount": 6000000,
+        "currency": "EUR",
+        "amount_usd": 6480000,
         "investors": [
           "People Ventures",
           "Pi Labs"
         ],
         "acquirer": "",
-        "note": "Investors source: https://tech.eu/2025/05/28/swedish-construction-logistics-startup-alrik-raises-7m-to-expand-across-europe/",
-        "source": ""
+        "note": "Corrected from USD 8.1M: EUR 7M is the company's total raised, not this round. The EUR 6M round size is from tech.eu's funding database only: https://funding.tech.eu/companies/8F3F7658-2AFF-4DC6-9391-4A0586A80857 . Date corrected from 2025-06. Investors source: https://tech.eu/2025/05/28/swedish-construction-logistics-startup-alrik-raises-7m-to-expand-across-europe/",
+        "source": "https://tech.eu/2025/05/28/swedish-construction-logistics-startup-alrik-raises-7m-to-expand-across-europe/"
       }
     ],
     "hq": "Stockholm, Sweden",
@@ -5713,6 +5858,7 @@
       "Project management suite",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -5754,6 +5900,7 @@
       "Facility & maintenance",
       "Property management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Facility / Property Manager",
       "Owner / Developer"
@@ -5795,6 +5942,7 @@
       "AI agents & copilots",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer"
@@ -5836,6 +5984,7 @@
       "Permitting & code review",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect"
     ],
@@ -5860,6 +6009,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Architect",
@@ -5889,6 +6039,7 @@
       "Facility & maintenance",
       "Digital twin"
     ],
+    "technology_type": "AI",
     "customer": [
       "Facility / Property Manager",
       "Owner / Developer",
@@ -5916,6 +6067,7 @@
       "Generative & automated design",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "MEP Engineer",
       "Architect",
@@ -5961,6 +6113,7 @@
       "Generative & automated design",
       "Engineering analysis"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Civil Engineer",
@@ -5972,20 +6125,7 @@
     ],
     "funding": "Public (ADSK)",
     "total_raised_usd": null,
-    "funding_events": [
-      {
-        "date": "1985",
-        "type": "IPO / listing",
-        "round": "",
-        "amount": null,
-        "currency": null,
-        "amount_usd": null,
-        "investors": [],
-        "acquirer": "",
-        "note": "ADSK",
-        "source": "https://en.wikipedia.org/wiki/Autodesk"
-      }
-    ],
+    "funding_events": [],
     "hq": "San Francisco, United States",
     "founded": null,
     "website": "https://www.autodesk.com/products/forma/overview",
@@ -6001,6 +6141,7 @@
     "subcategory": [
       "Prefab & modular"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "Homebuilder",
       "Owner / Developer"
@@ -6042,6 +6183,7 @@
       "Procurement & quoting",
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -6085,6 +6227,7 @@
       "Equipment & fleet",
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Equipment Rental",
       "General Contractor",
@@ -6131,6 +6274,7 @@
       "Payments & pay apps",
       "Lending & draws"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Other",
       "Supplier / Manufacturer",
@@ -6170,6 +6314,7 @@
     "subcategory": [
       "Insurance & surety"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -6211,6 +6356,7 @@
       "Daily logs & field reporting",
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer"
@@ -6251,6 +6397,7 @@
       "Reality capture & progress",
       "Analytics & BI"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -6292,6 +6439,7 @@
       "Development & underwriting",
       "Site selection & feasibility"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer"
     ],
@@ -6334,6 +6482,7 @@
       "Site selection & feasibility",
       "Development & underwriting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Homebuilder",
@@ -6376,6 +6525,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -6437,6 +6587,7 @@
       "Materials marketplace",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -6477,6 +6628,7 @@
     "subcategory": [
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -6522,6 +6674,7 @@
       "Project management suite",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Structural Engineer",
       "MEP Engineer",
@@ -6563,6 +6716,7 @@
     "subcategory": [
       "Digital twin"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -6595,6 +6749,7 @@
       "Logistics & delivery",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Supplier / Manufacturer",
@@ -6636,6 +6791,7 @@
       "Materials marketplace",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Supplier / Manufacturer",
@@ -6677,6 +6833,7 @@
       "Procurement & quoting",
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -6719,6 +6876,7 @@
       "Permitting & code review",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -6751,7 +6909,7 @@
         "source": "https://markets.financialcontent.com/clarkebroadcasting.mycentraloregon/article/gnwcq-2025-12-9-buildcheck-raises-59m-to-launch-ai-powered-construction-design-review-platform"
       },
       {
-        "date": "2026-09",
+        "date": "2026-09-09",
         "type": "Series A",
         "round": "Series A",
         "amount": 12000000,
@@ -6765,8 +6923,8 @@
           "Xfund"
         ],
         "acquirer": "",
-        "note": "Investors source: https://aecmag.com/construction/buildcheck-raises-12m-in-series-a/",
-        "source": ""
+        "note": "Exact date from the company release, dated 2026-09-09; later September dates are secondary coverage. Investors source: https://aecmag.com/construction/buildcheck-raises-12m-in-series-a/",
+        "source": "https://sg.finance.yahoo.com/news/buildcheck-raises-12m-series-equip-150300757.html"
       }
     ],
     "hq": "San Francisco, United States",
@@ -6786,6 +6944,7 @@
       "Cost management & controls",
       "Residential builder software"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homebuilder",
       "Remodeler",
@@ -6815,6 +6974,7 @@
       "Prefab & modular",
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Supplier / Manufacturer"
@@ -6856,6 +7016,7 @@
     "subcategory": [
       "Bid & tender management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Supplier / Manufacturer",
       "Distributor",
@@ -6902,6 +7063,7 @@
       "Payments & pay apps",
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Supplier / Manufacturer",
@@ -6947,6 +7109,7 @@
       "Construction accounting & ERP",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -6996,6 +7159,7 @@
       "Reality capture & progress",
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -7049,6 +7213,7 @@
       "Safety & EHS",
       "Inspections & QA/QC"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -7089,6 +7254,7 @@
       "Project management suite",
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -7131,6 +7297,7 @@
     "subcategory": [
       "Construction robotics software"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -7172,6 +7339,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -7199,6 +7367,7 @@
       "Procurement & quoting",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Mechanical / HVAC",
@@ -7244,6 +7413,7 @@
     "subcategory": [
       "Embodied carbon & LCA"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Owner / Developer",
@@ -7287,6 +7457,7 @@
       "AI agents & copilots",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Plumbing",
       "Trade - Mechanical / HVAC",
@@ -7331,6 +7502,7 @@
     "subcategory": [
       "Engineering analysis"
     ],
+    "technology_type": "AI",
     "customer": [
       "Structural Engineer",
       "Civil Engineer",
@@ -7375,6 +7547,7 @@
     "subcategory": [
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor"
     ],
@@ -7413,6 +7586,7 @@
       "Workforce & labor",
       "Training"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -7455,6 +7629,7 @@
     "subcategory": [
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -7498,6 +7673,7 @@
     "subcategory": [
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -7536,6 +7712,7 @@
     "subcategory": [
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer"
@@ -7579,6 +7756,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -7622,6 +7800,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -7650,6 +7829,7 @@
       "Cost management & controls",
       "Risk & forecasting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -7676,6 +7856,7 @@
     "subcategory": [
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -7718,6 +7899,7 @@
     "subcategory": [
       "Engineering analysis"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Structural Engineer",
       "Architect"
@@ -7756,6 +7938,7 @@
     "subcategory": [
       "Payments & pay apps"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Plumbing",
@@ -7798,6 +7981,7 @@
       "AI agents & copilots",
       "Data integration & APIs"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Civil Engineer",
@@ -7843,6 +8027,7 @@
       "Inspections & QA/QC",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -7869,6 +8054,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Interior Designer",
       "Homeowner",
@@ -7909,6 +8095,7 @@
     "subcategory": [
       "Data integration & APIs"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -7954,6 +8141,7 @@
       "Logistics & delivery",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -8001,6 +8189,7 @@
       "Daily logs & field reporting",
       "Engineering analysis"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Other"
@@ -8046,6 +8235,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -8075,6 +8265,7 @@
       "Subcontractor prequalification",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -8084,11 +8275,11 @@
       "Preconstruction",
       "Construction"
     ],
-    "funding": "$14M Series A plus $250M credit facility (Dec 2024)",
+    "funding": "$14M Series A plus $250M credit facility (Nov 2024)",
     "total_raised_usd": 14000000,
     "funding_events": [
       {
-        "date": "2024-12",
+        "date": "2024-11-27",
         "type": "Series A",
         "round": "Series A",
         "amount": 14000000,
@@ -8098,20 +8289,23 @@
           "NFX"
         ],
         "acquirer": "",
-        "note": "Investors source: https://constrafor.com/the-build-up/series-a-announce",
-        "source": ""
+        "note": "Date corrected from 2024-12: same company release as the credit facility, dated 2024-11-27. Investors source: https://constrafor.com/the-build-up/series-a-announce",
+        "source": "https://prnewswire.com/news-releases/constrafor-raises-series-a-with-14m-equity-and-250m-credit-facility-to-solve-construction-industry-challenges-302317651.html"
       },
       {
-        "date": "2024-12",
+        "date": "2024-11-27",
         "type": "Debt",
         "round": "Credit facility",
         "amount": 250000000,
         "currency": "USD",
         "amount_usd": 250000000,
-        "investors": [],
+        "investors": [
+          "Wafra",
+          "Crestline Investors"
+        ],
         "acquirer": "",
-        "note": "",
-        "source": ""
+        "note": "Credit side led by Wafra and Crestline Investors, per the company release dated 2024-11-27 (row previously dated 2024-12). Announced alongside the USD 14M Series A.",
+        "source": "https://prnewswire.com/news-releases/constrafor-raises-series-a-with-14m-equity-and-250m-credit-facility-to-solve-construction-industry-challenges-302317651.html"
       }
     ],
     "hq": "New York, United States",
@@ -8129,6 +8323,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -8173,6 +8368,7 @@
       "Logistics & delivery",
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -8200,6 +8396,7 @@
       "Reality capture & progress",
       "Inspections & QA/QC"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -8245,6 +8442,7 @@
       "Site selection & feasibility",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Public Agency",
@@ -8293,6 +8491,7 @@
       "Workforce & labor",
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Plumbing",
@@ -8339,6 +8538,7 @@
       "Procurement & quoting",
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -8366,6 +8566,7 @@
     "subcategory": [
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -8393,6 +8594,7 @@
       "Generative & automated design",
       "Energy & carbon"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "MEP Engineer",
@@ -8442,6 +8644,7 @@
       "Cost management & controls",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -8482,6 +8685,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -8523,6 +8727,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -8566,6 +8771,7 @@
       "Materials marketplace",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -8610,6 +8816,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental"
@@ -8638,6 +8845,7 @@
       "Inspections & QA/QC",
       "Analytics & BI"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer"
@@ -8683,6 +8891,7 @@
       "Logistics & delivery",
       "Data integration & APIs"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -8730,6 +8939,7 @@
       "Logistics & delivery",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -8776,6 +8986,7 @@
       "Reality capture & progress",
       "Digital twin"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Civil Engineer"
@@ -8819,6 +9030,7 @@
       "Project management suite",
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Other"
@@ -8862,6 +9074,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer",
@@ -8888,6 +9101,7 @@
     "subcategory": [
       "Prefab & modular"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Supplier / Manufacturer",
       "Design-Builder"
@@ -8928,6 +9142,7 @@
       "Digital twin",
       "Training"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Facility / Property Manager"
@@ -8955,6 +9170,7 @@
     "subcategory": [
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Supplier / Manufacturer",
       "Distributor"
@@ -9002,6 +9218,7 @@
       "Inspections & QA/QC",
       "Daily logs & field reporting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Facility / Property Manager",
       "Owner / Developer"
@@ -9030,6 +9247,7 @@
       "Risk & forecasting",
       "Data integration & APIs"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -9058,6 +9276,7 @@
       "Generative & automated design",
       "Development & underwriting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect"
@@ -9086,6 +9305,7 @@
       "Prefab & modular",
       "Generative & automated design"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "General Contractor",
@@ -9134,6 +9354,7 @@
       "Model coordination & clash",
       "Data integration & APIs"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -9164,6 +9385,7 @@
       "Procurement & quoting",
       "Logistics & delivery"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -9229,6 +9451,7 @@
       "Facility & maintenance",
       "Building systems & IoT"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Civil Engineer",
@@ -9278,6 +9501,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -9329,14 +9553,14 @@
       {
         "date": "2026-04",
         "type": "Acquisition",
-        "round": "",
+        "round": "Acquisition",
         "amount": 246400000,
         "currency": "USD",
         "amount_usd": 246400000,
         "investors": [],
         "acquirer": "Trimble",
-        "note": "",
-        "source": ""
+        "note": "Announced 2 Apr 2026, completed 4 Apr 2026; Trimble's Q3 2026 10-Q states cash consideration of $246.4M for 100% of the equity",
+        "source": "https://www.sec.gov/Archives/edgar/data/0000864749/000086474926000121/trmb-20261002.htm"
       }
     ],
     "hq": "Atlanta, USA",
@@ -9355,6 +9579,7 @@
       "Training",
       "Safety & EHS"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -9400,6 +9625,7 @@
       "Materials marketplace",
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -9446,6 +9672,7 @@
       "Procurement & quoting",
       "Payments & pay apps"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -9474,6 +9701,7 @@
       "Safety & EHS",
       "Equipment & fleet"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -9501,6 +9729,7 @@
       "Reality capture & progress",
       "Inspections & QA/QC"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -9560,6 +9789,7 @@
     "subcategory": [
       "Regulatory & compliance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Remodeler",
       "Trade - Electrical",
@@ -9605,6 +9835,7 @@
       "Generative & automated design",
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "MEP Engineer",
       "Trade - Electrical",
@@ -9663,6 +9894,7 @@
     "subcategory": [
       "Risk & forecasting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -9727,6 +9959,7 @@
       "Construction accounting & ERP",
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -9755,6 +9988,7 @@
       "Project management suite",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer"
@@ -9780,6 +10014,7 @@
     "subcategory": [
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM"
@@ -9832,6 +10067,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -9858,8 +10094,8 @@
           "Elkstone Partners"
         ],
         "acquirer": "",
-        "note": "Investors source: https://www.techcentral.ie/evercam-raises-e8m-in-series-a-round/",
-        "source": ""
+        "note": "Checked: EUR 8M kept, reported by TechCentral and https://extranetevolution.com/2022/10/evercam-raises-e8m-to-revolutionise-reality-capture-market/ . Wikipedia gives EUR 8.9M, citing an Irish Independent article that could not be found; no company release found. Investors source: https://www.techcentral.ie/evercam-raises-e8m-in-series-a-round/",
+        "source": "https://www.techcentral.ie/evercam-raises-e8m-in-series-a-round/"
       }
     ],
     "hq": "Dublin, Ireland",
@@ -9877,6 +10113,7 @@
     "subcategory": [
       "Energy & carbon"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -9905,6 +10142,7 @@
       "BIM authoring",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -9945,6 +10183,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "Civil Engineer",
       "General Contractor",
@@ -9996,6 +10235,7 @@
       "Payments & pay apps",
       "Lending & draws"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Other",
       "General Contractor"
@@ -10038,6 +10278,7 @@
       "Training",
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -10065,6 +10306,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect"
     ],
@@ -10105,6 +10347,7 @@
       "Documents RFIs & submittals",
       "Facility & maintenance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -10152,6 +10395,7 @@
       "Materials marketplace",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -10193,6 +10437,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental"
@@ -10236,6 +10481,7 @@
       "Generative & automated design",
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Interior Designer"
@@ -10281,6 +10527,7 @@
       "Permitting & code review",
       "Regulatory & compliance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Owner / Developer",
@@ -10326,6 +10573,7 @@
       "Logistics & delivery",
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental"
@@ -10353,6 +10601,7 @@
       "Daily logs & field reporting",
       "Safety & EHS"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -10410,6 +10659,7 @@
       "Reality capture & progress",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -10435,6 +10685,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer"
@@ -10462,6 +10713,7 @@
       "Facility & maintenance",
       "Regulatory & compliance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender",
@@ -10518,6 +10770,7 @@
       "Inspections & QA/QC",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Concrete",
@@ -10544,6 +10797,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Owner / Developer",
@@ -10591,6 +10845,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Owner / Developer",
@@ -10635,6 +10890,7 @@
       "Construction robotics software",
       "Equipment & fleet"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -10688,6 +10944,7 @@
     "subcategory": [
       "Prefab & modular"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender",
@@ -10717,6 +10974,7 @@
       "Data integration & APIs",
       "Analytics & BI"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -10757,6 +11015,7 @@
       "Reality capture & progress",
       "Facility & maintenance"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -10806,6 +11065,7 @@
       "Safety & EHS",
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -10833,6 +11093,7 @@
       "Payments & pay apps",
       "Insurance & surety"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -10891,6 +11152,7 @@
     "subcategory": [
       "Training"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing"
@@ -10917,6 +11179,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental",
@@ -10963,6 +11226,7 @@
       "Equipment & fleet",
       "Analytics & BI"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental"
@@ -10988,6 +11252,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -11016,6 +11281,7 @@
       "Inspections & QA/QC",
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Architect",
@@ -11046,6 +11312,7 @@
       "Logistics & delivery",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -11098,6 +11365,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -11146,6 +11414,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -11172,6 +11441,7 @@
       "Logistics & delivery",
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -11198,6 +11468,7 @@
     "subcategory": [
       "Training"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -11241,6 +11512,7 @@
     "subcategory": [
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -11284,6 +11556,7 @@
     "subcategory": [
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Public Agency",
       "Civil Engineer",
@@ -11328,6 +11601,7 @@
       "Project management suite",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -11374,6 +11648,7 @@
       "Logistics & delivery",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer"
@@ -11423,6 +11698,7 @@
       "Prefab & modular",
       "Cost data & benchmarking"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -11474,6 +11750,7 @@
       "Daily logs & field reporting",
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -11538,6 +11815,7 @@
       "Logistics & delivery",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -11584,6 +11862,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -11625,6 +11904,7 @@
       "Inspections & QA/QC",
       "Energy & carbon"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -11670,6 +11950,7 @@
     "subcategory": [
       "Development & underwriting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender"
@@ -11713,6 +11994,7 @@
       "Quantity takeoff",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Supplier / Manufacturer",
       "Architect",
@@ -11761,6 +12043,7 @@
       "Project management suite",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -11786,6 +12069,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -11813,6 +12097,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Equipment Rental"
@@ -11856,6 +12141,7 @@
     "subcategory": [
       "Development & underwriting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homeowner",
       "General Contractor",
@@ -11907,6 +12193,7 @@
       "Reality capture & progress",
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -11950,6 +12237,7 @@
     "subcategory": [
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Supplier / Manufacturer",
       "Distributor",
@@ -11991,6 +12279,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer"
@@ -12018,6 +12307,7 @@
       "Reality capture & progress",
       "Digital twin"
     ],
+    "technology_type": "AI",
     "customer": [
       "Civil Engineer",
       "Public Agency",
@@ -12066,6 +12356,7 @@
       "Workforce & labor",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -12111,6 +12402,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Interior Designer"
@@ -12157,6 +12449,7 @@
       "Digital twin",
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Public Agency",
@@ -12203,6 +12496,7 @@
       "Generative & automated design",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Civil Engineer",
       "Trade - Sitework / Civil",
@@ -12250,6 +12544,7 @@
       "Materials marketplace",
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental",
@@ -12277,6 +12572,7 @@
       "Generative & automated design",
       "Residential builder software"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Homebuilder",
@@ -12326,6 +12622,7 @@
       "Prefab & modular",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -12370,6 +12667,7 @@
       "Risk & forecasting",
       "Change order management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -12434,6 +12732,7 @@
       "Materials marketplace",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Interior Designer",
@@ -12442,9 +12741,28 @@
     "phases": [
       "Design"
     ],
-    "funding": "$100M (May 2022)",
-    "total_raised_usd": 175000000,
+    "funding": "$175M Series D (May 2022)",
+    "total_raised_usd": 275000000,
     "funding_events": [
+      {
+        "date": "2021-05-06",
+        "type": "Series C",
+        "round": "Series C",
+        "amount": 100000000,
+        "currency": "USD",
+        "amount_usd": 100000000,
+        "investors": [
+          "General Catalyst",
+          "Durable Capital Partners",
+          "BOND",
+          "Lead Edge Capital",
+          "Bain Capital Ventures",
+          "Raine Ventures"
+        ],
+        "acquirer": "",
+        "note": "Co-led by General Catalyst and Durable Capital Partners. Date per General Catalyst: https://www.generalcatalyst.com/perspectives/making-a-material-improvement-in-design-logistics",
+        "source": "https://businessofhome.com/articles/material-bank-raises-100-million-with-plans-to-target-residential-design"
+      },
       {
         "date": "2022-05",
         "type": "Series D+",
@@ -12475,6 +12793,7 @@
       "Logistics & delivery",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -12502,6 +12821,7 @@
       "Generative & automated design",
       "Materials marketplace"
     ],
+    "technology_type": "AI",
     "customer": [
       "Interior Designer",
       "Architect",
@@ -12547,6 +12867,7 @@
       "Permitting & code review",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -12609,6 +12930,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -12636,6 +12958,7 @@
       "Project management suite",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Other",
       "Remodeler"
@@ -12664,6 +12987,7 @@
       "Cost management & controls",
       "Daily logs & field reporting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -12708,6 +13032,7 @@
     "subcategory": [
       "Training"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Other"
     ],
@@ -12732,6 +13057,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -12774,6 +13100,7 @@
     "subcategory": [
       "Analytics & BI"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Civil Engineer",
@@ -12804,6 +13131,7 @@
       "Analytics & BI",
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Facility / Property Manager"
@@ -12830,6 +13158,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Equipment Rental",
@@ -12872,6 +13201,7 @@
       "Payments & pay apps",
       "Construction accounting & ERP"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC"
     ],
@@ -12899,6 +13229,7 @@
       "Reality capture & progress",
       "Digital twin"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -12929,6 +13260,7 @@
       "Workforce & labor",
       "Training"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -12968,6 +13300,7 @@
     "subcategory": [
       "Regulatory & compliance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Public Agency",
       "Civil Engineer",
@@ -12996,6 +13329,7 @@
     "subcategory": [
       "Safety & EHS"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor"
     ],
@@ -13020,6 +13354,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "General Contractor"
@@ -13046,6 +13381,7 @@
     "subcategory": [
       "Digital twin"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Civil Engineer",
@@ -13074,6 +13410,7 @@
       "AI agents & copilots",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -13115,6 +13452,7 @@
     "subcategory": [
       "Payments & pay apps"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Supplier / Manufacturer",
       "Distributor"
@@ -13161,6 +13499,7 @@
       "Equipment & fleet",
       "Safety & EHS"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Concrete",
@@ -13188,6 +13527,7 @@
       "Scheduling & planning",
       "Risk & forecasting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -13261,6 +13601,7 @@
     "subcategory": [
       "Safety & EHS"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer"
@@ -13302,6 +13643,7 @@
       "Materials marketplace",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Supplier / Manufacturer",
@@ -13329,6 +13671,7 @@
     "subcategory": [
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Concrete"
@@ -13354,6 +13697,7 @@
     "subcategory": [
       "Training"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -13381,6 +13725,7 @@
       "Project management suite",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Public Agency",
@@ -13408,6 +13753,7 @@
     "subcategory": [
       "Payments & pay apps"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Supplier / Manufacturer",
       "Distributor"
@@ -13454,6 +13800,7 @@
       "Project management suite",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -13481,6 +13828,7 @@
       "Engineering analysis",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Homeowner"
@@ -13521,6 +13869,7 @@
       "Scheduling & planning",
       "Risk & forecasting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -13567,6 +13916,7 @@
       "5D / model-based estimating",
       "Engineering analysis"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -13612,6 +13962,7 @@
       "Project management suite",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -13656,6 +14007,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -13702,6 +14054,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Interior Designer",
       "Architect",
@@ -13728,6 +14081,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect"
@@ -13773,6 +14127,7 @@
       "Procurement & quoting",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Distributor",
       "Supplier / Manufacturer",
@@ -13822,6 +14177,7 @@
       "Detailed estimating",
       "Bid & tender management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil"
@@ -13871,6 +14227,7 @@
       "Cost management & controls",
       "Payments & pay apps"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -13915,6 +14272,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -13984,6 +14342,7 @@
       "Construction accounting & ERP",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -14037,6 +14396,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -14063,6 +14423,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Civil Engineer",
@@ -14092,6 +14453,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -14168,6 +14530,7 @@
       "Inspections & QA/QC",
       "Digital twin"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "Owner / Developer",
       "Public Agency",
@@ -14195,6 +14558,7 @@
     "subcategory": [
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -14237,6 +14601,7 @@
     "subcategory": [
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Supplier / Manufacturer",
       "Distributor"
@@ -14278,6 +14643,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Architect",
@@ -14306,6 +14672,7 @@
     "subcategory": [
       "Engineering analysis"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "MEP Engineer",
       "Civil Engineer",
@@ -14365,6 +14732,7 @@
       "Digital twin",
       "Energy & carbon"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender",
@@ -14393,6 +14761,7 @@
     "subcategory": [
       "Regulatory & compliance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -14450,6 +14819,7 @@
       "Project management suite",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -14493,6 +14863,7 @@
       "Materials marketplace",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Distributor",
       "Supplier / Manufacturer",
@@ -14523,6 +14894,7 @@
       "Development & underwriting",
       "Site selection & feasibility"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender",
@@ -14549,6 +14921,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -14591,6 +14964,7 @@
       "Procurement & quoting",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Supplier / Manufacturer"
@@ -14616,6 +14990,7 @@
     "subcategory": [
       "Training"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Structural Engineer",
       "MEP Engineer",
@@ -14659,6 +15034,7 @@
     "subcategory": [
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer"
@@ -14685,6 +15061,7 @@
     "subcategory": [
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -14727,6 +15104,7 @@
       "Reality capture & progress",
       "Digital twin"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -14756,6 +15134,7 @@
       "Reality capture & progress",
       "Digital twin"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -14798,6 +15177,7 @@
     "subcategory": [
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -14838,6 +15218,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Equipment Rental"
     ],
@@ -14894,6 +15275,7 @@
       "Project management suite",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -14923,6 +15305,7 @@
       "Site selection & feasibility",
       "Development & underwriting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender"
@@ -14962,6 +15345,7 @@
       "Development & underwriting",
       "Residential builder software"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homebuilder",
       "Owner / Developer",
@@ -15003,6 +15387,7 @@
     "subcategory": [
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -15034,6 +15419,7 @@
       "Payments & pay apps",
       "Lending & draws"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Other"
     ],
@@ -15073,6 +15459,7 @@
     "subcategory": [
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -15119,6 +15506,7 @@
       "Regulatory & compliance",
       "Energy & carbon"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Homeowner",
@@ -15147,6 +15535,7 @@
       "Safety & EHS",
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -15191,6 +15580,7 @@
     "subcategory": [
       "Engineering analysis"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Civil Engineer",
       "Owner / Developer",
@@ -15233,6 +15623,7 @@
     "subcategory": [
       "Analytics & BI"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -15259,6 +15650,7 @@
     "subcategory": [
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Supplier / Manufacturer"
@@ -15285,6 +15677,7 @@
       "Project management suite",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -15327,6 +15720,7 @@
       "Analytics & BI",
       "Inspections & QA/QC"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Civil Engineer",
@@ -15369,6 +15763,7 @@
     "subcategory": [
       "Insurance & surety"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -15394,6 +15789,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -15441,6 +15837,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -15468,6 +15865,7 @@
       "Project management suite",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -15511,6 +15909,7 @@
     "subcategory": [
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "General Contractor"
@@ -15538,6 +15937,7 @@
       "Lending & draws",
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Investor / Lender",
       "Owner / Developer",
@@ -15582,6 +15982,7 @@
     "subcategory": [
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -15628,6 +16029,7 @@
       "Scheduling & planning",
       "Risk & forecasting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -15673,6 +16075,7 @@
     "subcategory": [
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -15700,6 +16103,7 @@
       "Materials marketplace",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -15741,6 +16145,7 @@
     "subcategory": [
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -15767,6 +16172,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer"
@@ -15810,6 +16216,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "General Contractor",
@@ -15856,6 +16263,7 @@
       "Generative & automated design",
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Owner / Developer"
@@ -15882,6 +16290,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Owner / Developer",
@@ -15925,6 +16334,7 @@
       "Data integration & APIs",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -15974,6 +16384,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -16036,6 +16447,7 @@
     "subcategory": [
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Supplier / Manufacturer"
@@ -16074,6 +16486,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -16099,6 +16512,7 @@
     "subcategory": [
       "Facility & maintenance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -16140,6 +16554,7 @@
     "subcategory": [
       "Prefab & modular"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -16186,6 +16601,7 @@
       "Inspections & QA/QC",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -16239,6 +16655,7 @@
       "Daily logs & field reporting",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -16283,6 +16700,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -16310,6 +16728,7 @@
       "Generative & automated design",
       "BIM authoring"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Design-Builder",
@@ -16338,6 +16757,7 @@
       "Project management suite",
       "Analytics & BI"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -16364,6 +16784,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect"
     ],
@@ -16420,6 +16841,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -16444,6 +16866,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -16468,6 +16891,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -16493,6 +16917,7 @@
       "Construction robotics software",
       "Equipment & fleet"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -16537,6 +16962,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental",
@@ -16577,6 +17003,7 @@
     "subcategory": [
       "Project management suite"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor"
     ],
@@ -16603,6 +17030,7 @@
       "Analytics & BI",
       "Digital twin"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Civil Engineer",
       "Public Agency",
@@ -16648,6 +17076,7 @@
       "Procurement & quoting",
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -16693,6 +17122,7 @@
       "Materials marketplace",
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Equipment Rental",
@@ -16720,6 +17150,7 @@
       "Subcontractor prequalification",
       "Bid & tender management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Public Agency",
@@ -16764,6 +17195,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homebuilder",
       "Owner / Developer",
@@ -16808,6 +17240,7 @@
     "subcategory": [
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -16855,6 +17288,7 @@
       "Workforce & labor",
       "Construction accounting & ERP"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -16898,6 +17332,7 @@
       "Subcontractor prequalification",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -16944,6 +17379,7 @@
       "Detailed estimating",
       "Preconstruction platform"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -16972,6 +17408,7 @@
       "AI agents & copilots",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -17036,6 +17473,7 @@
       "Reality capture & progress",
       "BIM authoring"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Interior Designer",
@@ -17082,6 +17520,7 @@
     "subcategory": [
       "Inspections & QA/QC"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Public Agency"
@@ -17120,6 +17559,7 @@
     "subcategory": [
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "MEP Engineer",
@@ -17182,6 +17622,7 @@
     "subcategory": [
       "Safety & EHS"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Public Agency",
       "Trade - Sitework / Civil"
@@ -17210,6 +17651,7 @@
       "Inspections & QA/QC",
       "Facility & maintenance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Public Agency",
       "Civil Engineer"
@@ -17255,6 +17697,7 @@
     "subcategory": [
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -17296,6 +17739,7 @@
       "Reality capture & progress",
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -17342,6 +17786,7 @@
       "Building systems & IoT",
       "Facility & maintenance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager"
@@ -17389,6 +17834,7 @@
       "Workforce & labor",
       "Training"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -17433,6 +17879,7 @@
     "subcategory": [
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor"
     ],
@@ -17475,6 +17922,7 @@
     "subcategory": [
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -17521,6 +17969,7 @@
       "Safety & EHS",
       "Inspections & QA/QC"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -17559,6 +18008,7 @@
     "subcategory": [
       "Building systems & IoT"
     ],
+    "technology_type": "AI",
     "customer": [
       "Facility / Property Manager",
       "Owner / Developer"
@@ -17616,6 +18066,7 @@
     "subcategory": [
       "Inspections & QA/QC"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -17642,6 +18093,7 @@
       "Scheduling & planning",
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -17669,6 +18121,7 @@
     "subcategory": [
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer"
@@ -17711,6 +18164,7 @@
     "subcategory": [
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -17739,6 +18193,7 @@
       "5D / model-based estimating",
       "Embodied carbon & LCA"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -17785,6 +18240,7 @@
       "Workforce & labor",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -17825,6 +18281,7 @@
       "Safety & EHS",
       "Workforce & labor"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -17872,6 +18329,7 @@
       "Digital twin",
       "Building systems & IoT"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager"
@@ -17911,6 +18369,7 @@
       "Proposal generation",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -17958,6 +18417,7 @@
       "Quantity takeoff",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -18008,6 +18468,7 @@
       "Detailed estimating",
       "Change order management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -18055,6 +18516,7 @@
       "Proposal generation",
       "Project management suite"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Civil Engineer",
@@ -18097,6 +18559,7 @@
       "Daily logs & field reporting",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -18125,6 +18588,7 @@
       "Reality capture & progress",
       "Inspections & QA/QC"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -18166,6 +18630,7 @@
       "Reality capture & progress",
       "Inspections & QA/QC"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -18213,6 +18678,7 @@
       "Permitting & code review",
       "Regulatory & compliance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Public Agency",
@@ -18258,6 +18724,7 @@
       "Permitting & code review",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -18320,6 +18787,7 @@
       "Site selection & feasibility",
       "Development & underwriting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homebuilder",
       "Owner / Developer",
@@ -18362,6 +18830,7 @@
       "Facility & maintenance",
       "Reality capture & progress"
     ],
+    "technology_type": "AI",
     "customer": [
       "Facility / Property Manager",
       "Owner / Developer"
@@ -18388,6 +18857,7 @@
       "BIM authoring",
       "Generative & automated design"
     ],
+    "technology_type": "AI",
     "customer": [
       "Interior Designer",
       "Architect",
@@ -18436,6 +18906,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -18488,6 +18959,7 @@
       "Bid & tender management",
       "Materials marketplace"
     ],
+    "technology_type": "AI",
     "customer": [
       "Supplier / Manufacturer",
       "Distributor"
@@ -18534,6 +19006,7 @@
       "AI agents & copilots",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -18587,6 +19060,7 @@
       "Construction robotics software",
       "Equipment & fleet"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "General Contractor",
       "Design-Builder",
@@ -18597,8 +19071,25 @@
       "Construction"
     ],
     "funding": "Series A, $26M, Jul 2026",
-    "total_raised_usd": 26000000,
+    "total_raised_usd": 32400000,
     "funding_events": [
+      {
+        "date": "",
+        "type": "Pre-seed",
+        "round": "Pre-seed",
+        "amount": 6400000,
+        "currency": "USD",
+        "amount_usd": 6400000,
+        "investors": [
+          "First Round Capital",
+          "Climactic",
+          "Congruent Ventures",
+          "VSC Ventures"
+        ],
+        "acquirer": "",
+        "note": "Amount matches the announced USD 32.4M total less the USD 26M Series A. Round date not confirmed; TechCrunch calls it a seed.",
+        "source": "https://startupfortune.com/gritt-robotics-raises-34-million-to-automate-solar-farm-construction/"
+      },
       {
         "date": "2026-07",
         "type": "Series A",
@@ -18612,8 +19103,8 @@
           "Active Impact Investments"
         ],
         "acquirer": "",
-        "note": "Investors source: https://techcrunch.com/2026/07/21/gritt-exits-stealth-with-34-million-for-robots-to-build-solar-plants-then-everything-else",
-        "source": ""
+        "note": "Checked: USD 26M Series A is right. The USD 32.4M total also includes an earlier pre-seed, now in its own row. Investors source: https://techcrunch.com/2026/07/21/gritt-exits-stealth-with-34-million-for-robots-to-build-solar-plants-then-everything-else",
+        "source": "https://www.roboticstomorrow.com/news/2026/07/21/gritt-launches-with-324m-to-build-physical-ai-for-accelerating-the-worlds-infrastructure-buildout/26865"
       }
     ],
     "hq": "San Francisco, United States",
@@ -18636,6 +19127,7 @@
       "Site selection & feasibility",
       "Conceptual estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Design-Builder",
@@ -18680,6 +19172,7 @@
       "Permitting & code review",
       "Regulatory & compliance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -18725,6 +19218,7 @@
       "Documents RFIs & submittals",
       "Data integration & APIs"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -18772,6 +19266,7 @@
       "Lending & draws",
       "Data integration & APIs"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -18816,6 +19311,7 @@
       "Quantity takeoff",
       "Risk & forecasting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Public Agency",
@@ -18864,6 +19360,7 @@
       "Scheduling & planning",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -18872,7 +19369,7 @@
     "phases": [
       "Construction"
     ],
-    "funding": "Seed, $2.0M, Sep 2024",
+    "funding": "Growth investment, undisclosed, Feb 2026",
     "total_raised_usd": 2000000,
     "funding_events": [
       {
@@ -18888,6 +19385,20 @@
         "acquirer": "",
         "note": "Investors source: https://www.vcbacked.co/company/aphex",
         "source": ""
+      },
+      {
+        "date": "2026-02",
+        "type": "Growth",
+        "round": "Growth investment",
+        "amount": null,
+        "currency": null,
+        "amount_usd": null,
+        "investors": [
+          "Expedition Growth Capital"
+        ],
+        "acquirer": "",
+        "note": "Amount not disclosed by the company or the investor. PitchBook lists about $13.6M, which could not be confirmed, so Amount is left empty.",
+        "source": "https://expedition.capital/portfolio/"
       }
     ],
     "hq": "London, United Kingdom",
@@ -18909,6 +19420,7 @@
       "Change order management",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -18965,6 +19477,7 @@
       "AI agents & copilots",
       "Data integration & APIs"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -19008,6 +19521,7 @@
       "AI agents & copilots",
       "Construction accounting & ERP"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -19054,6 +19568,7 @@
       "Bid & tender management",
       "Proposal generation"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Glazing",
       "Supplier / Manufacturer"
@@ -19099,6 +19614,7 @@
       "Materials marketplace",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -19150,6 +19666,7 @@
       "Reality capture & progress",
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Sitework / Civil",
       "General Contractor",
@@ -19160,13 +19677,13 @@
       "Construction",
       "Operations"
     ],
-    "funding": "Series A, €4M, Jul 2026",
+    "funding": "€4M (Jul 2026)",
     "total_raised_usd": 4320000,
     "funding_events": [
       {
         "date": "2026-07",
-        "type": "Series A",
-        "round": "Series A",
+        "type": "Venture",
+        "round": "",
         "amount": 4000000,
         "currency": "EUR",
         "amount_usd": 4320000,
@@ -19180,8 +19697,8 @@
           "12 Rounds Capital"
         ],
         "acquirer": "",
-        "note": "Investors source: https://tech.eu/2026/07/13/sodex-innovations-secures-4m-to-bring-real-time-intelligence-to-construction-sites/",
-        "source": ""
+        "note": "Relabelled from Series A: press gives this EUR 4M round no label. Investors source: https://tech.eu/2026/07/13/sodex-innovations-secures-4m-to-bring-real-time-intelligence-to-construction-sites/",
+        "source": "https://tech.eu/2026/07/13/sodex-innovations-secures-4m-to-bring-real-time-intelligence-to-construction-sites/"
       }
     ],
     "hq": "Lorüns, Austria",
@@ -19202,6 +19719,7 @@
       "Detailed estimating",
       "Data integration & APIs"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -19251,6 +19769,7 @@
       "Cost management & controls",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -19300,6 +19819,7 @@
       "Cost management & controls",
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -19329,6 +19849,7 @@
       "Development & underwriting",
       "Site selection & feasibility"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender"
@@ -19370,6 +19891,7 @@
       "Proposal generation",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -19418,6 +19940,7 @@
       "Generative & automated design",
       "Regulatory & compliance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -19466,6 +19989,7 @@
       "Proposal generation",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Homeowner"
@@ -19510,6 +20034,7 @@
       "Development & underwriting",
       "Site selection & feasibility"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -19521,13 +20046,13 @@
       "Planning & Feasibility",
       "Design"
     ],
-    "funding": "Series A extension, A$11M, Jun 2022",
+    "funding": "A$11M (Jun 2022)",
     "total_raised_usd": 7150000,
     "funding_events": [
       {
         "date": "2022-06",
-        "type": "Series A",
-        "round": "Series A extension",
+        "type": "Venture",
+        "round": "",
         "amount": 11000000,
         "currency": "AUD",
         "amount_usd": 7150000,
@@ -19538,8 +20063,8 @@
           "AirTree"
         ],
         "acquirer": "",
-        "note": "Investors source: https://www.archistar.ai/blog/archistar-raises-11m-to-expand-internationally-and-acquires-snaploader/",
-        "source": ""
+        "note": "Relabelled from Series A extension: the company gives this AUD 11M raise no series label, and no source supports an extension. Investors source: https://www.archistar.ai/blog/archistar-raises-11m-to-expand-internationally-and-acquires-snaploader/",
+        "source": "https://www.archistar.ai/blog/archistar-raises-11m-to-expand-internationally-and-acquires-snaploader/"
       }
     ],
     "hq": "Sydney, Australia",
@@ -19560,6 +20085,7 @@
       "Quantity takeoff",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -19606,6 +20132,7 @@
       "AI agents & copilots",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -19679,6 +20206,7 @@
       "Project management suite",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -19700,20 +20228,7 @@
     ],
     "funding": "Public (ADSK)",
     "total_raised_usd": null,
-    "funding_events": [
-      {
-        "date": "1985",
-        "type": "IPO / listing",
-        "round": "",
-        "amount": null,
-        "currency": null,
-        "amount_usd": null,
-        "investors": [],
-        "acquirer": "",
-        "note": "ADSK",
-        "source": "https://en.wikipedia.org/wiki/Autodesk"
-      }
-    ],
+    "funding_events": [],
     "hq": "San Francisco, United States",
     "founded": 1982,
     "website": "https://www.autodesk.com",
@@ -19733,6 +20248,7 @@
       "Construction accounting & ERP",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Other",
       "General Contractor",
@@ -19783,6 +20299,7 @@
       "5D / model-based estimating",
       "Preconstruction platform"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -19816,6 +20333,7 @@
       "Bid & tender management",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -19864,6 +20382,7 @@
       "Permitting & code review",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -19926,6 +20445,7 @@
       "Quantity takeoff",
       "Model coordination & clash"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -19980,6 +20500,7 @@
       "Detailed estimating",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Sitework / Civil",
       "Trade - Other",
@@ -20036,6 +20557,7 @@
       "Procurement & quoting",
       "Preconstruction platform"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -20086,6 +20608,7 @@
       "Risk & forecasting",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -20128,6 +20651,7 @@
       "Bid & tender management",
       "Subcontractor prequalification"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -20175,6 +20699,7 @@
       "Proposal generation",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -20204,6 +20729,7 @@
       "Project management suite",
       "Residential builder software"
     ],
+    "technology_type": "AI",
     "customer": [
       "Homebuilder",
       "Remodeler",
@@ -20215,11 +20741,11 @@
       "Preconstruction",
       "Construction"
     ],
-    "funding": "Series A, A$18.5M, Feb 2022",
+    "funding": "Series A, A$18.5M, Jan 2022",
     "total_raised_usd": 12025000,
     "funding_events": [
       {
-        "date": "2022-02",
+        "date": "2022-01-31",
         "type": "Series A",
         "round": "Series A",
         "amount": 18500000,
@@ -20235,8 +20761,8 @@
           "Thorney Opportunities"
         ],
         "acquirer": "",
-        "note": "Investors source: https://www.itnews.com.au/news/buildxact-raises-185-million-in-series-a-575397",
-        "source": ""
+        "note": "Checked: AUD 18.5M is right. The US$14M figure is the company's own conversion of the same round; Amount USD here uses this database's fixed AUD rate. Date corrected from 2022-02. Investors source: https://www.itnews.com.au/news/buildxact-raises-185-million-in-series-a-575397",
+        "source": "https://itwire.com/it-industry-news/deals/buildxact-series-a-raises-$18-5-million"
       }
     ],
     "hq": "Melbourne, Australia",
@@ -20258,6 +20784,7 @@
       "Procurement & quoting",
       "Payments & pay apps"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -20305,6 +20832,7 @@
       "Logistics & delivery",
       "Residential builder software"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homebuilder",
       "Owner / Developer",
@@ -20350,6 +20878,7 @@
       "Energy & carbon",
       "Site selection & feasibility"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender"
@@ -20396,6 +20925,7 @@
       "Conceptual estimating",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender"
@@ -20436,6 +20966,7 @@
     "subcategory": [
       "Construction robotics software"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "Trade - Drywall / Interiors",
       "Trade - Painting / Finishes",
@@ -20476,6 +21007,7 @@
       "Change order management",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -20562,6 +21094,7 @@
       "Procurement & quoting",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -20610,6 +21143,7 @@
       "Cost management & controls",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -20653,6 +21187,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -20700,6 +21235,7 @@
       "Trade business management",
       "Residential builder software"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -20734,6 +21270,7 @@
       "Cost data & benchmarking",
       "Bid & tender management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -20778,6 +21315,7 @@
       "Project management suite",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -20809,6 +21347,7 @@
       "5D / model-based estimating",
       "Quantity takeoff"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -20839,6 +21378,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Fire Protection",
       "Trade - Electrical",
@@ -20884,6 +21424,7 @@
       "Documents RFIs & submittals",
       "Subcontractor prequalification"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -20931,6 +21472,7 @@
       "Generative & automated design",
       "Site selection & feasibility"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect"
@@ -20939,13 +21481,13 @@
       "Planning & Feasibility",
       "Design"
     ],
-    "funding": "Pre-Seed, $5.5M, May 2026",
+    "funding": "Pre-seed, $5.5M, May 2026",
     "total_raised_usd": 5500000,
     "funding_events": [
       {
         "date": "2026-05",
         "type": "Pre-seed",
-        "round": "Pre-Seed",
+        "round": "Pre-seed",
         "amount": 5500000,
         "currency": "USD",
         "amount_usd": 5500000,
@@ -20981,6 +21523,7 @@
       "Quantity takeoff",
       "Residential builder software"
     ],
+    "technology_type": "AI",
     "customer": [
       "Homebuilder",
       "Supplier / Manufacturer",
@@ -21029,6 +21572,7 @@
       "Regulatory & compliance",
       "Property management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -21076,6 +21620,7 @@
       "Detailed estimating",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Electrical"
     ],
@@ -21120,6 +21665,7 @@
       "Data integration & APIs",
       "Facility & maintenance"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Public Agency",
@@ -21168,6 +21714,7 @@
       "Detailed estimating",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Other"
     ],
@@ -21215,6 +21762,7 @@
       "Energy & carbon",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Homeowner"
@@ -21261,6 +21809,7 @@
       "Cost data & benchmarking",
       "Preconstruction platform"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -21318,6 +21867,7 @@
       "Materials marketplace",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Homebuilder",
@@ -21358,6 +21908,7 @@
       "Equipment & fleet",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Equipment Rental",
       "Trade - Other"
@@ -21401,6 +21952,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Drywall / Interiors",
       "Trade - Painting / Finishes",
@@ -21443,6 +21995,7 @@
       "Procurement & quoting",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homeowner",
       "Trade - Other"
@@ -21484,6 +22037,7 @@
       "Inspections & QA/QC",
       "Daily logs & field reporting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -21514,6 +22068,7 @@
       "Engineering analysis",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Roofing",
@@ -21559,6 +22114,7 @@
       "Construction accounting & ERP",
       "Logistics & delivery"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -21612,6 +22168,7 @@
       "Payments & pay apps",
       "Trade business management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -21658,6 +22215,7 @@
       "Risk & forecasting",
       "Documents RFIs & submittals"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -21701,6 +22259,7 @@
       "Generative & automated design",
       "Engineering analysis"
     ],
+    "technology_type": "AI",
     "customer": [
       "Structural Engineer",
       "Owner / Developer",
@@ -21751,6 +22310,7 @@
       "BIM authoring",
       "Engineering analysis"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -21799,6 +22359,7 @@
       "Permitting & code review",
       "Regulatory & compliance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Homebuilder",
@@ -21865,6 +22426,7 @@
       "Prefab & modular",
       "Residential builder software"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homeowner"
     ],
@@ -21908,6 +22470,7 @@
       "AI agents & copilots",
       "Residential builder software"
     ],
+    "technology_type": "AI",
     "customer": [
       "Remodeler",
       "Homebuilder",
@@ -21961,6 +22524,7 @@
       "Daily logs & field reporting",
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -22006,6 +22570,7 @@
       "Scheduling & planning",
       "Construction accounting & ERP"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Plumbing",
       "Trade - Mechanical / HVAC",
@@ -22038,8 +22603,8 @@
           "Federated Hermes"
         ],
         "acquirer": "",
-        "note": "Investors source: https://tech.eu/2024/07/12/hero-software-secures-40m-series-b-for-tradespeople-saas-platform/",
-        "source": ""
+        "note": "Checked: Series B kept, per the lead investor's law firm (YPOG). Investors source: https://tech.eu/2024/07/12/hero-software-secures-40m-series-b-for-tradespeople-saas-platform/",
+        "source": "https://www.ypog.law/en/press/ypog-advises-eight-roads-on-series-b-financing-round-of-hero-software"
       }
     ],
     "hq": "Hanover, Germany",
@@ -22061,6 +22626,7 @@
       "5D / model-based estimating",
       "Residential builder software"
     ],
+    "technology_type": "AI",
     "customer": [
       "Homebuilder",
       "Supplier / Manufacturer",
@@ -22072,11 +22638,11 @@
       "Preconstruction",
       "Construction"
     ],
-    "funding": "$95M Series C (Jul 2026)",
+    "funding": "$95M Series C (Jun 2026)",
     "total_raised_usd": 95000000,
     "funding_events": [
       {
-        "date": "2026-07",
+        "date": "2026-06-30",
         "type": "Series C",
         "round": "Series C",
         "amount": 95000000,
@@ -22091,8 +22657,8 @@
           "SE Ventures"
         ],
         "acquirer": "",
-        "note": "Investors source: https://www.insightpartners.com/blog/higharc-raises-95m-series-c-to-scale-ai-for-homebuilding/",
-        "source": ""
+        "note": "Date corrected from 2026-07: the company release is dated 2026-06-30. Investors source: https://www.insightpartners.com/blog/higharc-raises-95m-series-c-to-scale-ai-for-homebuilding/",
+        "source": "https://www.insightpartners.com/blog/higharc-raises-95m-series-c-to-scale-ai-for-homebuilding/"
       }
     ],
     "hq": "Durham, USA",
@@ -22112,6 +22678,7 @@
       "Quantity takeoff",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Distributor",
       "Supplier / Manufacturer",
@@ -22142,6 +22709,7 @@
       "BIM authoring",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer",
@@ -22193,6 +22761,7 @@
       "5D / model-based estimating",
       "Scheduling & planning"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -22230,6 +22799,7 @@
       "Documents RFIs & submittals",
       "Development & underwriting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -22286,6 +22856,7 @@
       "Analytics & BI",
       "Construction accounting & ERP"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -22330,6 +22901,7 @@
       "Energy & carbon",
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Homebuilder",
@@ -22374,6 +22946,7 @@
       "Project management suite",
       "Payments & pay apps"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Roofing",
       "Trade - Other",
@@ -22420,6 +22993,7 @@
       "Risk & forecasting",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -22470,6 +23044,7 @@
       "Procurement & quoting",
       "Residential builder software"
     ],
+    "technology_type": "AI",
     "customer": [
       "Remodeler",
       "Investor / Lender",
@@ -22511,6 +23086,7 @@
       "Project management suite",
       "Residential builder software"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Remodeler",
@@ -22555,6 +23131,7 @@
       "Logistics & delivery",
       "Equipment & fleet"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -22604,6 +23181,7 @@
       "Materials marketplace",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -22646,6 +23224,7 @@
       "Detailed estimating",
       "5D / model-based estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -22690,6 +23269,7 @@
       "5D / model-based estimating",
       "Risk & forecasting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -22740,6 +23320,7 @@
       "5D / model-based estimating",
       "Cost data & benchmarking"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -22772,6 +23353,7 @@
       "Preconstruction platform",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -22837,6 +23419,7 @@
       "Prefab & modular",
       "Generative & automated design"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Supplier / Manufacturer"
@@ -22880,6 +23463,7 @@
       "Lending & draws",
       "Materials marketplace"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -22925,6 +23509,7 @@
       "Procurement & quoting",
       "Materials marketplace"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Drywall / Interiors",
@@ -22979,6 +23564,7 @@
       "Permitting & code review",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -23026,6 +23612,7 @@
       "Analytics & BI",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other",
@@ -23091,6 +23678,7 @@
       "Scheduling & planning",
       "Analytics & BI"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Structural Engineer",
@@ -23102,8 +23690,27 @@
       "Design"
     ],
     "funding": "Series B extension, $20M, Feb 2025",
-    "total_raised_usd": 20000000,
+    "total_raised_usd": 40000000,
     "funding_events": [
+      {
+        "date": "2021-11-15",
+        "type": "Series B",
+        "round": "Series B",
+        "amount": 20000000,
+        "currency": "USD",
+        "amount_usd": 20000000,
+        "investors": [
+          "Tiger Global",
+          "Index Ventures",
+          "Homebrew",
+          "Designer Fund",
+          "Parade Ventures",
+          "Tishman Speyer"
+        ],
+        "acquirer": "",
+        "note": "Led by Tiger Global; separate from the February 2025 Series B extension",
+        "source": "https://techcrunch.com/2021/11/15/monograph-raises-20m-series-b-to-help-designers-and-architects-manage-their-operations"
+      },
       {
         "date": "2025-02",
         "type": "Series B",
@@ -23111,10 +23718,12 @@
         "amount": 20000000,
         "currency": "USD",
         "amount_usd": 20000000,
-        "investors": [],
+        "investors": [
+          "Base10 Partners"
+        ],
         "acquirer": "",
-        "note": "",
-        "source": ""
+        "note": "Checked: a real round, separate from the November 2021 Series B. Led by Base10 Partners; the company calls it Series B+. Month per https://www.thesaasnews.com/news/monograph-raises-20-million-in-series-b",
+        "source": "https://monograph.com/blog/monograph-raises-20-million-series-b-to-transform-ae-architecture-engineering-collaboration"
       }
     ],
     "hq": "San Francisco, United States",
@@ -23135,6 +23744,7 @@
       "Model coordination & clash",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Interior Designer",
@@ -23183,6 +23793,7 @@
       "BIM authoring",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -23230,6 +23841,7 @@
       "Materials marketplace",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Homeowner",
@@ -23280,6 +23892,7 @@
       "Bid & tender management",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -23322,6 +23935,7 @@
       "Scheduling & planning",
       "Analytics & BI"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -23390,6 +24004,7 @@
       "Daily logs & field reporting",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Sitework / Civil"
     ],
@@ -23434,6 +24049,7 @@
       "Energy & carbon",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homeowner",
       "Public Agency",
@@ -23483,6 +24099,7 @@
       "Quantity takeoff",
       "Conceptual estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "MEP Engineer",
@@ -23528,6 +24145,7 @@
       "Cost data & benchmarking",
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -23574,6 +24192,7 @@
       "Bid & tender management",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -23619,6 +24238,7 @@
       "Scheduling & planning",
       "Cost management & controls"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Painting / Finishes",
       "Trade - Roofing",
@@ -23667,6 +24287,7 @@
     "subcategory": [
       "Bid & tender management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -23714,6 +24335,7 @@
       "Quantity takeoff",
       "Detailed estimating"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -23764,6 +24386,7 @@
       "Conceptual estimating",
       "Prefab & modular"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -23814,6 +24437,7 @@
       "Daily logs & field reporting",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -23858,6 +24482,7 @@
     "subcategory": [
       "Quantity takeoff"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -23901,6 +24526,7 @@
       "Cost management & controls",
       "Risk & forecasting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -23935,6 +24561,7 @@
       "Documents RFIs & submittals",
       "Bid & tender management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -23981,6 +24608,7 @@
       "Bid & tender management",
       "Procurement & quoting"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager"
@@ -24006,8 +24634,8 @@
           "ISAI"
         ],
         "acquirer": "",
-        "note": "Investors source: https://procurepro.co/news/capital-raise-2026",
-        "source": ""
+        "note": "Checked: the company announced AUD 15M (US$11M), one round. US$11M is its own conversion; Amount USD here uses this database's fixed AUD rate. Investors source: https://procurepro.co/news/capital-raise-2026",
+        "source": "https://procurepro.co/news/capital-raise-2026"
       }
     ],
     "hq": "Brisbane, Australia",
@@ -24027,6 +24655,7 @@
       "Quantity takeoff",
       "Preconstruction platform"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -24069,6 +24698,7 @@
       "Development & underwriting",
       "Energy & carbon"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Investor / Lender",
       "Homeowner",
@@ -24111,6 +24741,7 @@
       "Workforce & labor",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -24157,6 +24788,7 @@
       "Bid & tender management",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -24204,6 +24836,7 @@
       "Generative & automated design",
       "Development & underwriting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Facility / Property Manager",
@@ -24254,6 +24887,7 @@
       "Procurement & quoting",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -24305,6 +24939,7 @@
       "Procurement & quoting",
       "Proposal generation"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -24350,6 +24985,7 @@
       "Lending & draws",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Investor / Lender",
@@ -24396,6 +25032,7 @@
       "Detailed estimating",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Mechanical / HVAC",
       "Trade - Plumbing",
@@ -24445,6 +25082,7 @@
       "Insurance & surety",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Trade - Other",
       "Remodeler"
@@ -24491,6 +25129,7 @@
       "Procurement & quoting",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Homeowner",
       "Trade - Roofing",
@@ -24540,6 +25179,7 @@
       "Quantity takeoff",
       "Embodied carbon & LCA"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Owner / Developer",
@@ -24571,6 +25211,7 @@
       "Detailed estimating",
       "Cost management & controls"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -24621,6 +25262,7 @@
       "Payments & pay apps",
       "Trade business management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Roofing",
       "Homeowner"
@@ -24662,6 +25304,7 @@
       "Insurance & surety",
       "Risk & forecasting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Investor / Lender",
       "Owner / Developer",
@@ -24706,6 +25349,7 @@
       "Conceptual estimating",
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Public Agency",
@@ -24742,6 +25386,7 @@
       "Detailed estimating",
       "Property management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -24791,6 +25436,7 @@
       "Procurement & quoting",
       "Detailed estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Other"
@@ -24834,6 +25480,7 @@
       "Payments & pay apps",
       "Change order management"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Trade - Electrical",
       "Trade - Mechanical / HVAC",
@@ -24847,26 +25494,39 @@
     "phases": [
       "Construction"
     ],
-    "funding": "Series A, $18.4M (seed and A combined), Feb 2022",
+    "funding": "Series A, $15M, Feb 2022",
     "total_raised_usd": 18400000,
     "funding_events": [
+      {
+        "date": "",
+        "type": "Seed",
+        "round": "Seed",
+        "amount": 3400000,
+        "currency": "USD",
+        "amount_usd": 3400000,
+        "investors": [
+          "Brick & Mortar Ventures",
+          "First Round Capital"
+        ],
+        "acquirer": "",
+        "note": "Split out of the former combined USD 18.4M row. Round date not confirmed; made public with the Series A in February 2022.",
+        "source": "https://techcrunch.com/?p=2276144"
+      },
       {
         "date": "2022-02",
         "type": "Series A",
         "round": "Series A",
-        "amount": 18400000,
+        "amount": 15000000,
         "currency": "USD",
-        "amount_usd": 18400000,
+        "amount_usd": 15000000,
         "investors": [
           "Menlo Ventures",
-          "First Round Capital",
-          "Brick & Mortar Ventures",
           "Designer Fund",
           "South Park Commons Fund"
         ],
         "acquirer": "",
-        "note": "Seed and Series A combined Investors source: https://www.siteline.com/blog/siteline-announces-series-a-funding",
-        "source": ""
+        "note": "Split from a combined USD 18.4M row: Series A USD 15M led by Menlo Ventures, seed USD 3.4M now in its own row. Series A also confirmed by the company's law firm: https://www.siliconlegal.com/sls-client-siteline-raises-15mm-round-from-menlo-ventures-and-others/",
+        "source": "https://techcrunch.com/?p=2276144"
       }
     ],
     "hq": "San Francisco, United States",
@@ -24887,6 +25547,7 @@
       "Generative & automated design",
       "Quantity takeoff"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Architect",
       "Interior Designer",
@@ -24933,6 +25594,7 @@
       "Detailed estimating",
       "Proposal generation"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Mechanical / HVAC",
@@ -24967,6 +25629,7 @@
       "Procurement & quoting",
       "Logistics & delivery"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "General Contractor",
       "Trade - Electrical",
@@ -25010,6 +25673,7 @@
       "BIM authoring",
       "Prefab & modular"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Structural Engineer",
       "Architect",
@@ -25055,6 +25719,7 @@
       "Project management suite",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -25084,6 +25749,7 @@
       "Logistics & delivery",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Supplier / Manufacturer",
       "Trade - Concrete"
@@ -25127,6 +25793,7 @@
       "Quantity takeoff",
       "5D / model-based estimating"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor"
@@ -25177,6 +25844,7 @@
       "Proposal generation",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "MEP Engineer",
       "Structural Engineer",
@@ -25223,6 +25891,7 @@
     "subcategory": [
       "Equipment & fleet"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Sitework / Civil",
@@ -25273,6 +25942,7 @@
       "Engineering analysis",
       "Energy & carbon"
     ],
+    "technology_type": "Robotics / Physical AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -25283,13 +25953,13 @@
       "Construction",
       "Operations"
     ],
-    "funding": "Growth round, $130M, Mar 2025",
+    "funding": "Series C, $130M, Mar 2025",
     "total_raised_usd": 130000000,
     "funding_events": [
       {
-        "date": "2025-03",
-        "type": "Growth",
-        "round": "Growth round",
+        "date": "2025-03-13",
+        "type": "Series C",
+        "round": "Series C",
         "amount": 130000000,
         "currency": "USD",
         "amount_usd": 130000000,
@@ -25297,8 +25967,8 @@
           "SoftBank Vision Fund 2"
         ],
         "acquirer": "",
-        "note": "Investors source: https://www.terabase.energy/resources/terabase-energy-raises-130-million-series-c-from-softbank-vision-fund-2",
-        "source": ""
+        "note": "Relabelled from Growth: the company release calls it a Series C. Investors source: https://www.terabase.energy/resources/terabase-energy-raises-130-million-series-c-from-softbank-vision-fund-2",
+        "source": "https://www.terabase.energy/resources/terabase-energy-raises-130-million-series-c-from-softbank-vision-fund-2"
       }
     ],
     "hq": "Berkeley, United States",
@@ -25318,6 +25988,7 @@
       "Documents RFIs & submittals",
       "AI agents & copilots"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Construction Manager",
@@ -25358,6 +26029,7 @@
     "subcategory": [
       "Quantity takeoff"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Trade - Drywall / Interiors",
@@ -25405,6 +26077,7 @@
       "5D / model-based estimating",
       "Project management suite"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Public Agency",
@@ -25460,6 +26133,7 @@
       "Risk & forecasting",
       "Change order management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",
@@ -25504,6 +26178,7 @@
       "Residential builder software",
       "Proposal generation"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Remodeler",
       "Trade - Other",
@@ -25546,6 +26221,7 @@
       "Regulatory & compliance",
       "Permitting & code review"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Public Agency"
@@ -25591,6 +26267,7 @@
       "Materials marketplace",
       "Procurement & quoting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Architect",
@@ -25635,6 +26312,7 @@
       "Conceptual estimating",
       "Development & underwriting"
     ],
+    "technology_type": "Non-AI",
     "customer": [
       "Owner / Developer",
       "Homebuilder",
@@ -25679,6 +26357,7 @@
       "Development & underwriting",
       "Energy & carbon"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Civil Engineer",
@@ -25725,6 +26404,7 @@
       "Inspections & QA/QC",
       "Digital twin"
     ],
+    "technology_type": "AI",
     "customer": [
       "General Contractor",
       "Civil Engineer",
@@ -25761,6 +26441,7 @@
       "Prefab & modular",
       "Development & underwriting"
     ],
+    "technology_type": "AI",
     "customer": [
       "Architect",
       "Owner / Developer",
@@ -25805,6 +26486,7 @@
       "Preconstruction platform",
       "Bid & tender management"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "General Contractor",
@@ -25851,6 +26533,7 @@
       "AI agents & copilots",
       "Facility & maintenance"
     ],
+    "technology_type": "AI",
     "customer": [
       "Owner / Developer",
       "Owner's Rep / PM",

@@ -246,8 +246,8 @@ section.block{padding:88px 0 40px}
 .chipf{display:inline-flex;gap:6px;align-items:center;font:400 11px var(--mono);border:1px solid var(--accent);color:var(--accent);padding:2px 8px;margin-left:8px;text-transform:none;letter-spacing:0}
 
 /* ---------- Directory ---------- */
-.controls{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
-.field{display:flex;flex-direction:column;gap:4px;min-width:170px;flex:1}
+.controls{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:150px;flex:1}
 .field.search{flex:2.2;min-width:240px}
 @media (max-width:640px){.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.field{min-width:0}.field.search{grid-column:1/-1}}
 .field select,.field input{font:400 15px var(--slab);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:6px 0;border-radius:0;outline:none;appearance:none;-webkit-appearance:none}
@@ -534,6 +534,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <label class="field"><span class="label">Subcategory</span><select id="sub"><option value="">All subcategories</option></select></label>
       <label class="field"><span class="label">Customer</span><select id="cust"><option value="">All customers</option></select></label>
       <label class="field"><span class="label">Phase</span><select id="phase"><option value="">All phases</option></select></label>
+      <label class="field"><span class="label">Technology</span><select id="tech"><option value="">All types</option></select></label>
     </div>
     <div class="status label"><span id="count" aria-live="polite"></span><button class="clear label" id="clear" type="button" hidden>Clear filters</button></div>
 
@@ -748,10 +749,11 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
 /* data + state (filters live in the URL so views can be shared) */
 let D=[],sortK='company',dir=1;
 // every filter except search holds a list: picks within one filter widen it, different filters narrow each other
-const LISTS=['cat','sub','cust','phase','combo','country','hcell','ccell'],SEP='~';
+const LISTS=['cat','sub','cust','phase','tech','combo','country','hcell','ccell'],SEP='~';
 const S={q:'',company:''};LISTS.forEach(k=>S[k]=[]);
 const toggle=(k,v)=>{S[k]=S[k].includes(v)?S[k].filter(o=>o!==v):[...S[k],v]};
-const SELECTS={cat:'#cat',sub:'#sub',cust:'#cust',phase:'#phase'};
+const SELECTS={cat:'#cat',sub:'#sub',cust:'#cust',phase:'#phase',tech:'#tech'};
+const TECH_TYPES=['AI','Robotics / Physical AI','Non-AI'];
 /* a dropdown picks one value; when charts have picked several it says how many */
 function syncSelects(){
   for(const [k,id] of Object.entries(SELECTS)){const el=$(id);el.querySelector('[data-multi]')?.remove();
@@ -779,6 +781,7 @@ function init(){
   Object.keys(CUST_GROUPS).forEach(g=>$('#cust').add(new Option('All '+g,'group:'+g)));
   uniq('customer').forEach(a=>$('#cust').add(new Option(a,a)));
   PHASES.forEach(a=>$('#phase').add(new Option(a,a)));
+  TECH_TYPES.forEach(a=>$('#tech').add(new Option(a,a)));
   const last=D.map(x=>x.date_added).filter(Boolean).sort().pop();
   if(last){$('#asof').textContent='Last updated '+fmtDate(last)+'.';$('#foot-asof').textContent='Data as of '+last}
   $('#q').value=S.q;syncSelects();
@@ -788,7 +791,7 @@ function init(){
   $('#hq').addEventListener('input',e=>{S.q=e.target.value;$('#q').value=S.q;update();
     const d=$('#directory');if(S.q&&d){const t=d.getBoundingClientRect().top;if(t<30||t>130){toDir();requestAnimationFrame(toDir)}}});
   $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();toDir()}});
-bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');
+bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');bind('#tech','tech');
   $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]=k==='q'?'':[]);$('#q').value='';update()};
   document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortK===k?-dir:(k==='date_added'?-1:1);sortK=k;render()});
   facts();skyline();phaseBars();heatmap();custMatrix();upset();render();window.vizInit&&vizInit();
@@ -1071,12 +1074,12 @@ function matches(x,skip=[]){
   const has=(f,v)=>(x[f]||[]).includes(v),q=skip.includes('q')?'':S.q.toLowerCase();
   const cell=(v,test)=>{const [c,o]=v.split('|');return has('category',c)&&test(o)};
   return any('combo',v=>comboKey(x)===v)&&any('cat',v=>has('category',v))&&any('sub',v=>has('subcategory',v))
-    &&any('cust',v=>hasCust(x,v))&&any('phase',v=>has('phases',v))&&any('country',v=>countryOf(x)===v)
+    &&any('cust',v=>hasCust(x,v))&&any('phase',v=>has('phases',v))&&any('tech',v=>x.technology_type===v)&&any('country',v=>countryOf(x)===v)
     &&any('hcell',v=>cell(v,p=>has('phases',p)))&&any('ccell',v=>cell(v,g=>hasCust(x,g)))
     &&(!q||[x.company,x.description,(x.subcategory||[]).join(' '),x.hq].join(' ').toLowerCase().includes(q))}
 const matchAll=x=>matches(x);
 /* floating pill: shows every active filter and lets it be removed from wherever the page is scrolled to */
-const FB_LABEL={country:'Country',hcell:'Phase cell',ccell:'Customer cell',cat:'Category',sub:'Subcategory',cust:'Customer',phase:'Phase',q:'Search',combo:'Only'};
+const FB_LABEL={country:'Country',hcell:'Phase cell',ccell:'Customer cell',cat:'Category',sub:'Subcategory',cust:'Customer',phase:'Phase',tech:'Technology',q:'Search',combo:'Only'};
 const comboName=v=>v.split('|').map(shortCat).join(' + ');
 function filterName(k,v){
   if(k==='q')return '“'+v+'”';
@@ -1125,6 +1128,6 @@ function render(){
     :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. <button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;
 }
 </script>
-<script src="viz.js?v=6"></script>
+<script src="viz.js?v=7"></script>
 </body>
 </html>
