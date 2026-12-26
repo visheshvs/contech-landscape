@@ -10057,50 +10057,6 @@
     "date_added": "2026-12-03"
   },
   {
-    "company": "Field Materials AI",
-    "description": "AI-driven procurement software for construction that automates material and equipment purchasing, quoting, prefab ordering and inventory for contractors.",
-    "category": [
-      "Bidding & Procurement",
-      "Supply Chain & Materials Commerce"
-    ],
-    "subcategory": [
-      "Procurement & quoting",
-      "Logistics & delivery"
-    ],
-    "customer": [
-      "General Contractor",
-      "Trade - Electrical",
-      "Trade - Mechanical / HVAC",
-      "Trade - Plumbing",
-      "Trade - Fire Protection"
-    ],
-    "phases": [
-      "Preconstruction",
-      "Construction"
-    ],
-    "funding": "$10.5M (Apr 2025)",
-    "total_raised_usd": 10500000,
-    "funding_events": [
-      {
-        "date": "2025-04",
-        "type": "Venture",
-        "round": "",
-        "amount": 10500000,
-        "currency": "USD",
-        "amount_usd": 10500000,
-        "investors": [],
-        "acquirer": "",
-        "note": "",
-        "source": ""
-      }
-    ],
-    "hq": "Charlotte, United States",
-    "founded": null,
-    "website": "https://www.fieldmaterials.com/",
-    "linkedin": "",
-    "date_added": "2026-12-03"
-  },
-  {
     "company": "Finch",
     "description": "Generative design tool for architects that creates and evaluates residential and office floor plans, unit mixes and massing, with an AI assistant and plug-ins for Rhino, Grasshopper, Revit, Archicad and Autodesk Forma. Now part of Chaos, which plans to connect it with Enscape in 2027.",
     "category": [
@@ -14646,32 +14602,6 @@
     "total_raised_usd": null,
     "funding_events": [],
     "hq": "Middletown, United States",
-    "founded": null,
-    "website": "https://proqsmart.com/",
-    "linkedin": "",
-    "date_added": "2026-12-03"
-  },
-  {
-    "company": "ProQSmart",
-    "description": "Procurement and project management software for construction contractors, covering purchasing workflows and materials control.",
-    "category": [
-      "Bidding & Procurement",
-      "Project Management & Controls"
-    ],
-    "subcategory": [
-      "Procurement & quoting",
-      "Cost management & controls"
-    ],
-    "customer": [
-      "General Contractor"
-    ],
-    "phases": [
-      "Construction"
-    ],
-    "funding": "Not disclosed",
-    "total_raised_usd": null,
-    "funding_events": [],
-    "hq": "",
     "founded": null,
     "website": "https://proqsmart.com/",
     "linkedin": "",
