@@ -46,6 +46,7 @@ Submissions are checked against the company's own website and LinkedIn page befo
 | `total_raised_usd` | Total disclosed funding raised to date, in US dollars: the sum of every disclosed round, or the company's own reported total if that is higher. Acquisitions, listings, majority buyouts and debt are not counted. Empty when nothing is disclosed |
 | `funding_events` | Full funding history, oldest first (JSON only; see below) |
 | `hq` | Headquarters (city, country) |
+| `founded` | Year the company was founded (whole number), or empty if unknown |
 | `website` | Company website |
 | `linkedin` | Company LinkedIn page |
 | `date_added` | Date added to this directory (YYYY-MM-DD) |
