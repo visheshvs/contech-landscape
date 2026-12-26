@@ -157,6 +157,20 @@ html.theming .hero,html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbi
   .skyline{min-height:360px}
 }
 
+/* ---------- Year-end report notice ---------- */
+.notice-wrap{padding-top:40px}
+.notice{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);border-left:6px solid var(--ground);padding:22px 26px}
+.notice-text{flex:1 1 420px}
+.notice-kicker{margin:0 0 6px;color:var(--ground)}
+.notice h2{margin:0 0 6px;font-weight:400;font-size:clamp(19px,2vw,23px);line-height:1.3}
+.notice-text p:last-child{margin:0;opacity:.8;max-width:64ch;font-size:15px}
+.notice-btns{display:flex;flex-wrap:wrap;gap:10px}
+.notice-btn{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid color-mix(in srgb,var(--paper) 40%,transparent);color:var(--paper);text-decoration:none}
+.notice-btn.main{background:var(--ground);border-color:var(--ground);color:var(--on-ground,#222)}
+a.notice-btn:hover,a.notice-btn:focus-visible{border-color:var(--paper)}
+.notice-btn[aria-disabled="true"]{cursor:default}
+.notice-btn[aria-disabled="true"]:not(.main){opacity:.55}
+
 /* ---------- Sections ---------- */
 section.block{padding:88px 0 40px}
 .sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;border-top:1px solid var(--ink);padding-top:18px;margin-bottom:36px}
@@ -241,22 +255,24 @@ section.block{padding:88px 0 40px}
 .field input:focus,.field select:focus{border-bottom-color:var(--accent)}
 .status{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
 .clear{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.tbl{width:100%;overflow-x:auto}
-.tbl table{width:100%;border-collapse:collapse;min-width:760px}
+.tbl{width:100%}
+.tbl table{width:100%;border-collapse:collapse;table-layout:fixed}
 th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--ink-2);text-align:left;padding:12px 10px;border-bottom:1px solid var(--ink);white-space:nowrap}
 th[data-k]{cursor:pointer;user-select:none}th[data-k]:hover{color:var(--ink)}
 th .arr{color:var(--accent)}
 td{padding:16px 10px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:14.5px}
-td.co{font-weight:600;font-size:16px;white-space:nowrap}
+td.co{font-weight:600;font-size:16px;overflow-wrap:anywhere}
 td.co .links{display:block;margin-top:6px;font:400 11px var(--mono);letter-spacing:.06em}
 td.co .links a{margin-right:10px}
-td.desc{width:28%;min-width:240px;color:var(--ink)}
+td.desc{color:var(--ink)}
+@media (min-width:1001px){.tbl th:nth-child(1){width:20%}.tbl th:nth-child(2){width:24%}.tbl th:nth-child(3){width:17%}.tbl th:nth-child(4){width:13%}.tbl th:nth-child(5){width:10%}.tbl th:nth-child(6){width:8%}.tbl th:nth-child(7){width:88px}
+  .tbl td,.tbl th{padding-left:6px;padding-right:6px}.tbl th{letter-spacing:.06em}.tbl td{overflow-wrap:break-word}}
 td.num{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
 .tag{display:inline-block;font:400 11px/1.4 var(--mono);border:1px solid var(--ink);padding:1px 6px;margin:0 4px 4px 0}
 .tag.s{border-color:var(--rule);color:var(--ink-2)}
 .new{font:500 10px var(--mono);letter-spacing:.1em;color:var(--paper);background:var(--accent);padding:1px 5px;margin-left:6px;vertical-align:2px}
-@media (max-width:760px){
-  .tbl table{min-width:0}.tbl thead{display:none}
+@media (max-width:1000px){
+  .tbl table,.tbl tbody{display:block}.tbl table{table-layout:auto}.tbl thead{display:none}
   .tbl tr{display:block;border-bottom:1px solid var(--ink);padding:14px 0}
   .tbl td{display:block;border:0;padding:4px 0}.tbl td.co{white-space:normal}
   .tbl td[data-h]:before{content:attr(data-h);display:block;font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
@@ -306,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="viz.css?v=4">
+<link rel="stylesheet" href="viz.css?v=5">
 </head>
 <body>
 
@@ -319,7 +335,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#directory" data-sec="directory"><b>{C}</b> Directory</a>
       <a href="#submit" data-sec="submit"><b>{D}</b> Add a company</a>
       <a href="#about" data-sec="about"><b>{E}</b> About</a>
-      <a href="report/"><b>{F}</b> Year-end report ↗</a>
     </nav>
     <label class="hsearch"><span class="sr">Search companies</span><input id="hq" type="search" placeholder="Search companies…" autocomplete="off"></label>
     <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
@@ -353,6 +368,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="wrap"><div class="figcap"><p class="label fig-cap"><button type="button" class="info" aria-expanded="false" aria-describedby="cap1-tip" aria-controls="cap1-tip"><span class="cap-t" id="figcap">Fig. 1 — Each building is a category of tool; each floor is a company.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap1-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Each building is a category of tool, such as design, estimating or field operations, and each floor is a company.</dd><dt>Method</dt><dd>Buildings follow project lifecycle order. Open steel frames are companies added this week. Click a building to filter the page, and click it again to clear.</dd><dt>Caveat</dt><dd>Dashed plots are categories with no companies yet.</dd></dl></div></div></div></div></div>
 
 <main>
+<aside class="notice-wrap" aria-labelledby="notice-title">
+  <div class="wrap">
+    <div class="notice">
+      <div class="notice-text">
+        <p class="label notice-kicker">Notice · Year-end report</p>
+        <h2 id="notice-title">The 2026 year-end report is releasing on 28 December</h2>
+        <p>A look back at the year in construction technology: funding, acquisitions and which categories are getting crowded, with past years to compare.</p>
+      </div>
+      <div class="notice-btns">
+        <span class="notice-btn main" aria-disabled="true">2026 report · 28 December</span>
+        <span class="notice-btn" aria-disabled="true">2025</span>
+        <span class="notice-btn" aria-disabled="true">2024</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
 <section class="block viz" id="lifecycle" data-title="Where the tools sit in a project">
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.1}</div><div>
@@ -476,15 +508,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.8}</div><div>
       <h2>The market map</h2>
-      <p>Every company, filed under each of its categories, in lifecycle order. Companies that don't match the current filters fade back. Select any company for its full profile.</p>
+      <p>Every company, filed under each of its categories. Each box is sized by how many companies it holds. Open a category to see the names, or select a logo for the full profile.</p>
     </div></div>
-    <div class="mm-bar"><span class="label" id="mm-count"></span><button type="button" class="btn" id="mm-png">Download as image</button></div>
+    <div class="mm-bar"><span class="label" id="mm-count"></span><span class="mm-btns"><button type="button" class="btn" id="mm-all" aria-pressed="false">Show all names</button><button type="button" class="btn" id="mm-png">Download as image</button></span></div>
     <ul class="mm-key label" aria-label="Legend">
       <li class="k-off"><i>AB</i>Faded: doesn't match the current filters</li>
-      <li><i class="k-empty"></i>Dashed box: no companies yet</li>
+      <li><i>AB</i>Initials: no logo yet</li>
     </ul>
     <div class="mm" id="mm"></div>
-    <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap10-tip" aria-controls="cap10-tip"><span class="cap-t">Fig. 10 — Every company, filed under each of its categories.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap10-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Every company, filed under each category it belongs to.</dd><dt>Method</dt><dd>Faded companies do not match the current filters, and dashed boxes are categories with no companies yet.</dd><dt>Caveat</dt><dd>A company with several categories appears more than once.</dd></dl></div></div></div></div>
+    <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap10-tip" aria-controls="cap10-tip"><span class="cap-t">Fig. 10 — Every company, filed under each of its categories.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap10-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Every company, filed under each category it belongs to.</dd><dt>Method</dt><dd>Box area follows the number of companies, so larger categories take more room. Faded companies do not match the current filters.</dd><dt>Caveat</dt><dd>A company with several categories appears more than once.</dd></dl></div></div></div></div>
   </div>
 </section>
 
@@ -1092,6 +1124,6 @@ function render(){
     :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. <button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;
 }
 </script>
-<script src="viz.js?v=5"></script>
+<script src="viz.js?v=6"></script>
 </body>
 </html>

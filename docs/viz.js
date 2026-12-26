@@ -135,18 +135,51 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{const el=e.target.closest('[data-co]');if(el&&!drawer.contains(el)){e.preventDefault();tip.hidden=true;openDrawer(el.dataset.co)}});
 addEventListener('popstate',()=>{const p=new URLSearchParams(location.search).get('company');if(p&&p!==S.company)openDrawer(p,false);else if(!p)closeDrawer(false)});
 
-/* ---------- Fig. 2 market map ---------- */
-function mapFig(){
-  const host=$('#mm');let shown=0;const on=new Set(D.filter(matchAll).map(x=>x.company));
-  host.innerHTML=CATS.map(([c])=>{
-    const xs=D.filter(x=>(x.category||[]).includes(c)).sort((a,b)=>a.company.localeCompare(b.company));
-    if(!xs.length)return `<section class="mm-box empty" aria-label="${esc(c)}: no companies yet"><h3>${esc(c)}<b>0</b></h3><div class="none">No companies yet. <a href="#submit">Suggest one</a>.</div></section>`;
-    return `<section class="mm-box" aria-label="${esc(c)}"><h3>${esc(c)}<b>${xs.length}</b></h3><div class="mm-tiles">${xs.map(x=>{const o=on.has(x.company);
-      return `<button type="button" class="tile${o?'':' off'}" data-co="${slug(x.company)}" title="${esc(x.company)} — open profile"><i aria-hidden="true">${esc(initials(x.company))}</i>${esc(x.company)}</button>`}).join('')}</div></section>`;
-  }).join('');
-  shown=on.size;
-  $('#mm-count').textContent=shown===D.length?`${D.length} companies across ${new Set(D.flatMap(x=>x.category||[])).size} categories`:`${shown} of ${D.length} companies match the filters`;
+/* ---------- Fig. 2 market map ----------
+   Closed boxes hold logos only. Boxes in a row take widths in proportion to their company counts and share a
+   height, so each box's area follows its count. An open box takes a row of its own and shows names. */
+const mmOpen=new Set();
+const mmLogo=x=>{const s=slug(x.company);return LOGOS.has(s)
+  ?`<i class="pic" aria-hidden="true"><img src="logos/${s}.webp" alt="" width="128" height="128" loading="lazy" decoding="async"></i>`
+  :`<i aria-hidden="true">${esc(initials(x.company))}</i>`};
+/* largest first; a row closes when it holds about 7 lines of logos, or before a box would get too narrow */
+function mmRows(cats,W){
+  if(W<700)return cats.map(o=>[o]);
+  const rows=[];let row=[],sum=0;
+  cats.forEach(o=>{
+    if(row.length&&(sum>=W/26*7||row.length===5||o.xs.length/(sum+o.xs.length)*W<140)){rows.push(row);row=[];sum=0}
+    row.push(o);sum+=o.xs.length});
+  if(row.length)rows.push(row);
+  // a short last row would get far more room per company than the rest: stack it as one column of the row above
+  const tot=r=>r.reduce((s,o)=>s+o.xs.length,0);
+  let stack=[];while(rows.length>1&&tot(rows.at(-1))+tot(stack)<tot(rows.at(-2))*.45)stack=[...rows.pop(),...stack];
+  if(stack.length)rows.at(-1).push({stack});
+  return rows;
 }
+function mapFig(){
+  const host=$('#mm'),on=new Set(D.filter(matchAll).map(x=>x.company));
+  const cats=CATS.map(([c])=>({c,xs:D.filter(x=>(x.category||[]).includes(c)).sort((a,b)=>a.company.localeCompare(b.company))}))
+    .sort((a,b)=>b.xs.length-a.xs.length);
+  const box=o=>{const open=mmOpen.has(o.c),n=o.xs.length;
+    return `<section class="mm-box${open?' open':''}" style="flex-grow:${n}" aria-label="${esc(o.c)}: ${n} companies"><h3><button type="button" class="mm-h" data-mm="${esc(o.c)}" aria-expanded="${open}"><span><span class="car" aria-hidden="true">${open?'▾':'▸'}</span>&nbsp;${esc(o.c)}</span><b>${n}</b></button></h3><div class="mm-tiles">${o.xs.map(x=>
+      `<button type="button" class="tile${on.has(x.company)?'':' off'}" data-co="${slug(x.company)}" title="${esc(x.company)}" aria-label="${esc(x.company)}: open profile">${mmLogo(x)}${open?esc(x.company):''}</button>`).join('')}</div></section>`};
+  const filled=cats.filter(o=>o.xs.length),none=cats.filter(o=>!o.xs.length);
+  host.innerHTML=mmRows(filled,host.clientWidth).map(row=>{
+    const flat=row.flatMap(o=>o.stack||[o]),open=flat.filter(o=>mmOpen.has(o.c)),isShut=o=>!mmOpen.has(o.c);
+    const cells=row.map(o=>{if(!o.stack)return isShut(o)?box(o):'';
+      const st=o.stack.filter(isShut),w=st.reduce((s,x)=>s+x.xs.length+10,0);
+      return st.length?`<div class="mm-stack" style="flex-grow:${w}">${st.map(box).join('')}</div>`:''}).join('');
+    return open.map(o=>`<div class="mm-row">${box(o)}</div>`).join('')+(cells?`<div class="mm-row">${cells}</div>`:'');
+  }).join('')+(none.length?`<p class="label">No companies yet in ${none.map(o=>esc(o.c)).join(', ')}. <a href="#submit">Suggest one</a>.</p>`:'');
+  const allOpen=filled.every(o=>mmOpen.has(o.c)),all=$('#mm-all');
+  all.textContent=allOpen?'Hide all names':'Show all names';all.setAttribute('aria-pressed',allOpen);
+  $('#mm-count').textContent=on.size===D.length?`${D.length} companies across ${filled.length} categories`:`${on.size} of ${D.length} companies match the filters`;
+}
+$('#mm').addEventListener('click',e=>{const h=e.target.closest('.mm-h');if(!h)return;
+  const c=h.dataset.mm;mmOpen.has(c)?mmOpen.delete(c):mmOpen.add(c);mapFig();
+  const el=$(`#mm .mm-h[data-mm="${CSS.escape(c)}"]`);el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})});
+$('#mm-all').onclick=()=>{const open=$('#mm-all').getAttribute('aria-pressed')==='true';mmOpen.clear();if(!open)CATS.forEach(([c])=>mmOpen.add(c));mapFig()};
+let mmW=0;new ResizeObserver(()=>{const w=$('#mm').clientWidth;if(w!==mmW){mmW=w;if(D.length)mapFig()}}).observe($('#mm'));
 $('#mm-png').onclick=async()=>{
   const btn=$('#mm-png');btn.disabled=true;btn.textContent='Preparing…';
   try{
