@@ -561,8 +561,8 @@ function renderTabs(){
 }
 function renderAll(){renderTabs();renderYear();renderTrends();renderMethods();buildToc();writeURL()}
 
-// a new year starts from the top of the page; the two switches also sit in the trends and keep your place
-const pickYear=y=>{S.year=y;renderAll();scrollTo({top:0})};
+// a new year starts from the top of the year report; the two switches also sit in the trends and keep your place
+const pickYear=y=>{S.year=y;renderAll();$('#year').scrollIntoView()};
 $('main').addEventListener('click',e=>{const b=e.target.closest('[data-y],[data-rule],[data-out]');if(!b)return;
   if(b.dataset.y){pickYear(+b.dataset.y);return}
   const at=b.getBoundingClientRect().top;
