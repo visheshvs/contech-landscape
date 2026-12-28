@@ -167,6 +167,16 @@ function stackCols(years,series,fmt,{ctx=y=>y<DENSE_FROM,H=300}={}){
 /* =========================================================
    THE YEAR TAB
    ========================================================= */
+/* contents list under the headline numbers: one link per topic, each starting at the figure named here */
+const TOPICS=[['y-a1','Where the money went'],['y-a2','Largest raises'],['y-a3','Investors'],['y-b2','Round stages and sizes'],['y-b4','Acquisitions'],
+  ['y-b6','Geography and customers'],['y-b8','AI and robotics'],['y-b9','Undisclosed rounds'],['y-a5','Top 3 categories in depth']];
+function contents(){
+  const ids=[...document.querySelectorAll('#year-body .fig')].map(f=>f.id),T=TOPICS.map(([id,t])=>({id,t,i:ids.indexOf(id)})).filter(t=>t.i>=0);
+  const row=(id,t,k)=>`<li><a href="#${id}"><span>${k}</span>${t}</a></li>`;
+  return `<nav class="contents noprint" aria-labelledby="contents-h"><h4 id="contents-h">In this report</h4><ul>${T.map((t,n)=>{
+    const a=t.i+1,b=n+1<T.length?T[n+1].i:ids.length;return row(t.id,t.t,b>a?`A${a}–A${b}`:`A${a}`)}).join('')}${row('trends','Multi-year trends','B')}${row('methods','Methods and caveats','C')}</ul></nav>`;
+}
+
 function renderYear(){
   const Y=S.year,P=Y-1,R=roundsIn(Y),RP=roundsIn(P),A=acqsIn(Y),AP=acqsIn(P);
   const usd=sum(R,e=>e.usd),usdP=sum(RP,e=>e.usd),dis=R.filter(e=>e.usd);
@@ -278,6 +288,7 @@ function renderYear(){
   h+=renderDives(Y,C.filter(c=>c.usd).slice(0,3));
 
   $('#year-body').innerHTML=h;
+  $('#y-a4').insertAdjacentHTML('afterend',contents());
   $('#print-head').textContent=`ConTech Landscape · ${Y} year-end report${cur?' (year to date)':''} · data as of ${longDate(ASOF)} · ${location.origin}${location.pathname}?year=${Y}`;
 }
 
