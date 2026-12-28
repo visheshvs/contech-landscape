@@ -326,12 +326,42 @@ function renderRobotics(Y,R,usd){
 }
 
 /* ---------- investors (A3, B7) ---------- */
-const INV_ALIAS={'YC':'Y Combinator','Y-Combinator':'Y Combinator','a16z':'Andreessen Horowitz','500 Startups':'500 Global'};
+// the same investor spelled differently in the announcements; a parent and its venture arm stay separate
+const INV_ALIAS={'Brick and Mortar Ventures':'Brick & Mortar Ventures',
+  'High-Tech Gruenderfonds':'High-Tech Gründerfonds',
+  'YC':'Y Combinator',
+  'Y-Combinator':'Y Combinator',
+  'a16z':'Andreessen Horowitz',
+  '500 Startups':'500 Global',
+  'Base10':'Base10 Partners',
+  'Rise PropTech':'Rise PropTech Fund',
+  'Great Wave':'Great Wave Ventures',
+  'Argonautic':'Argonautic Ventures',
+  'Xora':'Xora Innovation',
+  'Afore':'Afore Capital',
+  'Obos Ventures':'OBOS Ventures',
+  'Norrsken':'Norrsken VC',
+  'Prudence VC':'Prudence',
+  'Silence':'Silence VC',
+  'TomCat':'Tomcat',
+  'Airtree Ventures':'AirTree Ventures',
+  'AirTree':'AirTree Ventures',
+  'Hannah Grey Ventures':'Hannah Grey VC',
+  '10D':'10D VC',
+  'Point Nine Capital':'Point Nine',
+  'Soma Capital':'SOMA Capital',
+  'firstminute capital':'Firstminute Capital',
+  'Felicis Ventures':'Felicis',
+  'Re Angels':'RE Angels',
+  'xdeck':'xdeck Ventures',
+  'Pear':'Pear VC',
+  'ISAI Build':'ISAI Build Venture',
+  'Motivate Ventures':'Motivate Venture Capital'};
 /* well-known accelerator programmes; venture funds are not counted even when they focus on early stage */
 const ACCEL=/^(Y Combinator|Techstars.*|Antler|Entrepreneur First|Startmate|500 Global|Plug and Play.*|Alchemist.*|Founders Factory|Pi Labs|URBAN-X|HAX|Station F.*|Creative Destruction Lab|MassChallenge)$/i;
 const invName=n=>{n=String(n||'').trim().replace(/\s+/g,' ');return INV_ALIAS[n]||n};
 function funders(list){const m=new Map();
-  for(const e of list)e.inv.map(invName).filter(Boolean).forEach((n,i)=>{
+  for(const e of list)[...new Set(e.inv.map(invName).filter(Boolean))].forEach((n,i)=>{
     const o=m.get(n)||{n,rounds:0,lead:0,usd:0,ledUsd:0,cos:new Set(),st:new Map()};
     o.rounds++;o.cos.add(e.co);o.usd+=e.usd||0;if(i===0){o.lead++;o.ledUsd+=e.usd||0}
     const k=stageOf(e.type);o.st.set(k,(o.st.get(k)||0)+1);m.set(n,o)});
@@ -604,18 +634,24 @@ function renderTabs(){
 }
 function renderAll(){$('main').classList.toggle('key-view',S.key);renderTabs();renderYear();renderTrends();renderMethods();buildToc();writeURL()}
 
-// a new year starts from the top of the year report; the data switches keep your place; a new view goes to the top of the section you are in
-const pickYear=y=>{S.year=y;renderAll();$('#year-h').scrollIntoView()};
+// a new year and the data switches keep the chart you are looking at; a new view goes to the top of the section you are in
 const barLine=()=>{const b=$('#controls').getBoundingClientRect();return getComputedStyle($('#controls')).position==='sticky'?b.bottom:60};
+function keepPlace(change){const line=barLine(),figs=()=>[...document.querySelectorAll('.fig')],before=figs(),i=before.findIndex(f=>f.getBoundingClientRect().bottom>line);
+  const ids=before.slice(0,i+1).map(f=>f.id).reverse(),at=i<0?0:before[i].getBoundingClientRect().top;
+  change();if(i<0)return;
+  // a chart can be missing in another year: then use the one before it
+  const g=ids.map(id=>document.getElementById(id)).find(Boolean);if(!g)return;const b=g.getBoundingClientRect(),same=g.id===ids[0]&&b.height+at>line+40;
+  scrollBy({top:b.top-(same?at:line+14),behavior:'instant'})}
+// from the trends or methods, a year opens the year report, because nothing there would change
+function pickYear(y){const away=$('#trends-h').getBoundingClientRect().top<=barLine()+60;
+  if(away){S.year=y;renderAll();$('#year-h').scrollIntoView()}else if(y!==S.year)keepPlace(()=>{S.year=y;renderAll()})}
 function pickView(v){if((v==='key')===S.key)return;S.key=v==='key';
   const line=barLine()+60,past=$('#year-h').getBoundingClientRect().bottom<60,at=['methods-h','trends-h'].find(i=>$('#'+i).getBoundingClientRect().top<=line)||'year-h';
   renderAll();if(past)$('#'+at).scrollIntoView({behavior:'instant'})}
 $('main').addEventListener('click',e=>{const b=e.target.closest('[data-y],[data-rule],[data-out],[data-view]');if(!b)return;
   if(b.dataset.y){pickYear(+b.dataset.y);return}
   if(b.dataset.view){pickView(b.dataset.view);return}
-  const line=barLine(),f=[...document.querySelectorAll('.fig')].find(f=>f.getBoundingClientRect().bottom>line),at=f&&f.getBoundingClientRect().top;
-  if(b.dataset.rule){S.rule=b.dataset.rule}else if(b.dataset.out){S.out=b.dataset.out==='1'}else return;
-  renderAll();const g=f&&document.getElementById(f.id);if(g)scrollBy({top:g.getBoundingClientRect().top-at,behavior:'instant'})});
+  keepPlace(()=>{if(b.dataset.rule)S.rule=b.dataset.rule;else S.out=b.dataset.out==='1';renderAll()})});
 document.addEventListener('click',e=>{if(!$('#opts').contains(e.target))$('#opts').open=false});
 $('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const i=YEARS.indexOf(S.year)+(e.key==='ArrowRight'?1:-1);
   if(YEARS[i]){pickYear(YEARS[i]);$(`#tabs [data-y="${S.year}"]`).focus({preventScroll:true})}});
