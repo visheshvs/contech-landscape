@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
+<title>ConTech Landscape year-end report</title>
+<meta name="description" content="Year-end report on funding, acquisitions and crowding across AECO technology companies in the ConTech Landscape directory, with a tab per year and multi-year trends.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../viz.css?v=5">
+<link rel="stylesheet" href="report.css?v=25">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ConTech Landscape</a>
+  <nav aria-label="Sections"><a href="#year-h" data-sec="year"><b>{A}</b> Year report</a><a href="#trends" data-sec="trends"><b>{B}</b> Multi-year trends</a><a href="#methods" data-sec="methods"><b>{C}</b> Methods</a><a href="../">Directory ↗</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
+</div></header>
+<div class="toc" id="toc">
+  <button type="button" class="toc-dashes" id="toc-dashes" aria-label="Sections on this page" aria-expanded="false"></button>
+  <nav class="toc-panel" id="toc-panel" aria-label="On this page"></nav>
+</div>
+
+<main>
+<header class="intro">
+  <p class="kicker">Year-end report</p>
+  <h1>The ConTech year in review</h1>
+  <div class="lead-row"><p class="lead" id="lead">Funding, acquisitions and crowding across technology for architecture, engineering, construction and operations.</p>
+  <a class="btn primary noprint" href="../">Explore the landscape →</a></div>
+  <p class="dated" id="dated">Loading the directory…</p>
+  <p class="print-only" id="print-head"></p>
+</header>
+
+<!-- the heading and bar sit directly in <main>, so the bar can stay on top for the rest of the page -->
+  <h2 id="year-h" data-sec="year"><span class="idx">{A}</span><span>Year report</span></h2>
+  <div class="controls" id="controls">
+    <div class="tabs"><div role="tablist" aria-label="Report year" id="tabs"></div><a href="#trends">Trends</a></div>
+    <div class="view" role="group" aria-label="How much to show">
+      <button type="button" data-view="full" aria-pressed="true" title="Every chart, table and method">Full report</button>
+      <button type="button" data-view="key" aria-pressed="false" title="Only the main charts">Key points</button>
+    </div>
+    <details class="opts" id="opts">
+      <summary>Options</summary>
+      <div class="drop">
+        <div class="seg" role="group" aria-label="Companies in several categories">
+          <span class="label">Multi-category</span>
+          <button type="button" data-rule="main" aria-pressed="true" title="Each company counts once, in the first category listed for it">Main category</button>
+          <button type="button" data-rule="each" aria-pressed="false" title="A company in 2 categories counts in full in both">Count in each</button>
+        </div>
+        <div class="seg" role="group" aria-label="Very large rounds">
+          <span class="label">Rounds of $250M+</span>
+          <button type="button" data-out="0" aria-pressed="true">Include</button>
+          <button type="button" data-out="1" aria-pressed="false">Leave out</button>
+        </div>
+      </div>
+    </details>
+    <a id="pdf" download>PDF ↓</a>
+  </div>
+<section id="year" aria-live="polite">
+  <div id="year-body"></div>
+</section>
+
+<section id="trends" class="noprint">
+  <h2 id="trends-h"><span class="idx">{B}</span>Multi-year trends</h2>
+  <p class="note" id="trends-note">Compare 2024 onwards. We have few records before that, so 2021 to 2023 are shown paler.</p>
+  <div id="trends-contents"></div>
+  <div id="trends-body"></div>
+</section>
+
+<section id="methods">
+  <h2 id="methods-h"><span class="idx">{C}</span>Methods and caveats</h2>
+  <div id="methods-body"></div>
+</section>
+
+</main>
+
+<footer><span>Data: <a href="https://github.com/visheshvs/contech-landscape">github.com/visheshvs/contech-landscape</a> · CC BY 4.0</span><span>Created and managed by <a href="https://www.visheshvs.com/about">Vishesh Vikram Singh</a></span></footer>
+<div class="tip" id="tip" hidden></div>
+<script src="report.js?v=28"></script>
+</body>
+</html>

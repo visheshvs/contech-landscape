@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ConTech Landscape /*YEAR*/ key points</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>/*SITECSS*/</style>
+<style>
+@page{size:816px 1056px;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{scroll-behavior:auto;background:#fff;margin:0}
+:root{--paper:#fff}
+.page{position:relative;width:816px;height:1055px;overflow:hidden;break-after:page;background:#fff}.page:last-child{break-after:auto}
+/* inside pages: the Key points charts themselves, at 80% */
+.in{zoom:.8;height:1318px;padding:56px 70px 0;display:flex;flex-direction:column}
+.bar1,.foot{display:flex;justify-content:space-between;align-items:center;font:400 14px var(--mono);color:var(--ink-2)}
+.bar1{border-bottom:1px solid var(--rule);padding-bottom:12px}.bar1 a{color:inherit;text-decoration:none}
+.foot{margin-top:auto;border-top:1px solid var(--rule);padding:16px 0 34px}.foot a{color:var(--ink);font-family:var(--slab);font-size:17px}
+.in .fig,.in>.two{margin:40px 0 0}.in>.two .fig{margin:0}.in h3{font-size:22px}.fig .tag{display:none}.in .stats{gap:1.3px}.in .know li{margin:8px 0;font-size:16px}
+/* covers */
+.cover svg{position:absolute;inset:0;width:816px;height:1055px}.cover svg .m{font-family:var(--mono)}.cover svg .s{font-family:var(--slab)}
+.cover>div{position:absolute;left:56px;right:56px}
+.cover .kick{top:48px;display:flex;justify-content:space-between;font:400 13px var(--mono);letter-spacing:.2em;text-transform:uppercase}.cover .kick a{color:inherit;text-decoration:none}
+.cover h1{font:400 44px/1.18 var(--slab);letter-spacing:-.01em;text-transform:none;margin:0;text-wrap:balance}.cover h1 b{display:block;font-weight:400;font-size:150px;line-height:1;letter-spacing:-.03em;margin:0 0 14px -6px}
+.cover p{margin:0;text-wrap:balance;font-size:19px;line-height:1.5}
+.cover .end{bottom:46px;display:flex;justify-content:space-between;align-items:center;gap:30px;font-size:16px;line-height:1.5}
+.cover .end .by a{color:inherit;font-weight:600}
+.cta{display:inline-block;background:#2b2b2b;color:#f2eee3;font:400 18px var(--slab);padding:17px 28px;text-decoration:none;white-space:nowrap}
+.cover .egg{font:400 12.5px/1.5 var(--mono)}
+</style></head><body class="key-view">
+<template id="full"><!--FULL--></template><template id="key"><!--KEY--></template>
+<script>const YEAR='/*YEAR*/',COVER='/*COVER*/',ONLY='/*ONLY*/';</script>
+<script>/*ART*/</script>
+<script>
+const KEY=document.getElementById('key').content;
+document.fonts.load('600 40px "Roboto Slab"').then(()=>document.fonts.load('400 12px "IBM Plex Mono"')).then(()=>{try{
+// links work from inside a PDF too
+all('a[href]',KEY).forEach(a=>{const h=a.getAttribute('href');if(h.startsWith('../'))a.href=SITE+h.slice(3);else if(h.startsWith('#'))a.href=LIVE+h});
+all('[data-tip]',KEY).forEach(e=>e.removeAttribute('data-tip'));
+const f=id=>need(KEY.querySelector('#'+id)?.outerHTML,id),has=id=>KEY.querySelector('#'+id)?f(id):'';
+const top1=bars('y-a2')[0],line=`${total} raised across ${rounds} rounds`+(top1.usd>=usd(total)*.2?`, ${top1.money} of it by ${esc(top1.name)}`:'')+'.';
+const kick=c=>`<div class="kick" style="color:${c}"><a href="${SITE}">ConTech Landscape</a><span>Year-end report</span></div>`;
+const by='<span class="by">Prepared by <a href="https://www.visheshvs.com/about">Vishesh Vikram Singh</a></span>',cta=(s='')=>`<a class="cta" style="${s}" href="${LIVE}">Read the full report →</a>`;
+const svg=s=>`<svg viewBox="0 0 816 1055" aria-hidden="true">${s}</svg>`;
+const COVERS={
+a:()=>`<section class="page cover">${svg(`<rect width="816" height="1055" fill="#d9d0bd"/><circle cx="668" cy="196" r="42" fill="#f2b630"/>${skyline({x:56,w:704,base:790,h:270,ink:'#2b2b2b',label:'#2b2b2b',sky:'#d9d0bd'}).replace(/^/,'<rect y="790" width="816" height="265" fill="#c9a046"/><rect y="790" width="816" height="4" fill="#f2eee3"/>')}`)}
+  ${kick('#2b2b2b')}<div style="top:104px;width:540px"><h1><b>${YEAR}</b>Construction tech funding</h1><p style="margin-top:14px">${line}</p></div>
+  <div class="egg" style="bottom:128px">Each floor is a funding round. Cranes mark categories that raised ${+YEAR>2024?'more than in '+(YEAR-1):'the most'}.</div><div class="end">${cta()}${by}</div></section>`,
+b:()=>`<section class="page cover" style="color:#ece6d8">${svg(`<rect width="816" height="1055" fill="#2c2a25"/>${stars(+raised,816,640,'#fff')}<circle cx="668" cy="196" r="34" fill="#f1efe6"/><rect y="790" width="816" height="265" fill="#b8913f"/><rect y="790" width="816" height="4" fill="#1b1a17"/>${skyline({x:56,w:704,base:790,h:270,ink:'#fff',label:'#1b1a17',sky:'#2c2a25'})}`)}
+  ${kick('#ece6d8')}<div style="top:104px;width:540px"><h1><b>${YEAR}</b>Construction tech funding</h1><p style="margin-top:14px">${line}</p></div>
+  <div class="egg" style="bottom:128px;color:#1b1a17">Each floor is a funding round. Each star is a company that raised.</div><div class="end" style="color:#1b1a17">${cta('background:#1b1a17')}${by}</div></section>`,
+c:()=>{const y=yearBuildings({x:47,base:770,size:290,ink:'#2b2b2b',lit:'#f2b630',dim:'#45423c',lift:64}),cx=y.lastX+y.lastW/2,mast=764,arm=(mast+5-cx)/.72;
+  return `<section class="page cover">${svg(`<rect width="816" height="1055" fill="#d9d0bd"/><circle cx="636" cy="196" r="42" fill="#f2b630"/><rect y="770" width="816" height="285" fill="#c9a046"/><rect y="770" width="816" height="4" fill="#f2eee3"/>${crane(mast,770,418,arm,y.top-64-418,'#2b2b2b',-1,10)}${y.svg}`)}
+  ${kick('#2b2b2b')}<div style="top:112px;width:500px"><h1 style="font-size:54px">Construction tech funding in ${YEAR}</h1><p style="margin-top:20px">${line}</p></div>
+  <div class="egg" style="bottom:228px">Each lit window is a funding round.</div><div class="end">${cta()}${by}</div></section>`}};
+const PAGES=[['The year in numbers',f('y-a4')+f('y-a1')+has('y-a7')],['Who raised, who invested, who was bought',f('y-a2')+f('y-a3')+f('y-b4')],
+  ['Robotics and the top categories',f('y-b8')+f('y-a5')+`<div class="two lined">${f('t-b2')}${f('t-b8')}</div>`],['Funding over the years',f('t-a4')],
+  ['Money against competition',f('t-b1')+`<div class="fig know"><h3>What to know</h3>${need(KEY.querySelector('#methods-body ul')?.outerHTML,'methods')}</div>`]];
+const n=PAGES.length+1;
+document.body.insertAdjacentHTML('beforeend',COVERS[COVER]()+(ONLY?'':PAGES.map(([t,h],i)=>`<section class="page"><div class="in"><div class="bar1"><a href="${SITE}">ConTech Landscape ${YEAR}</a><span>${t}</span></div>${h}<div class="foot"><a href="${LIVE}">Read the full report →</a><span>${i+2} of ${n}</span></div></div></section>`).join('')));
+// a page whose content does not fit is a build error, never a silently cropped PDF
+document.querySelectorAll('.in').forEach(p=>{if(p.scrollHeight>p.clientHeight+1)throw Error('Too much on a page')});
+}catch(e){document.body.textContent='';console.error(e)}});
+</script></body></html>

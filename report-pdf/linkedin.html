@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LinkedIn picture</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>/*SITECSS*/</style>
+<style>html,body{margin:0;scroll-behavior:auto}body>svg{display:block;width:1920px;height:1080px}.s{font-family:"Roboto Slab"}.m{font-family:"IBM Plex Mono"}
+/* white like a LinkedIn article, one column, and larger text than the web page so it reads on a phone */
+:root{--paper:#fff;--ink-2:#4a4740}html,body{background:#fff}
+#chart{width:640px;padding:20px;background:#fff}#chart .fig{margin:0}#chart .tag{display:none}#chart a{color:inherit;text-decoration:none;border:0}
+#chart h3{font-size:27px}#chart .read{font-size:20px;font-weight:400;line-height:1.4}#chart .two{grid-template-columns:1fr;gap:26px}
+#chart .label,#chart h4,#chart th,#chart th.n{font-size:15px;letter-spacing:.04em}#chart td{font-size:18px;font-weight:400}#chart td.n{font-size:15.5px}#chart td *{font-size:max(1em,15px)}
+#chart .bar{grid-template-columns:var(--names,170px) 1fr;font-size:18px;font-weight:400;padding:4px 0}#chart .bar .t{font-size:16px}#chart .bar .t i{height:18px}
+#chart .mrow{grid-template-columns:84px 1fr 74px;font-size:16px}#chart .mrow .s{height:32px}#chart :is(.legend,.key,.cap){font-size:15px}
+#chart .ctx{opacity:.7}#chart svg.ch text{font-size:20px}#chart .two svg.ch text{font-size:13px}
+#chart .y-a3{--names:280px}#chart .y-a2 .bar .t{font-size:15px}
+#chart svg.ch text.v{stroke:#fff;stroke-width:5px;paint-order:stroke}</style></head><body class="key-view">
+<template id="full"><!--FULL--></template><template id="key"><!--KEY--></template>
+<script>const YEAR='/*YEAR*/',PICTURE='/*PICTURE*/';</script>
+<script>/*ART*/</script>
+<script>
+document.fonts.load('600 40px "Roboto Slab"').then(()=>Promise.all([document.fonts.load('300 40px "Roboto Slab"'),document.fonts.load('400 40px "Roboto Slab"'),document.fonts.load('400 12px "IBM Plex Mono"')])).then(()=>{try{
+const INK='#2b2b2b',SKY='#d9d0bd',GOLD='#c9a046';
+const text=(x,y,size,t,o='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${INK}" class="s" ${o}>${esc(t)}</text>`;
+function cover(){const base=715,k=1.7; // the PDF cover's skyline, drawn larger, with text big enough for a feed
+  return `<svg viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="${SKY}"/><circle cx="1650" cy="200" r="84" fill="#f2b630"/><rect y="${base}" width="1920" height="365" fill="${GOLD}"/><rect y="${base}" width="1920" height="6" fill="#f2eee3"/>
+  <g transform="translate(110 ${base}) scale(${k})">${skyline({x:0,w:1700/k,base:0,h:140,ink:INK,label:INK,sky:SKY,num:22,name:19})}</g>
+  ${text(100,230,200,YEAR,'font-weight="400" letter-spacing="-6"')}${text(110,325,76,'Construction tech funding','font-weight="400"')}${text(110,395,46,`${total} raised. Each floor is one of ${rounds} funding rounds.`,'font-weight="400"')}</svg>`}
+// every other picture is a chart from the Key points view, exactly as the report draws it
+document.body.innerHTML=PICTURE==='cover'?cover():`<div id="chart"><div class="${PICTURE}">${need(document.getElementById('key').content.querySelector('#'+PICTURE)?.outerHTML,PICTURE)}</div></div>`;
+document.body.dataset.height=Math.ceil(document.body.firstElementChild.getBoundingClientRect().height);
+}catch(e){document.body.textContent='';console.error(e)}});
+</script></body></html>
