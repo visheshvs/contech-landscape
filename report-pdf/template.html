@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ConTech Landscape /*YEAR*/ key points</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&display=block" rel="stylesheet">
+<style>
+:root{--paper:#f2eee3;--paper-2:#e9e3d3;--ink:#2b2b2b;--ink-2:#5f5b52;--rule:#cfc7b4;--ground:#c9a046;--accent:#7d5812;
+--c1:#c9a046;--c2:#b5654a;--c3:#7f9a8c;--c4:#5f7896;--c5:#8d6a91;--c6:#a39a5a;--c7:#c98a5b;--c8:#6f8f6a;--c9:#9b7b56;--c10:#4f8a8b;--c11:#b0805f;--c12:#857a9e;--c13:#a8a07e;--c14:#d0b071}
+*{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:300 13px/1.5 "Roboto Slab",Georgia,serif;color:var(--ink);background:#fff}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+b{font-weight:600}
+.page{position:relative;overflow:hidden;break-after:page;background:var(--paper);display:flex;flex-direction:column}
+.page:last-child{break-after:auto}
+.brand{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)}.brand a{color:inherit;text-decoration:none}
+h1{font-weight:400;line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+h2{font-weight:400;line-height:1.2;text-wrap:balance}
+h3{font-weight:600;font-size:14px;line-height:1.3}
+.muted{color:var(--ink-2)}
+.list{list-style:none;padding:0}.list li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--rule)}
+.list li>span:last-child{white-space:nowrap;font-weight:400}.list small{font-size:inherit;color:var(--ink-2)}
+.more{display:inline-block;margin-top:8px}
+.split{display:flex;height:26px}.split i{display:block;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}.key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--k)}
+.sky{display:block;width:100%;flex:none}.sky text{font-family:"Roboto Slab",serif;fill:var(--ink)}
+.go{display:flex;align-items:baseline;justify-content:space-between;gap:20px;background:var(--ground);color:var(--ink)}
+.go a{color:var(--ink);font-weight:600;white-space:nowrap}
+.bars .row{display:grid;align-items:center;gap:12px;padding:3px 0}.bars .row i{display:block;height:14px;min-width:2px}
+.bars .cell{display:flex;align-items:center;gap:8px;white-space:nowrap}
+
+/* B: four pages, US Letter, white inside so it prints cheaply */
+.b .page{width:816px;height:1055px;background:#fff;padding:52px 60px 0}
+.b .cover{background:var(--ground);padding:52px 0 0}.b .cover .in{padding:0 60px}
+.b .cover .brand,.b .cover .brand a{color:var(--ink)}
+.b .cover h1{font-size:64px;margin:78px 0 22px}.b .cover .lead{font-size:19px;max-width:560px}
+.b .cover .sky{margin-top:auto}
+.b h2{font-size:33px;margin:34px 0 10px;max-width:696px}.b .lead{font-size:15.5px;max-width:620px}
+.b h3{font-size:15.5px;margin:30px 0 10px}
+.b .bars .row{grid-template-columns:262px 1fr;padding:4.5px 0}
+.b .two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.b .foot{margin-top:auto;padding:14px 0 30px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)}
+.b .links{columns:2;column-gap:44px;list-style:none;padding:0}.b .links li{padding:4px 0;break-inside:avoid}
+.b .yr{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px;padding:5px 0}
+
+.b .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin-top:24px}
+.b .stats div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 18px;font-size:12.5px;color:var(--ink-2)}
+.b .stats strong{display:block;font-weight:300;font-size:36px;line-height:1.2;color:var(--ink)}.b .stats span{display:block;color:var(--ink)}
+.b .cols{display:flex;gap:44px;align-items:flex-end;border-bottom:1.5px solid var(--ink);padding:0 30px}.b .cols div{flex:1;text-align:center;font-weight:400}.b .cols i{display:block;margin-top:5px;min-height:2px}
+.b .colx{display:flex;gap:44px;padding:5px 30px 0;color:var(--ink-2)}.b .colx span{flex:1;text-align:center}
+.b .know{padding-left:18px;max-width:660px}.b .know li{margin:5px 0}
+</style></head><body>
+<template id="report"><!--REPORT--></template>
+<script>{
+// Every number below is read from the finished report page, so a rebuild picks up any change made there.
+const SITE='https://visheshvs.github.io/contech-landscape/',R=document.getElementById('report').content;
+const YEAR='/*YEAR*/',PREV=YEAR-1,LIVE=SITE+'report/?year='+YEAR;
+const $=(s,r=R)=>r.querySelector(s),$$=(s,r=R)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const to=(id,t)=>`<a href="${LIVE}#${id}">${t}</a>`;
+const usd=t=>{const m=/\$([\d.]+)([KMB]?)/.exec(t||'');return m?m[1]*({K:1e3,M:1e6,B:1e9}[m[2]]||1):0};
+const read=id=>$(`#${id} .read`).textContent.trim();
+const grab=(id,re)=>{const m=re.exec(read(id));if(!m)throw Error('Report wording changed: '+id+' '+re);return m.slice(1)};
+const bars=(id,root='')=>$$(`#${id} ${root} .bar`).map(b=>{const t=b.querySelector('.t'),v=t.textContent.trim();
+  const full=/<b>(.*?)<\/b>/.exec(b.dataset.tip||'');const d=document.createElement('i');d.innerHTML=full?full[1]:'';
+  return{short:b.firstElementChild.textContent.trim(),name:d.textContent||b.firstElementChild.textContent.trim(),text:v,money:v.split(' · ')[0],rest:v.split(' · ')[1]||'',usd:usd(v),color:/background:([^;]+)/.exec(t.querySelector('i').getAttribute('style'))[1]}});
+const mix=row=>({label:row.firstElementChild.textContent.trim(),total:row.lastElementChild.textContent.trim(),parts:[...row.querySelectorAll('.s i')].map(i=>{
+  const m=/· (.*?)<\/b>(.*?) \((.*?)\)/.exec(i.dataset.tip);return{name:m[1],pct:m[2],money:m[3],w:parseFloat(i.style.width),color:/background:([^;"]+)/.exec(i.getAttribute('style'))[1]}})});
+const stat=k=>$$('#y-a4 .stat').find(s=>s.querySelector('.k').textContent===k).querySelector('.v').textContent;
+
+
+const stats=$$('#y-a4 .stat').map(e=>[e.querySelector('.v').textContent,e.querySelector('.k').textContent,(e.querySelector('.d')||{}).textContent||'']);
+const total=stat('Disclosed funding'),rounds=stat('Funding rounds'),acq=stat('Acquisitions');
+// change on the year before, or null when that year has too few records to compare
+const [money,count]=stats.slice(0,2).map(s=>{const m=/([+−-])(\d+)%/.exec(s[2]);return m?m[2]*(m[1]==='+'?1:-1):null});
+const cats=bars('y-a1'),top=bars('y-a2'),fmt=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':'$'+Math.round(v/1e6)+'M';
+const share=n=>{const row=$$('#y-b8 .mrow').find(r=>r.firstElementChild.textContent.trim()==='$ '+n),p=row&&mix(row).parts.find(p=>p.name.startsWith('Robotics'));return p?parseInt(p.pct):0};
+const [topShare]=grab('y-a2',/took (\d+%)/),leader=top[0],big=leader.usd/usd(total)>=.2;
+const deals=$$('#y-b4 tr').slice(1).map(r=>{const c=r.children;return{name:c[1].querySelector('a').textContent,buyer:c[2].textContent.trim(),price:c[3].textContent.trim(),usd:usd(c[3].textContent)}});
+const priced=deals.filter(d=>d.usd).sort((a,b)=>b.usd-a.usd),listed=(priced.length?priced:deals).slice(0,5);
+const byYear=id=>{const m=new Map([['2024',0],['2025',0],['2026',0]]);$$(id+' rect').forEach(r=>{const [,y,v]=/· (\d{4})<\/b>(.*)/.exec(r.dataset.tip);if(m.has(y))m.set(y,usd(v))});return [...m]};
+const cols=(rows,color,h)=>{const mx=Math.max(...rows.map(r=>r[1]),1);return `<div class="cols">${rows.map(([y,v])=>`<div>${v?fmt(v):'$0'}<i style="height:${h*v/mx}px;background:${color}"></i></div>`).join('')}</div><div class="colx">${rows.map(([y])=>`<span>${y}</span>`).join('')}</div>`};
+const ASOF=$('#dated b').textContent.trim(),[hid,ofAll]=grab('y-b9',/(\d+) of (\d+) rounds/),robo=read('y-b13');
+
+// one tower per category; height is dollars raised, and on tall towers each floor is one round
+function sky(W,H,o={}){
+  const G=o.ground??58,pad=o.pad??52,gap=o.gap??9,n=cats.length,bw=(W-2*pad-gap*(n-1))/n,max=cats[0].usd,y0=H-G;let floors=0;
+  const t=cats.map((c,i)=>{const h=Math.max(2,(y0-(o.head??26))*c.usd/max),x=pad+i*(bw+gap),k=parseInt(c.rest),fh=h/k;let s=`<rect x="${x}" y="${y0-h}" width="${bw}" height="${h}" fill="${o.ink||c.color}"/>`;
+    if(fh>=2.3&&k>1&&h>30){floors++;for(let f=1;f<k;f++)s+=`<rect x="${x}" y="${y0-f*fh}" width="${bw}" height="${fh>6?1.2:.7}" fill="${o.line||'#f2eee3'}"/>`}
+    s+=`<text x="${x+bw/2}" y="${y0-h-7}" text-anchor="middle" font-size="${o.fs||11}">${c.money}</text>`;
+    const w=({Development:'Real estate',Sustainability:'Sustain- ability'}[c.short]||c.short).split(' '),L=w.length>1?[w.slice(0,-1).join(' '),w.at(-1)]:w;
+    return s+L.map((q,j)=>`<text x="${x+bw/2}" y="${y0+18+j*(o.fs||11)*1.2}" text-anchor="middle" font-size="${(o.fs||11)*.92}">${esc(q)}</text>`).join('')}).join('');
+  return{floors,svg:`<svg class="sky" viewBox="0 0 ${W} ${H}" role="img" aria-label="Funding by category">${o.noGround?`<rect y="${y0}" width="${W}" height="1.5" fill="#2b2b2b"/>`:`<rect y="${y0}" width="${W}" height="${G}" fill="#c9a046"/>`}${t}</svg>`}}
+const li=(a,b,c)=>`<li><span>${esc(a)}${b?` <small>${esc(b)}</small>`:''}</span><span>${c}</span></li>`;
+const barRows=list=>`<div class="bars">${list.map(c=>`<div class="row"><span>${esc(c.name)}</span><span class="cell"><i style="width:${290*c.usd/list[0].usd}px;background:${c.color}"></i>${c.money}<span class="muted">${c.rest}</span></span></div>`).join('')}</div>`;
+const more=(id,t)=>to(id,t).replace('<a','<a class="more"');
+const brand=r=>`<div class="brand"><a href="${SITE}">ConTech Landscape</a><span>${r}</span></div>`;
+const foot=n=>`<div class="foot"><a href="${LIVE}">Read the full report</a><span>${n} of 4</span></div>`;
+const five=cats.slice(0,5),others=cats.slice(5),sumO=others.reduce((s,c)=>s+c.usd,0);
+if(others.length)five.push({name:'Other',usd:sumO,money:fmt(sumO),rest:others.length+' categories',color:'#cfc7b4'});
+const headline=money===null?`${YEAR} in numbers`:Math.abs(money)<=5?`About the same money as ${PREV}, in ${count<0?'fewer':'more'} rounds`:`${money>0?'More':'Less'} money than ${PREV}, in ${count<0?'fewer':'more'} rounds`;
+const now=share(YEAR),was=share(PREV),roboTitle=now>=5?`Robotics took ${now}% of the money${was&&+PREV>=2024?`, ${now>was?'up':'down'} from ${was}%`:''}`:'Robotics and acquisitions';
+
+document.body.className='b';
+document.body.insertAdjacentHTML('beforeend',`<section class="page cover"><div class="in">${brand('Key points')}<h1>Construction tech funding in ${YEAR}</h1><p class="lead">Companies in the directory raised ${total} of disclosed funding across ${rounds} rounds.${big?` ${esc(leader.name)} alone raised ${leader.money} of it.`:''}</p><p style="margin-top:22px;font-size:16px"><a href="${LIVE}" style="color:var(--ink);font-weight:600">Read the full report</a></p></div>${sky(816,520,{ink:'#2b2b2b',line:'#c9a046',pad:60,ground:64}).svg}</section>
+<section class="page">${brand('Headline numbers')}<h2>${headline}</h2>
+<div class="stats">${stats.map(([v,k,d])=>`<div><strong>${v}</strong><span>${k}</span>${d||'&nbsp;'}</div>`).join('')}</div>${more('y-a4','See the headline numbers online')}
+<h3 style="margin-top:44px">Funding raised per year</h3>${cols(byYear('#t-a4'),'#c9a046',270)}${more('t-a4','See earlier years and deal counts')}${foot(2)}</section>
+<section class="page">${brand('Where the money went')}<h2>${esc(cats[0].name)} raised the most, ${cats[0].money}</h2><p class="lead">The top 12 companies took ${topShare} of the year's disclosed funding.${big?` Without ${esc(leader.name)}, the year's total would be about ${fmt(usd(total)-leader.usd)}.`:''}</p>
+<h3 style="margin-top:40px">Funding by category</h3>${barRows(five)}${more('y-a1','See every category')}
+<h3 style="margin-top:48px">Companies that raised the most</h3>${barRows(top.slice(0,5))}${more('y-a2','See the top 12')}${foot(3)}</section>
+<section class="page">${brand('Robotics and acquisitions')}<h2>${roboTitle}</h2><p class="lead">${esc(robo)}</p>
+<h3>Robotics funding per year</h3>${cols(byYear('#y-b13'),'#b5654a',130)}${more('y-b13','See the companies behind it')}
+<h3 style="margin-top:34px">${acq==='1'?'1 company was':acq+' companies were'} bought${priced.length?`, ${priced.length} at a public price`:''}</h3><ul class="list">${listed.map(d=>li(d.name,'to '+d.buyer,d.price)).join('')}</ul>${more('y-b4','See every acquisition')}
+<h3 style="margin-top:34px">What to know</h3><ul class="know"><li>This covers companies in our directory, not the whole market.</li><li>${hid} of ${ofAll} rounds gave no amount, so dollar totals are minimums.</li><li>Part of the change between years may be our records, because some years are covered better than others.</li><li>${ASOF} ${to('methods','How the numbers are counted')}</li></ul>${foot(4)}</section>`);
+// a page whose content does not fit is a build error, never a silently cropped PDF
+document.fonts.ready.then(()=>{if([...document.querySelectorAll('.page')].some(p=>p.scrollHeight>p.clientHeight+1))document.body.textContent=''});
+}</script></body></html>

@@ -46,15 +46,14 @@ h4{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 .tabs button small{display:block;font:400 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
 .opts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;flex-basis:100%}
 .opts #pdf{margin-left:auto}
-#trends-opts{margin-top:20px}
 .seg{display:flex;align-items:center;gap:0}
 .seg .label{margin-right:8px}
 .seg button{font:400 12px var(--mono);padding:6px 10px;border:1px solid var(--rule);background:none;color:var(--ink-2);cursor:pointer;margin-left:-1px}
 .seg button[aria-pressed="true"]{background:var(--paper-2);color:var(--ink);border-color:var(--ink);position:relative}
 
 @media (min-width:1180px){.controls{position:sticky;top:52px}
-  /* the sticky row belongs to the year report, so other sections can sit right under the header */
-  #year,#year-h,#trends,#trends *,#methods,#methods *{scroll-margin-top:-130px}}
+  /* the bar starts below this heading, so it isn't covering anything yet */
+  #year-h{scroll-margin-top:-130px}}
 @media (max-width:1179px){html{scroll-padding-top:70px}}
 
 /* figures: numbered by position, A1, A2… in the year report and B1, B2… in the trends */
