@@ -92,13 +92,26 @@ def cover(c):
     picture(page("template.html", "2026", COVER=c, ONLY="cover"), "816,1056", 2, HERE / "drafts" / f"cover-{c}.png")
 
 
+CHARTS = {"cover": "cover", "funding": "t-a4", "robotics": "y-b8", "raises": "y-a2", "acquisitions": "y-b4", "investors": "y-a3"}
+
+
 def linkedin(n):
-    picture(page("linkedin.html", "2026", PICTURE=n), "1920,1080", 1, HERE / "linkedin" / f"{n}.png")
+    src = page("linkedin.html", "2026", PICTURE=CHARTS[n])
+    if n == "cover":
+        return picture(src, "1920,1080", 1, HERE / "linkedin" / "cover.png")
+    # charts differ in height, so measure first and make the picture fit
+    dump = pathlib.Path(tmp, f"{n}-size.html")
+    with open(dump, "wb") as out:
+        finish(chrome("m" + n, "--window-size=900,1200", "--dump-dom", src.as_uri(), stdout=out), lambda: b"</html>" in dump.read_bytes()[-200:], n)
+    size = re.search(r'<body[^>]*data-height="(\d+)"', dump.read_text())
+    if not size:
+        sys.exit(f"{n}: the chart did not draw")
+    picture(src, f"900,{size[1]}", 2, HERE / "linkedin" / f"{n}.png")
 
 
 for folder in [DOCS / "report" / "pdf", HERE / "drafts", HERE / "linkedin"]:
     folder.mkdir(exist_ok=True)
-make, items = {"covers": (cover, "abc"), "linkedin": (linkedin, ["cover", "funding", "robotics", "raises", "acquisitions", "investors"])}.get(what, (pdf, YEARS))
+make, items = {"covers": (cover, "abc"), "linkedin": (linkedin, list(CHARTS))}.get(what, (pdf, YEARS))
 if what != "pdf":
     read_report("2026", "full"), read_report("2026", "key")
 with ThreadPoolExecutor(3) as pool:  # three at a time
