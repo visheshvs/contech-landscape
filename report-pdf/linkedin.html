@@ -6,8 +6,8 @@
 /* white like a LinkedIn article, one column, and larger text than the web page so it reads on a phone */
 :root{--paper:#fff;--ink-2:#4a4740}html,body{background:#fff}
 #chart{width:640px;padding:20px;background:#fff}#chart .fig{margin:0}#chart .tag{display:none}#chart a{color:inherit;text-decoration:none;border:0}
-#chart h3{font-size:27px}#chart .read{font-size:20px;font-weight:400;line-height:1.4}#chart .two{grid-template-columns:1fr;gap:26px}
-#chart .label,#chart h4,#chart th,#chart th.n{font-size:15px;letter-spacing:.04em}#chart td{font-size:18px;font-weight:400}#chart td.n{font-size:15.5px}#chart td *{font-size:max(1em,15px)}
+#chart h3,#chart h4{font:600 19px/1.4 var(--slab);letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 14px}#chart .years h4{margin-top:30px}#chart .two{grid-template-columns:1fr;gap:26px}
+#chart .label,#chart th,#chart th.n{font-size:15px;letter-spacing:.04em}#chart td{font-size:18px;font-weight:400}#chart td.n{font-size:15.5px}#chart td *{font-size:max(1em,15px)}
 #chart .bar{grid-template-columns:var(--names,170px) 1fr;font-size:18px;font-weight:400;padding:4px 0}#chart .bar .t{font-size:16px}#chart .bar .t i{height:18px}
 #chart .mrow{grid-template-columns:84px 1fr 74px;font-size:16px}#chart .mrow .s{height:32px}#chart :is(.legend,.key,.cap){font-size:15px}
 #chart .ctx{opacity:.7}#chart svg.ch text{font-size:20px}#chart .two svg.ch text{font-size:13px}
@@ -26,6 +26,10 @@ function cover(){const base=715,k=1.7; // the PDF cover's skyline, drawn larger,
   ${text(100,230,200,YEAR,'font-weight="400" letter-spacing="-6"')}${text(110,325,76,'Construction tech funding','font-weight="400"')}${text(110,395,46,`${total} raised. Each floor is one of ${rounds} funding rounds.`,'font-weight="400"')}</svg>`}
 // every other picture is a chart from the Key points view, exactly as the report draws it
 document.body.innerHTML=PICTURE==='cover'?cover():`<div id="chart"><div class="${PICTURE}">${need(document.getElementById('key').content.querySelector('#'+PICTURE)?.outerHTML,PICTURE)}</div></div>`;
+// the article's own heading and text tell the story, so each chart gets only a short title
+const TITLES={'t-a4':['Disclosed funding per year','Median round size by stage'],'y-b8':['Share of dollars and rounds, 2026','Robotics funding by year'],'y-a2':['Most raised in 2026'],'y-b4':['2026 acquisitions with a public price'],'y-a3':['Investors by rounds joined, 2026','Investors by size of rounds led, 2026']}[PICTURE];
+if(TITLES){const c=document.getElementById('chart');c.querySelector('.read')?.remove();const h3=c.querySelector('h3'),h4=[...c.querySelectorAll('h4')];
+  const spots=h4.length===TITLES.length?(h3.remove(),h4):[h3,...h4];if(spots.length!==TITLES.length)throw Error('Titles do not match the chart');spots.forEach((h,i)=>h.textContent=TITLES[i])}
 document.body.dataset.height=Math.ceil(document.body.firstElementChild.getBoundingClientRect().height);
 }catch(e){document.body.textContent='';console.error(e)}});
 </script></body></html>
