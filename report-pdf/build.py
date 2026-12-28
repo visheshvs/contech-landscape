@@ -102,11 +102,11 @@ def linkedin(n):
     # charts differ in height, so measure first and make the picture fit
     dump = pathlib.Path(tmp, f"{n}-size.html")
     with open(dump, "wb") as out:
-        finish(chrome("m" + n, "--window-size=900,1200", "--dump-dom", src.as_uri(), stdout=out), lambda: b"</html>" in dump.read_bytes()[-200:], n)
+        finish(chrome("m" + n, "--window-size=640,1200", "--dump-dom", src.as_uri(), stdout=out), lambda: b"</html>" in dump.read_bytes()[-200:], n)
     size = re.search(r'<body[^>]*data-height="(\d+)"', dump.read_text())
     if not size:
         sys.exit(f"{n}: the chart did not draw")
-    picture(src, f"900,{size[1]}", 2, HERE / "linkedin" / f"{n}.png")
+    picture(src, f"640,{size[1]}", 3, HERE / "linkedin" / f"{n}.png")
 
 
 for folder in [DOCS / "report" / "pdf", HERE / "drafts", HERE / "linkedin"]:

@@ -21,13 +21,13 @@ function crane(x,base,top,arm,drop,ink,dir=-1,w=9){let d=`M${x},${base}V${top}M$
 const stars=(n,W,H,c)=>Array.from({length:n},()=>{const s=rnd()<.2?3:2;return `<rect x="${(rnd()*W).toFixed(1)}" y="${(rnd()*H).toFixed(1)}" width="${s}" height="${s}" fill="${c}" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`}).join('');
 
 // the skyline: one building per category, one floor per funding round, cranes over the categories that grew most
-function skyline({x,w,base,h,ink,line,label,sky}){const max=Math.max(...cats.map(c=>c.n)),gap=w*.014,bw=(w-gap*(cats.length-1))/cats.length,fh=h/max;let back='',s='',used=[];
+function skyline({x,w,base,h,ink,label,sky,num=12,name=11}){const max=Math.max(...cats.map(c=>c.n)),gap=w*.014,bw=(w-gap*(cats.length-1))/cats.length,fh=h/max;let back='',s='',used=[];
   mainCats.forEach(n=>{const i=cats.findIndex(c=>c.name===n);if(i>0&&cats[i].n&&used.length<2&&used.every(j=>Math.abs(i-j)>2))used.push(i)});
   used.forEach(i=>{back+=crane(x+i*(bw+gap)-gap/2-4.5,base,base-Math.max(...cats.slice(Math.max(0,i-2),i+1).map(c=>c.n))*fh-62,92,26,ink)});
   cats.forEach((c,i)=>{const X=x+i*(bw+gap);for(let f=0;f<c.n;f++)s+=`<rect x="${X}" y="${base-(f+1)*fh}" width="${bw}" height="${fh-1.6}" fill="${ink}"/>`;
     if(c.n)s+=`<rect x="${X-2}" y="${base-c.n*fh-3}" width="${bw+4}" height="2.5" fill="${ink}"/>`;else s+=`<rect x="${X+1}" y="${base-fh}" width="${bw-2}" height="${fh}" fill="none" stroke="${ink}" stroke-dasharray="3 3"/>`;
-    s+=`<text x="${X+bw/2}" y="${base-Math.max(c.n,1)*fh-10}" text-anchor="middle" font-size="12" fill="${ink}" stroke="${sky}" stroke-width="4" paint-order="stroke" class="m">${c.n}</text>`+
-      `<text transform="translate(${X+bw/2+4} ${base+18}) rotate(-90)" text-anchor="end" font-size="11" fill="${label}" class="m">${esc(c.name)}</text>`});
+    s+=`<text x="${X+bw/2}" y="${base-Math.max(c.n,1)*fh-10}" text-anchor="middle" font-size="${num}" fill="${ink}" stroke="${sky}" stroke-width="4" paint-order="stroke" class="m">${c.n}</text>`+
+      `<text transform="translate(${X+bw/2+name*.36} ${base+name*1.6}) rotate(-90)" text-anchor="end" font-size="${name}" fill="${label}" class="m">${esc(c.name)}</text>`});
   return back+s}
 
 // the year as four buildings; one window is lit for every funding round
