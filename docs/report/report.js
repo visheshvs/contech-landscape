@@ -133,7 +133,7 @@ function delta(a,b,unit=''){if(S.year-1<DENSE_FROM)return `<span class="d">${S.y
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fd=d=>!d?'undated':d.length>=7?`${MON[+d.slice(5,7)-1]} ${d.slice(0,4)}`:d.slice(0,4);
 const longDate=d=>{if(!d)return '';const t=new Date(d+'T00:00:00');return t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
-const co=n=>`<a href="../?q=${encodeURIComponent(n)}#directory">${esc(n)}</a>`;
+const co=n=>`<a href="../?co=${encodeURIComponent(n)}#directory">${esc(n)}</a>`;
 const tipAttr=(t,...lines)=>` data-tip="${esc(`<b>${esc(t)}</b>`+lines.map(esc).join('<br>'))}"`;
 const niceMax=v=>{if(v<=0)return 1;const p=10**Math.floor(Math.log10(v));for(const m of [1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p};
 const ruleWord=()=>S.rule==='main'?'each company counted once, in its main (first-listed) category':'each company counted in full in every category it serves, so categories add up to more than the total';
