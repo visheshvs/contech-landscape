@@ -167,14 +167,15 @@ function stackCols(years,series,fmt,{ctx=y=>y<DENSE_FROM,H=300}={}){
 /* =========================================================
    THE YEAR TAB
    ========================================================= */
-/* contents list under the headline numbers: one link per topic, each starting at the figure named here */
-const TOPICS=[['y-a1','Where the money went'],['y-a2','Largest raises'],['y-a3','Investors'],['y-b2','Round stages and sizes'],['y-b4','Acquisitions'],
+/* contents lists: one link per topic, each starting at the figure named here */
+const YEAR_TOPICS=[['y-a1','Where the money went'],['y-a2','Largest raises'],['y-a3','Investors'],['y-b2','Round stages and sizes'],['y-b4','Acquisitions'],
   ['y-b6','Geography and customers'],['y-b8','AI and robotics'],['y-b9','Undisclosed rounds'],['y-a5','Top 3 categories in depth']];
-function contents(){
-  const ids=[...document.querySelectorAll('#year-body .fig')].map(f=>f.id),T=TOPICS.map(([id,t])=>({id,t,i:ids.indexOf(id)})).filter(t=>t.i>=0);
-  const row=(id,t,k)=>`<li><a href="#${id}"><span>${k}</span>${t}</a></li>`;
-  return `<nav class="contents noprint" aria-labelledby="contents-h"><h4 id="contents-h">In this report</h4><ul>${T.map((t,n)=>{
-    const a=t.i+1,b=n+1<T.length?T[n+1].i:ids.length;return row(t.id,t.t,b>a?`A${a}–A${b}`:`A${a}`)}).join('')}${row('trends','Multi-year trends','B')}${row('methods','Methods and caveats','C')}</ul></nav>`;
+const TREND_TOPICS=[['t-a4','Funding by year and category'],['t-b2','Round stages'],['t-b8','AI and robotics'],['t-b3','Round sizes'],['t-b1','Crowding and new companies'],
+  ['t-a2','Top receivers and investors'],['t-b4','Who bought whom'],['t-b5','Time between rounds']];
+function contents(body,topics,letter,title){
+  const ids=[...document.querySelectorAll(body+' .fig')].map(f=>f.id),T=topics.map(([id,t])=>({id,t,i:ids.indexOf(id)})).filter(t=>t.i>=0);
+  return `<nav class="contents noprint" aria-label="${title}"><h4>${title}</h4><ul>${T.map((t,n)=>{
+    const a=t.i+1,b=n+1<T.length?T[n+1].i:ids.length;return `<li><a href="#${t.id}"><span>${b>a?`${letter}${a}–${letter}${b}`:`${letter}${a}`}</span>${t.t}</a></li>`}).join('')}</ul></nav>`;
 }
 
 function renderYear(){
@@ -183,7 +184,6 @@ function renderYear(){
   const cos=new Set(R.map(e=>e.co)),deals=EV.filter(e=>e.y===Y&&(e.type==='IPO / listing'||e.type==='PE / majority investment'));
   const cur=Y===+ASOF.slice(0,4);
   $('#posted').textContent=`Posted on ${longDate(POSTED)}`;
-  $('#year-title').textContent=`The ${Y} report`;
   let h='';
 
   /* A4 headline numbers */
@@ -288,7 +288,7 @@ function renderYear(){
   h+=renderDives(Y,C.filter(c=>c.usd).slice(0,3));
 
   $('#year-body').innerHTML=h;
-  $('#y-a4').insertAdjacentHTML('afterend',contents());
+  $('#y-a4').insertAdjacentHTML('afterend',contents('#year-body',YEAR_TOPICS,'A','In the year report'));
   $('#print-head').textContent=`ConTech Landscape · ${Y} year-end report${cur?' (year to date)':''} · data as of ${longDate(ASOF)} · ${location.origin}${location.pathname}?year=${Y}`;
 }
 
@@ -446,6 +446,7 @@ function renderTrends(){
   h+=renderGaps();
 
   $('#trends-body').innerHTML=h;
+  $('#trends-contents').innerHTML=contents('#trends-body',TREND_TOPICS,'B','In the multi-year trends');
 }
 
 function scatter(){
@@ -560,11 +561,15 @@ function renderTabs(){
 }
 function renderAll(){renderTabs();renderYear();renderTrends();renderMethods();buildToc();writeURL()}
 
-$('#controls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.y){S.year=+b.dataset.y}else if(b.dataset.rule){S.rule=b.dataset.rule}else if(b.dataset.out){S.out=b.dataset.out==='1'}else return;
-  renderAll()});
+// a new year starts from the top of the page; the two switches also sit in the trends and keep your place
+const pickYear=y=>{S.year=y;renderAll();scrollTo({top:0})};
+$('main').addEventListener('click',e=>{const b=e.target.closest('[data-y],[data-rule],[data-out]');if(!b)return;
+  if(b.dataset.y){pickYear(+b.dataset.y);return}
+  const at=b.getBoundingClientRect().top;
+  if(b.dataset.rule){S.rule=b.dataset.rule}else if(b.dataset.out){S.out=b.dataset.out==='1'}else return;
+  renderAll();scrollBy({top:b.getBoundingClientRect().top-at,behavior:'instant'})});
 $('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const i=YEARS.indexOf(S.year)+(e.key==='ArrowRight'?1:-1);
-  if(YEARS[i]){S.year=YEARS[i];renderAll();$(`#tabs [data-y="${S.year}"]`).focus()}});
+  if(YEARS[i]){pickYear(YEARS[i]);$(`#tabs [data-y="${S.year}"]`).focus({preventScroll:true})}});
 $('#trends').addEventListener('click',e=>{const b=e.target.closest('[data-seg="a1"] button');if(!b)return;a1mode=b.dataset.v;renderTrends();buildToc()});
 
 // tooltip
@@ -600,7 +605,8 @@ panel.onclick=e=>{if(e.target.closest('a')){openToc(false);document.activeElemen
 document.addEventListener('click',e=>{if(!toc.contains(e.target))openToc(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){openToc(false);tip.hidden=true}});
 function spy(){
-  let cur=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=140)cur=i});
+  const bar=$('#controls').getBoundingClientRect(),line=getComputedStyle($('#controls')).position==='sticky'&&bar.top<=53&&bar.bottom>53?bar.bottom+45:140;
+  let cur=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=line)cur=i});
   if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=heads.length-1;
   [dashes,panel].forEach(l=>[...l.children].forEach((c,i)=>c.classList.toggle('on',i===cur)));
   const sec=cur<0?'':heads[cur].closest('section')?.id||'';

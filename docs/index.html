@@ -169,11 +169,10 @@ html.theming .hero,html.theming .hero :is(*,*::before,*::after):not(.orbit,.orbi
 .notice-btn{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);color:var(--ink);text-decoration:none}
 .notice-btn.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 a.notice-btn:hover,a.notice-btn:focus-visible{border-color:var(--ink)}
-.notice-btn[aria-disabled="true"]{cursor:default}
-.notice-btn[aria-disabled="true"]:not(.main){opacity:.6}
 
 /* ---------- Sections ---------- */
 section.block{padding:88px 0 40px}
+#visualizations{padding-bottom:0}#visualizations .contents{margin-top:0}
 .sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;border-top:1px solid var(--ink);padding-top:18px;margin-bottom:36px}
 .sec-head .idx{font-family:var(--mono);font-size:13px;color:var(--accent)}
 .sec-head h2{margin:0;font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:.01em}
@@ -323,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="viz.css?v=6">
+<link rel="stylesheet" href="viz.css?v=7">
 </head>
 <body>
 
@@ -378,13 +377,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <p>A look back at the year in construction technology: funding, acquisitions and which categories are getting crowded, with past years to compare.</p>
       </div>
       <div class="notice-btns">
-        <span class="notice-btn main" aria-disabled="true">2026 report · 28 December</span>
-        <span class="notice-btn" aria-disabled="true">2025</span>
-        <span class="notice-btn" aria-disabled="true">2024</span>
+        <a class="notice-btn main" href="report/?year=2026">2026 report · 28 December</a>
+        <a class="notice-btn" href="report/?year=2025">2025</a>
+        <a class="notice-btn" href="report/?year=2024">2024</a>
       </div>
     </div>
   </div>
 </aside>
+
+<section class="block" id="visualizations">
+  <div class="wrap">
+    <div class="sec-head"><div class="idx">{B}</div><div>
+      <h2>Visualizations</h2>
+      <p>How the companies in the directory are spread across projects, customers, funding and places.</p>
+    </div></div>
+    <nav class="contents" id="viz-contents" aria-label="In the visualizations"></nav>
+  </div>
+</section>
 
 <section class="block viz" id="lifecycle" data-title="Where the tools sit in a project">
   <div class="wrap">
@@ -714,7 +723,7 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
   const secs=[...document.querySelectorAll('#landscape, main section.block')];
   let ticking=false;
   function spy(){ticking=false;const y=$('.top').offsetHeight+40;let cur=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<=y)cur=s;
-    const key=cur.classList.contains('viz')?'viz':cur.id;
+    const key=cur.classList.contains('viz')||cur.id==='visualizations'?'viz':cur.id;
     document.querySelectorAll('#nav [data-sec]').forEach(n=>n.toggleAttribute('aria-current',false));
     const n=document.querySelector(`#nav [data-sec="${key}"]`);if(n){n.setAttribute('aria-current','true');const nav=$('#nav'),l=n.offsetLeft-nav.offsetLeft;if(l<nav.scrollLeft||l+n.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=l-16}
     menu.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.id===cur.id))}
@@ -722,10 +731,13 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
   window.spy=spy;spy();
 })();
 
+/* contents list at the top of {B} */
+$('#viz-contents').innerHTML='<h4 class="label">In the visualizations</h4><ul>'+[...document.querySelectorAll('section.viz')].map((s,i)=>`<li><a href="#${s.id}"><span>B.${i+1}</span>${s.dataset.title}</a></li>`).join('')+'</ul>';
+
 /* section tracker */
 (function(){
   const toc=$('#toc'),dashes=$('#toc-dashes'),panel=$('#toc-panel'),hero=$('#landscape');
-  const items=[{t:'Landscape',el:hero},{t:'Visualizations',el:document.querySelector('section.viz')},
+  const items=[{t:'Landscape',el:hero},{t:'Visualizations',el:$('#visualizations')},
     ...[...document.querySelectorAll('section.viz')].map(s=>({t:s.dataset.title,el:s,sub:1})),
     {t:'Directory',el:$('#directory')},{t:'Add your company',el:$('#submit')},{t:'About the data',el:$('#about')}];
   items.forEach(o=>{const i=document.createElement('i');if(o.sub)i.className='sub';dashes.append(i);
@@ -739,7 +751,7 @@ $('#showTpl').onclick=()=>showTpl($('#tpl').hidden);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false)}});
   function track(){
     toc.classList.toggle('away',hero.getBoundingClientRect().bottom>innerHeight*.5);
-    let cur=0;items.forEach((o,i)=>{if(i!==1&&o.el.getBoundingClientRect().top<=110)cur=i}); // item 1 shares a section with the first figure
+    let cur=0;items.forEach((o,i)=>{if(o.el.getBoundingClientRect().top<=110)cur=i});
     if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=items.length-1;
     [dashes,panel].forEach(l=>[...l.children].forEach((c,i)=>c.classList.toggle('on',i===cur)));
   }
