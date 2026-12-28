@@ -61,6 +61,8 @@ h4{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 .fig .tag::before{content:"A" counter(fig)}#trends-body .tag::before{content:"B" counter(fig)}
 .fig{margin:44px 0 0;break-inside:avoid}
 .fig .tag{font:500 11px var(--mono);color:var(--accent);letter-spacing:.08em}
+.key-view .fig .tag{display:none}/* the numbers would differ from the full report's */
+.brief h4 i{display:inline-block;width:10px;height:10px;margin-right:8px}.brief p{margin:0}
 .fig .read{margin:6px 0 16px;max-width:760px}
 .fig .cap{font:400 12.5px/1.5 var(--mono);color:var(--ink-2);margin:10px 0 0;max-width:760px}
 .fig .toggle{margin:0 0 12px}
