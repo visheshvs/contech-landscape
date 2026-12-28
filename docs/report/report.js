@@ -14,7 +14,7 @@ const YEARS=[2026,2025,2024];                 // one tab per year
 const TREND_YEARS=[2021,2022,2023,2024,2025,2026];
 const DENSE_FROM=2024;                        // earlier years are context, not trend
 const OUTLIER=250e6;                          // "Rounds of $250M+" switch
-const POSTED='2026-12-28';                    // release day, shown under the report title
+const POSTED='2026-12-28';                    // release day, shown in the note under the report title
 const MIN_ROUNDS=3;                           // A7: a category needs this many rounds in either year
 
 const CATS=[
@@ -159,8 +159,8 @@ function mixRows(rows){ // rows: {label, parts:[{k,v,c}], note, ctx}
 function seg(name,opts,cur){return `<div class="seg toggle" data-seg="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('')}</div>`}
 
 /* stacked columns: years on x, series stacked */
-function stackCols(years,series,fmt,{ctx=y=>y<DENSE_FROM,H=300,W=760}={}){
-  const L=58,R=10,T=22,B=28,iw=W-L-R,ih=H-T-B;
+function stackCols(years,series,fmt,{ctx=y=>y<DENSE_FROM,H=300,W=760,L=58,R=10}={}){
+  const T=22,B=28,iw=W-L-R,ih=H-T-B;
   const tot=years.map((_,i)=>sum(series,s=>s.vals[i])),max=niceMax(Math.max(...tot,1)),bw=iw/years.length*.6;
   let g='';for(let k=0;k<=4;k++){const y=T+ih-ih*k/4;g+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-8}" y="${y+4}" text-anchor="end">${fmt(max*k/4)}</text>`}
   years.forEach((yr,i)=>{const x=L+iw*(i+.5)/years.length-bw/2;let y=T+ih;
@@ -194,7 +194,6 @@ function renderYear(){
   const usd=sum(R,e=>e.usd),usdP=sum(RP,e=>e.usd),dis=R.filter(e=>e.usd);
   const cos=new Set(R.map(e=>e.co)),deals=EV.filter(e=>e.y===Y&&(e.type==='IPO / listing'||e.type==='PE / majority investment'));
   const cur=Y===+ASOF.slice(0,4);
-  $('#posted').textContent=`Posted on ${longDate(POSTED)}`;
   let h='';
 
   /* A4 headline numbers */
@@ -255,7 +254,7 @@ function renderYear(){
   /* B4 acquisitions this year */
   const priced=A.filter(e=>e.usd).sort((a,b)=>b.usd-a.usd),AL=S.key&&priced.length?priced:[...A].sort((a,b)=>a.date.localeCompare(b.date));
   h+=fig('y-b4',`Acquisitions in ${Y}`,
-    A.length?`${A.length} companies in the directory were bought in ${Y}${A.filter(e=>e.usd).length?`; ${A.filter(e=>e.usd).length} with a public price`:', none with a public price'}.`:`No acquisitions of directory companies are recorded for ${Y}.`,
+    A.length?`${A.length} compan${A.length===1?'y':'ies'} in the directory ${A.length===1?'was':'were'} bought in ${Y}${A.filter(e=>e.usd).length?`; ${A.filter(e=>e.usd).length} with a public price`:', none with a public price'}.`:`No acquisitions of directory companies are recorded for ${Y}.`,
     A.length?`<div class="scroll"><table><tr><th>Date</th><th>Company bought</th><th>Buyer</th><th class="n">Price</th></tr>${AL.map(e=>`<tr><td class="muted">${fd(e.date)}</td><td>${co(e.co)}<span class="sub">${esc(short(mainCat(e.x)))}</span></td><td>${esc(e.acq||'–')}</td><td class="n">${e.usd?fm(e.usd):'<span class="muted">undisclosed</span>'}</td></tr>`).join('')}</table></div>`:'',
     S.key?'':'<a href="#t-b4">See every buyer over time</a>');
 
@@ -394,18 +393,18 @@ function renderTrends(){
   const MED=STAGES.map(s=>RY.map((r,i)=>{const a=r.filter(e=>e.usd&&stageOf(e.type)===s.k).map(e=>e.usd);return {n:a.length,v:a.length?median(a):0,few:a.length<5||YS[i]<DENSE_FROM}}));
   // shade by size on a log scale: medians run from under $1M to over $100M
   const lg=MED.flat().filter(m=>m.v).map(m=>Math.log(m.v)),lo=Math.min(...lg),hi=Math.max(...lg),shade=v=>Math.round(6+54*(Math.log(v)-lo)/(hi-lo||1));
-  const medians=`<div class="scroll"><table class="heat"><tr><th>Stage</th>${YS.map(y=>`<th class="n">${y}</th>`).join('')}</tr>${STAGES.map((s,j)=>`<tr><td>${esc(s.k)}</td>${MED[j].map((m,i)=>`<td class="n${m.v?'':' muted'}"${m.v?` style="--g:${shade(m.v)}%"`:''}${tipAttr(`${s.k} · ${YS[i]}`,`${m.n} disclosed rounds`)}>${m.v?fm(m.v)+(m.few?STAR:''):'–'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  const medTable=`<table class="heat"><tr><th>Stage</th>${YS.map(y=>`<th class="n">${y}</th>`).join('')}</tr>${STAGES.map((s,j)=>`<tr><td>${esc(s.k)}</td>${MED[j].map((m,i)=>`<td class="n${m.v?'':' muted'}"${m.v?` style="--g:${shade(m.v)}%"`:''}${tipAttr(`${s.k} · ${YS[i]}`,`${m.n} disclosed rounds`)}>${m.v?fm(m.v)+(m.few?STAR:''):'–'}</td>`).join('')}</tr>`).join('')}</table>`;
 
   /* A4 totals per year */
   const AY=YS.map(acqsIn),DL=YS.map(y=>EV.filter(e=>e.y===y&&(e.type==='IPO / listing'||e.type==='PE / majority investment')));
   const last=YS.length-1,b=YS.indexOf(DENSE_FROM);
   h+=fig('t-a4',S.key?'Funding raised per year':'Funding raised and acquisitions per year',
     `Disclosed funding went from ${fm(sum(RY[b],e=>e.usd))} in ${DENSE_FROM} to ${fm(sum(RY[last],e=>e.usd))} in ${YS[last]}.${S.out||S.key?'':` Without rounds of ${fm(OUTLIER)}+, ${DENSE_FROM} would be ${fm(sum(RY[b].filter(e=>!(e.usd>=OUTLIER)),e=>e.usd))}.`}${outWord()}`,
-    stackCols(YS,[{k:'Disclosed funding',c:'var(--ground)',vals:RY.map(r=>sum(r,e=>e.usd))}],fm,{H:260})+
-    (S.key?`<h4>Median round size</h4>${medians}`:`<div class="scroll"><table class="heat"><tr><th>Year</th>${YS.map(y=>`<th class="n">${y}</th>`).join('')}</tr>
+    `<div class="scroll years">`+stackCols(YS,[{k:'Disclosed funding',c:'var(--ground)',vals:RY.map(r=>sum(r,e=>e.usd))}],fm,{H:260,L:140,R:0})+
+    (S.key?`<h4>Median round size</h4>${medTable}`:`<table class="heat"><tr><th>Year</th>${YS.map(y=>`<th class="n">${y}</th>`).join('')}</tr>
       ${[['Funding rounds',RY.map(r=>r.length)],['Rounds with an amount',RY.map(r=>r.filter(e=>e.usd).length)],['Acquisitions',AY.map(a=>a.length)],
         ['Acquisitions with a price',AY.map(a=>a.filter(e=>e.usd).length)],['Listings and buyouts',DL.map(a=>a.length)]].map(([k,v])=>{const mx=Math.max(1,...v); // each row has its own scale
-        return `<tr><td>${k}</td>${v.map(n=>`<td class="n"${n?` style="--g:${Math.round(6+54*n/mx)}%"`:''}>${n}</td>`).join('')}</tr>`}).join('')}</table></div>`),
+        return `<tr><td>${k}</td>${v.map(n=>`<td class="n"${n?` style="--g:${Math.round(6+54*n/mx)}%"`:''}>${n}</td>`).join('')}</tr>`}).join('')}</table>`)+'</div>',
     S.key?key(PALE(),FEW):key(PALE(),RAMP('Fewer','More')+', row by row'));
 
   /* A1 stacked by category */
@@ -429,7 +428,7 @@ function renderTrends(){
 
   /* B3 median by stage and year */
   h+=fig('t-b3','Median round size by stage and year','The median is the middle round, so a few huge rounds don\'t distort it.',
-    medians,
+    `<div class="scroll">${medTable}</div>`,
     key(RAMP('Smaller','Larger'),FEW));
 
   /* B1 capital vs crowding */
@@ -596,11 +595,12 @@ function renderMethods(){
    PAGE: tabs, switches, tooltip, theme, section tracker, PDF
    ========================================================= */
 function renderTabs(){
-  $('#tabs').innerHTML=YEARS.map(y=>`<button type="button" role="tab" aria-selected="${y===S.year}" data-y="${y}">${y}${y===+ASOF.slice(0,4)?'<small>to date</small>':y<DENSE_FROM+1?'<small>baseline</small>':'<small>full year</small>'}</button>`).join('');
+  $('#tabs').innerHTML=YEARS.map(y=>`<button type="button" role="tab" aria-selected="${y===S.year}" data-y="${y}" title="${y===+ASOF.slice(0,4)?'Year to date':y<DENSE_FROM+1?'First year with full records':'Full year'}">${y}</button>`).join('');
   document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rule===S.rule));
   document.querySelectorAll('[data-out]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.out==='1')===S.out));
   document.querySelectorAll('.view [data-view]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.view==='key')===S.key));
-  $('#pdf').textContent=`Download ${S.year} PDF ↓`;$('#pdf').href=`pdf/contech-landscape-${S.year}.pdf`;
+  const on=(S.rule==='each')+S.out;$('#opts summary').textContent=on?`Options (${on} on)`:'Options';
+  $('#pdf').title=`Download the ${S.year} key points`;$('#pdf').href=`pdf/contech-landscape-${S.year}.pdf`;
 }
 function renderAll(){$('main').classList.toggle('key-view',S.key);renderTabs();renderYear();renderTrends();renderMethods();buildToc();writeURL()}
 
@@ -616,6 +616,7 @@ $('main').addEventListener('click',e=>{const b=e.target.closest('[data-y],[data-
   const line=barLine(),f=[...document.querySelectorAll('.fig')].find(f=>f.getBoundingClientRect().bottom>line),at=f&&f.getBoundingClientRect().top;
   if(b.dataset.rule){S.rule=b.dataset.rule}else if(b.dataset.out){S.out=b.dataset.out==='1'}else return;
   renderAll();const g=f&&document.getElementById(f.id);if(g)scrollBy({top:g.getBoundingClientRect().top-at,behavior:'instant'})});
+document.addEventListener('click',e=>{if(!$('#opts').contains(e.target))$('#opts').open=false});
 $('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const i=YEARS.indexOf(S.year)+(e.key==='ArrowRight'?1:-1);
   if(YEARS[i]){pickYear(YEARS[i]);$(`#tabs [data-y="${S.year}"]`).focus({preventScroll:true})}});
 $('#trends').addEventListener('click',e=>{const b=e.target.closest('[data-seg="a1"] button');if(!b)return;a1mode=b.dataset.v;renderTrends();buildToc()});
@@ -650,7 +651,7 @@ toc.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')openToc(false
 dashes.onclick=()=>openToc(!toc.classList.contains('open'));
 panel.onclick=e=>{if(e.target.closest('a')){openToc(false);document.activeElement.blur()}};
 document.addEventListener('click',e=>{if(!toc.contains(e.target))openToc(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){openToc(false);tip.hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openToc(false);$('#opts').open=false;tip.hidden=true}});
 function spy(){
   const bar=$('#controls').getBoundingClientRect(),line=getComputedStyle($('#controls')).position==='sticky'&&bar.top<=53&&bar.bottom>53?bar.bottom+45:140;
   let cur=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=line)cur=i});
@@ -665,7 +666,7 @@ addEventListener('scroll',spy,{passive:true});
 readURL();
 fetch('../companies.json').then(r=>r.json()).then(d=>{
   prep(d);
-  $('#dated').innerHTML=`<b>Data as of ${longDate(ASOF)}.</b> Every figure is computed live from the directory's ${nf(D.length)} companies and ${nf(EV.length)} funding events, so it changes with each weekly update. Pick a year below; multi-year trends and methods follow.`;
+  $('#dated').innerHTML=`<b>Data as of ${longDate(ASOF)}.</b> Posted on ${longDate(POSTED)}. Every figure is computed live from the directory's ${nf(D.length)} companies and ${nf(EV.length)} funding events, so it changes with each weekly update. Pick a year below; multi-year trends and methods follow.`;
   renderAll();
   if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))
 }).catch(err=>{$('#dated').textContent='Could not load the directory data. '+err.message});

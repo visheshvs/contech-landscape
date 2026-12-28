@@ -2,7 +2,7 @@
    .tip and .hbar come from ../viz.css. */
 :root{--paper:#f2eee3;--paper-2:#e9e3d3;--ink:#2b2b2b;--ink-2:#6b675e;--rule:#cfc7b4;--ground:#c9a046;--accent:#8a6216;--on-ground:#2b2b2b;--up:#5d8a5a;--down:#b5654a;--slab:"Roboto Slab",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 :root[data-theme="dark"]{--paper:#1b1a17;--paper-2:#25231f;--ink:#ece6d8;--ink-2:#a8a294;--rule:#3b3830;--ground:#b8913f;--accent:#e2b85c;--on-ground:#1b1a17;--up:#8fbf86;--down:#d98b6f}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:200px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:124px}
 body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.6 var(--slab);-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s}
 a{color:var(--accent);text-underline-offset:3px}
 .label{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
@@ -30,22 +30,25 @@ h4{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 @media (max-width:760px){.lead-row{flex-direction:column;align-items:flex-start}}
 .dated{background:var(--paper-2);border-left:3px solid var(--accent);padding:12px 16px;font-size:14.5px}
 #year-h{border-top:0;margin-top:12px;padding-top:12px}
-.posted{font:400 12.5px var(--mono);color:var(--ink-2);margin:0}
 .note{border-left:3px solid var(--ground);padding-left:12px;color:var(--ink-2);font-size:14.5px;max-width:760px}
 .btn{display:inline-block;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border:1.5px solid var(--ink);color:var(--ink);background:none;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.primary{background:var(--ink);color:var(--paper)}.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 .print-only{display:none}
 
-/* controls: year tabs and the two data rules */
-.controls{z-index:15;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);margin:0;padding:12px 0;display:flex;flex-wrap:wrap;gap:22px 28px;align-items:center;justify-content:space-between}
-.tabs{display:flex;gap:4px}.pick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.tabs button{font:500 15px var(--mono);padding:8px 16px;border:1.5px solid var(--rule);background:none;color:var(--ink-2);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.tabs button:hover{border-color:var(--ink);color:var(--ink)}.tabs button[aria-selected="true"]:hover{color:var(--paper)}
-.tabs button small{display:block;font:400 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
-.opts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;flex-basis:100%}
-.opts #pdf{margin-left:auto}
+/* the bar: years, view, options, PDF. Text only; an underline marks the choice */
+.controls{z-index:15;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font:300 17px/1.5 var(--slab)}
+.tabs,#tabs,.view{display:flex;gap:22px}
+.controls :is(.tabs,.view)>:is(a,button),#tabs button,.opts summary,#pdf{font:inherit;padding:3px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-2);text-decoration:none;cursor:pointer;white-space:nowrap}
+.controls :is(a,button,summary):hover{color:var(--ink)}
+#tabs [aria-selected="true"],.controls .view button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ground)}
+.view,.opts{border-left:1px solid var(--rule);padding-left:26px}
+.controls #pdf{margin-left:auto;color:var(--ink);border-bottom:1px solid var(--ink)}
+.opts{position:relative}.opts summary{list-style:none}.opts summary::-webkit-details-marker{display:none}
+.opts summary::after{content:"";display:inline-block;margin-left:8px;border:4px solid transparent;border-top-color:currentColor;transform:translateY(2px)}
+.drop{position:absolute;top:calc(100% + 13px);left:0;display:grid;gap:16px;width:272px;padding:18px 20px;background:var(--paper);border:1px solid var(--ink)}
+.drop .seg{flex-wrap:wrap}.drop .label{flex-basis:100%;margin:0 0 6px}
+@media (max-width:640px){.controls{position:relative}.view,.opts{border-left:0;padding-left:0}.opts{position:static}#pdf{position:absolute;right:0;top:10px}.drop{right:0;width:auto;top:100%}}
 .seg{display:flex;align-items:center;gap:0}
 .seg .label{margin-right:8px}
 .seg button{font:400 12px var(--mono);padding:6px 10px;border:1px solid var(--rule);background:none;color:var(--ink-2);cursor:pointer;margin-left:-1px}
@@ -53,7 +56,7 @@ h4{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 
 @media (min-width:1180px){.controls{position:sticky;top:52px}
   /* the bar starts below this heading, so it isn't covering anything yet */
-  #year-h{scroll-margin-top:-130px}}
+  #year-h{scroll-margin-top:-54px}}
 @media (max-width:1179px){html{scroll-padding-top:70px}}
 
 /* figures: numbered by position, A1, A2… in the year report and B1, B2… in the trends */
@@ -124,6 +127,8 @@ td .sub{display:block;font-size:12.5px;color:var(--ink-2)}
 .heat td.n{position:relative;padding-left:8px;border-right:2px solid var(--paper);background:color-mix(in srgb,var(--up) var(--g,0%),transparent)}
 [data-theme="dark"] .heat td.n{background:color-mix(in srgb,var(--up) calc(var(--g,0%)*.75),transparent)}
 .scroll{overflow-x:auto}
+/* a chart over a table of the same years: 140/760 is the chart's left margin, so each bar sits above its column */
+.years>*{min-width:600px}.years table{table-layout:fixed}.years th:first-child{width:18.42%}.years :is(td,th).n{text-align:center;padding:7px 4px}.years td.n .st{position:static;margin-right:-7px}
 /* visual keys: colour ramp, pale bars, star */
 .key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:4px}.key>span{display:inline-flex;align-items:center;gap:7px}
 .key i{display:inline-block;width:11px;height:11px;flex:none}.key .dot{border-radius:50%;background:var(--ink-2)}

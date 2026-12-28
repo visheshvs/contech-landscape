@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LinkedIn picture</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>body{margin:0;background:#d9d0bd}svg{display:block;width:1920px;height:1080px}.s{font-family:"Roboto Slab"}.m{font-family:"IBM Plex Mono"}</style></head><body>
+<template id="full"><!--FULL--></template>
+<script>const YEAR='/*YEAR*/',PICTURE='/*PICTURE*/';</script>
+<script>/*ART*/</script>
+<script>
+document.fonts.load('600 40px "Roboto Slab"').then(()=>Promise.all([document.fonts.load('300 40px "Roboto Slab"'),document.fonts.load('400 40px "Roboto Slab"'),document.fonts.load('400 12px "IBM Plex Mono"')])).then(()=>{try{
+const INK='#2b2b2b',SKY='#d9d0bd',GOLD='#c9a046',BASE=850;
+const text=(x,y,size,t,o='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${INK}" class="s" ${o}>${esc(t)}</text>`;
+const frame=(head,sub,art)=>`<rect width="1920" height="1080" fill="${SKY}"/><rect y="${BASE}" width="1920" height="230" fill="${GOLD}"/><rect y="${BASE}" width="1920" height="6" fill="#f2eee3"/>
+ ${text(110,160,74,head,'font-weight="400"')}${sub?text(110,232,36,sub,'font-weight="300"'):''}${art}
+ <text x="110" y="1036" font-size="22" fill="${INK}" class="m">ConTech Landscape ${YEAR}</text><text x="1810" y="1036" text-anchor="end" font-size="22" fill="${INK}" class="m">visheshvs.github.io/contech-landscape</text>`;
+// each amount is a building; the names sit in the ground
+function towers(list,{h=430,floors=14,hi=-1}={}){const W=1700,gap=60,bw=Math.min(260,(W-gap*(list.length-1))/list.length),step=(W-bw)/(list.length-1),max=Math.max(...list.map(l=>l.v));let s='';
+  list.forEach((l,i)=>{const X=110+i*step,H=Math.max(6,h*l.v/max),n=l.floors||Math.max(1,Math.round(floors*l.v/max)),fh=H/n;for(let f=0;f<n;f++)s+=`<rect x="${X}" y="${BASE-(f+1)*fh}" width="${bw}" height="${Math.max(2,fh-3)}" fill="${i===hi?'#b5654a':INK}"/>`;
+    s+=`<rect x="${X-5}" y="${BASE-H-6}" width="${bw+10}" height="5" fill="${i===hi?'#b5654a':INK}"/>`+text(X+bw/2,BASE-H-26,46,l.t,'text-anchor="middle" font-weight="400"')+(l.name.length>18?l.name.replace(/ (\S+)$/,'\n$1'):l.name).split('\n').map((t,j)=>text(X+bw/2,BASE+62+j*40,32,t,'text-anchor="middle" font-weight="600"')).join('')+(l.sub?text(X+bw/2,BASE+104,27,l.sub,'text-anchor="middle" font-weight="300"'):'')});return s}
+const rects=id=>{const m={};all(id+' rect').forEach(r=>{const g=/· (\d{4})<\/b>(.*)/.exec(r.dataset.tip||'');if(g)m[g[1]]=g[2]});return m};
+const top5=bars('y-a2').slice(0,5),deals=all('#y-b4 tr').slice(1).map(r=>{const c=r.children;return{name:c[1].querySelector('a').textContent.replace(/ \(.*/,''),sub:'to '+c[2].textContent.trim(),t:c[3].textContent.trim(),v:usd(c[3].textContent)}}).filter(d=>d.v).sort((a,b)=>b.v-a.v);
+const inv=all('#y-a3 .two>div:first-child .bar').slice(0,5).map(b=>{const n=parseInt(b.querySelector('.t').textContent);return{name:b.firstElementChild.textContent.trim(),v:n,t:n+' rounds',floors:n}});
+const share=/took (\d+%)/.exec(all('#y-a2 .read')[0].textContent)[1];
+const P={
+cover(){const y=yearBuildings({x:830,base:BASE,size:440,ink:INK,lit:'#f2b630',dim:'#45423c',lift:80}),cx=y.lastX+y.lastW/2,mast=1888-20;
+  return frame('','',`<circle cx="700" cy="250" r="62" fill="#f2b630"/>${crane(mast,BASE,330,(mast+7-cx)/.72,y.top-80-330,INK,-1,14)}${y.svg}
+  ${text(110,420,82,'Construction','font-weight="400"')}${text(110,520,82,'tech funding','font-weight="400"')}${text(110,620,82,'in '+YEAR,'font-weight="400"')}${text(110,700,34,`${total} across ${rounds} rounds`,'font-weight="300"')}
+  <text x="830" y="${BASE+60}" font-size="24" fill="${INK}" class="m">Each lit window is a funding round.</text>`)},
+funding(){const y=rects('#t-a4');return frame('The money held steady for three years','Disclosed funding raised by companies in the directory',towers(['2024','2025','2026'].map(k=>({name:k,t:need(y[k],k),v:usd(y[k])}))))},
+robotics(){const row=l=>need(all('#y-b8 .mrow').find(r=>r.firstElementChild.textContent.trim()===l),l),parts=l=>[...row(l).querySelectorAll('.s i')].map(i=>({w:parseFloat(i.style.width),n:/· (.*?)<\/b>/.exec(i.dataset.tip)[1]}));
+  const C={AI:'#4f8a8b',Robotics:'#b5654a',Non:'#f2eee3'},col=n=>C[n.split(/[ -]/)[0]],bar=(y,label,ps)=>{let x=360;return text(110,y+78,40,label,'font-weight="400"')+ps.map(p=>{const w=1450*p.w/100,s=`<rect x="${x}" y="${y}" width="${w-4}" height="130" fill="${col(p.n)}"/>`+(p.w>5?`<text x="${x+20}" y="${y+80}" font-size="42" class="s" font-weight="600" fill="${p.n.startsWith('Non')?INK:'#fff'}">${Math.round(p.w)}%</text>`:'');x+=w;return s}).join('')};
+  const d=parts('$ '+YEAR),r=parts('Rounds'),rp=d.find(p=>p.n.startsWith('Rob'));
+  return frame(`Robotics took ${Math.round(rp.w)}% of the money`,`It was only ${Math.round(r.find(p=>p.n.startsWith('Rob')).w)}% of the funding rounds`,bar(350,'Money',d)+bar(540,'Rounds',r)+d.map((p,i)=>`<rect x="${360+i*330}" y="736" width="26" height="26" fill="${col(p.n)}"/>`+text(400+i*330,760,32,p.n.startsWith('Rob')?'Robotics':p.n,'font-weight="300"')).join(''))},
+raises(){return frame(`The top 12 companies took ${share} of the money`,'The five largest totals raised in '+YEAR,towers(top5.map(c=>({name:c.name,t:c.money,v:c.usd}))))},
+acquisitions(){return frame(`${acq} companies were bought`,`${deals.length} had a price that was announced or reported`,towers(deals))},
+investors(){return frame(`${inv[0].name} joined the most rounds`,'Each floor is one round',towers(inv,{h:380}))}};
+document.body.innerHTML=`<svg viewBox="0 0 1920 1080">${P[PICTURE]()}</svg>`;
+// text that runs off the picture is a build error
+document.querySelectorAll('svg text').forEach(t=>{const b=t.getBoundingClientRect();if(b.width&&(b.left<0||b.right>1920))throw Error('Text does not fit: '+t.textContent)});
+}catch(e){document.body.textContent='';console.error(e)}});
+</script></body></html>
