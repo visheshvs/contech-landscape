@@ -387,7 +387,7 @@ function renderTrends(){
     'Hover a block for its value.');
 
   /* B2 stage mix by year */
-  h+=`<div class="two">`+fig('t-b2','Stage mix by year','Is the market maturing? Watch the share of Series A and later.',
+  h+=`<div class="two lined">`+fig('t-b2','Stage mix by year','Is the market maturing? Watch the share of Series A and later.',
     legend(STAGES.map(s=>[s.k,s.c]))+mixRows(YS.map((y,i)=>({label:String(y),ctx:y<DENSE_FROM,note:`${RY[i].length} rds`,parts:STAGES.map(s=>({k:s.k,c:s.c,v:RY[i].filter(e=>stageOf(e.type)===s.k).length}))}))),
     'Share of funding rounds by stage, counting undisclosed rounds.');
 
@@ -397,9 +397,12 @@ function renderTrends(){
     'Share of disclosed dollars. Each company is in one group; the three are defined in Methods.')+`</div>`;
 
   /* B3 median by stage and year */
+  const MED=STAGES.map(s=>RY.map((r,i)=>{const a=r.filter(e=>e.usd&&stageOf(e.type)===s.k).map(e=>e.usd);return {n:a.length,v:a.length?median(a):0,few:a.length<5||YS[i]<DENSE_FROM}}));
+  // shade by size on a log scale: medians run from under $1M to over $100M
+  const lg=MED.flat().filter(m=>m.v).map(m=>Math.log(m.v)),lo=Math.min(...lg),hi=Math.max(...lg),shade=v=>Math.round(6+54*(Math.log(v)-lo)/(hi-lo||1));
   h+=fig('t-b3','Median round size by stage and year','Medians resist the pull of a few very large rounds.',
-    `<div class="scroll"><table class="heat"><tr><th>Stage</th>${YS.map(y=>`<th class="n">${y}</th>`).join('')}</tr>${STAGES.map(s=>`<tr><td>${esc(s.k)}</td>${RY.map((r,i)=>{const a=r.filter(e=>e.usd&&stageOf(e.type)===s.k).map(e=>e.usd);return `<td class="n${a.length<5||YS[i]<DENSE_FROM?' muted':''}"${tipAttr(`${s.k} · ${YS[i]}`,`${a.length} disclosed rounds`)}>${a.length?fm(median(a)):'–'}</td>`}).join('')}</tr>`).join('')}</table></div>`,
-    'Grey values rest on fewer than 5 disclosed rounds or on a context year.');
+    `<div class="scroll"><table class="heat"><tr><th>Stage</th>${YS.map(y=>`<th class="n">${y}</th>`).join('')}</tr>${STAGES.map((s,j)=>`<tr><td>${esc(s.k)}</td>${MED[j].map((m,i)=>`<td class="n${m.v?'':' muted'}"${m.v?` style="--g:${shade(m.v)}%"`:''}${tipAttr(`${s.k} · ${YS[i]}`,`${m.n} disclosed rounds`)}>${m.v?(m.few?'*':'')+fm(m.v):'–'}</td>`).join('')}</tr>`).join('')}</table></div>`,
+    'Stronger green means a larger median. * Fewer than 5 disclosed rounds, or a year before '+DENSE_FROM+', when our records are sparse.');
 
   /* B1 capital vs crowding */
   h+=fig('t-b1','Capital vs crowding','Categories to the right are crowded with companies; higher ones attract more money. Crowded but low means many companies chasing little capital.',
