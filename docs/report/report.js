@@ -14,6 +14,7 @@ const YEARS=[2026,2025,2024];                 // one tab per year
 const TREND_YEARS=[2021,2022,2023,2024,2025,2026];
 const DENSE_FROM=2024;                        // earlier years are context, not trend
 const OUTLIER=250e6;                          // "Rounds of $250M+" switch
+const POSTED='2026-12-28';                    // release day, shown under the report title
 const MIN_ROUNDS=3;                           // A7: a category needs this many rounds in either year
 
 const CATS=[
@@ -139,7 +140,7 @@ const ruleWord=()=>S.rule==='main'?'each company counted once, in its main (firs
 const outWord=()=>S.out?` Rounds of ${fm(OUTLIER)} or more are left out.`:'';
 
 /* ---------- building blocks ---------- */
-const fig=(id,tag,title,read,body,cap='')=>`<div class="fig" id="${id}"><span class="tag">${tag}</span><h3 id="${id}-h">${esc(title)}</h3>${read?`<p class="read">${read}</p>`:''}${body}${cap?`<p class="cap">${cap}</p>`:''}</div>`;
+const fig=(id,title,read,body,cap='')=>`<div class="fig" id="${id}"><span class="tag"></span><h3 id="${id}-h">${esc(title)}</h3>${read?`<p class="read">${read}</p>`:''}${body}${cap?`<p class="cap">${cap}</p>`:''}</div>`;
 const tiles=t=>`<div class="stats">${t.map(([v,k,d=''])=>`<div class="stat"><span class="v">${v}</span><span class="k">${k}</span>${d}</div>`).join('')}</div>`;
 function bars(rows,max){max=max||Math.max(1e-9,...rows.map(r=>r.v));
   return `<div class="bars">${rows.map(r=>`<div class="bar"${r.tip||''}><span>${r.label}</span><span class="t"><i style="width:${Math.max(0,r.v/max*62).toFixed(2)}%;background:${r.color||'var(--ink)'}"></i>${r.text}</span></div>`).join('')}</div>`}
@@ -171,11 +172,12 @@ function renderYear(){
   const usd=sum(R,e=>e.usd),usdP=sum(RP,e=>e.usd),dis=R.filter(e=>e.usd);
   const cos=new Set(R.map(e=>e.co)),deals=EV.filter(e=>e.y===Y&&(e.type==='IPO / listing'||e.type==='PE / majority investment'));
   const cur=Y===+ASOF.slice(0,4);
-  $('#year-title').textContent=`The ${Y} report${cur?' (year to date)':''}`;
+  $('#posted').textContent=`Posted on ${longDate(POSTED)}`;
+  $('#year-title').textContent=`The ${Y} report`;
   let h='';
 
   /* A4 headline numbers */
-  h+=fig('y-a4','A4','Headline numbers',
+  h+=fig('y-a4','Headline numbers',
     `${Y}${cur?' so far':''}: <b>${fm(usd)}</b> of disclosed funding across <b>${nf(R.length)}</b> rounds at <b>${nf(cos.size)}</b> companies, and <b>${nf(A.length)}</b> acquisition${A.length===1?'':'s'}.${outWord()}`,
     tiles([[fm(usd),'Disclosed funding',delta(usd,usdP)],[nf(R.length),'Funding rounds',delta(R.length,RP.length)],
       [fm(median(dis.map(e=>e.usd))),'Median disclosed round',`<span class="d">${nf(dis.length)} of ${nf(R.length)} rounds disclosed</span>`],
@@ -185,7 +187,7 @@ function renderYear(){
 
   /* A1 where the money went */
   const C=[...byCat(R).values()].sort((a,b)=>b.usd-a.usd),top=C[0];
-  h+=fig('y-a1','A1','Where the money went, by category',
+  h+=fig('y-a1','Where the money went, by category',
     top&&top.usd?`<b>${esc(top.c)}</b> raised the most, ${fm(top.usd)} across ${top.n} rounds${top.top&&top.top.usd>top.usd*.5?`, more than half of it from ${esc(top.top.co)}'s ${fm(top.top.usd)} round`:''}.`:'',
     bars(C.filter(c=>c.n).map(c=>({label:esc(short(c.c)),v:c.usd,color:catColor(c.c),text:`${fm(c.usd)} · ${pl(c.n,'round')}`,tip:tipAttr(c.c,`${fm(c.usd)} disclosed`,`${c.n} rounds at ${c.cos.size} companies`,`${c.undis} rounds undisclosed`)}))),
     `Dollars and rounds: ${ruleWord()}.`);
@@ -194,7 +196,7 @@ function renderYear(){
   const CP=byCat(RP),rows=C.filter(c=>c.n>=MIN_ROUNDS||CP.get(c.c).n>=MIN_ROUNDS).map(c=>({c:c.c,d:c.usd-CP.get(c.c).usd,n0:CP.get(c.c).n,n1:c.n,top:c.top,usd:c.usd})).sort((a,b)=>b.d-a.d);
   const dmax=Math.max(1,...rows.map(r=>Math.abs(r.d)));
   const g=rows[0],s=rows[rows.length-1];
-  h+=fig('y-a7','A7',`Fastest growing and shrinking categories, ${Y} vs ${P}`,
+  h+=fig('y-a7',`Fastest growing and shrinking categories, ${Y} vs ${P}`,
     rows.length?`<b>${esc(short(g.c))}</b> grew most (${g.d>=0?'+':''}${fm(g.d)}, ${g.n0} → ${g.n1} rounds)${g.top&&g.top.usd>g.usd*.5?`, mostly from one round: ${esc(g.top.co)}, ${fm(g.top.usd)}`:''}. <b>${esc(short(s.c))}</b> fell most (${fm(s.d)}, ${s.n0} → ${s.n1} rounds).`:'',
     `<div class="div">${rows.map(r=>{const p=(Math.abs(r.d)/dmax*100).toFixed(1);
       return `<div class="drow"${tipAttr(r.c,`${P}: ${fm(r.usd-r.d)} in ${r.n0} rounds`,`${Y}: ${fm(r.usd)} in ${r.n1} rounds`)}><span>${esc(short(r.c))}</span><span class="l">${r.d<0?`<i style="width:${p}%"></i>`:''}</span><span class="r">${r.d>0?`<i style="width:${p}%"></i>`:''}</span><b>${r.d>=0?'+':''}${fm(r.d)} · ${r.n0}→${r.n1}</b></div>`}).join('')}</div>`,
@@ -202,12 +204,12 @@ function renderYear(){
 
   /* A2 top receivers this year + B11 mega-rounds */
   const TC=[...byCompany(R).values()].sort((a,b)=>b.usd-a.usd).filter(o=>o.usd).slice(0,12);
-  h+=fig('y-a2','A2',`Top receivers in ${Y}`,
+  h+=fig('y-a2',`Top receivers in ${Y}`,
     TC.length?`The top ${TC.length} companies took <b>${pc(sum(TC,o=>o.usd),usd)}</b> of the year's disclosed funding.`:'',
     bars(TC.map(o=>({label:co(o.x.company),v:o.usd,color:catColor(mainCat(o.x)),text:`${fm(o.usd)}${o.n>1?` · ${pl(o.n,'round')}`:''}`,tip:tipAttr(o.x.company,mainCat(o.x),o.ev.map(e=>`${e.round}, ${fd(e.date)}: ${fm(e.usd)}`).join(' · '))}))),
     'Bar colour is the company\'s first category. Click a name to open it in the directory.');
   const MR=EV.filter(e=>isRound(e)&&e.y===Y&&e.usd).sort((a,b)=>b.usd-a.usd).slice(0,10);
-  h+=fig('y-b11','B11',`Mega-round watch: the ${MR.length} largest rounds of ${Y}`,
+  h+=fig('y-b11',`Mega-round watch: the ${MR.length} largest rounds of ${Y}`,
     MR.length?`Together they raised <b>${fm(sum(MR,e=>e.usd))}</b>, ${pc(sum(MR,e=>e.usd),sum(EV.filter(e=>isRound(e)&&e.y===Y),e=>e.usd))} of all disclosed funding in ${Y}.${S.out?' This table ignores the "leave out" switch.':''}`:'',
     `<div class="scroll"><table><tr><th>#</th><th>Company</th><th>Round</th><th>Date</th><th class="n">Amount</th></tr>${MR.map((e,i)=>`<tr><td class="muted">${i+1}</td><td>${co(e.co)}<span class="sub">${esc([short(mainCat(e.x)),e.x.hq].filter(Boolean).join(' · '))}</span></td><td>${esc(e.round)}</td><td class="muted">${fd(e.date)}</td><td class="n">${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">${fm(e.usd)}</a>`:fm(e.usd)}</td></tr>`).join('')}</table></div>`,
     'Amounts link to the announcement.');
@@ -218,15 +220,15 @@ function renderYear(){
   const stRows=[P,Y].map(y=>{const r=roundsIn(y);return {label:String(y),ctx:y<DENSE_FROM,note:`${r.length} rds`,parts:STAGES.map(s=>({k:s.k,c:s.c,v:r.filter(e=>stageOf(e.type)===s.k).length}))}});
   const med=STAGES.map(s=>({s,a:median(R.filter(e=>e.usd&&stageOf(e.type)===s.k).map(e=>e.usd)),b:median(RP.filter(e=>e.usd&&stageOf(e.type)===s.k).map(e=>e.usd)),n:R.filter(e=>e.usd&&stageOf(e.type)===s.k).length}));
   const seedShare=y=>{const r=roundsIn(y);return r.length?r.filter(e=>['Pre-seed','Seed'].includes(stageOf(e.type))).length/r.length:0};
-  h+=`<div class="two">`+fig('y-b2','B2',`Stage mix, ${P} and ${Y}`,
+  h+=`<div class="two">`+fig('y-b2',`Stage mix, ${P} and ${Y}`,
     `Pre-seed and seed were <b>${Math.round(seedShare(Y)*100)}%</b> of rounds in ${Y}, against ${Math.round(seedShare(P)*100)}% in ${P}.`,
     legend(STAGES.map(s=>[s.k,s.c]))+mixRows(stRows),'Share of rounds by stage, counting undisclosed rounds.')
-   +fig('y-b3','B3',`Median round size by stage, ${Y}`,'',
+   +fig('y-b3',`Median round size by stage, ${Y}`,'',
     `<table><tr><th>Stage</th><th class="n">${P}</th><th class="n">${Y}</th><th class="n">Rounds</th></tr>${med.map(m=>`<tr><td><i style="display:inline-block;width:10px;height:10px;background:${m.s.c};margin-right:8px"></i>${esc(m.s.k)}</td><td class="n muted">${fm(m.b)}</td><td class="n">${fm(m.a)}</td><td class="n muted">${m.n}</td></tr>`).join('')}</table>`,
     'Medians use disclosed rounds only. A median from fewer than 5 rounds is a weak signal.')+`</div>`;
 
   /* B4 acquisitions this year */
-  h+=fig('y-b4','B4',`Acquisitions in ${Y}`,
+  h+=fig('y-b4',`Acquisitions in ${Y}`,
     A.length?`${A.length} companies in the directory were bought in ${Y}${A.filter(e=>e.usd).length?`; ${A.filter(e=>e.usd).length} with a public price`:', none with a public price'}.`:`No acquisitions of directory companies are recorded for ${Y}.`,
     A.length?`<div class="scroll"><table><tr><th>Date</th><th>Company bought</th><th>Buyer</th><th class="n">Price</th></tr>${[...A].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<tr><td class="muted">${fd(e.date)}</td><td>${co(e.co)}<span class="sub">${esc(short(mainCat(e.x)))}</span></td><td>${esc(e.acq||'–')}</td><td class="n">${e.usd?fm(e.usd):'<span class="muted">undisclosed</span>'}</td></tr>`).join('')}</table></div>`:'',
     'See the acquirer map in the multi-year section for every buyer over time.');
@@ -237,7 +239,7 @@ function renderYear(){
     const ci=city(e.x);if(ci){const key=`${ci}, ${k}`,p=cit.get(key)||{usd:0,cos:new Set()};p.usd+=e.usd||0;p.cos.add(e.co);cit.set(key,p)}}
   const CT=[...cty].sort((a,b)=>b[1].usd-a[1].usd),CI=[...cit].sort((a,b)=>b[1].usd-a[1].usd).slice(0,10);
   const us=cty.get('United States')?.usd||0;
-  h+=fig('y-b6','B6',`Geography of capital in ${Y}`,
+  h+=fig('y-b6',`Geography of capital in ${Y}`,
     `Companies headquartered in the United States raised <b>${pc(us,usd)}</b> of disclosed funding; the rest came from ${CT.filter(([k])=>k!=='United States'&&k!=='Unknown').length} other countries${cty.has('Unknown')?` and ${cty.get('Unknown').cos.size===1?'one company':cty.get('Unknown').cos.size+' companies'} with no headquarters listed`:''}.`,
     `<div class="two"><div><h4>By HQ country</h4>${bars(CT.slice(0,10).map(([k,o])=>({label:esc(k),v:o.usd,text:`${fm(o.usd)} · ${cos_(o.cos.size)}`,tip:tipAttr(k,`${fm(o.usd)} disclosed`,`${o.cos.size} companies raised`)})))}</div><div><h4>By HQ city</h4>${bars(CI.map(([k,o])=>({label:esc(k.split(',')[0]),v:o.usd,color:'var(--c4)',text:`${fm(o.usd)} · ${cos_(o.cos.size)}`,tip:tipAttr(k,`${fm(o.usd)} disclosed`,`${o.cos.size} companies raised`)})))}</div></div>`,
     'HQ is the company\'s headquarters as listed in the directory. Some list only a state or region.');
@@ -246,14 +248,14 @@ function renderYear(){
   const GR=Object.keys(CUST_GROUPS).map(gk=>({g:gk,usd:0,cos:new Set()}));
   for(const e of R){for(const gk of groupsOf(e.x)){const o=GR.find(r=>r.g===gk);o.usd+=(e.usd||0);o.cos.add(e.co)}}
   GR.sort((a,b)=>b.usd-a.usd);
-  h+=fig('y-b10','B10',`Customer lens: who the funded tools serve, ${Y}`,
+  h+=fig('y-b10',`Customer lens: who the funded tools serve, ${Y}`,
     GR[0].usd?`Tools for <b>${esc(GR[0].g.toLowerCase())}</b> drew the most money (${fm(GR[0].usd)}), followed by ${esc(GR[1].g.toLowerCase())} (${fm(GR[1].usd)}).`:'',
     bars(GR.map(r=>({label:esc(r.g),v:r.usd,color:'var(--c3)',text:`${fm(r.usd)} · ${cos_(r.cos.size)}`,tip:tipAttr(r.g,CUST_GROUPS[r.g].join(', '))}))),
     'Customer groups from the directory\'s customer field. A tool sold to several groups counts in full for each, so the bars add up to more than the total.');
 
   /* B8 technology split */
   const tu=(l,k)=>sum(inTech(l,k),e=>e.usd);
-  h+=fig('y-b8','B8',`AI, robotics and non-AI funding, ${Y}`,
+  h+=fig('y-b8',`AI, robotics and non-AI funding, ${Y}`,
     `AI companies raised <b>${pc(tu(R,'AI'),usd)}</b> of disclosed dollars in ${Y} (${pc(tu(RP,'AI'),usdP)} in ${P}) and robotics companies <b>${pc(tu(R,ROBO),usd)}</b> (${pc(tu(RP,ROBO),usdP)} in ${P}). By number of rounds, AI took ${pc(inTech(R,'AI').length,R.length)} and robotics ${pc(inTech(R,ROBO).length,R.length)}.`,
     legend(TECH.map(t=>[t.k,t.c]))+mixRows([
       {label:'$ '+P,ctx:P<DENSE_FROM,note:fm(usdP),parts:techParts(RP,e=>e.usd,fm)},
@@ -267,7 +269,7 @@ function renderYear(){
   /* B9 undisclosed rate */
   const UR=[...byCat(EV.filter(e=>isRound(e)&&e.y===Y)).values()].filter(c=>c.n).sort((a,b)=>b.undis/b.n-a.undis/a.n);
   const allY=EV.filter(e=>isRound(e)&&e.y===Y),un=allY.filter(e=>!e.usd).length;
-  h+=fig('y-b9','B9',`How much is undisclosed, ${Y}`,
+  h+=fig('y-b9',`How much is undisclosed, ${Y}`,
     `<b>${un} of ${allY.length}</b> rounds in ${Y} (${pc(un,allY.length)}) did not disclose an amount, so every dollar figure here is a floor.`,
     bars(UR.map(c=>({label:esc(short(c.c)),v:c.undis/c.n,max:1,color:catColor(c.c),text:`${pc(c.undis,c.n)} · ${c.undis} of ${c.n}`})),1),
     'Share of each category\'s rounds with no disclosed amount.');
@@ -284,7 +286,7 @@ function renderRobotics(Y,R,usd){
   const cos=D.filter(x=>techOf(x)===ROBO),rb=inTech(R,ROBO),ru=sum(rb,e=>e.usd),C=[...byCompany(rb).values()].sort((a,b)=>b.usd-a.usd||b.n-a.n),top=C[0];
   const big=rb.filter(e=>e.usd).sort((a,b)=>b.usd-a.usd).slice(0,10),quiet=cos.filter(x=>!C.some(o=>o.x===x)).map(x=>x.company).sort((a,b)=>a.localeCompare(b));
   const lead=C.length>1&&ru&&top.usd>=ru*.5?` <b>${esc(top.x.company)}</b> alone raised ${fm(top.usd)}, ${pc(top.usd,ru)} of that; without it, robotics raised ${fm(ru-top.usd)}.`:'';
-  return fig('y-b13','B13',`Robotics and physical AI, ${Y}`,
+  return fig('y-b13',`Robotics and physical AI, ${Y}`,
     rb.length?`Robotics companies raised <b>${fm(ru)}</b> in ${Y}, ${pc(ru,usd)} of all disclosed funding, across ${pl(rb.length,'round')}.${lead}${outWord()}`:`No robotics rounds are recorded for ${Y}.${outWord()}`,
     `<h4>Robotics funding by year</h4>${stackCols(TREND_YEARS,[{k:ROBO,c:'var(--c2)',vals:TREND_YEARS.map(y=>sum(inTech(roundsIn(y),ROBO),e=>e.usd))}],fm,{H:240})}`+
     (big.length?`<h4>Biggest rounds of ${Y}</h4><div class="scroll"><table><tr><th>Company</th><th>Round</th><th>Date</th><th class="n">Amount</th></tr>${big.map(e=>`<tr><td>${co(e.co)}<span class="sub">${esc(e.x.hq||'')}</span></td><td>${esc(e.round)}</td><td class="muted">${fd(e.date)}</td><td class="n">${e.src?`<a href="${esc(e.src)}" target="_blank" rel="noopener">${fm(e.usd)}</a>`:fm(e.usd)}</td></tr>`).join('')}</table></div>`:'')+
@@ -306,10 +308,10 @@ function funders(list){const m=new Map();
 const hasAccel=e=>e.inv.some(n=>ACCEL.test(invName(n)));
 function renderFunders(Y){
   const R=roundsIn(Y),wi=R.filter(e=>e.inv.length);
-  if(wi.length<10)return fig('y-a3','A3 · B7','Top funders and the accelerator effect','',`<div class="waiting"><b>Not enough investor data yet.</b> Only ${wi.length} of ${R.length} rounds in ${Y} name their investors.</div>`);
+  if(wi.length<10)return fig('y-a3','Top funders and the accelerator effect','',`<div class="waiting"><b>Not enough investor data yet.</b> Only ${wi.length} of ${R.length} rounds in ${Y} name their investors.</div>`);
   const F=funders(wi),act=[...F].sort((a,b)=>b.rounds-a.rounds||b.usd-a.usd).slice(0,12),big=[...F].filter(o=>o.ledUsd).sort((a,b)=>b.ledUsd-a.ledUsd).slice(0,10);
   const cov=`Investors are named for ${wi.length} of ${R.length} rounds in ${Y} (${pc(wi.length,R.length)}).`;
-  let h=fig('y-a3','A3',`Top funders in ${Y}`,
+  let h=fig('y-a3',`Top funders in ${Y}`,
     `<b>${esc(act[0].n)}</b> backed the most rounds (${act[0].rounds})${act[1]?`, then ${esc(act[1].n)} (${act[1].rounds})`:''}. ${cov}`,
     `<div class="two"><div><h4>Most active: rounds joined</h4>${bars(act.map(o=>({label:esc(o.n),v:o.rounds,color:'var(--c4)',text:`${pl(o.rounds,'round')}${o.lead?` · ${o.lead} led`:''}`,tip:tipAttr(o.n,`${o.cos.size} companies: ${[...o.cos].slice(0,8).join(', ')}${o.cos.size>8?'…':''}`)})))}</div>
      <div><h4>Biggest cheque-writers: dollars in rounds they led</h4>${bars(big.map(o=>({label:esc(o.n),v:o.ledUsd,color:'var(--c5)',text:`${fm(o.ledUsd)} · ${pl(o.lead,'lead')}`})))}</div></div>
@@ -317,7 +319,7 @@ function renderFunders(Y){
     'A round counts for every investor named in it. Individual cheque sizes are rarely disclosed, so "dollars in rounds they led" is the full round size, not their share.');
   const ac=wi.filter(hasAccel),am=new Map();ac.forEach(e=>e.inv.map(invName).filter(n=>ACCEL.test(n)).forEach(n=>am.set(n,(am.get(n)||0)+1)));
   const ever=new Set(EV.filter(e=>isRound(e)&&hasAccel(e)).map(e=>e.co)),later=[...ever].filter(c=>EV.some(e=>e.co===c&&isRound(e)&&['Series A','Series B','Series C+ / growth'].includes(stageOf(e.type))));
-  h+=fig('y-b7','B7',`The accelerator effect, ${Y}`,
+  h+=fig('y-b7',`The accelerator effect, ${Y}`,
     `<b>${ac.length}</b> of the ${wi.length} rounds with named investors in ${Y} (${pc(ac.length,wi.length)}) involved an accelerator such as Y Combinator or Techstars. Across all years, ${pc(later.length,ever.size)} of accelerator-backed companies have gone on to a Series A or later.`,
     am.size?bars([...am].sort((a,b)=>b[1]-a[1]).map(([n,v])=>({label:esc(n),v,color:'var(--c10)',text:pl(v,'round')}))):'<p class="muted">No accelerator rounds recorded this year.</p>',
     'Accelerators counted: Y Combinator, Techstars, Antler, Entrepreneur First, Startmate, 500 Global, Plug and Play, Alchemist, Founders Factory, Pi Labs, URBAN-X, HAX, Station F, Creative Destruction Lab and MassChallenge.');
@@ -326,7 +328,7 @@ function renderFunders(Y){
 
 function renderDives(Y,top){
   const R=roundsIn(Y);
-  let h=`<div class="fig" id="y-a5"><span class="tag">A5</span><h3 id="y-a5-h">Deep dives: the top ${top.length} categories of ${Y}</h3><p class="read">The three categories that raised the most disclosed money in ${Y}: who is in them, who raised, who was bought and what they make.</p>`;
+  let h=`<div class="fig" id="y-a5"><span class="tag"></span><h3 id="y-a5-h">Deep dives: the top ${top.length} categories of ${Y}</h3><p class="read">The three categories that raised the most disclosed money in ${Y}: who is in them, who raised, who was bought and what they make.</p>`;
   top.forEach((c,i)=>{
     const all=D.filter(x=>inCat(x,c.c)),rc=R.filter(e=>inCat(e.x,c.c));
     const ac=EV.filter(e=>e.type==='Acquisition'&&e.y===Y&&inCat(e.x,c.c));
@@ -354,7 +356,7 @@ function renderTrends(){
   /* A4 totals per year */
   const AY=YS.map(acqsIn),DL=YS.map(y=>EV.filter(e=>e.y===y&&(e.type==='IPO / listing'||e.type==='PE / majority investment')));
   const last=YS.length-1,b=YS.indexOf(DENSE_FROM);
-  h+=fig('t-a4','A4','Funding raised and acquisitions per year',
+  h+=fig('t-a4','Funding raised and acquisitions per year',
     `Disclosed funding went from ${fm(sum(RY[b],e=>e.usd))} in ${DENSE_FROM} to ${fm(sum(RY[last],e=>e.usd))} in ${YS[last]}.${S.out?'':` Without rounds of ${fm(OUTLIER)}+, ${DENSE_FROM} would be ${fm(sum(RY[b].filter(e=>!(e.usd>=OUTLIER)),e=>e.usd))}.`}${outWord()}`,
     stackCols(YS,[{k:'Disclosed funding',c:'var(--ground)',vals:RY.map(r=>sum(r,e=>e.usd))}],fm,{H:260})+
     `<div class="scroll"><table><tr><th>Year</th>${YS.map(y=>`<th class="n">${y}</th>`).join('')}</tr>
@@ -368,34 +370,34 @@ function renderTrends(){
   /* A1 stacked by category */
   const byY=RY.map(r=>byCat(r));
   const series=CATS.map(([c])=>({k:short(c),c:catColor(c),vals:byY.map(m=>a1mode==='usd'?m.get(c).usd:m.get(c).n)}));
-  h+=fig('t-a1','A1','Yearly funding by category',
+  h+=fig('t-a1','Yearly funding by category',
     a1mode==='usd'?`Each column is a year's disclosed funding by category: ${ruleWord()}.`:`Each column is a year's funding rounds by category: ${ruleWord()}.`,
     seg('a1',[['usd','Dollars'],['n','Round count']],a1mode)+legend(CATS.map(([c,s])=>[s,catColor(c)]))+stackCols(YS,series,a1mode==='usd'?fm:v=>nf(v),{H:340}),
     'Hover a block for its value.');
 
   /* B2 stage mix by year */
-  h+=`<div class="two">`+fig('t-b2','B2','Stage mix by year','Is the market maturing? Watch the share of Series A and later.',
+  h+=`<div class="two">`+fig('t-b2','Stage mix by year','Is the market maturing? Watch the share of Series A and later.',
     legend(STAGES.map(s=>[s.k,s.c]))+mixRows(YS.map((y,i)=>({label:String(y),ctx:y<DENSE_FROM,note:`${RY[i].length} rds`,parts:STAGES.map(s=>({k:s.k,c:s.c,v:RY[i].filter(e=>stageOf(e.type)===s.k).length}))}))),
     'Share of funding rounds by stage, counting undisclosed rounds.');
 
   /* B8 AI share over years */
-  h+=fig('t-b8','B8','Funding by technology type and year','',
+  h+=fig('t-b8','Funding by technology type and year','',
     legend(TECH.map(t=>[t.k,t.c]))+mixRows(YS.map((y,i)=>({label:String(y),ctx:y<DENSE_FROM,note:fm(sum(RY[i],e=>e.usd)),parts:techParts(RY[i],e=>e.usd,fm)}))),
     'Share of disclosed dollars. Each company is in one group; the three are defined in Methods.')+`</div>`;
 
   /* B3 median by stage and year */
-  h+=fig('t-b3','B3','Median round size by stage and year','Medians resist the pull of a few very large rounds.',
+  h+=fig('t-b3','Median round size by stage and year','Medians resist the pull of a few very large rounds.',
     `<div class="scroll"><table class="heat"><tr><th>Stage</th>${YS.map(y=>`<th class="n">${y}</th>`).join('')}</tr>${STAGES.map(s=>`<tr><td>${esc(s.k)}</td>${RY.map((r,i)=>{const a=r.filter(e=>e.usd&&stageOf(e.type)===s.k).map(e=>e.usd);return `<td class="n${a.length<5||YS[i]<DENSE_FROM?' muted':''}"${tipAttr(`${s.k} · ${YS[i]}`,`${a.length} disclosed rounds`)}>${a.length?fm(median(a)):'–'}</td>`}).join('')}</tr>`).join('')}</table></div>`,
     'Grey values rest on fewer than 5 disclosed rounds or on a context year.');
 
   /* B1 capital vs crowding */
-  h+=fig('t-b1','B1','Capital vs crowding','Categories to the right are crowded with companies; higher ones attract more money. Crowded but low means many companies chasing little capital.',
+  h+=fig('t-b1','Capital vs crowding','Categories to the right are crowded with companies; higher ones attract more money. Crowded but low means many companies chasing little capital.',
     scatter(),`Companies per category against disclosed rounds in all years: ${ruleWord()}. The vertical scale is logarithmic: each gridline is ten times the one below.`);
 
   /* A6 crowding */
   const cc=CATS.map(([c])=>{const xs=D.filter(x=>inCat(x,c));return {c,n:xs.length,usd:sum(EV.filter(e=>isRound(e)&&kept(e)&&inCat(e.x,c)),e=>e.usd)}}).sort((a,b)=>b.n-a.n);
   const sc=Object.entries(SUBS).flatMap(([c,ss])=>ss.map(sn=>({sn,c,n:D.filter(x=>(x.subcategory||[]).includes(sn)).length}))).filter(s=>s.n).sort((a,b)=>b.n-a.n);
-  h+=fig('t-a6','A6','Most and least crowded categories and subcategories',
+  h+=fig('t-a6','Most and least crowded categories and subcategories',
     `<b>${esc(cc[0].c)}</b> is the most crowded category with ${cc[0].n} companies; <b>${esc(cc[cc.length-1].c)}</b> the least, with ${cc[cc.length-1].n}. In subcategories, <b>${esc(sc[0].sn)}</b> leads (${sc[0].n}).`,
     `<div class="two"><div><h4>Categories</h4>${bars(cc.map(o=>({label:esc(short(o.c)),v:o.n,color:catColor(o.c),text:`${o.n} cos · ${fm(o.n?o.usd/o.n:0)} per co`,tip:tipAttr(o.c,`${o.n} companies`,`${fm(o.usd)} disclosed, all years`)})))}</div>
      <div><h4>Most crowded subcategories</h4>${bars(sc.slice(0,8).map(o=>({label:esc(o.sn),v:o.n,color:catColor(o.c),text:`${o.n} cos`})),sc[0].n)}
@@ -406,28 +408,28 @@ function renderTrends(){
   const FD=D.filter(x=>x.founded),FY=[];for(let y=2015;y<=+ASOF.slice(0,4);y++)FY.push(y);
   if(FD.length>=20){const recent=FD.filter(x=>x.founded>=+ASOF.slice(0,4)-2);
     const rc=CATS.map(([c])=>[c,recent.filter(x=>inCat(x,c)).length]).sort((a,b)=>b[1]-a[1]);
-    h+=fig('t-a6b','A6','New entrants: companies by year founded',
+    h+=fig('t-a6b','New entrants: companies by year founded',
       `${FD.length} of ${D.length} companies have a known founding year. Of those founded in the last three years, the most went into <b>${esc(rc[0][0])}</b> (${rc[0][1]}), then ${esc(rc[1][0])} (${rc[1][1]}).`,
       legend(CATS.map(([c,sn])=>[sn,catColor(c)]))+stackCols(FY,CATS.map(([c])=>({k:short(c),c:catColor(c),vals:FY.map(y=>FD.filter(x=>x.founded===y&&inCat(x,c)).length)})),v=>nf(v),{ctx:()=>false,H:300}),
       `Companies in the directory by founding year, from 2015: ${ruleWord()}. Recent years undercount: young companies are found later, and many are still in stealth.`)}
 
   /* A2 all-time top receivers */
   const TT=D.filter(x=>x.total_raised_usd).sort((a,b)=>b.total_raised_usd-a.total_raised_usd).slice(0,15);
-  h+=fig('t-a2','A2','Top receivers of all time','',
+  h+=fig('t-a2','Top receivers of all time','',
     bars(TT.map(x=>({label:co(x.company),v:x.total_raised_usd,color:catColor(mainCat(x)),text:fm(x.total_raised_usd),tip:tipAttr(x.company,mainCat(x),x.funding||'')}))),
     'Total disclosed funding to date as recorded for each company (total_raised_usd), which can include rounds before our event history starts.');
 
   /* A3 + B7 across years */
   const WI=EV.filter(e=>isRound(e)&&kept(e)&&e.inv.length);
   if(WI.length>=10){const F=funders(WI).sort((a,b)=>b.rounds-a.rounds||b.usd-a.usd).slice(0,15);
-    h+=`<div class="two">`+fig('t-a3','A3','Top funders of all time',`Investors are named for ${WI.length} of ${EV.filter(isRound).length} rounds.`,
+    h+=`<div class="two">`+fig('t-a3','Top funders of all time',`Investors are named for ${WI.length} of ${EV.filter(isRound).length} rounds.`,
       bars(F.map(o=>({label:esc(o.n),v:o.rounds,color:'var(--c4)',text:`${pl(o.rounds,'round')} · ${o.cos.size} cos`}))))
-     +fig('t-b7','B7','Accelerator share of rounds by year','',
+     +fig('t-b7','Accelerator share of rounds by year','',
       legend([['With an accelerator','var(--c10)'],['Without','var(--rule)']])+mixRows(YS.map((y,i)=>{const w=RY[i].filter(e=>e.inv.length),a=w.filter(hasAccel).length;return {label:String(y),ctx:y<DENSE_FROM,note:pc(a,w.length),parts:[{k:'With an accelerator',c:'var(--c10)',v:a},{k:'Without',c:'var(--rule)',v:w.length-a}]}})),
       'Share of rounds with named investors.')+`</div>`}
 
   /* B4 acquirer map */
-  h+=fig('t-b4','B4','The acquirer map: who bought whom',acqRead(),acqMap(),'Each dot is one acquisition, coloured by the bought company\'s first category. Hover for details.');
+  h+=fig('t-b4','The acquirer map: who bought whom',acqRead(),acqMap(),'Each dot is one acquisition, coloured by the bought company\'s first category. Hover for details.');
 
   /* B5 time between rounds and to acquisition */
   h+=renderGaps();
@@ -491,7 +493,7 @@ function renderGaps(){
     const r=ev.find(e=>!NOT_ROUND.has(e.type)),a=ev.find(e=>e.type==='Acquisition');
     if(r&&+r.date.slice(0,4)>=x.founded)fr.push(+r.date.slice(0,4)-x.founded);if(a&&+a.date.slice(0,4)>=x.founded)fx.push(+a.date.slice(0,4)-x.founded)}
   const foundedNote=fr.length?` From founding, companies took a median of ${median(fr)} years to their first recorded round (${fr.length} companies) and ${fx.length?`${median(fx)} years to be acquired (${fx.length} companies)`:'no acquisition data yet'}; these use years only.`:'';
-  return fig('t-b5','B5','Time between rounds and time to acquisition',
+  return fig('t-b5','Time between rounds and time to acquisition',
     gaps.length?`Across ${gaps.length} pairs of back-to-back rounds, the median wait was <b>${Math.round(median(gaps))} months</b>.${toAcq.length?` Where we know a company's last round, buyers came a median <b>${Math.round(ma)} months</b> later (${toAcq.length} acquisitions).`:''}`:'',
     `<div class="two"><div><h4>Months between rounds</h4>${bars(BK.map(([k,a,b])=>{const n=gaps.filter(d=>d>=a&&d<b).length;return {label:esc(k),v:n,color:'var(--c4)',text:`${n} · ${pc(n,gaps.length)}`}}))}
       <h4>Median wait by step</h4><table><tr><th>Step</th><th class="n">Median</th><th class="n">Pairs</th></tr>${tr.map(([k,a])=>`<tr><td>${esc(k)}</td><td class="n">${Math.round(median(a))} mo</td><td class="n muted">${a.length}</td></tr>`).join('')}</table></div>
