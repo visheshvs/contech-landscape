@@ -34,7 +34,7 @@
     if(box)return;
     box=document.createElement('div');
     box.className='consent';box.setAttribute('role','dialog');box.setAttribute('aria-label','Cookies');
-    box.innerHTML='<div class="h">Cookies</div><p>We don\u2019t ask for your name or email, or sell your data. With your OK, Google Analytics uses cookies to count visits, only to improve this site.</p><div class="row"><button type="button">Decline</button><button type="button">Accept</button></div>';
+    box.innerHTML='<div class="h">Cookies</div><p>We don\u2019t collect or share your data. With your OK, Google Analytics uses cookies to count visits, only to improve this site.</p><div class="row"><button type="button">Decline</button><button type="button">Accept</button></div>';
     var b=box.querySelectorAll('button');
     b[0].onclick=function(){choose('denied')};
     b[1].onclick=function(){choose('granted')};
