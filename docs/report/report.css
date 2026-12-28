@@ -123,6 +123,14 @@ td .sub{display:block;font-size:12.5px;color:var(--ink-2)}
 .heat td.n{position:relative;padding-left:8px;border-right:2px solid var(--paper);background:color-mix(in srgb,var(--up) var(--g,0%),transparent)}
 [data-theme="dark"] .heat td.n{background:color-mix(in srgb,var(--up) calc(var(--g,0%)*.75),transparent)}
 .scroll{overflow-x:auto}
+/* visual keys: colour ramp, pale bars, star */
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:4px}.key>span{display:inline-flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:11px;height:11px;flex:none}.key .dot{border-radius:50%;background:var(--ink-2)}
+.key .pale{background:var(--ground);opacity:.45}
+.key .ramp{--hi:60%;width:84px;background:linear-gradient(90deg,color-mix(in srgb,var(--up) 6%,transparent),color-mix(in srgb,var(--up) var(--hi),transparent))}
+[data-theme="dark"] .key .ramp{--hi:45%}
+sup{font:400 11px/1 var(--slab);vertical-align:baseline;position:relative;top:-3px}td.n{position:relative}td.n .st{position:absolute;right:5px;top:5px}
+.cap a{color:inherit}
 
 /* svg charts */
 svg.ch{width:100%;height:auto;display:block;overflow:visible}
