@@ -1,7 +1,7 @@
-/* Google Analytics 4, shared by every page. Paste the measurement ID (G-XXXXXXXXXX) below; while it is empty
+/* Google Analytics 4, shared by every page. The measurement ID is below; if it is empty
    nothing loads. It only runs on the published site, so local previews are not counted. */
 (function(){
-  var ID='';
+  var ID='G-5NPNM98BTL';
   if(!ID||location.hostname!=='visheshvs.github.io')return;
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){dataLayer.push(arguments)};
