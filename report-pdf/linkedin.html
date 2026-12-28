@@ -21,10 +21,11 @@ const top5=bars('y-a2').slice(0,5),deals=all('#y-b4 tr').slice(1).map(r=>{const 
 const inv=all('#y-a3 .two>div:first-child .bar').slice(0,5).map(b=>{const n=parseInt(b.querySelector('.t').textContent);return{name:b.firstElementChild.textContent.trim(),v:n,t:n+' rounds',floors:n}});
 const share=/took (\d+%)/.exec(all('#y-a2 .read')[0].textContent)[1];
 const P={
-cover(){const y=yearBuildings({x:830,base:BASE,size:440,ink:INK,lit:'#f2b630',dim:'#45423c',lift:80}),cx=y.lastX+y.lastW/2,mast=1888-20;
-  return frame('','',`<circle cx="700" cy="250" r="62" fill="#f2b630"/>${crane(mast,BASE,330,(mast+7-cx)/.72,y.top-80-330,INK,-1,14)}${y.svg}
-  ${text(110,420,82,'Construction','font-weight="400"')}${text(110,520,82,'tech funding','font-weight="400"')}${text(110,620,82,'in '+YEAR,'font-weight="400"')}${text(110,700,34,`${total} across ${rounds} rounds`,'font-weight="300"')}
-  <text x="830" y="${BASE+60}" font-size="24" fill="${INK}" class="m">Each lit window is a funding round.</text>`)},
+cover(){const base=800,k=1.7; // the PDF cover's skyline, drawn larger
+  return `<rect width="1920" height="1080" fill="${SKY}"/><circle cx="1620" cy="210" r="80" fill="#f2b630"/><rect y="${base}" width="1920" height="280" fill="${GOLD}"/><rect y="${base}" width="1920" height="6" fill="#f2eee3"/>
+  <g transform="translate(110 ${base}) scale(${k})">${skyline({x:0,w:1700/k,base:0,h:178,ink:INK,label:INK,sky:SKY})}</g>
+  ${text(100,250,210,YEAR,'font-weight="400" letter-spacing="-6"')}${text(110,340,66,'Construction tech funding','font-weight="400"')}${text(110,400,34,`${total} raised across ${rounds} rounds`,'font-weight="300"')}
+  <text x="110" y="1036" font-size="22" fill="${INK}" class="m">Each floor is a funding round.</text><text x="1810" y="1036" text-anchor="end" font-size="22" fill="${INK}" class="m">visheshvs.github.io/contech-landscape</text>`},
 funding(){const y=rects('#t-a4');return frame('The money held steady for three years','Disclosed funding raised by companies in the directory',towers(['2024','2025','2026'].map(k=>({name:k,t:need(y[k],k),v:usd(y[k])}))))},
 robotics(){const row=l=>need(all('#y-b8 .mrow').find(r=>r.firstElementChild.textContent.trim()===l),l),parts=l=>[...row(l).querySelectorAll('.s i')].map(i=>({w:parseFloat(i.style.width),n:/· (.*?)<\/b>/.exec(i.dataset.tip)[1]}));
   const C={AI:'#4f8a8b',Robotics:'#b5654a',Non:'#f2eee3'},col=n=>C[n.split(/[ -]/)[0]],bar=(y,label,ps)=>{let x=360;return text(110,y+78,40,label,'font-weight="400"')+ps.map(p=>{const w=1450*p.w/100,s=`<rect x="${x}" y="${y}" width="${w-4}" height="130" fill="${col(p.n)}"/>`+(p.w>5?`<text x="${x+20}" y="${y+80}" font-size="42" class="s" font-weight="600" fill="${p.n.startsWith('Non')?INK:'#fff'}">${Math.round(p.w)}%</text>`:'');x+=w;return s}).join('')};

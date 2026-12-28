@@ -41,7 +41,7 @@ h4{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 .tabs,#tabs,.view{display:flex;gap:22px}
 .controls :is(.tabs,.view)>:is(a,button),#tabs button,.opts summary,#pdf{font:inherit;padding:3px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-2);text-decoration:none;cursor:pointer;white-space:nowrap}
 .controls :is(a,button,summary):hover{color:var(--ink)}
-#tabs [aria-selected="true"],.controls .view button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ground)}
+.controls:not(.in-trends) #tabs [aria-selected="true"],.controls .tabs>a[aria-current],.controls .view button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ground)}
 .view,.opts{border-left:1px solid var(--rule);padding-left:26px}
 .controls #pdf{margin-left:auto;color:var(--ink);border-bottom:1px solid var(--ink)}
 .opts{position:relative}.opts summary{list-style:none}.opts summary::-webkit-details-marker{display:none}

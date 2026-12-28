@@ -14,7 +14,7 @@ DOCS = HERE.parent / "docs"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 REPORT = "http://localhost:8123/report/?year="
 YEARS = ["2026", "2025", "2024"]
-COVER = "c"  # a: day, b: night, c: the year as buildings
+COVER = "a"  # a: day, b: night, c: the year as buildings
 
 
 def chrome(profile, *args, **kw):

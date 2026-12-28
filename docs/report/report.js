@@ -630,7 +630,7 @@ document.addEventListener('mousemove',e=>{if(tip.hidden)return;tip.style.left=Ma
 const SUN=$('#favicon').getAttribute('href'),MOON="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c2a25'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f1efe6'/%3E%3C/svg%3E";
 $('#theme').onclick=()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';$('#favicon').href=dark?MOON:SUN;$('#theme').setAttribute('aria-pressed',dark)};
 
-// The PDF button downloads the four-page brief made by report-pdf/build.py. Printing the page itself keeps the year report and methods.
+// The PDF button downloads the key points PDF made by report-pdf/build.py. Printing the page itself keeps the year report and methods.
 let oldTitle=document.title;
 addEventListener('beforeprint',()=>{oldTitle=document.title;document.title=`ConTech-Landscape-${S.year}-report`});
 addEventListener('afterprint',()=>{document.title=oldTitle});
@@ -659,6 +659,8 @@ function spy(){
   [dashes,panel].forEach(l=>[...l.children].forEach((c,i)=>c.classList.toggle('on',i===cur)));
   const sec=cur<0?'':heads[cur].dataset.sec||heads[cur].closest('section')?.id||'';
   document.querySelectorAll('.top nav a[data-sec]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.sec===sec));
+  // the trends are the same for every year, so the bar marks Trends there instead of the year
+  $('#controls').classList.toggle('in-trends',sec==='trends');$('.tabs>a').toggleAttribute('aria-current',sec==='trends');
 }
 addEventListener('scroll',spy,{passive:true});
 

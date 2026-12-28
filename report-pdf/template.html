@@ -42,7 +42,7 @@ const svg=s=>`<svg viewBox="0 0 816 1055" aria-hidden="true">${s}</svg>`;
 const COVERS={
 a:()=>`<section class="page cover">${svg(`<rect width="816" height="1055" fill="#d9d0bd"/><circle cx="668" cy="196" r="42" fill="#f2b630"/>${skyline({x:56,w:704,base:790,h:270,ink:'#2b2b2b',label:'#2b2b2b',sky:'#d9d0bd'}).replace(/^/,'<rect y="790" width="816" height="265" fill="#c9a046"/><rect y="790" width="816" height="4" fill="#f2eee3"/>')}`)}
   ${kick('#2b2b2b')}<div style="top:104px;width:540px"><h1><b>${YEAR}</b>Construction tech funding</h1><p style="margin-top:14px">${line}</p></div>
-  <div class="egg" style="bottom:128px">Each floor is a funding round. Cranes mark ${+YEAR>2024?'categories that grew':'the largest categories'}.</div><div class="end">${cta()}${by}</div></section>`,
+  <div class="egg" style="bottom:128px">Each floor is a funding round. Cranes mark categories that raised ${+YEAR>2024?'more than in '+(YEAR-1):'the most'}.</div><div class="end">${cta()}${by}</div></section>`,
 b:()=>`<section class="page cover" style="color:#ece6d8">${svg(`<rect width="816" height="1055" fill="#2c2a25"/>${stars(+raised,816,640,'#fff')}<circle cx="668" cy="196" r="34" fill="#f1efe6"/><rect y="790" width="816" height="265" fill="#b8913f"/><rect y="790" width="816" height="4" fill="#1b1a17"/>${skyline({x:56,w:704,base:790,h:270,ink:'#fff',label:'#1b1a17',sky:'#2c2a25'})}`)}
   ${kick('#ece6d8')}<div style="top:104px;width:540px"><h1><b>${YEAR}</b>Construction tech funding</h1><p style="margin-top:14px">${line}</p></div>
   <div class="egg" style="bottom:128px;color:#1b1a17">Each floor is a funding round. Each star is a company that raised.</div><div class="end" style="color:#1b1a17">${cta('background:#1b1a17')}${by}</div></section>`,
