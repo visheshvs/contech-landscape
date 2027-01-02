@@ -187,7 +187,7 @@ button.phr:hover .nm,button.phr:focus-visible .nm{color:var(--accent);text-decor
 .phases{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:2px}
 .phases span{font:400 9.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:6px 2px;border:1px solid var(--rule);color:var(--ink-2)}
 .phases span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.drawer .links{display:flex;gap:12px;margin-top:22px}
+.drawer .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .drawer .links a{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.drawer{transition:none}}
 .drawer .tag{white-space:normal}
@@ -197,7 +197,7 @@ button.phr:hover .nm,button.phr:focus-visible .nm{color:var(--accent);text-decor
 .drawer .fh li.deal::before{border-radius:0;transform:rotate(45deg)}
 .drawer .fh-d{display:block}
 .drawer .fh-w{color:var(--ink-2);font-size:13px}
-.drawer .fh-w a{color:inherit;text-decoration-color:var(--rule)}.drawer .fh-w a:hover,.drawer .fh-w a:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+.drawer .back{display:block;margin:0 44px 16px 0;color:var(--accent)}
 @media (max-width:640px){
   .drawer{padding:22px 18px 36px}
   .drawer dl{grid-template-columns:1fr;gap:4px}

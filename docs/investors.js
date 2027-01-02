@@ -38,3 +38,37 @@ const INV_ALIAS={'Brick and Mortar Ventures':'Brick & Mortar Ventures',
 const invName=n=>{n=String(n||'').trim().replace(/\s+/g,' ');return INV_ALIAS[n]||n};
 // the investors to show for one funding event, each once; a placeholder such as "Undisclosed private investors" is left out
 const investorsOf=e=>e.type==='Acquisition'?[]:[...new Set((e.investors||[]).map(invName))].filter(n=>n&&!/^undisclosed/i.test(n));
+
+/* Every investor with the rounds they joined, most active first. Used by the directory, the investor panel,
+   the page for sharing and the money-flow figures. Pass part of the companies to count only those. */
+const INV_SLUG=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const INV_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const invWhen=d=>{const [y,m]=String(d||'').split('-');return !y?'Date unknown':m?`${INV_MONTHS[m-1]} ${y}`:y};
+const invMoney=v=>!v?'':v>=1e9?`$${+(v/1e9).toFixed(2)}B`:v>=1e6?`$${+(v/1e6).toFixed(1)}M`:`$${Math.round(v/1e3)}K`;
+const invStage=e=>({'Series C':'Series C+','Series D+':'Series C+','PE / majority investment':'Buyout',Debt:'Loan'})[e.type]||(['Pre-seed','Seed','Series A','Series B'].includes(e.type)?e.type:'Other round');
+const invRound=e=>e.type==='PE / majority investment'?'Majority investment':e.round||e.type;
+// how often each value appears, most common first
+const invTally=list=>[...list.reduce((m,v)=>m.set(v,(m.get(v)||0)+1),new Map())].sort((a,b)=>b[1]-a[1]);
+function buildInvestors(D){
+  const by=new Map(),aka={};
+  for(const [from,to] of Object.entries(INV_ALIAS))aka[to]=(aka[to]||'')+' '+from;   // so a search for "a16z" finds Andreessen Horowitz
+  for(const x of D)for(const e of x.funding_events||[]){
+    const names=investorsOf(e);
+    for(const n of names){
+      if(!by.has(n))by.set(n,{n,id:INV_SLUG(n),deals:[]});
+      by.get(n).deals.push({x,co:x.company,date:e.date||'',round:invRound(e),stage:invStage(e),usd:e.amount_usd||null,with:names.filter(o=>o!==n)});
+    }
+  }
+  const all=[...by.values()];
+  for(const o of all){
+    o.deals.sort((a,b)=>b.date.localeCompare(a.date)||a.co.localeCompare(b.co));
+    o.xs=[...new Set(o.deals.map(d=>d.x))];                       // most recently backed first
+    o.cats=invTally(o.xs.flatMap(x=>(x.category||[]).slice(0,1))); // each company counts once, under its first category
+    o.stages=invTally(o.deals.map(d=>d.stage));
+    o.total=o.deals.reduce((s,d)=>s+(d.usd||0),0);                // full size of the rounds, not this investor's share
+    o.floor=o.total>0&&o.deals.some(d=>!d.usd);                   // some of the rounds have no published size
+    o.find=[o.n,aka[o.n]||'',...o.xs.map(x=>x.company)].join(' ').toLowerCase();
+  }
+  return all.sort((a,b)=>b.deals.length-a.deals.length||b.xs.length-a.xs.length||b.deals[0].date.localeCompare(a.deals[0].date)||a.n.localeCompare(b.n));
+}
+const invTotal=o=>o.total?(o.floor?'At least ':'')+invMoney(o.total):'';

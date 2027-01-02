@@ -90,10 +90,10 @@ const totalText=f=>f.total?`${f.partial?'At least ':''}${fmtUSD(f.total)}`:'';
 const drawer=$('#drawer'),scrim=$('#scrim');let lastFocus=null;
 function openDrawer(id,push=true){
   const x=byCo.get(id);if(!x)return;
-  lastFocus=document.activeElement;S.company=id;if(push)writeURL();
+  panelStart({company:id},push);
   const f=x.fu,tags=(a,k)=>(a||[]).map(v=>k?`<button type="button" class="tag tagbtn" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`:`<span class="tag s">${esc(v)}</span>`).join('');
   drawer.innerHTML=`<button type="button" class="x" aria-label="Close">✕</button>
-    <span class="label">Company profile${isNew(x)?' · <span class="new">NEW</span>':''}</span>
+    ${panelBack()}<span class="label">Company profile${isNew(x)?' · <span class="new">NEW</span>':''}</span>
     ${logoHTML(x,true)}
     <h2 id="dr-name">${esc(x.company)}</h2>
     <p class="desc">${esc(x.description)||'No description yet.'}</p>
@@ -110,21 +110,35 @@ function openDrawer(id,push=true){
       <dt>Added</dt><dd>${esc(x.date_added)}</dd>
     </dl>
     <div class="links">${safeUrl(x.website)?`<a class="btn primary" href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website ↗</a>`:''}${safeUrl(x.linkedin)?`<a class="btn" href="${esc(safeUrl(x.linkedin))}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</div>`;
-  scrim.hidden=false;drawer.setAttribute('aria-hidden','false');requestAnimationFrame(()=>drawer.classList.add('open'));
+  panelOpen();
+}
+/* shared by the company and the investor panel; going from one to the other keeps a way back */
+let panelPrev=null;
+function panelStart(now,push){
+  const open=drawer.classList.contains('open'),was=S.company?{company:S.company}:S.investor?{investor:S.investor}:null,same=was&&JSON.stringify(was)===JSON.stringify(now);
+  if(!open)lastFocus=document.activeElement;
+  panelPrev=open&&!same?was:null;
+  S.company=now.company||'';S.investor=now.investor||'';if(push)writeURL();
+}
+const panelBack=()=>{if(!panelPrev)return '';const c=panelPrev.company,n=c?byCo.get(c)?.company:INV_BY.get(panelPrev.investor)?.n;
+  return `<button type="button" class="lnk back" ${c?`data-co="${esc(c)}"`:`data-inv="${esc(panelPrev.investor)}"`}>← ${esc(n)}</button>`};
+function panelOpen(){
+  scrim.hidden=false;drawer.setAttribute('aria-hidden','false');drawer.scrollTop=0;requestAnimationFrame(()=>drawer.classList.add('open'));
   drawer.querySelector('.x').onclick=()=>closeDrawer();
-  drawer.querySelectorAll('.tagbtn').forEach(b=>b.onclick=()=>{S[b.dataset.k]=[b.dataset.v];closeDrawer(false);update();document.getElementById('directory').scrollIntoView({behavior:'smooth'})});
+  drawer.querySelectorAll('.tagbtn').forEach(b=>b.onclick=()=>{S[b.dataset.k]=[b.dataset.v];S.tab=S.investor?'investors':'';closeDrawer(false);showTab();update();document.getElementById('directory').scrollIntoView({behavior:'smooth'})});
   setTimeout(()=>drawer.focus(),50);
 }
 function evItem(e){
-  const who=investorsOf(e).map(n=>`<a href="investors/?investor=${encodeURIComponent(n)}">${esc(n)}</a>`).join(', '),src=safeUrl(e.source);
+  const who=investorsOf(e).map(n=>`<button type="button" class="lnk" data-inv="${esc(INV_SLUG(n))}">${esc(n)}</button>`).join(', '),src=safeUrl(e.source);
   const usd=e.usd&&e.currency&&e.currency!=='USD'?` <span class="label">≈ ${fmtUSD(e.usd)}</span>`:'';
   return `<li class="${e.deal?'deal':''}"><span class="fh-d label">${e.date?esc(fmtMon(e.date)||e.date):'Date unknown'}</span><b>${esc(evName(e))}</b>${e.amount!=null?' · '+esc(fmtAmt(e.amount,e.currency))+usd:''}${who?`<br><span class="fh-w">${who}</span>`:''}${e.note?`<br><span class="fh-w">${esc(e.note)}</span>`:''}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">Source ↗</a>`:''}</li>`;
 }
 function closeDrawer(restore=true){
   if(!drawer.classList.contains('open'))return;
-  drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');scrim.hidden=true;S.company='';writeURL();
+  drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');scrim.hidden=true;S.company=S.investor='';writeURL();
   if(restore&&lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
 }
+Object.assign(window,{panelStart,panelBack,panelOpen});   // the investor panel (investor-dir.js) uses these
 scrim.onclick=()=>closeDrawer();
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&drawer.classList.contains('open'))closeDrawer();
@@ -133,8 +147,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab'&&drawer.classList.contains('open')){const f=[...drawer.querySelectorAll('button,a')];if(!f.length)return;
     if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
 });
-document.addEventListener('click',e=>{const el=e.target.closest('[data-co]');if(el&&!drawer.contains(el)){e.preventDefault();tip.hidden=true;openDrawer(el.dataset.co)}});
-addEventListener('popstate',()=>{const p=new URLSearchParams(location.search).get('company');if(p&&p!==S.company)openDrawer(p,false);else if(!p)closeDrawer(false)});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-co]');if(el){e.preventDefault();tip.hidden=true;openDrawer(el.dataset.co)}});
+addEventListener('popstate',()=>{const u=new URLSearchParams(location.search),p=u.get('company'),i=u.get('investor');if(p){if(p!==S.company)openDrawer(p,false)}else if(i){if(i!==S.investor)openInvestor(i,false)}else closeDrawer(false)});
 
 /* ---------- Fig. 2 market map ----------
    Closed boxes hold logos only. Boxes in a row take widths in proportion to their company counts and share a

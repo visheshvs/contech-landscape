@@ -255,10 +255,18 @@ section.block{padding:88px 0 40px}
 .field input:focus,.field select:focus{border-bottom-color:var(--accent)}
 .status{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
 .clear{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dtabs{display:flex;gap:28px;border-bottom:1px solid var(--rule);margin:0 0 26px}
+.dtabs button{font:400 20px var(--slab);color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;padding:0 0 10px;margin-bottom:-1px;cursor:pointer}
+.dtabs button span{font:400 12px var(--mono);margin-left:4px}
+.dtabs button:hover{color:var(--ink)}.dtabs [aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ground)}
+#directory [hidden]{display:none}
+.lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.lnk:hover,.lnk:focus-visible{color:var(--accent);text-decoration-color:currentColor}.lnk.more{color:var(--accent)}
+.inv-more{margin:24px 0 0}.inv-note{margin:24px 0 0;max-width:90ch;line-height:1.6}
 .tbl{width:100%}
 .tbl table{width:100%;border-collapse:collapse;table-layout:fixed}
 th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--ink-2);text-align:left;padding:12px 10px;border-bottom:1px solid var(--ink);white-space:nowrap}
-th[data-k]{cursor:pointer;user-select:none}th[data-k]:hover{color:var(--ink)}
+th[data-k],th[data-ik]{cursor:pointer;user-select:none}th[data-k]:hover,th[data-ik]:hover{color:var(--ink)}
 th .arr{color:var(--accent)}
 td{padding:16px 10px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:14.5px}
 td.co{font-weight:600;font-size:16px;overflow-wrap:anywhere}
@@ -266,6 +274,7 @@ td.co .links{display:block;margin-top:6px;font:400 11px var(--mono);letter-spaci
 td.co .links a{margin-right:10px}
 td.desc{color:var(--ink)}
 @media (min-width:1001px){.tbl th:nth-child(1){width:20%}.tbl th:nth-child(2){width:24%}.tbl th:nth-child(3){width:17%}.tbl th:nth-child(4){width:13%}.tbl th:nth-child(5){width:10%}.tbl th:nth-child(6){width:8%}.tbl th:nth-child(7){width:88px}
+  #pane-inv th:nth-child(4){width:10%}#pane-inv th:nth-child(5){width:7%}#pane-inv th:nth-child(6){width:13%}
   .tbl td,.tbl th{padding-left:6px;padding-right:6px}.tbl th{letter-spacing:.06em}.tbl td{overflow-wrap:break-word}}
 td.num{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
 .tag{display:inline-block;font:400 11px/1.4 var(--mono);border:1px solid var(--ink);padding:1px 6px;margin:0 4px 4px 0}
@@ -322,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="viz.css?v=8">
+<link rel="stylesheet" href="viz.css?v=9">
 <script src="analytics.js"></script>
 </head>
 <body>
@@ -334,7 +343,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#landscape" data-sec="landscape"><b>{A}</b> Landscape</a>
       <button type="button" class="navbtn" id="vizBtn" data-sec="viz" aria-expanded="false" aria-controls="vizMenu"><b>{B}</b> Visualizations <span class="caret" aria-hidden="true">▾</span></button>
       <a href="#directory" data-sec="directory"><b>{C}</b> Directory</a>
-      <a href="investors/">Investors ↗</a>
       <a href="#submit" data-sec="submit"><b>{D}</b> Add a company</a>
       <a href="#about" data-sec="about"><b>{E}</b> About</a>
     </nav>
@@ -536,11 +544,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{C}</div><div>
       <h2>The directory</h2>
-      <p>Every company, with what it does, who it serves and where it sits in the project lifecycle. <span id="asof"></span></p>
+      <p><span id="dir-sub-co">Every company, with what it does, who it serves and where it sits in the project lifecycle.</span><span id="dir-sub-inv" hidden>Everyone named in a funding round, and the companies they backed.</span> <span id="asof"></span></p>
     </div></div>
 
+    <div class="dtabs" id="dtabs" role="tablist" aria-label="What the directory lists">
+      <button type="button" role="tab" id="tab-co" data-tab="companies" aria-controls="pane-co" aria-selected="true">Companies <span id="tab-n-co"></span></button>
+      <button type="button" role="tab" id="tab-inv" data-tab="investors" aria-controls="pane-inv" aria-selected="false" tabindex="-1">Investors <span id="tab-n-inv"></span></button>
+    </div>
     <div class="controls">
-      <label class="field search"><span class="label">Search</span><input id="q" placeholder="Company, product, subcategory, city…"></label>
+      <label class="field search" id="q-co"><span class="label">Search</span><input id="q" placeholder="Company, product, subcategory, city…"></label>
+      <label class="field search" id="q-inv" hidden><span class="label">Search</span><input id="iq" placeholder="Investor or company…" autocomplete="off"></label>
       <label class="field"><span class="label">Category</span><select id="cat"><option value="">All categories</option></select></label>
       <label class="field"><span class="label">Subcategory</span><select id="sub"><option value="">All subcategories</option></select></label>
       <label class="field"><span class="label">Customer</span><select id="cust"><option value="">All customers</option></select></label>
@@ -549,9 +562,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="status label"><span id="count" aria-live="polite"></span><button class="clear label" id="clear" type="button" hidden>Clear filters</button></div>
 
-    <div class="tbl"><table><thead><tr>
+    <div class="tbl" id="pane-co" role="tabpanel" aria-labelledby="tab-co"><table><thead><tr>
       <th data-k="company">Company</th><th>What it does</th><th>Category</th><th>Customers</th><th data-k="funding">Funding</th><th data-k="hq">HQ</th><th data-k="date_added">Added</th>
     </tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tbl" id="pane-inv" role="tabpanel" aria-labelledby="tab-inv" hidden><table><thead><tr>
+      <th data-ik="name">Investor</th><th>Who they backed</th><th>Invests in</th><th>Stages</th><th data-ik="rounds">Rounds</th><th data-ik="total">Total round size</th><th data-ik="latest">Latest</th>
+    </tr></thead><tbody id="inv-rows"></tbody></table>
+      <p class="inv-more"><button type="button" class="btn" id="inv-more">Show more</button></p>
+      <p class="label inv-note">Total round size adds up the rounds an investor joined. Announcements rarely say what each investor put in. Not every round names its investors, so this list is not complete.</p>
+    </div>
   </div>
 </section>
 
@@ -579,7 +598,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="sec-head"><div class="idx">{E}</div><div>
       <h2>About the data</h2>
       <p>The full dataset is open under CC BY 4.0: <a href="https://github.com/visheshvs/contech-landscape/tree/main/data">data/companies.csv and companies.json</a>. Corrections are welcome through GitHub issues or the email above.</p>
-      <p>Logos are taken from each company's own website and shown only to identify the company. They belong to their owners and are not covered by the data licence. Ask us to remove or replace one through the same channels.</p>
+      <p>Logos are taken from each company's or investor's own website and shown only to identify them. They belong to their owners and are not covered by the data licence. Ask us to remove or replace one through the same channels.</p>
     </div></div>
   </div>
 </section>
@@ -764,7 +783,7 @@ $('#viz-contents').innerHTML='<h4 class="label">In the visualizations</h4><ul>'+
 let D=[],sortK='company',dir=1;
 // every filter except search holds a list: picks within one filter widen it, different filters narrow each other
 const LISTS=['cat','sub','cust','phase','tech','combo','country','hcell','ccell','co'],SEP='~';
-const S={q:'',company:''};LISTS.forEach(k=>S[k]=[]);
+const S={q:'',company:'',tab:'',iq:'',investor:''};LISTS.forEach(k=>S[k]=[]);
 const toggle=(k,v)=>{S[k]=S[k].includes(v)?S[k].filter(o=>o!==v):[...S[k],v]};
 const SELECTS={cat:'#cat',sub:'#sub',cust:'#cust',phase:'#phase',tech:'#tech'};
 const TECH_TYPES=['AI','Robotics / Physical AI','Non-AI'];
@@ -802,13 +821,13 @@ function init(){
   const bind=(sel,k)=>$(sel).addEventListener('input',e=>{const v=e.target.value;S[k]=k==='q'?v:v?[v]:[];update()});
   bind('#q','q');
   $('#hq').value=S.q;const toDir=()=>{const d=$('#directory');scrollTo({top:d.getBoundingClientRect().top+scrollY-56,behavior:'instant'})};
-  $('#hq').addEventListener('input',e=>{S.q=e.target.value;$('#q').value=S.q;update();
+  $('#hq').addEventListener('input',e=>{if(S.tab)setTab('companies');S.q=e.target.value;$('#q').value=S.q;update();
     const d=$('#directory');if(S.q&&d){const t=d.getBoundingClientRect().top;if(t<30||t>130){toDir();requestAnimationFrame(toDir)}}});
   $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();toDir()}});
 bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');bind('#tech','tech');
-  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]=k==='q'?'':[]);$('#q').value='';update()};
+  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]=k==='q'?'':[]);$('#q').value='';if(S.tab==='investors')S.iq=$('#iq').value='';update()};
   document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortK===k?-dir:(k==='date_added'?-1:1);sortK=k;render()});
-  facts();skyline();phaseBars();heatmap();custMatrix();upset();render();window.vizInit&&vizInit();
+  initInvestors();facts();skyline();phaseBars();heatmap();custMatrix();upset();render();window.vizInit&&vizInit();
   // a link such as ?q=Name#directory: the figures above have only now been drawn, so go to the section again until layout settles or the visitor scrolls
   const nav=performance.getEntriesByType('navigation')[0],goal=location.hash.length>1&&document.getElementById(location.hash.slice(1));
   if(goal&&nav?.type!=='back_forward'){let on=true;['wheel','touchstart','pointerdown','keydown'].forEach(t=>addEventListener(t,()=>on=false,{once:true,passive:true}));
@@ -1111,7 +1130,7 @@ function filterBar(){
   const chips=keys.flatMap(k=>[].concat(S[k]).map(v=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(filterName(k,v))}<button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove ${esc(filterName(k,v))}">✕</button></span>`));
   document.documentElement.style.setProperty('--fbh',keys.length?'1px':'0px');
   if(!keys.length){el.classList.remove('show');return}
-  el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips.join('')}</div><div class="fb-actions">${chips.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
+  el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips.join('')}</div><div class="fb-actions">${chips.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory" onclick="setTab('companies')">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
   el.classList.add('show');
   document.documentElement.style.setProperty('--fbh',(el.offsetHeight+16)+'px');
 }
@@ -1132,7 +1151,7 @@ function render(){
   const active=FILTER_KEYS.some(k=>S[k].length);
   $('#count').innerHTML=(active?`Showing ${f.length} of ${D.length} companies`:`${D.length} companies`)+(S.combo.length?`<span class="chipf">Only: ${esc(S.combo.map(comboName).join(' or '))}</span>`:'')+(S.co.length?`<span class="chipf">Company: ${esc(S.co.join(' or '))}</span>`:'');
   $('#clear').hidden=!active;
-  filterBar();
+  filterBar();renderInvestors(f);
   document.querySelectorAll('th[data-k]').forEach(th=>{th.querySelector('.arr')?.remove();if(th.dataset.k===sortK)th.insertAdjacentHTML('beforeend',`<span class="arr"> ${dir>0?'↑':'↓'}</span>`)});
   const tags=(a,c='')=>(a||[]).map(n=>`<span class="tag ${c}">${esc(n)}</span>`).join('');
   $('#rows').innerHTML=f.length?f.map(x=>`<tr>
@@ -1143,10 +1162,12 @@ function render(){
     <td data-h="Funding">${esc(x.funding)||'<span class="label">Undisclosed</span>'}${window.totalLabel&&x.total_raised_usd?`<br><span class="label">Total raised ${esc(totalLabel(x))}</span>`:''}</td>
     <td data-h="HQ">${esc(x.hq)}</td>
     <td class="num" data-h="Added">${esc(x.date_added)}</td></tr>`).join('')
-    :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. <button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;
+    :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. ${S.q&&INV_ALL.some(o=>o.find.includes(S.q.toLowerCase()))?`<button class="clear label" id="q-to-inv">Look for “${esc(S.q)}” in investors</button> or `:''}<button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;
+  const swap=$('#q-to-inv');if(swap)swap.onclick=()=>{S.iq=$('#iq').value=S.q;S.q=$('#q').value='';S.tab='investors';showTab();update()};
 }
 </script>
-<script src="investors.js?v=1"></script>
-<script src="viz.js?v=8"></script>
+<script src="investors.js?v=2"></script>
+<script src="viz.js?v=9"></script>
+<script src="investor-dir.js?v=1"></script>
 </body>
 </html>
