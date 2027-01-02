@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01: Investors (608 companies and 935 investors total)
+- New: an investors tab in the directory, a page for each investor, and "Where the money flows" with two figures.
+- Investor type added for 112 investors and headquarters for 108.
+- Added 20 construction and property investors that have no round in the data yet: ADN, AEC Angels, Alate Partners, Autodesk Foundation, Bentley iTwin Ventures, Blue Collar Capital Partners, Caterpillar Ventures, Cemex Ventures, CRH Ventures, Diverge, Dysruptek, Formwork Labs, Holcim MAQER Ventures, Leonard, Moderne Ventures, RET Ventures, Rock Yard Ventures, Taronga Ventures, Umdasch Group Ventures and Wilshire Lane Capital.
+- "Who raised what" now shows a box plot behind each closed row.
+
 ## 2027-01-01: Headquarters clean-up (608 companies total)
 - Headquarters added for 22 companies: Aircad, Archie, AutoSitu, Bluerithm, Building Passport, BuildSync, Capabuild, Cascade, Cleopatra Enterprise, Closeout Pro, Hoppa, HyperQuote, Ichi, Kahua, Klava AI, Mastt, McCormick Systems, PlumcotAI, Promise Robotics, Structo, Surfaice and Vyssuals.
 - Country names are now written one way (United States, United Kingdom).

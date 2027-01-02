@@ -333,7 +333,7 @@ def main():
     if '--import' in ARGS:
         return import_files([a for a in ARGS[ARGS.index('--import') + 1:] if not a.startswith('--')])
     D = json.load(open(os.path.join(ROOT, 'docs', 'investors.json' if INVESTORS else 'companies.json')))
-    if INVESTORS: D = [{'company': x['name'], 'website': x['website']} for x in D]
+    if INVESTORS: D = [{'company': x['name'], 'website': x['website']} for x in D if x.get('website')]
     seen, items = {}, []
     for x in D:
         s = slug(x['company'])

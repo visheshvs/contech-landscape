@@ -34,6 +34,7 @@ const INV_ALIAS={'Brick and Mortar Ventures':'Brick & Mortar Ventures',
   '360Capital':'360 Capital Partners',
   'OBOS':'OBOS Ventures',
   'Peak':'Peak Capital',
+  'JLL Spark Global Ventures':'JLL Spark',
   'Energize Ventures':'Energize Capital'};
 const invName=n=>{n=String(n||'').trim().replace(/\s+/g,' ');return INV_ALIAS[n]||n};
 // the investors to show for one funding event, each once; a placeholder such as "Undisclosed private investors" is left out
