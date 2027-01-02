@@ -1,5 +1,5 @@
 /* ConTech Landscape: figures 2 and 5-8, company drawer, tooltips and downloads.
-   Relies on globals from the inline script in index.html: D (data), S (filter state), CATS, PHASES,
+   Relies on company.js, and on globals from the inline script in index.html: D (data), S (filter state), CATS, PHASES,
    $, esc, slug, isNew, matchAll, update, writeURL. */
 (function(){
 'use strict';
@@ -19,61 +19,6 @@ const REGIONS=['North America','Europe','Middle East','Asia-Pacific','Latin Amer
 const region=x=>REGION[country(x)]||'Other';
 const byCo=new Map();
 
-/* Funding strings are free text, e.g. "Series A, EUR 8M, Jun 2025" or "Acquired by Autodesk (2018)".
-   Parse them into a stage, an approximate USD amount and a date. */
-const STAGES=['Pre-seed','Seed','Series A','Series B','Series C+','Other round','Acquired or public','Not disclosed'];
-const STAGE_COLOR={'Pre-seed':'var(--c14)','Seed':'var(--c1)','Series A':'var(--c2)','Series B':'var(--c4)','Series C+':'var(--c5)','Other round':'var(--c3)','Acquired or public':'var(--c12)','Not disclosed':'var(--rule)'};
-const FX={'$':1,'USD':1,'A$':.65,'AUD':.65,'CAD':.72,'EUR':1.08,'€':1.08,'GBP':1.27,'£':1.27,'JPY':.0066,'¥':.0066};
-const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
-function parseFunding(raw){
-  const t=(raw||'').trim(),l=t.toLowerCase();
-  // many entries lead with the amount ("$10M Series B"), so drop it before reading the round name
-  const r=l.replace(/^~?(a\$|cad|aud|usd|eur|gbp|jpy|\$|€|£|¥)\s*[\d.,]+\s*[kmb]\b\s*(\([^)]*\$[^)]*\)\s*)?/,'');
-  let stage;
-  if(!t||/^(not disclosed|undisclosed$)/.test(l))stage='Not disclosed';
-  else if(/^(acquired|public|subsidiary)/.test(l))stage='Acquired or public';
-  else if(/^pre-?seed/.test(r))stage='Pre-seed';
-  else if(/^(pre-)?series a\b/.test(r))stage='Series A';
-  else if(/^series b\b/.test(r))stage='Series B';
-  else if(/^series [c-z]\b/.test(r))stage='Series C+';
-  else if(/^seed/.test(r))stage='Seed';
-  else stage='Other round';
-  let usd=null;
-  const m=t.match(/(A\$|AUD|CAD\s*\$?|USD|EUR|€|GBP|£|JPY|¥|\$)\s*([\d.,]+)\s*([KMB])\b/i);
-  if(m){const cur=m[1].replace(/\s*\$$/,'').trim().toUpperCase()||'$',k=cur==='CAD'?'CAD':(FX[cur]!=null?cur:m[1]);
-    const mult={K:1e3,M:1e6,B:1e9}[m[3].toUpperCase()];usd=parseFloat(m[2].replace(/,/g,''))*mult*(FX[k]??1)}
-  let date=null,month=null;const dm=t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})/i);
-  if(dm){month=MON[dm[1].toLowerCase()];date=new Date(+dm[2],month,15)}
-  else{const y=t.match(/\b(19|20)\d\d\b/);if(y)date=new Date(+y[0],6,1)}
-  const deal=/^(acquired|public|subsidiary|pe-backed)/.test(l); // ownership change or listing, not a funding round
-  return {stage,usd,date,month,deal,raw:t};
-}
-/* Structured history: x.funding_events (oldest first) and x.total_raised_usd.
-   fu describes the company's latest round or deal (falls back to parsing the funding text when there are no events),
-   fu.round its latest funding round (not a deal), fu.total its total raised, and fu.events every event. */
-const DEAL_TYPES=['Acquisition','IPO / listing','PE / majority investment'];
-const RAISED=e=>!DEAL_TYPES.includes(e.type)&&e.type!=='Debt';
-const TYPE_STAGE={'Pre-seed':'Pre-seed','Seed':'Seed','Series A':'Series A','Series B':'Series B','Series C':'Series C+','Series D+':'Series C+'};
-const evStage=e=>DEAL_TYPES.includes(e.type)?'Acquired or public':TYPE_STAGE[e.type]||'Other round';
-function evDate(v){const m=String(v||'').match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);if(!m)return {date:null,month:null};
-  return m[2]?{date:new Date(+m[1],+m[2]-1,m[3]?+m[3]:15),month:+m[2]-1}:{date:new Date(+m[1],6,1),month:null}}
-const CUR_SYM={USD:'$',EUR:'€',GBP:'£',JPY:'¥',AUD:'A$',CAD:'C$',CNY:'CN¥'};
-const fmtAmt=(a,c)=>{if(a==null)return '';const s=CUR_SYM[c]||(c?c+' ':'');return a>=1e9?`${s}${+(a/1e9).toFixed(2)}B`:a>=1e6?`${s}${+(a/1e6).toFixed(2)}M`:a>=1e3?`${s}${+(a/1e3).toFixed(0)}K`:`${s}${a}`};
-const evName=e=>e.type==='Acquisition'?`Acquired${e.acquirer?' by '+e.acquirer:''}`:e.type==='IPO / listing'?'Listed':e.type==='PE / majority investment'?(e.round||'Majority investment'):(e.round||e.type);
-function evLine(e){const p=[evName(e)];if(e.amount!=null)p.push(fmtAmt(e.amount,e.currency));if(e.date)p.push(fmtMon(e.date)||e.date);return p.join(', ')}
-function fundingOf(x){
-  const events=(x.funding_events||[]).map((e,i)=>({...e,...evDate(e.date),i,usd:e.amount_usd??null,stage:evStage(e),deal:DEAL_TYPES.includes(e.type)}));
-  events.forEach(e=>{e.raw=evLine(e)});
-  const rounds=events.filter(RAISED),last=[...events].reverse().find(e=>e.type!=='Debt')||events[events.length-1];
-  const fu=last?{stage:last.stage,usd:last.usd,date:last.date,month:last.month,deal:last.deal,raw:x.funding||last.raw}:parseFunding(x.funding);
-  fu.round=rounds.length?rounds[rounds.length-1]:(!events.length&&!fu.deal&&fu.stage!=='Not disclosed'?{stage:fu.stage,usd:fu.usd,date:fu.date}:null);
-  fu.total=x.total_raised_usd??(events.length?null:(fu.deal?null:fu.usd));
-  fu.partial=rounds.some(e=>e.usd==null); // some rounds have no disclosed amount, so the total is a floor
-  fu.events=events;
-  return fu;
-}
-const fmtUSD=v=>v==null?'':v>=1e9?`$${(v/1e9).toFixed(1)}B`:v>=1e6?`$${(v/1e6).toFixed(v<1e7?1:0).replace(/\.0$/,'')}M`:`$${Math.round(v/1e3)}K`;
-const fmtMon=d=>d?d.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';
 const trunc=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
 const initials=n=>n.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
@@ -84,32 +29,13 @@ function showTip(e,html){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoun
 document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&e.pointerType!=='touch')showTip(e,el.dataset.tip);else tip.hidden=true});
 document.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
 const tipFor=x=>{const f=x.fu;return `<b>${esc(x.company)}</b>${esc(f.round?.stage||f.stage)}${(f.round?.usd||f.usd)?' · '+fmtUSD(f.round?.usd||f.usd):''}${(f.round?.date||f.date)?' · '+fmtMon(f.round?.date||f.date):''}${f.total?`<br>Total raised ${f.partial?'at least ':''}${fmtUSD(f.total)}`:''}<br>${esc(x.hq||'')}`};
-const totalText=f=>f.total?`${f.partial?'At least ':''}${fmtUSD(f.total)}`:'';
 
 /* ---------- company drawer ---------- */
 const drawer=$('#drawer'),scrim=$('#scrim');let lastFocus=null;
 function openDrawer(id,push=true){
   const x=byCo.get(id);if(!x)return;
   panelStart({company:id},push);
-  const f=x.fu,tags=(a,k)=>(a||[]).map(v=>k?`<button type="button" class="tag tagbtn" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`:`<span class="tag s">${esc(v)}</span>`).join('');
-  drawer.innerHTML=`<button type="button" class="x" aria-label="Close">✕</button>
-    ${panelBack()}<span class="label">Company profile${isNew(x)?' · <span class="new">NEW</span>':''}</span>
-    ${logoHTML(x,true)}
-    <h2 id="dr-name">${esc(x.company)}</h2>
-    <p class="desc">${esc(x.description)||'No description yet.'}</p>
-    <dl>
-      <dt>Categories</dt><dd>${tags(x.category,'cat')}</dd>
-      <dt>Subcategories</dt><dd>${tags(x.subcategory)||'—'}</dd>
-      ${x.technology_type?`<dt>Technology</dt><dd>${tags([x.technology_type],'tech')}</dd>`:''}
-      <dt>Customers</dt><dd>${tags(x.customer,'cust')||'—'}</dd>
-      <dt>Phases</dt><dd><div class="phases">${PHASES.map(p=>`<span class="${(x.phases||[]).includes(p)?'on':''}">${esc(p==='Planning & Feasibility'?'Planning':p==='Preconstruction'?'Precon':p)}</span>`).join('')}</div></dd>
-      <dt>Total raised</dt><dd>${totalText(f)||'Not disclosed'}${f.total?'<br><span class="label">Sum of disclosed rounds, in USD</span>':''}</dd>
-      <dt>Stage</dt><dd>${esc(f.stage)}</dd>
-      <dt>Funding history</dt><dd>${f.events.length?`<ol class="fh">${[...f.events].reverse().map(evItem).join('')}</ol>`:(f.raw?esc(f.raw):'Not disclosed')}</dd>
-      <dt>Headquarters</dt><dd>${esc(x.hq)||'—'}</dd>
-      <dt>Added</dt><dd>${esc(x.date_added)}</dd>
-    </dl>
-    <div class="links">${safeUrl(x.website)?`<a class="btn primary" href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website ↗</a>`:''}${safeUrl(x.linkedin)?`<a class="btn" href="${esc(safeUrl(x.linkedin))}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</div>`;
+  drawer.innerHTML=companyPanel(x,logoHTML(x,true),panelBack());
   panelOpen();
 }
 /* shared by the company and the investor panel; going from one to the other keeps a way back */
@@ -127,11 +53,6 @@ function panelOpen(){
   drawer.querySelector('.x').onclick=()=>closeDrawer();
   drawer.querySelectorAll('.tagbtn').forEach(b=>b.onclick=()=>{S[b.dataset.k]=[b.dataset.v];S.tab=S.investor?'investors':'';closeDrawer(false);showTab();update();document.getElementById('directory').scrollIntoView({behavior:'smooth'})});
   setTimeout(()=>drawer.focus(),50);
-}
-function evItem(e){
-  const who=investorsOf(e).map(n=>`<button type="button" class="lnk" data-inv="${esc(INV_SLUG(n))}">${esc(n)}</button>`).join(', '),src=safeUrl(e.source);
-  const usd=e.usd&&e.currency&&e.currency!=='USD'?` <span class="label">≈ ${fmtUSD(e.usd)}</span>`:'';
-  return `<li class="${e.deal?'deal':''}"><span class="fh-d label">${e.date?esc(fmtMon(e.date)||e.date):'Date unknown'}</span><b>${esc(evName(e))}</b>${e.amount!=null?' · '+esc(fmtAmt(e.amount,e.currency))+usd:''}${who?`<br><span class="fh-w">${who}</span>`:''}${e.note?`<br><span class="fh-w">${esc(e.note)}</span>`:''}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">Source ↗</a>`:''}</li>`;
 }
 function closeDrawer(restore=true){
   if(!drawer.classList.contains('open'))return;
@@ -209,6 +130,10 @@ $('#mm-png').onclick=async()=>{
 /* ---------- Fig. 5 funding dot plot (pay-gap chart style) ----------
    Groups start collapsed: one strip of dots per group. Click a group to list its companies.
    The axis sits in its own strip that stays pinned under the top bar while the chart scrolls past. */
+const FD_BOX=5;   // a group needs this many companies before quartiles mean anything
+const FD_LEGEND=`<svg class="fd fd-box" viewBox="0 0 372 46" width="372" height="46" role="img" aria-label="How to read a closed row: the line runs from the smallest to the largest value, the box holds the middle half of the companies, and the tall tick is the median">
+  <line class="wh" x1="40" x2="332" y1="13" y2="13"/><rect class="iq" x="120" y="4" width="130" height="18"/><line class="med" x1="176" x2="176" y1="0" y2="26"/>
+  <text x="40" y="42" text-anchor="middle">Smallest</text><text x="120" y="42" text-anchor="middle">25%</text><text x="176" y="42" text-anchor="middle">Median</text><text x="250" y="42" text-anchor="middle">75%</text><text x="332" y="42" text-anchor="middle">Largest</text></svg>`;
 const fdOpen=new Set();let fdAll=false,fdAnim=false,fdPrev=null;
 function fundingFig(){
   const host=$('#fd'),mode=$('#fd-plot').value,grp=$('#fd-group').value;
@@ -254,7 +179,7 @@ function fundingFig(){
   const dot=(x,cx,cy,r,cls='')=>{const on=matchAll(x);pos.set(slug(x.company),[cx,cy,gi++]);return `<g class="pt${on?'':' off'}${cls}" tabindex="0" role="button" data-co="${slug(x.company)}" data-tip="${esc(tipFor(x))}" aria-label="${esc(x.company)}: ${esc(stg(x))}, ${mode==='date'?fmtMon(new Date(val(x))):fmtUSD(val(x))}">${cls?'':`<line class="stem${fade}" x1="${L}" x2="${cx}" y1="${cy}" y2="${cy}"/>`}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${STAGE_COLOR[stg(x)]}"/></g>`};
   let y=0;
   groups.forEach(o=>{const open=isOpen(o.g),nm=esc(narrow&&grp==='cat'?shortCat(o.g):o.g),n=o.xs.length;
-    const med=[...o.xs].map(val).sort((a,b)=>a-b)[n>>1];
+    const vs=o.xs.map(val).sort((a,b)=>a-b),at=p=>{const i=(n-1)*p,l=Math.floor(i);return vs[l]+((vs[l+1]??vs[l])-vs[l])*(i-l)},say=v=>mode==='date'?fmtMon(new Date(v)):fmtUSD(v);
     gi=0;gpos.set(o.g,y);
     s+=`<g class="gh" data-g="${esc(o.g)}"><line class="sep" x1="0" x2="${W}" y1="${y+2}" y2="${y+2}"/>`;
     if(open){
@@ -262,11 +187,14 @@ function fundingFig(){
       o.xs.forEach(x=>{const cy=y+rh/2;s+=`<text class="nm${fade}" x="${L-10}" y="${cy+4}" text-anchor="end">${esc(trunc(x.company,narrow?15:30))}</text>${dot(x,sx(val(x)),cy,6)}`;y+=rh});
     }else{const cy=y+ch/2+1;
       s+=`<g class="grph" tabindex="0" role="button" aria-expanded="false" data-g="${esc(o.g)}"><rect x="0" y="${y+2}" width="${L-4}" height="${ch-2}" fill="transparent"/><text class="grp" x="${L-10}" y="${cy+4}" text-anchor="end">▸ ${nm} <tspan class="cnt">${n}</tspan></text></g></g>`;
-      s+=`<line class="stem${fade}" x1="${L}" x2="${W-R}" y1="${cy}" y2="${cy}"/><line class="med${fade}" x1="${sx(med)}" x2="${sx(med)}" y1="${cy-10}" y2="${cy+10}"/>`;
+      // box plot behind the dots: a line from smallest to largest, a box for the middle half, a tick at the median
+      const q1=at(.25),q2=at(.5),q3=at(.75),box=n>=FD_BOX;
+      s+=`<g class="box${fade}"><line class="wh" x1="${sx(vs[0])}" x2="${sx(vs[n-1])}" y1="${cy}" y2="${cy}"/>${box?`<rect class="iq" x="${sx(q1)}" y="${cy-9}" width="${Math.max(2,sx(q3)-sx(q1))}" height="18" data-tip="${esc(`<b>${esc(o.g)}</b>Middle half: ${say(q1)} to ${say(q3)}<br>Median: ${say(q2)}`)}"/>`:''}<line class="med" x1="${sx(q2)}" x2="${sx(q2)}" y1="${cy-13}" y2="${cy+13}"/></g>`;
       o.xs.slice().reverse().forEach(x=>{s+=dot(x,sx(val(x)),cy,5,' strip')});
       y+=ch}
   });
-  host.innerHTML=`<div class="fd-axis">${ax}</div>${s}</svg><p class="label fd-hint">Click a group name to ${anyOpen?'open or close it':'list its companies'}. The short vertical tick on a closed row marks the median.</p>`;
+  $('#fd-legend').innerHTML=groups.some(o=>!isOpen(o.g))?FD_LEGEND+'<span>Each dot is a company. The box holds the middle half of them.</span>':'';
+  host.innerHTML=`<div class="fd-axis">${ax}</div>${s}</svg><p class="label fd-hint">Click a group name to ${anyOpen?'open or close it':'list its companies'}. Rows with fewer than ${FD_BOX} companies have no box.</p>`;
   if(animate)fdPlay(host,pos,gpos);
   fdPrev={pos,gpos};
 }
@@ -397,7 +325,7 @@ function tlToggle(yr){
   host.animate([{height:h0+'px'},{height:host.offsetHeight+'px'}],t);
 }
 
-/* ---------- Fig. 8 geography & customers + downloads ---------- */
+/* ---------- geography & customers + downloads ---------- */
 let custAll=false,ctyAll=false;
 function geoFig(){
   const F=D.filter(matchAll);
@@ -424,13 +352,12 @@ $('#dl-events').onclick=()=>dl(stamp()+'-funding-events.csv','text/csv',[['compa
 $('#dl-json').onclick=()=>dl(stamp()+'.json','application/json',JSON.stringify(D.filter(matchAll).map(x=>Object.fromEntries(JCOLS.map(c=>[c,x[c]]))),null,2));
 
 /* ---------- wiring ---------- */
-function all(){mapFig();fundingFig();stairsFig();timelineFig();geoFig()}
+function all(){mapFig();fundingFig();stairsFig();timelineFig();flowFig();geoFig()}
 window.vizInit=function(){if(ready||!D.length)return;ready=true;
   D.forEach(x=>{x.fu=fundingOf(x);byCo.set(slug(x.company),x)});
   all();if(S.company)openDrawer(S.company,false);};
-window.vizUpdate=function(){if(ready){mapFig();fundingFig();stairsFig();timelineFig();geoFig()}};
-window.vizResize=function(){if(ready){fundingFig();stairsFig();timelineFig()}};
-window.parseFunding=parseFunding;window.fundingOf=fundingOf;
+window.vizUpdate=function(){if(ready)all()};
+window.vizResize=function(){if(ready){fundingFig();stairsFig();timelineFig();flowFig()}};
 /* used by the directory table, which can render before vizInit */
 window.totalLabel=x=>x.total_raised_usd?`${(x.funding_events||[]).some(e=>RAISED(e)&&e.amount_usd==null)?'at least ':''}${fmtUSD(x.total_raised_usd)}`:'';
 if(typeof D!=='undefined'&&D.length)window.vizInit();

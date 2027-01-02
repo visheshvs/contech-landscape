@@ -12,13 +12,19 @@ document.documentElement.dataset.theme=t})();</script>
 <meta name="description" content="The construction tech companies this investor backed, with each round, its date and its size, from the ConTech Landscape directory.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../report/report.css?v=25">
+<link rel="stylesheet" href="../viz.css?v=11">
 <style>
 main{padding-bottom:24px}
-.back{margin:0 0 24px}
+main .back{margin:0 0 24px}
 .who{display:flex;align-items:center;gap:20px}.who h1{margin:0;overflow-wrap:anywhere}
 .who img{flex:none;border-radius:14px;background:#fff;border:1px solid var(--rule)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
-th{border-bottom-color:var(--ink)}
+th{border-bottom-color:var(--ink)}th.n .arr{margin-right:-4px}
+/* company panel, the same as on the home page */
+.tag{display:inline-block;font:400 11px/1.4 var(--mono);border:1px solid var(--ink);padding:1px 6px;margin:0 4px 4px 0}.tag.s{border-color:var(--rule);color:var(--ink-2)}
+.lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}.lnk:hover,.lnk:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+dialog.drawer{left:auto;margin:0;height:auto;max-height:none;max-width:none;border-width:0 0 0 1.5px;color:var(--ink)}dialog.drawer::backdrop{background:rgba(20,19,17,.35)}
+.drawer h2{border:0;padding:0}.drawer .btn{padding:12px 18px}
 td{padding:12px 16px 12px 0}
 th.n{font-size:11px}td.n{padding-top:15px}th.n:last-child,td.n:last-child{padding-right:0}
 td.nm{width:38%;font-weight:600;font-size:16px;overflow-wrap:anywhere}td.nm .sub{font-weight:300}
@@ -47,7 +53,9 @@ td.nm a{color:var(--ink);text-decoration-color:var(--rule)}td.nm a:hover,td.nm a
 </main>
 
 <footer><span>Data: <a href="https://github.com/visheshvs/contech-landscape">github.com/visheshvs/contech-landscape</a> · CC BY 4.0</span><span>Created and managed by <a href="https://www.visheshvs.com/about">Vishesh Vikram Singh</a></span></footer>
-<script src="../investors.js?v=2"></script>
-<script src="investors-page.js?v=2"></script>
+<dialog class="drawer" id="panel" aria-labelledby="dr-name"></dialog>
+<script src="../investors.js?v=3"></script>
+<script src="../company.js?v=1"></script>
+<script src="investors-page.js?v=4"></script>
 </body>
 </html>
