@@ -116,13 +116,34 @@ $('#mm').addEventListener('click',e=>{const h=e.target.closest('.mm-h');if(!h)re
   const el=$(`#mm .mm-h[data-mm="${CSS.escape(c)}"]`);el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})});
 $('#mm-all').onclick=()=>{const open=$('#mm-all').getAttribute('aria-pressed')==='true';mmOpen.clear();if(!open)CATS.forEach(([c])=>mmOpen.add(c));mapFig()};
 let mmW=0;new ResizeObserver(()=>{const w=$('#mm').clientWidth;if(w!==mmW){mmW=w;if(D.length)mapFig()}}).observe($('#mm'));
+/* who made the files people download; the image carries it as a line of text and in its file details */
+const SITE='https://visheshvs.github.io/contech-landscape/',AUTHOR='Vishesh Vikram Singh';
+/* the map with a margin around it and a credit below, as a PNG */
+async function creditedPNG(map,bg){
+  const M=48,F=64,c=document.createElement('canvas'),g=c.getContext('2d'),css=getComputedStyle(document.documentElement);
+  c.width=map.width+M*2;c.height=map.height+M*2+F;
+  g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.drawImage(map,M,M);
+  const text=`ConTech Landscape · ${SITE.replace('https://','').replace(/\/$/,'')} · ${AUTHOR} · Data as of ${dayText(dataDate(D))}`;
+  const font=s=>{g.font=`${s}px ${css.getPropertyValue('--mono')}`};font(24);font(Math.min(24,24*map.width/g.measureText(text).width));
+  g.fillStyle=css.getPropertyValue('--ink-2');g.textBaseline='bottom';g.fillText(text,M,c.height-M);
+  const png=new Uint8Array(await (await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('image too large')),'image/png'))).arrayBuffer());
+  const about={Title:'ConTech Landscape market map',Author:AUTHOR,Source:SITE,Description:`Technology companies for architecture, engineering, construction and operations, by category. Data as of ${dayText(dataDate(D))}.`,
+    Copyright:'Data: ConTech Landscape, CC BY 4.0. Logos belong to their owners and are not covered by that licence.'};
+  return new Blob([png.slice(0,33),...Object.entries(about).map(([k,v])=>pngText(k,v)),png.slice(33)],{type:'image/png'});   // details go right after the 33-byte header
+}
+function pngText(key,value){
+  const body=new TextEncoder().encode(`tEXt${key}\0${value}`),out=new Uint8Array(body.length+8),v=new DataView(out.buffer);
+  let crc=-1;for(const b of body){crc^=b;for(let i=0;i<8;i++)crc=crc>>>1^(crc&1?0xEDB88320:0)}
+  v.setUint32(0,body.length-4);out.set(body,4);v.setUint32(body.length+4,~crc>>>0);return out;
+}
 $('#mm-png').onclick=async()=>{
   const btn=$('#mm-png');btn.disabled=true;btn.textContent='Preparing…';
   try{
     if(!window.htmlToImage)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
     const bg=getComputedStyle(document.body).backgroundColor;
-    const url=await htmlToImage.toPng($('#mm'),{pixelRatio:2,backgroundColor:bg,style:{padding:'24px'}});
-    const a=document.createElement('a');a.href=url;a.download=`contech-landscape-map-${new Date().toISOString().slice(0,10)}.png`;a.click();
+    const map=await htmlToImage.toCanvas($('#mm'),{pixelRatio:2,backgroundColor:bg});
+    const a=document.createElement('a');a.href=URL.createObjectURL(await creditedPNG(map,bg));
+    a.download=`contech-landscape-map-${new Date().toISOString().slice(0,10)}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   }catch(err){alert('Could not create the image in this browser. Try a screenshot instead.')}
   btn.disabled=false;btn.textContent='Download as image';
 };
@@ -347,9 +368,17 @@ const EV_COLS=['date','type','round','amount','currency','amount_usd','investors
 function dl(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const stamp=()=>`contech-landscape-${new Date().toISOString().slice(0,10)}${D.filter(matchAll).length===D.length?'':'-filtered'}`;
 const q=v=>{v=Array.isArray(v)?v.join('; '):String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-$('#dl-csv').onclick=()=>dl(stamp()+'.csv','text/csv',[COLS.join(','),...D.filter(matchAll).map(x=>COLS.map(c=>q(x[c])).join(','))].join('\n')+'\n');
-$('#dl-events').onclick=()=>dl(stamp()+'-funding-events.csv','text/csv',[['company',...EV_COLS].join(','),...D.filter(matchAll).flatMap(x=>(x.funding_events||[]).map(e=>[q(x.company),...EV_COLS.map(c=>q(e[c]))].join(',')))].join('\n')+'\n');
-$('#dl-json').onclick=()=>dl(stamp()+'.json','application/json',JSON.stringify(D.filter(matchAll).map(x=>Object.fromEntries(JCOLS.map(c=>[c,x[c]]))),null,2));
+/* notes at the top of every data download: where it comes from, and what to know before using it */
+const about=(what,n)=>({title:`ConTech Landscape: ${what}`,source:SITE,created_by:`${AUTHOR}, https://www.visheshvs.com/about`,data_as_of:dataDate(D),
+  contents:n===D.length?`All ${n} companies`:`${n} of ${D.length} companies, filtered`,
+  about:'An open, weekly-updated directory of the technology companies building for architecture, engineering, construction and operations, and the investors who back them.',
+  licence:'CC BY 4.0. Credit "ConTech Landscape" with a link to the website.',
+  disclaimer:'A curated, growing list compiled from public sources, not a census of the market. Entries may be incomplete or out of date, and funding is only as complete as public announcements. US dollar amounts use approximate fixed rates.',
+  corrections:'https://github.com/visheshvs/contech-landscape/issues'});
+const notes=(what,n)=>Object.entries(about(what,n)).map(([k,v])=>q((k[0].toUpperCase()+k.slice(1)).replace(/_/g,' '))+','+q(v)).join('\n')+'\n\n';
+$('#dl-csv').onclick=()=>dl(stamp()+'.csv','text/csv',notes('companies',D.filter(matchAll).length)+[COLS.join(','),...D.filter(matchAll).map(x=>COLS.map(c=>q(x[c])).join(','))].join('\n')+'\n');
+$('#dl-events').onclick=()=>dl(stamp()+'-funding-events.csv','text/csv',notes('funding events',D.filter(matchAll).length)+[['company',...EV_COLS].join(','),...D.filter(matchAll).flatMap(x=>(x.funding_events||[]).map(e=>[q(x.company),...EV_COLS.map(c=>q(e[c]))].join(',')))].join('\n')+'\n');
+$('#dl-json').onclick=()=>dl(stamp()+'.json','application/json',JSON.stringify({about:about('companies and funding events',D.filter(matchAll).length),companies:D.filter(matchAll).map(x=>Object.fromEntries(JCOLS.map(c=>[c,x[c]])))},null,2));
 
 /* ---------- wiring ---------- */
 function all(){mapFig();fundingFig();stairsFig();timelineFig();flowFig();geoFig()}

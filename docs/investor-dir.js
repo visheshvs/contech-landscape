@@ -5,8 +5,6 @@ let INV_ALL=[],INV_BY=new Map(),INV_LOGOS=new Set(),INV_YEARS=[],invShown=INV_PA
 const invLogo=(o,big)=>INV_LOGOS.has(o.id)
   ?`<span class="lg${big?' big':''}"><img src="logos/investors/${o.id}.webp" alt="" width="128" height="128" loading="lazy" decoding="async"></span>`
   :`<span class="lg fb${big?' big':''}" aria-hidden="true">${esc(initials(o.n))}</span>`;
-const coBtn=x=>`<button type="button" class="lnk" data-co="${esc(slug(x.company))}">${esc(x.company)}</button>`;
-const invPl=(n,w,many)=>`${n.toLocaleString('en')} ${n===1?w:many||w+'s'}`;
 
 /* ---------- tabs ---------- */
 function showTab(){
@@ -60,29 +58,12 @@ $('#iq').addEventListener('input',e=>{S.iq=e.target.value;invShown=INV_PAGE;writ
 $('#inv-more').onclick=()=>{const from=invShown;invShown+=INV_PAGE;render();$('#inv-rows').children[from]?.querySelector('.coname').focus({preventScroll:true})};
 
 /* ---------- panel ---------- */
-const shareURL=o=>new URL('investors/?investor='+o.id,location.origin+location.pathname).href;
 function openInvestor(id,push=true){
   const o=INV_BY.get(id)||INV_BY.get(INV_SLUG(invName(id)));if(!o)return;
-  const site=safeUrl(o.site),pals=invTally(o.deals.flatMap(d=>d.with)).filter(p=>p[1]>1).slice(0,5),d=o.deals[0];
   panelStart({investor:o.id},push);
   const drawer=$('#drawer');
-  drawer.innerHTML=`<button type="button" class="x" aria-label="Close">✕</button>
-    ${panelBack()}<span class="label">Investor profile</span>
-    ${invLogo(o,true)}
-    <h2 id="dr-name">${esc(o.n)}</h2>
-    <p class="desc">${d?`Joined ${invPl(o.deals.length,'round')} in ${invPl(o.xs.length,'company','companies')}${d.date?`. Latest: ${esc(d.co)}, ${esc(invWhen(d.date))}`:''}.`:'No rounds in the directory name this investor yet.'}</p>
-    <dl>
-      ${o.type?`<dt>Type</dt><dd>${esc(o.type)}</dd>`:''}
-      ${o.hq?`<dt>Headquarters</dt><dd>${esc(o.hq)}</dd>`:''}
-      ${d?`<dt>Total round size</dt><dd>${invTotal(o)||'Not disclosed'}${o.total?'<br><span class="label">Full size of the rounds they joined, not their own share</span>':''}</dd>
-      <dt>Invests in</dt><dd>${o.cats.map(([c,n])=>`<button type="button" class="tag tagbtn" data-k="cat" data-v="${esc(c)}">${esc(c)} ${n}</button>`).join('')}</dd>
-      <dt>Stages</dt><dd>${o.stages.map(([s,n])=>`<span class="tag s">${esc(s)} ${n}</span>`).join('')}</dd>
-      ${pals.length?`<dt>Often with</dt><dd>${pals.map(([n,c])=>`<button type="button" class="lnk" data-inv="${esc(INV_SLUG(n))}">${esc(n)}</button> <span class="label">${c} rounds</span>`).join('<br>')}</dd>`:''}
-      <dt>Investments</dt><dd><ol class="fh">${o.deals.map(d=>`<li><span class="fh-d label">${esc(invWhen(d.date))}</span>${coBtn(d.x)}<br><span class="fh-w">${esc(d.round)}${d.usd?` · ${invMoney(d.usd)} round`:''}</span></li>`).join('')}</ol></dd>`:''}
-    </dl>
-    <div class="links">${site?`<a class="btn primary" href="${esc(site)}" target="_blank" rel="noopener">Website ↗</a>`:''}<button type="button" class="btn" id="inv-share">Copy link</button><a class="btn" href="investors/?investor=${esc(o.id)}">Full page</a></div>`;
+  drawer.innerHTML=investorPanel(o,invLogo(o,true),panelBack());
   panelOpen();
-  $('#inv-share').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(shareURL(o));b.textContent='Link copied'}catch(_){prompt('Copy this link',shareURL(o))}setTimeout(()=>{b.textContent='Copy link'},2000)};
 }
 document.addEventListener('click',e=>{const el=e.target.closest('[data-inv]');if(el){e.preventDefault();openInvestor(el.dataset.inv)}});
 

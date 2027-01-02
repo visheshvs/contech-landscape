@@ -41,7 +41,7 @@
 .mm-stack .mm-box{flex-basis:auto}
 .mm-box{flex-basis:0;min-width:0;border:1.5px solid var(--ink);display:flex;flex-direction:column}
 .mm-box h3{margin:0;background:var(--ink);color:var(--paper)}
-.mm-h{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:baseline;background:none;border:0;color:inherit;cursor:pointer;text-align:left;padding:8px 10px;font:400 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.mm-h{display:flex;width:100%;justify-content:space-between;gap:5px;align-items:baseline;background:none;border:0;color:inherit;cursor:pointer;text-align:left;padding:8px 7px;font:400 11px/1.3 var(--mono);letter-spacing:.01em;text-transform:uppercase}
 .mm-h b{font-weight:500;color:var(--ground)}
 .mm-h:hover,.mm-h:focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
 .mm-tiles{display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;padding:8px}
@@ -164,8 +164,6 @@ button.phr:hover .nm,button.phr:focus-visible .nm{color:var(--accent);text-decor
 .hbar.sel .t i{background:var(--ground)}
 .hbar.sel span:first-child{font-weight:600}
 .hbar:focus{outline:none}
-.dl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.dl .label{margin-right:auto}
 @media (max-width:760px){.geo-grid{grid-template-columns:1fr;gap:32px}.hbar{grid-template-columns:120px 1fr}}
 
 /* ---------- tooltip ---------- */

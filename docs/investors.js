@@ -85,3 +85,9 @@ function sortHeads(ths,key,dir){ths.forEach(th=>{
   th.setAttribute('aria-sort',on?(dir>0?'ascending':'descending'):'none');
   th.querySelector('.arr')?.remove();th.insertAdjacentHTML('beforeend',`<span class="arr" aria-hidden="true">${on?(dir>0?'↑':'↓'):'↕'}</span>`);
   th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();th.click()}}})}
+
+/* The date shown at the bottom of every page: the newest company, or DATA_UPDATED if existing entries were changed after that.
+   Raise DATA_UPDATED when data is corrected without adding a company. */
+const DATA_UPDATED='2027-01-01';
+const dataDate=D=>D.reduce((m,x)=>(x.date_added||'')>m?x.date_added:m,DATA_UPDATED);
+const dayText=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});

@@ -1,10 +1,5 @@
 /* One investor on a page of its own, for sharing: ?investor=short-name (a full name works too).
-   The list of investors is a tab of the directory on the home page. Company names open the same side panel as there. */
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>/^https?:\/\//i.test(String(u??'').trim())?String(u).trim():'';
-// used by the company panel (company.js)
-const PHASES=['Planning & Feasibility','Design','Preconstruction','Construction','Operations'],isNew=()=>false;
+   The list of investors is a tab of the directory on the home page. Names open the same side panels as there (panel.js). */
 (function(){
 'use strict';
 const root=document.documentElement,pl=(n,w,many)=>`${n.toLocaleString('en')} ${n===1?w:many||w+'s'}`;
@@ -39,20 +34,7 @@ function show(D,sites,logos,coLogos){
   $('#note').hidden=false;
   $('#note').textContent='Round sizes are totals, not what each investor put in. Not every round names its investors, so this list may not be complete.';
 
-  /* company panel: a dialog, so the browser handles focus and the Escape key */
-  const box=$('#panel'),byCo=new Map(D.map(x=>[INV_SLUG(x.company),x]));
-  const close=()=>{box.classList.remove('open');setTimeout(()=>box.close(),matchMedia('(prefers-reduced-motion: reduce)').matches?0:280)};
-  $('#deals').addEventListener('click',e=>{const a=e.target.closest('[data-co]'),x=a&&byCo.get(a.dataset.co);
-    if(!x||e.metaKey||e.ctrlKey||e.shiftKey)return;                // those keys open the link in a new tab, as usual
-    e.preventDefault();x.fu=fundingOf(x);
-    box.innerHTML=companyPanel(x,coLogos.includes(a.dataset.co)?`<span class="lg big"><img src="../logos/${a.dataset.co}.webp" alt="" width="128" height="128"></span>`:'');
-    box.showModal();box.scrollTop=0;requestAnimationFrame(()=>box.classList.add('open'))});
-  box.addEventListener('cancel',e=>{e.preventDefault();close()});
-  box.addEventListener('click',e=>{
-    if(e.target===box&&e.clientX<box.getBoundingClientRect().left||e.target.closest('.x'))return close();
-    const t=e.target.closest('.tagbtn'),n=e.target.closest('[data-inv]');
-    if(t)location.href=`../?${t.dataset.k}=${encodeURIComponent(t.dataset.v)}#directory`;
-    if(n)n.dataset.inv===id?close():location.href='?investor='+n.dataset.inv});
+  sidePanel(D,async()=>[sites,logos,coLogos]);
 }
 
 /* ---------- light and dark, shared by every page ---------- */
@@ -62,8 +44,9 @@ setTheme(root.dataset.theme==='dark');
 $('#theme').onclick=()=>{const d=root.dataset.theme!=='dark';try{localStorage.setItem('contech-theme',d?'dark':'light')}catch(e){}setTheme(d)};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('contech-theme')}catch(_){}if(!s)setTheme(e.matches)});
 addEventListener('storage',e=>{if(e.key==='contech-theme'&&e.newValue)setTheme(e.newValue==='dark')});
+// the Back button can bring a page back as it was left, so read the choice again
+addEventListener('pageshow',e=>{let s=null;try{s=localStorage.getItem('contech-theme')}catch(_){}if(e.persisted&&s)setTheme(s==='dark')});
 
-const get=(u,none)=>fetch(u).then(r=>r.ok?r.json():none).catch(()=>none);
-Promise.all([fetch('../companies.json').then(r=>r.json()),get('../investors.json',[]),get('../logos/investors/manifest.json',[]),get('../logos/manifest.json',[])]).then(a=>show(...a))
+Promise.all([fetch('../companies.json').then(r=>r.json()),panelData()]).then(([d,a])=>{$('#foot-asof').textContent='Data as of '+dayText(dataDate(d));show(d,...a)})
   .catch(()=>{$('#view').innerHTML='<p class="lead">The data did not load. Please reload the page.</p>'});
 })();

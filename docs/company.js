@@ -1,4 +1,4 @@
-/* Reads a company's funding history and writes its side panel. Shared by the home page and the investor page.
+/* Reads a company's funding history and writes its side panel. Shared by the home page, the report and the investor page. Also writes the investor side panel.
    Relies on globals from the page: $, esc, safeUrl, PHASES and isNew; and on investors.js. */
 /* Funding strings are free text, e.g. "Series A, EUR 8M, Jun 2025" or "Acquired by Autodesk (2018)".
    Parse them into a stage, an approximate USD amount and a date. */
@@ -84,3 +84,29 @@ function evItem(e){
   const usd=e.usd&&e.currency&&e.currency!=='USD'?` <span class="label">≈ ${fmtUSD(e.usd)}</span>`:'';
   return `<li class="${e.deal?'deal':''}"><span class="fh-d label">${e.date?esc(fmtMon(e.date)||e.date):'Date unknown'}</span><b>${esc(evName(e))}</b>${e.amount!=null?' · '+esc(fmtAmt(e.amount,e.currency))+usd:''}${who?`<br><span class="fh-w">${who}</span>`:''}${e.note?`<br><span class="fh-w">${esc(e.note)}</span>`:''}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">Source ↗</a>`:''}</li>`;
 }
+
+/* ---------- side panel: one investor ---------- */
+const coBtn=x=>`<button type="button" class="lnk" data-co="${esc(INV_SLUG(x.company))}">${esc(x.company)}</button>`;
+const invPl=(n,w,many)=>`${n.toLocaleString('en')} ${n===1?w:many||w+'s'}`;
+// home is the way to the home page from the page that shows the panel
+function investorPanel(o,logo,back='',home=''){
+  const site=safeUrl(o.site),pals=invTally(o.deals.flatMap(d=>d.with)).filter(p=>p[1]>1).slice(0,5),d=o.deals[0];
+  return `<button type="button" class="x" aria-label="Close">✕</button>
+    ${back}<span class="label">Investor profile</span>
+    ${logo}
+    <h2 id="dr-name">${esc(o.n)}</h2>
+    <p class="desc">${d?`Joined ${invPl(o.deals.length,'round')} in ${invPl(o.xs.length,'company','companies')}${d.date?`. Latest: ${esc(d.co)}, ${esc(invWhen(d.date))}`:''}.`:'No rounds in the directory name this investor yet.'}</p>
+    <dl>
+      ${o.type?`<dt>Type</dt><dd>${esc(o.type)}</dd>`:''}
+      ${o.hq?`<dt>Headquarters</dt><dd>${esc(o.hq)}</dd>`:''}
+      ${d?`<dt>Total round size</dt><dd>${invTotal(o)||'Not disclosed'}${o.total?'<br><span class="label">Full size of the rounds they joined, not their own share</span>':''}</dd>
+      <dt>Invests in</dt><dd>${o.cats.map(([c,n])=>`<button type="button" class="tag tagbtn" data-k="cat" data-v="${esc(c)}">${esc(c)} ${n}</button>`).join('')}</dd>
+      <dt>Stages</dt><dd>${o.stages.map(([s,n])=>`<span class="tag s">${esc(s)} ${n}</span>`).join('')}</dd>
+      ${pals.length?`<dt>Often with</dt><dd>${pals.map(([n,c])=>`<button type="button" class="lnk" data-inv="${esc(INV_SLUG(n))}">${esc(n)}</button> <span class="label">${c} rounds</span>`).join('<br>')}</dd>`:''}
+      <dt>Investments</dt><dd><ol class="fh">${o.deals.map(d=>`<li><span class="fh-d label">${esc(invWhen(d.date))}</span>${coBtn(d.x)}<br><span class="fh-w">${esc(d.round)}${d.usd?` · ${invMoney(d.usd)} round`:''}</span></li>`).join('')}</ol></dd>`:''}
+    </dl>
+    <div class="links">${site?`<a class="btn primary" href="${esc(site)}" target="_blank" rel="noopener">Website ↗</a>`:''}<button type="button" class="btn" data-share="${esc(new URL(`${home}investors/?investor=${o.id}`,location.origin+location.pathname).href)}">Copy link</button><a class="btn" href="${home}investors/?investor=${esc(o.id)}">Full page</a></div>`;
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.share);b.textContent='Link copied'}catch(_){prompt('Copy this link',b.dataset.share)}
+  setTimeout(()=>{b.textContent='Copy link'},2000)});

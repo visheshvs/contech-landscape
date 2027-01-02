@@ -140,7 +140,9 @@ function delta(a,b,unit=''){if(S.year-1<DENSE_FROM)return `<span class="d">${S.y
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fd=d=>!d?'undated':d.length>=7?`${MON[+d.slice(5,7)-1]} ${d.slice(0,4)}`:d.slice(0,4);
 const longDate=d=>{if(!d)return '';const t=new Date(d+'T00:00:00');return t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
-const co=n=>`<a href="../?co=${encodeURIComponent(n)}#directory">${esc(n)}</a>`;
+// company and investor names open a side panel on this page (panel.js); the addresses are for a new tab and the PDF
+const co=n=>`<a href="../?company=${INV_SLUG(n)}" data-co="${INV_SLUG(n)}">${esc(n)}</a>`;
+const inv=n=>`<a href="../investors/?investor=${INV_SLUG(n)}" data-inv="${INV_SLUG(n)}">${esc(n)}</a>`;
 const tipAttr=(t,...lines)=>` data-tip="${esc(`<b>${esc(t)}</b>`+lines.map(esc).join('<br>'))}"`;
 const niceMax=v=>{if(v<=0)return 1;const p=10**Math.floor(Math.log10(v));for(const m of [1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p};
 const ruleWord=()=>S.rule==='main'?'Each company counts once, in its main category.':'Companies count in every category they serve, so the bars add up to more than the total.';
@@ -311,7 +313,7 @@ function renderYear(){
 
   $('#year-body').innerHTML=h;keepOnly('#year-body',KEY_YEAR);
   if(!S.key)$('#y-a4').insertAdjacentHTML('afterend',contents('#year-body',YEAR_TOPICS,'A','In the year report'));
-  $('#print-head').textContent=`ConTech Landscape · ${Y} year-end report${cur?' (year to date)':''} · data as of ${longDate(ASOF)} · ${location.origin}${location.pathname}?year=${Y}`;
+  $('#print-head').textContent=`ConTech Landscape · ${Y} year-end report${cur?' (year to date)':''} · data as of ${longDate(dataDate(D))} · ${location.origin}${location.pathname}?year=${Y}`;
 }
 
 /* ---------- robotics (B13) ---------- */
@@ -344,14 +346,14 @@ function renderFunders(Y){
   const F=funders(wi),act=[...F].sort((a,b)=>b.rounds-a.rounds||b.usd-a.usd).slice(0,12),big=[...F].filter(o=>o.ledUsd).sort((a,b)=>b.ledUsd-a.ledUsd).slice(0,10);
   const cov=`Investors are named for ${wi.length} of ${R.length} rounds in ${Y} (${pc(wi.length,R.length)}).`;
   if(S.key)return fig('y-a3',`Top funders in ${Y}`,'',
-    `<div class="two"><div><h4>Rounds joined</h4>${bars(act.slice(0,5).map(o=>({label:esc(o.n),v:o.rounds,color:'var(--c4)',text:nf(o.rounds)})))}</div>
-     <div><h4>Size of rounds led</h4>${bars(big.slice(0,5).map(o=>({label:esc(o.n),v:o.ledUsd,color:'var(--c5)',text:fm(o.ledUsd)})))}</div></div>`,
+    `<div class="two"><div><h4>Rounds joined</h4>${bars(act.slice(0,5).map(o=>({label:inv(o.n),v:o.rounds,color:'var(--c4)',text:nf(o.rounds)})))}</div>
+     <div><h4>Size of rounds led</h4>${bars(big.slice(0,5).map(o=>({label:inv(o.n),v:o.ledUsd,color:'var(--c5)',text:fm(o.ledUsd)})))}</div></div>`,
     'Round sizes are totals, not what each investor put in.');
   let h=fig('y-a3',`Top funders in ${Y}`,
-    `<b>${esc(act[0].n)}</b> backed the most rounds (${act[0].rounds})${act[1]?`, then ${esc(act[1].n)} (${act[1].rounds})`:''}. ${cov}`,
-    `<div class="two"><div><h4>Most active: rounds joined</h4>${bars(act.map(o=>({label:esc(o.n),v:o.rounds,color:'var(--c4)',text:`${pl(o.rounds,'round')}${o.lead?` · ${o.lead} led`:''}`,tip:tipAttr(o.n,`${o.cos.size} companies: ${[...o.cos].slice(0,8).join(', ')}${o.cos.size>8?'…':''}`)})))}</div>
-     <div><h4>Biggest cheque-writers: dollars in rounds they led</h4>${bars(big.map(o=>({label:esc(o.n),v:o.ledUsd,color:'var(--c5)',text:`${fm(o.ledUsd)} · ${pl(o.lead,'lead')}`})))}</div></div>
-     <h4>Most active by stage</h4><div class="scroll"><table><tr><th>Stage</th><th>Top investors (rounds)</th></tr>${STAGES.map(st=>{const t=F.filter(o=>o.st.get(st.k)).sort((a,b)=>b.st.get(st.k)-a.st.get(st.k)).slice(0,4);return t.length?`<tr><td>${esc(st.k)}</td><td>${t.map(o=>`${esc(o.n)} (${o.st.get(st.k)})`).join(', ')}</td></tr>`:''}).join('')}</table></div>`,
+    `<b>${inv(act[0].n)}</b> backed the most rounds (${act[0].rounds})${act[1]?`, then ${inv(act[1].n)} (${act[1].rounds})`:''}. ${cov}`,
+    `<div class="two"><div><h4>Most active: rounds joined</h4>${bars(act.map(o=>({label:inv(o.n),v:o.rounds,color:'var(--c4)',text:`${pl(o.rounds,'round')}${o.lead?` · ${o.lead} led`:''}`,tip:tipAttr(o.n,`${o.cos.size} companies: ${[...o.cos].slice(0,8).join(', ')}${o.cos.size>8?'…':''}`)})))}</div>
+     <div><h4>Biggest cheque-writers: dollars in rounds they led</h4>${bars(big.map(o=>({label:inv(o.n),v:o.ledUsd,color:'var(--c5)',text:`${fm(o.ledUsd)} · ${pl(o.lead,'lead')}`})))}</div></div>
+     <h4>Most active by stage</h4><div class="scroll"><table><tr><th>Stage</th><th>Top investors (rounds)</th></tr>${STAGES.map(st=>{const t=F.filter(o=>o.st.get(st.k)).sort((a,b)=>b.st.get(st.k)-a.st.get(st.k)).slice(0,4);return t.length?`<tr><td>${esc(st.k)}</td><td>${t.map(o=>`${inv(o.n)} (${o.st.get(st.k)})`).join(', ')}</td></tr>`:''}).join('')}</table></div>`,
     'Dollars are the full size of each round, not the investor\'s share.');
   const ac=wi.filter(hasAccel),am=new Map();ac.forEach(e=>e.inv.map(invName).filter(n=>ACCEL.test(n)).forEach(n=>am.set(n,(am.get(n)||0)+1)));
   const ever=new Set(EV.filter(e=>isRound(e)&&hasAccel(e)).map(e=>e.co)),later=[...ever].filter(c=>EV.some(e=>e.co===c&&isRound(e)&&['Series A','Series B','Series C+ / growth'].includes(stageOf(e.type))));
@@ -465,7 +467,7 @@ function renderTrends(){
   const WI=EV.filter(e=>isRound(e)&&kept(e)&&e.inv.length);
   if(WI.length>=10){const F=funders(WI).sort((a,b)=>b.rounds-a.rounds||b.usd-a.usd).slice(0,15);
     h+=`<div class="two">`+fig('t-a3','Top funders of all time',`Investors are named for ${WI.length} of ${EV.filter(isRound).length} rounds.`,
-      bars(F.map(o=>({label:esc(o.n),v:o.rounds,color:'var(--c4)',text:`${pl(o.rounds,'round')} · ${o.cos.size} cos`}))))
+      bars(F.map(o=>({label:inv(o.n),v:o.rounds,color:'var(--c4)',text:`${pl(o.rounds,'round')} · ${o.cos.size} cos`}))))
      +fig('t-b7','Accelerator share of rounds by year','',
       legend([['With an accelerator','var(--c10)'],['Without','var(--rule)']])+mixRows(YS.map((y,i)=>{const w=RY[i].filter(e=>e.inv.length),a=w.filter(hasAccel).length;return {label:String(y),ctx:y<DENSE_FROM,note:pc(a,w.length),parts:[{k:'With an accelerator',c:'var(--c10)',v:a},{k:'Without',c:'var(--rule)',v:w.length-a}]}})),
       key(PALE())+'Share of rounds that name their investors.')+`</div>`}
@@ -559,7 +561,7 @@ function renderMethods(){
    <li><b>Part of the change between years may be our records.</b> We built the directory from recent funding lists, so some years are covered better than others.</li>
   </ul><p><button type="button" class="btn" data-view="full">Read the full report</button></p>`;return}
   $('#methods-body').innerHTML=`
-  <p>This report describes the <b>${nf(D.length)} companies in the ConTech Landscape directory</b> as of ${longDate(ASOF)}, and the ${nf(EV.length)} funding rounds and deals recorded for them. It is not a census of the whole market: a round only counts if the company is in the directory.</p>
+  <p>This report describes the <b>${nf(D.length)} companies in the ConTech Landscape directory</b> as of ${longDate(dataDate(D))}, and the ${nf(EV.length)} funding rounds and deals recorded for them. It is not a census of the whole market: a round only counts if the company is in the directory.</p>
   <h3 id="m-data">What the numbers include</h3>
   <ul>
    <li><b>Funding rounds</b> are every event except acquisitions, listings (IPO or reverse takeover), majority buyouts and debt. ${nf(R.length)} events are rounds; ${nf(R.filter(e=>e.usd).length)} of them disclose an amount.</li>
@@ -633,9 +635,15 @@ const tip=$('#tip');
 document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}tip.innerHTML=t.dataset.tip;tip.hidden=false});
 document.addEventListener('mousemove',e=>{if(tip.hidden)return;tip.style.left=Math.min(e.clientX+14,innerWidth-300)+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8)+'px'});
 
-// theme, as on the guide page
+/* ---------- light and dark, shared by every page ---------- */
 const SUN=$('#favicon').getAttribute('href'),MOON="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c2a25'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f1efe6'/%3E%3C/svg%3E";
-$('#theme').onclick=()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';$('#favicon').href=dark?MOON:SUN;$('#theme').setAttribute('aria-pressed',dark)};
+function setTheme(dark){root.dataset.theme=dark?'dark':'light';$('#favicon').href=dark?MOON:SUN;$('#theme').setAttribute('aria-pressed',dark)}
+setTheme(root.dataset.theme==='dark');
+$('#theme').onclick=()=>{const d=root.dataset.theme!=='dark';try{localStorage.setItem('contech-theme',d?'dark':'light')}catch(e){}setTheme(d)};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('contech-theme')}catch(_){}if(!s)setTheme(e.matches)});
+addEventListener('storage',e=>{if(e.key==='contech-theme'&&e.newValue)setTheme(e.newValue==='dark')});
+// the Back button can bring a page back as it was left, so read the choice again
+addEventListener('pageshow',e=>{let s=null;try{s=localStorage.getItem('contech-theme')}catch(_){}if(e.persisted&&s)setTheme(s==='dark')});
 
 // The PDF button downloads the key points PDF made by report-pdf/build.py. Printing the page itself keeps the year report and methods.
 let oldTitle=document.title;
@@ -674,8 +682,8 @@ addEventListener('scroll',spy,{passive:true});
 /* ---------- go ---------- */
 readURL();
 fetch('../companies.json').then(r=>r.json()).then(d=>{
-  prep(d);
-  $('#dated').innerHTML=`<b>Data as of ${longDate(ASOF)}.</b> Posted on ${longDate(POSTED)}. Every figure is computed live from the directory's ${nf(D.length)} companies and ${nf(EV.length)} funding events, so it changes with each weekly update. Pick a year below; multi-year trends and methods follow.`;
+  prep(d);sidePanel(d);$('#foot-asof').textContent='Data as of '+dayText(dataDate(d));
+  $('#dated').innerHTML=`<b>Data as of ${longDate(dataDate(D))}.</b> Posted on ${longDate(POSTED)}. Every figure is computed live from the directory's ${nf(D.length)} companies and ${nf(EV.length)} funding events, so it changes with each weekly update. Pick a year below; multi-year trends and methods follow.`;
   renderAll();
   if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))
 }).catch(err=>{$('#dated').textContent='Could not load the directory data. '+err.message});
