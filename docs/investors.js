@@ -1,0 +1,40 @@
+/* Investor names, shared by the investor page, the company panel and the year-end report, so they always match.
+   After a data update, add any new spelling of an investor here. */
+// the same investor spelled differently in the announcements; a parent and its venture arm stay separate
+const INV_ALIAS={'Brick and Mortar Ventures':'Brick & Mortar Ventures',
+  'High-Tech Gruenderfonds':'High-Tech Gründerfonds',
+  'YC':'Y Combinator',
+  'Y-Combinator':'Y Combinator',
+  'a16z':'Andreessen Horowitz',
+  '500 Startups':'500 Global',
+  'Base10':'Base10 Partners',
+  'Rise PropTech':'Rise PropTech Fund',
+  'Great Wave':'Great Wave Ventures',
+  'Argonautic':'Argonautic Ventures',
+  'Xora':'Xora Innovation',
+  'Afore':'Afore Capital',
+  'Obos Ventures':'OBOS Ventures',
+  'Norrsken':'Norrsken VC',
+  'Prudence VC':'Prudence',
+  'Silence':'Silence VC',
+  'TomCat':'Tomcat',
+  'Airtree Ventures':'AirTree Ventures',
+  'AirTree':'AirTree Ventures',
+  'Hannah Grey Ventures':'Hannah Grey VC',
+  '10D':'10D VC',
+  'Point Nine Capital':'Point Nine',
+  'Soma Capital':'SOMA Capital',
+  'firstminute capital':'Firstminute Capital',
+  'Felicis Ventures':'Felicis',
+  'Re Angels':'RE Angels',
+  'xdeck':'xdeck Ventures',
+  'Pear':'Pear VC',
+  'ISAI Build':'ISAI Build Venture',
+  'Motivate Ventures':'Motivate Venture Capital',
+  '360Capital':'360 Capital Partners',
+  'OBOS':'OBOS Ventures',
+  'Peak':'Peak Capital',
+  'Energize Ventures':'Energize Capital'};
+const invName=n=>{n=String(n||'').trim().replace(/\s+/g,' ');return INV_ALIAS[n]||n};
+// the investors to show for one funding event, each once; a placeholder such as "Undisclosed private investors" is left out
+const investorsOf=e=>e.type==='Acquisition'?[]:[...new Set((e.investors||[]).map(invName))].filter(n=>n&&!/^undisclosed/i.test(n));

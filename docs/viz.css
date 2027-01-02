@@ -197,6 +197,7 @@ button.phr:hover .nm,button.phr:focus-visible .nm{color:var(--accent);text-decor
 .drawer .fh li.deal::before{border-radius:0;transform:rotate(45deg)}
 .drawer .fh-d{display:block}
 .drawer .fh-w{color:var(--ink-2);font-size:13px}
+.drawer .fh-w a{color:inherit;text-decoration-color:var(--rule)}.drawer .fh-w a:hover,.drawer .fh-w a:focus-visible{color:var(--accent);text-decoration-color:currentColor}
 @media (max-width:640px){
   .drawer{padding:22px 18px 36px}
   .drawer dl{grid-template-columns:1fr;gap:4px}

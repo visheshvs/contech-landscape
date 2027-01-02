@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* theme: saved choice (shared by every page) else the system setting; set before first paint */
+(function(){var t;try{t=localStorage.getItem('contech-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
+<title>ConTech investors | ConTech Landscape</title>
+<meta name="description" content="Who invests in construction technology: every investor named in the ConTech Landscape directory, the companies they backed and their latest round.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../report/report.css?v=25">
+<style>
+main{padding-bottom:24px}
+.find{display:block;margin:28px 0 0}
+.find input{display:block;width:100%;font:400 17px var(--slab);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:8px 0;outline:none}
+.find input:focus{border-bottom-color:var(--accent)}
+.count{margin:16px 0 4px}
+th{border-bottom-color:var(--ink)}
+td{padding:12px 16px 12px 0}
+th.n,td.n{padding-right:28px}th.n{font-size:11px}td.n{padding-top:15px}th.n:last-child,td.n:last-child{padding-right:0}
+td.nm{width:25%;font-weight:600;font-size:16px;overflow-wrap:anywhere}
+td.when{width:17%;white-space:nowrap}
+td a{text-decoration-color:var(--rule)}td a:hover,td a:focus-visible{text-decoration-color:currentColor}
+td.nm a,td.cos a{color:var(--ink)}td.nm a:hover,td.cos a:hover{color:var(--accent)}td.cos a.more{color:var(--accent)}
+.more-row{margin:24px 0 0}[hidden]{display:none!important}
+.one h2{border-top:0;padding-top:0;margin:20px 0 6px;overflow-wrap:anywhere}
+.one .btn{margin:0 0 20px}
+@media (max-width:760px){
+  main{padding:40px 16px 16px}.top .wrap{padding:0 16px}
+  table,tbody{display:block}thead{display:none}
+  tr{display:block;border-bottom:1px solid var(--rule);padding:14px 0}
+  td,td.nm,td.when{display:block;width:auto;border:0;padding:2px 0;text-align:left}
+  td.n,td.n:last-child{display:inline-block;padding:2px 16px 2px 0;color:var(--ink-2)}td.n::after{content:" " attr(data-u)}
+  td[data-h]::before{content:attr(data-h) " ";color:var(--ink-2)}
+}
+@media (max-width:420px){.brand{letter-spacing:.1em}}
+</style>
+<script src="../analytics.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ConTech Landscape</a>
+  <nav aria-label="Pages"><a href="../#directory">Directory ↗</a><a href="../report/">Report ↗</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
+</div></header>
+
+<main>
+  <h1><a href="./" style="color:inherit;text-decoration:none">Investors</a></h1>
+  <div id="view"><p class="lead">Loading the investors…</p></div>
+  <p class="note" id="note" style="margin-top:36px" hidden></p>
+</main>
+
+<footer><span>Data: <a href="https://github.com/visheshvs/contech-landscape">github.com/visheshvs/contech-landscape</a> · CC BY 4.0</span><span>Created and managed by <a href="https://www.visheshvs.com/about">Vishesh Vikram Singh</a></span></footer>
+<script src="../investors.js?v=1"></script>
+<script src="investors-page.js?v=1"></script>
+</body>
+</html>

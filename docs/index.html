@@ -322,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="viz.css?v=7">
+<link rel="stylesheet" href="viz.css?v=8">
 <script src="analytics.js"></script>
 </head>
 <body>
@@ -334,6 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#landscape" data-sec="landscape"><b>{A}</b> Landscape</a>
       <button type="button" class="navbtn" id="vizBtn" data-sec="viz" aria-expanded="false" aria-controls="vizMenu"><b>{B}</b> Visualizations <span class="caret" aria-hidden="true">▾</span></button>
       <a href="#directory" data-sec="directory"><b>{C}</b> Directory</a>
+      <a href="investors/">Investors ↗</a>
       <a href="#submit" data-sec="submit"><b>{D}</b> Add a company</a>
       <a href="#about" data-sec="about"><b>{E}</b> About</a>
     </nav>
@@ -1145,6 +1146,7 @@ function render(){
     :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. <button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;
 }
 </script>
-<script src="viz.js?v=7"></script>
+<script src="investors.js?v=1"></script>
+<script src="viz.js?v=8"></script>
 </body>
 </html>

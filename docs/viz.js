@@ -116,9 +116,9 @@ function openDrawer(id,push=true){
   setTimeout(()=>drawer.focus(),50);
 }
 function evItem(e){
-  const who=e.type==='Acquisition'?'':(e.investors||[]).join(', '),src=safeUrl(e.source);
+  const who=investorsOf(e).map(n=>`<a href="investors/?investor=${encodeURIComponent(n)}">${esc(n)}</a>`).join(', '),src=safeUrl(e.source);
   const usd=e.usd&&e.currency&&e.currency!=='USD'?` <span class="label">≈ ${fmtUSD(e.usd)}</span>`:'';
-  return `<li class="${e.deal?'deal':''}"><span class="fh-d label">${e.date?esc(fmtMon(e.date)||e.date):'Date unknown'}</span><b>${esc(evName(e))}</b>${e.amount!=null?' · '+esc(fmtAmt(e.amount,e.currency))+usd:''}${who?`<br><span class="fh-w">${esc(who)}</span>`:''}${e.note?`<br><span class="fh-w">${esc(e.note)}</span>`:''}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">Source ↗</a>`:''}</li>`;
+  return `<li class="${e.deal?'deal':''}"><span class="fh-d label">${e.date?esc(fmtMon(e.date)||e.date):'Date unknown'}</span><b>${esc(evName(e))}</b>${e.amount!=null?' · '+esc(fmtAmt(e.amount,e.currency))+usd:''}${who?`<br><span class="fh-w">${who}</span>`:''}${e.note?`<br><span class="fh-w">${esc(e.note)}</span>`:''}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">Source ↗</a>`:''}</li>`;
 }
 function closeDrawer(restore=true){
   if(!drawer.classList.contains('open'))return;

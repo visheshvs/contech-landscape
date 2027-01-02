@@ -3,6 +3,7 @@
 An open, weekly-updated directory of technology companies across the **AECO ecosystem** (architecture, engineering, construction and operations), including property tech. It covers design and engineering tools, preconstruction and estimating, bidding and procurement, project controls, field operations, construction finance, offsite construction, supply chain, property and asset management, smart buildings, sustainability, workforce and safety, and AI and data platforms.
 
 - **Browse:** https://visheshvs.github.io/contech-landscape/
+- **Investors:** https://visheshvs.github.io/contech-landscape/investors/
 - **Data:** [`data/companies.csv`](data/companies.csv) and [`data/companies.json`](data/companies.json)
 - **What changed:** [`CHANGELOG.md`](CHANGELOG.md)
 

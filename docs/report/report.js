@@ -328,40 +328,9 @@ function renderRobotics(Y,R,usd){
 }
 
 /* ---------- investors (A3, B7) ---------- */
-// the same investor spelled differently in the announcements; a parent and its venture arm stay separate
-const INV_ALIAS={'Brick and Mortar Ventures':'Brick & Mortar Ventures',
-  'High-Tech Gruenderfonds':'High-Tech Gründerfonds',
-  'YC':'Y Combinator',
-  'Y-Combinator':'Y Combinator',
-  'a16z':'Andreessen Horowitz',
-  '500 Startups':'500 Global',
-  'Base10':'Base10 Partners',
-  'Rise PropTech':'Rise PropTech Fund',
-  'Great Wave':'Great Wave Ventures',
-  'Argonautic':'Argonautic Ventures',
-  'Xora':'Xora Innovation',
-  'Afore':'Afore Capital',
-  'Obos Ventures':'OBOS Ventures',
-  'Norrsken':'Norrsken VC',
-  'Prudence VC':'Prudence',
-  'Silence':'Silence VC',
-  'TomCat':'Tomcat',
-  'Airtree Ventures':'AirTree Ventures',
-  'AirTree':'AirTree Ventures',
-  'Hannah Grey Ventures':'Hannah Grey VC',
-  '10D':'10D VC',
-  'Point Nine Capital':'Point Nine',
-  'Soma Capital':'SOMA Capital',
-  'firstminute capital':'Firstminute Capital',
-  'Felicis Ventures':'Felicis',
-  'Re Angels':'RE Angels',
-  'xdeck':'xdeck Ventures',
-  'Pear':'Pear VC',
-  'ISAI Build':'ISAI Build Venture',
-  'Motivate Ventures':'Motivate Venture Capital'};
+// INV_ALIAS and invName come from ../investors.js, shared with the investor page and the company panel
 /* well-known accelerator programmes; venture funds are not counted even when they focus on early stage */
 const ACCEL=/^(Y Combinator|Techstars.*|Antler|Entrepreneur First|Startmate|500 Global|Plug and Play.*|Alchemist.*|Founders Factory|Pi Labs|URBAN-X|HAX|Station F.*|Creative Destruction Lab|MassChallenge)$/i;
-const invName=n=>{n=String(n||'').trim().replace(/\s+/g,' ');return INV_ALIAS[n]||n};
 function funders(list){const m=new Map();
   for(const e of list)[...new Set(e.inv.map(invName).filter(Boolean))].forEach((n,i)=>{
     const o=m.get(n)||{n,rounds:0,lead:0,usd:0,ledUsd:0,cos:new Set(),st:new Map()};
