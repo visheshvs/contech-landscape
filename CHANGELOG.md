@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01: Headquarters clean-up (608 companies total)
+- Headquarters added for 22 companies: Aircad, Archie, AutoSitu, Bluerithm, Building Passport, BuildSync, Capabuild, Cascade, Cleopatra Enterprise, Closeout Pro, Hoppa, HyperQuote, Ichi, Kahua, Klava AI, Mastt, McCormick Systems, PlumcotAI, Promise Robotics, Structo, Surfaice and Vyssuals.
+- Country names are now written one way (United States, United Kingdom).
+
 ## 2026-12-26: Technology type and funding corrections (608 companies total)
 - New field: `technology_type` (AI, Robotics / Physical AI, or Non-AI), with a directory filter and a label in the company panel.
 - Funding history corrected or sourced for 011h, Alrik, Archistar, Buildcheck, Buildxact, Constrafor, Davis, Document Crunch, Evercam, Gritt, Hero Software, Higharc, Monograph, ProcurePro, Siteline, Sodex Innovations and Terabase.
