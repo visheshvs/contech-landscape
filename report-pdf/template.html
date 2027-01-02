@@ -53,8 +53,8 @@ c:()=>{const y=yearBuildings({x:47,base:770,size:290,ink:'#2b2b2b',lit:'#f2b630'
 const PAGES=[['The year in numbers',f('y-a4')+f('y-a1')+has('y-a7')],['Who raised, who invested, who was bought',f('y-a2')+f('y-a3')+f('y-b4')],
   ['Robotics and the top categories',f('y-b8')+f('y-a5')+`<div class="two lined">${f('t-b2')}${f('t-b8')}</div>`],['Funding over the years',f('t-a4')],
   ['Money against competition',f('t-b1')+`<div class="fig know"><h3>What to know</h3>${need(KEY.querySelector('#methods-body ul')?.outerHTML,'methods')}</div>`]];
-const n=PAGES.length+1;
-document.body.insertAdjacentHTML('beforeend',COVERS[COVER]()+(ONLY?'':PAGES.map(([t,h],i)=>`<section class="page"><div class="in"><div class="bar1"><a href="${SITE}">ConTech Landscape ${YEAR}</a><span>${t}</span></div>${h}<div class="foot"><a href="${LIVE}">Read the full report →</a><span>${i+2} of ${n}</span></div></div></section>`).join('')));
+const n=PAGES.length+1,asof=need((KEY.querySelector('#print-head')?.textContent.match(/data as of ([^·]+)/)||[])[1]?.trim(),'data date');
+document.body.insertAdjacentHTML('beforeend',COVERS[COVER]()+(ONLY?'':PAGES.map(([t,h],i)=>`<section class="page"><div class="in"><div class="bar1"><a href="${SITE}">ConTech Landscape ${YEAR}</a><span>${t}</span></div>${h}<div class="foot"><a href="${LIVE}">Read the full report →</a><span>Data as of ${asof}</span><span>${i+2} of ${n}</span></div></div></section>`).join('')));
 // a page whose content does not fit is a build error, never a silently cropped PDF
 document.querySelectorAll('.in').forEach(p=>{if(p.scrollHeight>p.clientHeight+1)throw Error('Too much on a page')});
 }catch(e){document.body.textContent='';console.error(e)}});
