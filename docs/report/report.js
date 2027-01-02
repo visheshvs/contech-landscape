@@ -104,7 +104,9 @@ const catColor=c=>{const i=catIdx(c);return i<0?'var(--ink-2)':`var(--c${i+1})`}
 const short=c=>(CATS.find(k=>k[0]===c)||[c,c])[1];
 const mainCat=x=>(x.category||[])[0]||'';
 const country=x=>{const c=(x.hq||'').split(',').pop().trim();return COUNTRY_ALIAS[c]||c||'Unknown'};
-const city=x=>{const p=(x.hq||'').split(',');return p.length>1?p[0].trim():''};
+// some companies list only a state or region ("California, United States"): that is not a city
+const REGIONS=new Set('Alabama,California,Colorado,Florida,Iowa,Massachusetts,Missouri,New Jersey,North Dakota,Ohio,Texas,Utah,Virginia,Wisconsin,Wyoming,Ontario,Bavaria,Scotland'.split(','));
+const city=x=>{const p=(x.hq||'').split(','),c=p[0].trim();return p.length>1&&!REGIONS.has(c)?c:''};
 const groupsOf=x=>Object.keys(CUST_GROUPS).filter(g=>(x.customer||[]).some(c=>CUST_GROUPS[g].includes(c)));
 const isAI=x=>(x.subcategory||[]).includes('AI agents & copilots')||AI_RE.test(x.description||'');
 const techOf=x=>x.technology_type||(isAI(x)?'AI':'Non-AI');
@@ -487,8 +489,8 @@ function renderTrends(){
   /* A2 all-time top receivers */
   const TT=D.filter(x=>x.total_raised_usd).sort((a,b)=>b.total_raised_usd-a.total_raised_usd).slice(0,15);
   h+=fig('t-a2','Top receivers of all time','',
-    bars(TT.map(x=>({label:co(x.company),v:x.total_raised_usd,color:catColor(mainCat(x)),text:fm(x.total_raised_usd),tip:tipAttr(x.company,mainCat(x),x.funding||'')}))),
-    'All known funding to date, including older rounds.');
+    bars(TT.map(x=>{const n=EV.filter(e=>e.x===x&&isRound(e)).length;return {label:co(x.company),v:x.total_raised_usd,color:catColor(mainCat(x)),text:`${fm(x.total_raised_usd)}${n?` · ${pl(n,'round')}`:''}`,tip:tipAttr(x.company,mainCat(x),x.funding||'')}})),
+    'All known funding to date, including older rounds. Round counts are the rounds we have on record.');
 
   /* A3 + B7 across years */
   const WI=EV.filter(e=>isRound(e)&&kept(e)&&e.inv.length);
@@ -592,7 +594,7 @@ function renderMethods(){
   <h3 id="m-data">What the numbers include</h3>
   <ul>
    <li><b>Funding rounds</b> are every event except acquisitions, listings (IPO or reverse takeover), majority buyouts and debt. ${nf(R.length)} events are rounds; ${nf(R.filter(e=>e.usd).length)} of them disclose an amount.</li>
-   <li><b>Dollars</b> are approximate US dollars at fixed rates (EUR 1.08, GBP 1.27, CAD 0.72, AUD 0.65, JPY 0.0066, CNY 0.14). Undisclosed rounds add nothing to dollar totals, so every total is a floor.</li>
+   <li><b>Dollars</b> are approximate US dollars at fixed rates (EUR 1.08, GBP 1.27, CAD 0.72, AUD 0.65, JPY 0.0066, CNY 0.14). Undisclosed rounds add nothing to dollar totals, so every total is a floor. <a href="#y-b9">See how many are undisclosed</a>.</li>
    <li><b>Years</b> come from the announcement date. ${un.length} events have no date yet and are left out of every yearly chart; ${old} events before ${TREND_YEARS[0]} appear only in all-time figures.</li>
    <li><b>Acquisitions</b>: ${A.length} recorded, ${A.filter(e=>e.usd).length} with a public price. Acquisition values are never added to funding.</li>
   </ul>
@@ -612,7 +614,7 @@ function renderMethods(){
     <b>Non-AI</b> (${tn('Non-AI')}): everyone else.</li>
    <li><b>Investors.</b> ${pc(R.filter(e=>e.inv.length).length,R.length)} of rounds name their investors. Funder charts count only those rounds, and names are taken as announced, so a fund and its parent can appear separately. A round counts for every investor named in it, and dollars are the full round, because single cheques are rarely disclosed.</li>
    <li><b>Accelerators counted:</b> Y Combinator, Techstars, Antler, Entrepreneur First, Startmate, 500 Global, Plug and Play, Alchemist, Founders Factory, Pi Labs, URBAN-X, HAX, Station F, Creative Destruction Lab and MassChallenge.</li>
-   <li><b>Places</b> use each company's headquarters as listed in the directory. Some list only a state or region.</li>
+   <li><b>Places</b> use each company's headquarters as listed in the directory. Some list only a state or region, so they count for their country but not for a city.</li>
    <li><b>Time between rounds</b> uses events dated to at least the month. Time from founding uses years only.</li>
    <li><b>Small numbers.</b> A category with a few rounds can swing on one deal. Growth charts require at least ${MIN_ROUNDS} rounds, and medians marked * rest on fewer than 5 rounds with an amount, or on a year before ${DENSE_FROM}.</li>
   </ul>
