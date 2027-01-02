@@ -2,19 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* theme: saved choice (shared by every page) else the system setting; set before first paint */
+(function(){var t;try{t=localStorage.getItem('contech-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
 <title>ConTech Landscape year-end report</title>
 <meta name="description" content="Year-end report on funding, acquisitions and crowding across AECO technology companies in the ConTech Landscape directory, with a tab per year and multi-year trends.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../viz.css?v=5">
-<link rel="stylesheet" href="report.css?v=25">
+<link rel="stylesheet" href="../viz.css?v=14">
+<link rel="stylesheet" href="report.css?v=29">
 <script src="../analytics.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../">ConTech Landscape</a>
-  <nav aria-label="Sections"><a href="#year-h" data-sec="year"><b>{A}</b> Year report</a><a href="#trends" data-sec="trends"><b>{B}</b> Multi-year trends</a><a href="#methods" data-sec="methods"><b>{C}</b> Methods</a><a href="../">Directory ↗</a></nav>
+  <nav aria-label="Sections"><a href="#year-h" data-sec="year"><b>{A}</b> Year report</a><a href="#trends" data-sec="trends"><b>{B}</b> Multi-year trends</a><a href="#methods" data-sec="methods"><b>{C}</b> Methods</a><a class="dir" href="../#directory">Directory ↗</a></nav>
   <button class="theme" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
 </div></header>
 <div class="toc" id="toc">
@@ -75,8 +79,11 @@
 
 </main>
 
-<footer><span>Data: <a href="https://github.com/visheshvs/contech-landscape">github.com/visheshvs/contech-landscape</a> · CC BY 4.0</span><span>Created and managed by <a href="https://www.visheshvs.com/about">Vishesh Vikram Singh</a></span></footer>
+<footer><span>Data: <a href="https://github.com/visheshvs/contech-landscape">github.com/visheshvs/contech-landscape</a> · CC BY 4.0. <span id="foot-asof"></span></span><span>Created and managed by <a href="https://www.visheshvs.com/about">Vishesh Vikram Singh</a></span></footer>
 <div class="tip" id="tip" hidden></div>
-<script src="report.js?v=30"></script>
+<script src="../investors.js?v=5"></script>
+<script src="../panel.js?v=1"></script>
+<script src="../company.js?v=2"></script>
+<script src="report.js?v=32"></script>
 </body>
 </html>

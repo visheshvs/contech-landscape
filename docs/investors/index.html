@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* theme: saved choice (shared by every page) else the system setting; set before first paint */
+(function(){var t;try{t=localStorage.getItem('contech-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
+<title>Construction tech investor | ConTech Landscape</title>
+<meta name="description" content="The construction tech companies this investor backed, with each round, its date and its size, from the ConTech Landscape directory.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../report/report.css?v=29">
+<link rel="stylesheet" href="../viz.css?v=14">
+<style>
+main{padding-bottom:24px}
+main .back{margin:0 0 24px}
+.who{display:flex;align-items:center;gap:20px}.who h1{margin:0;overflow-wrap:anywhere}
+.who img{flex:none;border-radius:14px;background:#fff;border:1px solid var(--rule)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+th{border-bottom-color:var(--ink)}th.n .arr{margin-right:-4px}
+td{padding:12px 16px 12px 0}
+th.n{font-size:11px}td.n{padding-top:15px}th.n:last-child,td.n:last-child{padding-right:0}
+td.nm{width:38%;font-weight:600;font-size:16px;overflow-wrap:anywhere}td.nm .sub{font-weight:300}
+td.nm a{color:var(--ink);text-decoration-color:var(--rule)}td.nm a:hover,td.nm a:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+@media (max-width:760px){
+  main{padding:32px 16px 16px}.top .wrap{padding:0 16px}
+  table,tbody{display:block}thead{display:none}
+  tr{display:block;border-bottom:1px solid var(--rule);padding:14px 0}
+  td,td.nm{display:block;width:auto;border:0;padding:2px 0;text-align:left}
+  td.n,td.n:last-child{display:inline-block;padding:2px 0;color:var(--ink-2)}td.n::after{content:" " attr(data-u)}
+}
+@media (max-width:420px){.brand{letter-spacing:.1em}}
+</style>
+<script src="../analytics.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ConTech Landscape</a>
+  <nav aria-label="Pages"><a class="dir" href="../#directory">Directory ↗</a><a href="../report/">Report ↗</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
+</div></header>
+
+<main>
+  <div id="view"><p class="lead">Loading…</p></div>
+  <p class="note" id="note" style="margin-top:36px" hidden></p>
+</main>
+
+<footer><span>Data: <a href="https://github.com/visheshvs/contech-landscape">github.com/visheshvs/contech-landscape</a> · CC BY 4.0. <span id="foot-asof"></span></span><span>Created and managed by <a href="https://www.visheshvs.com/about">Vishesh Vikram Singh</a></span></footer>
+<script src="../investors.js?v=5"></script>
+<script src="../panel.js?v=1"></script>
+<script src="../company.js?v=2"></script>
+<script src="investors-page.js?v=5"></script>
+</body>
+</html>

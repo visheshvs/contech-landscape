@@ -16,6 +16,8 @@ a{color:var(--accent);text-underline-offset:3px}
 .top nav a{position:relative;padding:4px 0;font:400 12px var(--mono);color:var(--ink-2);text-decoration:none;white-space:nowrap}
 .top nav a b{color:var(--accent);font-weight:500}.top nav a:hover,.top nav [aria-current]{color:var(--ink)}
 .top nav [aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ground)}
+.top nav a.dir{position:sticky;left:0;right:0;z-index:1;padding:5px 12px;background:#c9a046;color:#1b1a17;font-weight:500;line-height:16px;height:26px;box-sizing:border-box}.top nav a.dir b{color:inherit}
+.top nav a.dir:hover,.top nav a.dir:focus-visible{background:var(--ink);color:var(--paper)}.top nav a.dir::after{content:none}
 .theme{background:none;border:1px solid var(--rule);color:var(--ink-2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;flex:none}
 
 main{max-width:1080px;margin:0 auto;padding:56px 32px}
@@ -176,6 +178,11 @@ footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 32px 48px;fo
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* PDF export: the selected year plus methods, always on light paper */
+/* side panels, the same as on the home page */
+.drawer .tag{display:inline-block;font:400 11px/1.4 var(--mono);letter-spacing:0;color:var(--ink);border:1px solid var(--ink);padding:1px 6px;margin:0 4px 4px 0}.drawer .tag.s{border-color:var(--rule);color:var(--ink-2)}
+.lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}.lnk:hover,.lnk:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+dialog.drawer{left:auto;margin:0;height:auto;max-height:none;max-width:none;border-width:0 0 0 1.5px;color:var(--ink)}dialog.drawer::backdrop{background:rgba(20,19,17,.35)}
+.drawer h2{border:0;padding:0}.drawer .btn{padding:12px 18px}
 @media print{
   :root,:root[data-theme="dark"]{--paper:#fff;--paper-2:#f3efe4;--ink:#222;--ink-2:#555;--rule:#d6cfbd;--accent:#8a6216}
   @page{margin:16mm 14mm}

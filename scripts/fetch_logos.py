@@ -5,6 +5,7 @@ Run (macOS; needs sips and cwebp):
   python3 -I scripts/fetch_logos.py . /tmp/logo-work                 # only companies that have no logo yet
   python3 -I scripts/fetch_logos.py . /tmp/logo-work --only slug,slug --refresh   # redo specific companies
   python3 -I scripts/fetch_logos.py . /tmp/logo-work --import active-estimating=/path/to/logo.webp   # a logo you supply
+  python3 -I scripts/fetch_logos.py . /tmp/logo-work --investors       # the same for investors, from docs/investors.json
 Other flags: --limit N, --workers N.  Add a slug to scripts/logo_exclude.txt to stop a wrong logo coming back.
 Raw downloads go to <work dir>/raw/<slug>/ (never executed, never opened by anything but sips and this script).
 Output: docs/logos/<slug>.webp, docs/logos/manifest.json (slugs that have a logo), docs/logos/SOURCES.csv.
@@ -25,7 +26,8 @@ ONLY = set((arg('--only') or '').split(',')) - {''}
 REFRESH = '--refresh' in ARGS
 WORKERS = int(arg('--workers', 10))
 UA = 'ContechLandscapeLogoFetcher/1.0 (+https://github.com/visheshvs/contech-landscape)'
-OUT = os.path.join(ROOT, 'docs', 'logos')
+INVESTORS = '--investors' in ARGS   # investor logos live in docs/logos/investors/ and their websites in docs/investors.json
+OUT = os.path.join(ROOT, 'docs', 'logos', *(['investors'] if INVESTORS else []))
 RAW = os.path.join(WORK, 'raw')
 MAXBYTES = 3_000_000
 BOX, CANVAS = 104, 128
@@ -100,6 +102,8 @@ def walk_logo(o):
         for i in o: yield from walk_logo(i)
 
 BAD = re.compile(r'client|partner|customer|sponsor|trusted|investor|award|badge|g2\b|capterra|review|testimonial|press|featured|integration', re.I)
+
+if INVESTORS: BAD = re.compile(r'client|customer|sponsor|trusted|award|badge|review|testimonial|press|featured', re.I)   # an investor's own name often holds "Partners" or "Investors"
 
 def candidates(html, page_url, company):
     p = Page()
@@ -328,7 +332,8 @@ def import_files(specs):
 def main():
     if '--import' in ARGS:
         return import_files([a for a in ARGS[ARGS.index('--import') + 1:] if not a.startswith('--')])
-    D = json.load(open(os.path.join(ROOT, 'docs', 'companies.json')))
+    D = json.load(open(os.path.join(ROOT, 'docs', 'investors.json' if INVESTORS else 'companies.json')))
+    if INVESTORS: D = [{'company': x['name'], 'website': x['website']} for x in D if x.get('website')]
     seen, items = {}, []
     for x in D:
         s = slug(x['company'])

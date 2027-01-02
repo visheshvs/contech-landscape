@@ -2,7 +2,7 @@
 
 Run it again whenever the data or the report changes: the PDFs do not update themselves.
 Start the site preview first (port 8123), then run one of:
-  python3 report-pdf/build.py            the PDFs
+  uv run --with pypdf python report-pdf/build.py            the PDFs
   python3 report-pdf/build.py covers     a picture of each cover option, into report-pdf/drafts/
   python3 report-pdf/build.py linkedin   the pictures for the LinkedIn article, into report-pdf/linkedin/
 """
@@ -13,6 +13,7 @@ HERE = pathlib.Path(__file__).parent
 DOCS = HERE.parent / "docs"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 REPORT = "http://localhost:8123/report/?year="
+SITE = "https://visheshvs.github.io/contech-landscape/"
 YEARS = ["2026", "2025", "2024"]
 COVER = "a"  # a: day, b: night, c: the year as buildings
 
@@ -84,7 +85,13 @@ def pdf(year):
     if made.stat().st_size < 20000:
         sys.exit(f"The {year} PDF came out blank: the template hit an error, or a page has too much on it")
     target = DOCS / "report" / "pdf" / f"contech-landscape-{year}.pdf"
-    target.write_bytes(made.read_bytes())
+    # file details, so a copy passed around still says where it came from
+    import pypdf
+    out = pypdf.PdfWriter(clone_from=made)
+    out.add_metadata({"/Title": f"ConTech Landscape {year} year-end report: key points", "/Author": "Vishesh Vikram Singh", "/Creator": "ConTech Landscape",
+                      "/Subject": f"Source: {SITE}report/?year={year}. Data under CC BY 4.0. It covers the companies in the directory, not the whole market, and funding is only as complete as public announcements.",
+                      "/Keywords": f"ConTech Landscape, {SITE}"})
+    out.write(target)
     print(target)
 
 

@@ -9,7 +9,7 @@ document.documentElement.dataset.theme=t})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
 <title>How to use ConTech Landscape, and what the data shows</title>
-<meta name="description" content="A guide to the ConTech Landscape directory of AECO technology companies, with insights from the data as of 10 December 2026.">
+<meta name="description" content="A guide to the ConTech Landscape directory of AECO technology companies and their investors, with insights from the data as of 1 January 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f2eee3;--paper-2:#e9e3d3;--ink:#2b2b2b;--ink-2:#6b675e;--rule:#cfc7b4;--ground:#c9a046;--accent:#8a6216;--slab:"Roboto Slab",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
@@ -24,6 +24,8 @@ a{color:var(--accent);text-underline-offset:3px}
 .top nav a{position:relative;padding:4px 0;font:400 12px var(--mono);color:var(--ink-2);text-decoration:none;white-space:nowrap}
 .top nav a b{color:var(--accent);font-weight:500}.top nav a:hover,.top nav [aria-current]{color:var(--ink)}
 .top nav [aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ground)}
+.top nav a.dir{position:sticky;left:0;right:0;z-index:1;padding:5px 12px;background:#c9a046;color:#1b1a17;font-weight:500;line-height:16px;height:26px;box-sizing:border-box}.top nav a.dir b{color:inherit}
+.top nav a.dir:hover,.top nav a.dir:focus-visible{background:var(--ink);color:var(--paper)}.top nav a.dir::after{content:none}
 .theme{background:none;border:1px solid var(--rule);color:var(--ink-2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;flex:none}
 main{max-width:860px;margin:0 auto;padding:56px 24px}
 h1{font-weight:400;font-size:clamp(24px,4vw,34px);letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
@@ -58,7 +60,7 @@ footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 32px 48px;fo
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../">ConTech Landscape</a>
-  <nav aria-label="Sections"><a href="#why-use-it" data-sec="why-use-it"><b>{A}</b> Why use it</a><a href="#what-the-data-shows" data-sec="what-the-data-shows"><b>{B}</b> Insights</a><a href="#how-to-use-it" data-sec="how-to-use-it"><b>{C}</b> How to use</a><a href="#is-your-company-missing" data-sec="is-your-company-missing"><b>{D}</b> Add a company</a><a href="../">Directory ↗</a></nav>
+  <nav aria-label="Sections"><a href="#why-use-it" data-sec="why-use-it"><b>{A}</b> Why use it</a><a href="#what-the-data-shows" data-sec="what-the-data-shows"><b>{B}</b> Insights</a><a href="#how-to-use-it" data-sec="how-to-use-it"><b>{C}</b> How to use</a><a href="#is-your-company-missing" data-sec="is-your-company-missing"><b>{D}</b> Add a company</a><a class="dir" href="../#directory">Directory ↗</a></nav>
   <button class="theme" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
 </div></header>
 <div class="toc" id="toc">
@@ -68,8 +70,8 @@ footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 32px 48px;fo
 <main>
 <header class="intro">
 <p class="kicker">Guide &amp; insights</p><h1>ConTech Landscape</h1>
-<p class="lead">608 technology companies building for architecture, engineering, construction and operations, searchable by what they do, who they serve and where they fit in a project.</p>
-<p class="dated"><b>Updated 25 December 2026.</b> The figures and animations here show the directory as it was on that date. The live directory is updated weekly, so its numbers may differ.</p>
+<p class="lead">608 technology companies building for architecture, engineering, construction and operations, searchable by what they do, who they serve and where they fit in a project, plus the investors who back them.</p>
+<p class="dated"><b>Updated 1 January 2027.</b> The figures and animations here show the directory as it was on that date. The live directory is updated weekly, so its numbers may differ.</p>
 <p><a class="btn primary" href="../">Explore the landscape →</a></p></header>
 
 
@@ -78,7 +80,7 @@ footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 32px 48px;fo
 <tr><td>General contractor or trade</td><td>Shortlist tools for one job, such as quantity takeoff or bid management</td></tr>
 <tr><td>Owner or developer</td><td>See which tools serve owners, from feasibility through operations</td></tr>
 <tr><td>Founder or product lead</td><td>See how crowded a category is and which customers or phases are thinly served</td></tr>
-<tr><td>Investor or researcher</td><td>Scan rounds and total raised by stage, year and region, and download the data</td></tr></table>
+<tr><td>Investor or researcher</td><td>Look up an investor and the companies they backed, scan rounds by stage, year and region, and download the data</td></tr></table>
 
 <h2 id="what-the-data-shows"><span class="idx">{B}</span>What the data shows</h2>
 <p class="note">These describe the companies <em>in this directory</em>, not the whole market. See "Read this before quoting" at the end.</p>
@@ -95,16 +97,18 @@ footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 32px 48px;fo
 <h3 id="5-most-companies-do-more-than-one-thing">5. Most companies do more than one thing</h3>
 <p>341 companies (56%) sit in two or three categories, and 310 (51%) serve two or more project phases.</p>
 <h3 id="6-round-sizes-step-up-sharply-by-stage">6. Round sizes step up sharply by stage</h3>
-<table class="bars"><tr><th>Pre-seed (41)</th><td><i style="width:3%"></i></td><td class="n">$1.8M</td></tr><tr><th>Seed (127)</th><td><i style="width:6%"></i></td><td class="n">$3.7M</td></tr><tr><th>Series A (81)</th><td><i style="width:21%"></i></td><td class="n">$12M</td></tr><tr><th>Series B (31)</th><td><i style="width:51%"></i></td><td class="n">$30M</td></tr><tr><th>Series C+ (13)</th><td><i style="width:100%"></i></td><td class="n">$58.5M</td></tr></table>
+<table class="bars"><tr><th>Pre-seed (41)</th><td><i style="width:3%"></i></td><td class="n">$1.8M</td></tr><tr><th>Seed (128)</th><td><i style="width:6%"></i></td><td class="n">$3.7M</td></tr><tr><th>Series A (81)</th><td><i style="width:21%"></i></td><td class="n">$12.5M</td></tr><tr><th>Series B (32)</th><td><i style="width:51%"></i></td><td class="n">$30M</td></tr><tr><th>Series C+ (14)</th><td><i style="width:100%"></i></td><td class="n">$59.3M</td></tr></table>
 <p>Median size of each company's latest disclosed round; the number of companies is in brackets. Other currencies are converted at approximate fixed rates.</p>
 <h3 id="7-most-funding-is-recent-and-early-and-seed-rounds-are-growing">7. Most funding is recent and early, and seed rounds are growing</h3>
-<p>For 275 of the 419 companies with a recorded funding round (66%), the latest round closed in 2025 or 2026. Of the 104 funding rounds dated 2026, 76 are pre-seed, seed or Series A. Seed rounds have grown in that time:</p>
-<table class="bars"><tr><th>2024 (31 rounds)</th><td><i style="width:52%"></i></td><td class="n">$2.8M</td></tr><tr><th>2025 (65 rounds)</th><td><i style="width:70%"></i></td><td class="n">$3.7M</td></tr><tr><th>2026 (27 rounds)</th><td><i style="width:100%"></i></td><td class="n">$5.3M</td></tr></table>
-<p>Median seed round by year. Series A went from $12M in 2024 to $19M in 2026. The samples are small, so treat this as a direction, not a rate.</p>
+<p>For 276 of the 419 companies with a recorded funding round (66%), the latest round closed in 2025 or 2026. Of the 105 funding rounds dated 2026, 75 are pre-seed, seed or Series A. Seed rounds have grown in that time:</p>
+<table class="bars"><tr><th>2024 (32 rounds)</th><td><i style="width:51%"></i></td><td class="n">$2.7M</td></tr><tr><th>2025 (65 rounds)</th><td><i style="width:70%"></i></td><td class="n">$3.7M</td></tr><tr><th>2026 (27 rounds)</th><td><i style="width:100%"></i></td><td class="n">$5.3M</td></tr></table>
+<p>Median seed round by year. Series A went from $12M in 2024 to $20.5M in 2026. The samples are small, so treat this as a direction, not a rate.</p>
 <h3 id="8-incumbents-are-buying">8. Incumbents are buying</h3>
 <p>The directory records 17 acquisitions in 2025 and 2026. Trimble bought StructShare and Document Crunch, Bluebeam bought Firmus and mbue, Procore bought Datagrid and DroneDeploy, and Chaos bought Finch and Vyssuals. AECOM bought Consigli, Deere bought Tenna, Nemetschek bought HCSS, JLG bought Canvas, Autodesk bought Rhumbix, Newforma bought Lumi AI, Eque2 bought Chalkstring, TrueBuilt bought Capabuild and Valsoft bought Countfire. Raken and Domna also took majority private equity investment in 2025.</p>
 <h3 id="9-the-united-states-leads-and-raises-more">9. The United States leads, and raises more</h3>
-<p>292 companies (48%) are headquartered in the United States, followed by the United Kingdom (48), Canada (32), Germany (30) and Australia (25), across 47 countries in all. US companies have also raised more: a median of $10M in total across 184 companies with disclosed funding, against $2.1M in the United Kingdom (25) and $2.5M in Canada (19).</p>
+<p>305 companies (50%) are headquartered in the United States, followed by the United Kingdom (51), Canada (34), Germany (31) and Australia (27), across 46 countries in all. US companies have also raised more: a median of $10M in total across 186 companies with disclosed funding, against $2.2M in the United Kingdom (26) and $2.7M in Canada (20).</p>
+<h3 id="10-most-investors-appear-once">10. Most investors appear once</h3>
+<p>915 investors are named across the funding rounds of 347 companies, and 727 of them (79%) joined a single round. Only 24 joined five or more. Y Combinator is the most active with 29 rounds, followed by Brick &amp; Mortar Ventures (16) and Insight Partners (12). Not every round names its investors, so these are minimums.</p>
 
 <h2 id="how-to-use-it"><span class="idx">{C}</span>How to use it</h2>
 <p>Everything on the page is connected. Select something in a chart and the other figures and the directory follow. Select it again to remove it. Picks of the same kind widen the results; different kinds narrow them.</p>
@@ -120,27 +124,31 @@ footer{border-top:1px solid var(--ink);margin-top:40px;padding:22px 32px 48px;fo
 <figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="5-funding-stairs.jpg"><img src="5-funding-stairs.gif" alt="Scrolling the funding stairs" loading="lazy" width="825" height="540"></picture></figure></section>
 <section class="how"><h3 id="see-who-raised-when">See who raised when</h3><p>One dot per dated round or deal, by year and region. Circles are funding rounds; diamonds are acquisitions and other deals.</p><ol><li>Select a year to open it into months.</li><li>Select it again to close it. Use the coloured tags to show or hide categories.</li></ol>
 <figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="6-who-raised-when.jpg"><img src="6-who-raised-when.gif" alt="Opening and closing the year 2025" loading="lazy" width="825" height="540"></picture></figure></section>
-<section class="how"><h3 id="see-who-raised-what">See who raised what</h3><p>One dot per company for its latest disclosed round, grouped by category. Each group starts as a single strip of dots, with a tick at the median.</p><ol><li>Select a group name to list its companies, largest round first. Select it again to close it.</li><li>Switch "Plot by" to total raised or the date of the round, and "Group by" to stage or region.</li></ol>
+<section class="how"><h3 id="see-who-raised-what">See who raised what</h3><p>One dot per company for its latest disclosed round, grouped by category. Each group starts as a strip of dots over a box plot: the box holds the middle half of the companies and the tall tick is the median.</p><ol><li>Select a group name to list its companies, largest round first. Select it again to close it.</li><li>Switch "Plot by" to total raised or the date of the round, and "Group by" to stage or region.</li></ol>
 <figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="10-who-raised-what.jpg"><img src="10-who-raised-what.gif" alt="Opening one category in the funding chart to list its companies" loading="lazy" width="825" height="540"></picture></figure></section>
+<section class="how"><h3 id="follow-the-money">Follow the money</h3><p>The grid shows which categories the 20 most active investors back. The flow diagram below it runs from the round, to the investor, to the country of the company.</p><ol><li>Hover a bar or a band to trace it. Use "Year" to see one year.</li><li>Select an investor in either figure to open their profile.</li></ol><p>The flow diagram is an estimate: each round is split equally between the investors it names.</p>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="11-where-the-money-flows.jpg"><img src="11-where-the-money-flows.gif" alt="Tracing one investor in the flow diagram, then opening their profile" loading="lazy" width="825" height="540"></picture></figure></section>
 <section class="how"><h3 id="open-the-market-map">Open the market map</h3><p>Every company's logo, filed under each of its categories. The bigger the box, the more companies in the category.</p><ol><li>Select a category name to see the company names. "Show all names" opens every category.</li><li>Select a logo for the company's profile.</li></ol>
 <figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="9-market-map.jpg"><img src="9-market-map.gif" alt="Opening a category in the market map, then a company profile" loading="lazy" width="825" height="540"></picture></figure></section>
 <section class="how"><h3 id="search-the-directory-and-open-a-profile">Search the directory and open a profile</h3><p>Filter by category, subcategory, customer or phase, or just type. The search box in the top bar works from anywhere on the page.</p><ol><li>Choose a subcategory such as Quantity takeoff.</li><li>Select a company name for its profile, website and LinkedIn page.</li></ol>
 <figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="7-directory-and-profile.jpg"><img src="7-directory-and-profile.gif" alt="Choosing a subcategory and opening a company profile" loading="lazy" width="825" height="540"></picture></figure></section>
+<section class="how"><h3 id="look-up-an-investor">Look up an investor</h3><p>The directory has a second tab, Investors, with the companies each one backed and the size of those rounds by year.</p><ol><li>Select a column heading with arrows to sort by it. Select it again to reverse the order.</li><li>Select an investor for their rounds. "Copy link" gives you a page to share.</li></ol>
+<figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="12-investors.jpg"><img src="12-investors.gif" alt="Sorting the investors tab by total round size, then opening an investor" loading="lazy" width="825" height="540"></picture></figure></section>
 <section class="how"><h3 id="and-switch-to-night">And switch to night</h3><p>The button at the top right turns the site dark.</p><ol><li>Select it once for sunset, again for sunrise.</li></ol>
 <figure><picture><source media="(prefers-reduced-motion: reduce), print" srcset="1-day-and-night.jpg"><img src="1-day-and-night.gif" alt="The skyline turning from day to night and back" loading="lazy" width="825" height="540"></picture></figure></section>
 
 <h3 id="also-on-the-page">Also on the page</h3>
-<ul><li><b>Download the market map:</b> "Download as image" saves the map as a picture.</li><li><b>Share a view:</b> your filters are saved in the web address, so copy the link to send someone the same view.</li><li><b>Open a profile for the full story:</b> each company shows its total raised and a timeline of every disclosed round and deal.</li><li><b>Take the data:</b> download the filtered list as CSV or JSON, including total raised and every funding event. It is open under CC BY 4.0; credit "ConTech Landscape".</li></ul>
+<ul><li><b>Download the market map:</b> "Download as image" saves the map as a picture, with the source and date on it.</li><li><b>Share a view:</b> your filters are saved in the web address, so copy the link to send someone the same view.</li><li><b>Open a profile for the full story:</b> each company shows its total raised and a timeline of every disclosed round and deal.</li><li><b>Take the data:</b> under "About the data", download the filtered list as CSV or JSON, including total raised and every funding event. It is open under CC BY 4.0; credit "ConTech Landscape".</li></ul>
 
 <h2 id="is-your-company-missing"><span class="idx">{D}</span>Is your company missing?</h2>
 <p>Use <a href="../#submit">Add your company</a> to copy the email template. Submissions are checked before they go live, and the directory is updated weekly.</p>
 
 <h2 id="read-this-before-quoting"><span class="idx">{E}</span>Read this before quoting</h2>
 <ul><li>This is a curated, growing list, not a census. It started in November 2026, and one early batch came from a preconstruction startup list, so that area may be over-represented.</li>
-<li>Funding history is only as complete as public announcements. For most companies only the latest round is recorded so far (405 of 458 companies with funding have a single entry), so total raised is often just that round. Large, older companies are under-counted, which is why this page gives medians, not a market total. Do not read the yearly dots as a funding trend.</li>
+<li>Funding history is only as complete as public announcements. For most companies only the latest round is recorded so far (397 of 456 companies with funding have a single entry), so total raised is often just that round. Large, older companies are under-counted, which is why this page gives medians, not a market total. Do not read the yearly dots as a funding trend.</li>
 <li>Counts change with every weekly update.</li></ul>
 </main>
-<footer><span>Created and managed by <a href="https://www.visheshvs.com/about" target="_blank" rel="noopener">Vishesh Vikram Singh</a>. <a href="https://github.com/visheshvs/contech-landscape" target="_blank" rel="noopener">Source on GitHub</a></span><span>Data as of 2026-12-25</span></footer>
+<footer><span>Created and managed by <a href="https://www.visheshvs.com/about" target="_blank" rel="noopener">Vishesh Vikram Singh</a>. <a href="https://github.com/visheshvs/contech-landscape" target="_blank" rel="noopener">Source on GitHub</a></span><span>Data as of 1 January 2027</span></footer>
 <script>
 const root=document.documentElement,$=s=>document.querySelector(s);
 // theme: follows the system until a choice is made, then the same choice is used on every page; the tab icon follows
@@ -150,6 +158,7 @@ setTheme(root.dataset.theme==='dark');
 $('#theme').onclick=()=>{const d=root.dataset.theme!=='dark';try{localStorage.setItem('contech-theme',d?'dark':'light')}catch(e){}setTheme(d)};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('contech-theme')}catch(_){}if(!s)setTheme(e.matches)});
 addEventListener('storage',e=>{if(e.key==='contech-theme'&&e.newValue)setTheme(e.newValue==='dark')});
+addEventListener('pageshow',e=>{let s=null;try{s=localStorage.getItem('contech-theme')}catch(_){}if(e.persisted&&s)setTheme(s==='dark')});
 // section tracker
 const heads=[...document.querySelectorAll('main h2, main h3')],toc=$('#toc'),dashes=$('#toc-dashes'),panel=$('#toc-panel');
 const label=h=>[...h.childNodes].filter(n=>!n.classList?.contains('idx')).map(n=>n.textContent).join('');

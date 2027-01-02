@@ -9,7 +9,7 @@ document.documentElement.dataset.theme=t})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2b630'/%3E%3C/svg%3E">
 <title>ConTech Landscape — AECO technology directory</title>
-<meta name="description" content="An open, weekly-updated directory of technology companies across architecture, engineering, construction and operations.">
+<meta name="description" content="An open, weekly-updated directory of technology companies across architecture, engineering, construction and operations, and the investors who back them.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +59,8 @@ a{color:var(--accent);text-underline-offset:3px}
 .top nav a,.navbtn{position:relative;padding:4px 0}
 .top nav [aria-current="true"]{color:var(--ink)}
 .top nav [aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ground)}
+.top nav a.dir{position:sticky;left:0;right:0;z-index:1;padding:5px 12px;background:#c9a046;color:#1b1a17;font-weight:500;line-height:16px;height:26px;box-sizing:border-box}.top nav a.dir b{color:inherit}
+.top nav a.dir:hover,.top nav a.dir:focus-visible{background:var(--ink);color:var(--paper)}.top nav a.dir[aria-current]::after{content:none}
 .vizmenu{position:fixed;z-index:25;background:var(--paper);border:1px solid var(--ink);min-width:300px;max-width:calc(100vw - 32px);padding:8px 0;box-shadow:0 12px 32px rgba(0,0,0,.12)}
 .vizmenu a{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:9px 16px;color:var(--ink);text-decoration:none;font-size:14px}
 .vizmenu a span{font:400 12px var(--mono);color:var(--accent);padding-top:2px}
@@ -172,7 +174,7 @@ a.notice-btn:hover,a.notice-btn:focus-visible{border-color:var(--ink)}
 
 /* ---------- Sections ---------- */
 section.block{padding:88px 0 40px}
-#visualizations{padding-bottom:0}#visualizations .contents{margin-top:0}
+#visualizations{padding-bottom:0}#visualizations .contents{margin-top:0}#visualizations .contents ul{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px}
 .sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;border-top:1px solid var(--ink);padding-top:18px;margin-bottom:36px}
 .sec-head .idx{font-family:var(--mono);font-size:13px;color:var(--accent)}
 .sec-head h2{margin:0;font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:.01em}
@@ -255,17 +257,39 @@ section.block{padding:88px 0 40px}
 .field input:focus,.field select:focus{border-bottom-color:var(--accent)}
 .status{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
 .clear{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dtabs{display:flex;gap:28px;border-bottom:1px solid var(--rule);margin:0 0 26px}
+.dtabs button{font:400 20px var(--slab);color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;padding:0 0 10px;margin-bottom:-1px;cursor:pointer}
+.dtabs button span{font:400 12px var(--mono);margin-left:4px}
+.dtabs button:hover{color:var(--ink)}.dtabs [aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ground)}
+#directory [hidden]{display:none}
+.lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.lnk:hover,.lnk:focus-visible{color:var(--accent);text-decoration-color:currentColor}.lnk.more{color:var(--accent)}
+.about{display:block;margin-top:3px;font:300 13px/1.35 var(--slab);color:var(--ink-2)}
+/* money by year, in the investors table */
+.spark{display:inline-flex;align-items:flex-end;gap:2px;height:36px;border-bottom:1px solid var(--rule)}
+.spark i{position:relative;width:10px;height:100%}.spark i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--ink)}
+.spark i.un::after{height:5px;background:none;border:1px solid var(--ink-2);border-bottom:0}.spark i:hover::after{background:var(--ground)}
+/* where the money flows */
+#flow h3.label{margin:0 0 12px}.fl-scroll{overflow-x:auto;padding:3px}
+.fl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:56px 0 14px}.fl-head .field{flex:0 1 180px}#flow .fl-head h3{margin:0}
+.hm.tight{min-width:700px;border-spacing:2px}.hm.tight thead th.corner{width:190px;text-align:right;padding-right:12px}.hm.tight thead th{font-size:10px;letter-spacing:.02em;text-transform:none}
+.hm.tight tbody th{font-size:13.5px;white-space:nowrap;padding-right:12px}.hm.tight td.cell button{height:24px;font-size:12px;outline-offset:0}.hm.tight td.cell button.z{box-shadow:none;background:color-mix(in srgb,var(--paper-2) 45%,transparent)}
+.sky{display:block;min-width:760px;width:100%;height:auto}.sky text{font:400 13px var(--slab);fill:var(--ink)}.sky .v,.sky .h{font:400 11px var(--mono);fill:var(--ink-2)}
+.sky .lk{fill:none;stroke:var(--ink);opacity:.14;transition:opacity .15s}.sky.hov .lk{opacity:.05}.sky .lk:hover,.sky .lk.on{opacity:.65;stroke:var(--ground)}
+.sky .b{fill:var(--ink)}.sky .nd:focus{outline:none}.sky .go{cursor:pointer}.sky .go:hover text:not(.v),.sky .nd:focus-visible text{fill:var(--accent)}
+@media (max-width:1000px){.spark{margin-top:8px}}
+@media (max-width:760px){.hm.tight{min-width:620px}.hm.tight thead th.corner{width:138px}.hm.tight tbody th{font-size:12px;white-space:normal;position:sticky;left:-3px;background:var(--paper);z-index:1}}
+.inv-more{margin:24px 0 0}.inv-note{margin:24px 0 0;max-width:90ch;line-height:1.6}
 .tbl{width:100%}
 .tbl table{width:100%;border-collapse:collapse;table-layout:fixed}
 th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--ink-2);text-align:left;padding:12px 10px;border-bottom:1px solid var(--ink);white-space:nowrap}
-th[data-k]{cursor:pointer;user-select:none}th[data-k]:hover{color:var(--ink)}
-th .arr{color:var(--accent)}
 td{padding:16px 10px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:14.5px}
 td.co{font-weight:600;font-size:16px;overflow-wrap:anywhere}
 td.co .links{display:block;margin-top:6px;font:400 11px var(--mono);letter-spacing:.06em}
 td.co .links a{margin-right:10px}
 td.desc{color:var(--ink)}
 @media (min-width:1001px){.tbl th:nth-child(1){width:20%}.tbl th:nth-child(2){width:24%}.tbl th:nth-child(3){width:17%}.tbl th:nth-child(4){width:13%}.tbl th:nth-child(5){width:10%}.tbl th:nth-child(6){width:8%}.tbl th:nth-child(7){width:88px}
+  #pane-inv th:nth-child(2){width:23%}#pane-inv th:nth-child(3){width:10%}#pane-inv th:nth-child(4){width:8%}#pane-inv th:nth-child(5){width:13%}#pane-inv th:nth-child(6){width:17%}#pane-inv th:nth-child(7){width:9%}
   .tbl td,.tbl th{padding-left:6px;padding-right:6px}.tbl th{letter-spacing:.06em}.tbl td{overflow-wrap:break-word}}
 td.num{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
 .tag{display:inline-block;font:400 11px/1.4 var(--mono);border:1px solid var(--ink);padding:1px 6px;margin:0 4px 4px 0}
@@ -322,7 +346,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="viz.css?v=7">
+<link rel="stylesheet" href="viz.css?v=14">
 <script src="analytics.js"></script>
 </head>
 <body>
@@ -333,7 +357,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <nav aria-label="Sections" id="nav">
       <a href="#landscape" data-sec="landscape"><b>{A}</b> Landscape</a>
       <button type="button" class="navbtn" id="vizBtn" data-sec="viz" aria-expanded="false" aria-controls="vizMenu"><b>{B}</b> Visualizations <span class="caret" aria-hidden="true">▾</span></button>
-      <a href="#directory" data-sec="directory"><b>{C}</b> Directory</a>
+      <a class="dir" href="#directory" data-sec="directory"><b>{C}</b> Directory</a>
       <a href="#submit" data-sec="submit"><b>{D}</b> Add a company</a>
       <a href="#about" data-sec="about"><b>{E}</b> About</a>
     </nav>
@@ -356,7 +380,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="hero-copy" id="top">
       <h1>ConTech Landscape</h1>
-      <p>An open, weekly-updated map of the technology companies building for architecture, engineering, construction and operations.</p>
+      <p>An open, weekly-updated map of the technology companies building for architecture, engineering, construction and operations, and the investors who back them.</p>
       <div class="facts" id="facts"></div>
       <div class="hero-btns">
         <a class="btn primary hero-cta" href="#submit">Add your company</a>
@@ -390,7 +414,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B}</div><div>
       <h2>Visualizations</h2>
-      <p>How the companies in the directory are spread across projects, customers, funding and places.</p>
+      <p>How the companies in the directory are spread across projects, customers, funding and places, and who invests in them.</p>
     </div></div>
     <nav class="contents" id="viz-contents" aria-label="In the visualizations"></nav>
   </div>
@@ -461,6 +485,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="fd-key label" id="fd-key"></div>
     </div>
     <h3 class="label">Funding by company</h3>
+    <div class="fd-legend" id="fd-legend"></div>
     <div class="fd-wrap" id="fd"></div>
     <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap6-tip" aria-controls="cap6-tip"><span class="cap-t">Fig. 6 — <span id="fd-cap"></span></span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap6-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>One dot per company, under its first-listed category, coloured by the stage of its latest round.</dd><dt>Method</dt><dd>Other currencies are converted to US dollars at fixed approximate rates.</dd><dt>Caveat</dt><dd>Acquisitions and other ownership deals are not counted as money raised. <span id="fd-note"></span></dd></dl></div></div></div></div>
   </div>
@@ -500,9 +525,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="block viz" id="geo" data-title="Where they are and who they serve">
+<section class="block viz" id="flow" data-title="Where the money flows">
   <div class="wrap">
     <div class="sec-head"><div class="idx">{B.7}</div><div>
+      <h2>Where the money flows</h2>
+      <p>Who invests in construction technology, what they back and where. Both figures follow the current filters. Select an investor to open their profile.</p>
+    </div></div>
+    <h3 class="label">Who focuses where</h3>
+    <div class="fl-scroll" id="fl-grid"></div>
+    <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap9-tip" aria-controls="cap9-tip"><span class="cap-t">Fig. 9 — The 20 most active investors, by category.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap9-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>How many companies each investor has backed in each category. Darker means more.</dd><dt>Method</dt><dd>Investors are ranked by the number of rounds they joined. Each company counts once, under its first category.</dd><dt>Caveat</dt><dd>Not every round names its investors.</dd></dl></div></div></div></div>
+    <div class="fl-head"><h3 class="label">From round to investor to country</h3><label class="field"><span class="label">Year</span><select id="fl-year"><option value="">All years</option></select></label></div>
+    <div class="fl-scroll" id="fl-sankey"></div>
+    <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap10-tip" aria-controls="cap10-tip"><span class="cap-t" id="fl-cap">Fig. 10 — The largest investors.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap10-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>The rounds each investor joined and the countries of the companies they backed. Wider means more money.</dd><dt>Method</dt><dd>An estimate. Announcements rarely say what each investor put in, so each round is split equally between the investors it names.</dd><dt>Caveat</dt><dd>Only rounds with a published size count. Loans, buyouts and acquisitions are left out.</dd></dl></div></div></div></div>
+  </div>
+</section>
+
+<section class="block viz" id="geo" data-title="Where they are and who they serve">
+  <div class="wrap">
+    <div class="sec-head"><div class="idx">{B.8}</div><div>
       <h2>Where they are and who they serve</h2>
       <p>Headquarters countries and the customers these companies build for, for the current filters. Select a bar to filter everything else on the page.</p>
     </div></div>
@@ -510,14 +550,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><h3 class="label">Headquarters country</h3><div class="hbars" id="geo-c"></div><p class="label ax-x">Number of companies →</p></div>
       <div><h3 class="label">Customers served</h3><div class="hbars" id="geo-u"></div><p class="label ax-x">Number of companies →</p></div>
     </div>
-    <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap9-tip" aria-controls="cap9-tip"><span class="cap-t">Fig. 9 — Headquarters and customers, for the current filters.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap9-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Headquarters countries and customer groups, for the current filters.</dd><dt>Method</dt><dd>Select a bar to filter the rest of the page.</dd><dt>Caveat</dt><dd>The downloads contain exactly the companies now shown in the directory.</dd></dl></div></div></div></div>
-    <div class="dl"><span class="label" id="dl-count"></span><button type="button" class="btn" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-events">Funding events CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
+    <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap11-tip" aria-controls="cap11-tip"><span class="cap-t">Fig. 11 — Headquarters and customers, for the current filters.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap11-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Headquarters countries and customer groups, for the current filters.</dd><dt>Method</dt><dd>Select a bar to filter the rest of the page.</dd><dt>Caveat</dt><dd>The downloads contain exactly the companies now shown in the directory.</dd></dl></div></div></div></div>
   </div>
 </section>
 
 <section class="block viz" id="map" data-title="The market map">
   <div class="wrap">
-    <div class="sec-head"><div class="idx">{B.8}</div><div>
+    <div class="sec-head"><div class="idx">{B.9}</div><div>
       <h2>The market map</h2>
       <p>Every company, filed under each of its categories. Each box is sized by how many companies it holds. Open a category to see the names, or select a logo for the full profile.</p>
     </div></div>
@@ -527,7 +566,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><i>AB</i>Initials: no logo yet</li>
     </ul>
     <div class="mm" id="mm"></div>
-    <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap10-tip" aria-controls="cap10-tip"><span class="cap-t">Fig. 10 — Every company, filed under each of its categories.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap10-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Every company, filed under each category it belongs to.</dd><dt>Method</dt><dd>Box area follows the number of companies, so larger categories take more room. Faded companies do not match the current filters.</dd><dt>Caveat</dt><dd>A company with several categories appears more than once.</dd></dl></div></div></div></div>
+    <div class="figcap"><p class="label fig-note"><button type="button" class="info" aria-expanded="false" aria-describedby="cap12-tip" aria-controls="cap12-tip"><span class="cap-t">Fig. 12 — Every company, filed under each of its categories.</span><sup aria-hidden="true">i</sup><span class="sr"> More about this figure</span></button></p><div class="info-tip" id="cap12-tip" role="region"><div><div class="in"><dl><dt>Shows</dt><dd>Every company, filed under each category it belongs to.</dd><dt>Method</dt><dd>Box area follows the number of companies, so larger categories take more room. Faded companies do not match the current filters.</dd><dt>Caveat</dt><dd>A company with several categories appears more than once.</dd></dl></div></div></div></div>
   </div>
 </section>
 
@@ -535,11 +574,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head"><div class="idx">{C}</div><div>
       <h2>The directory</h2>
-      <p>Every company, with what it does, who it serves and where it sits in the project lifecycle. <span id="asof"></span></p>
+      <p><span id="dir-sub-co">Every company, with what it does, who it serves and where it sits in the project lifecycle.</span><span id="dir-sub-inv" hidden>Investors in construction technology, and the companies they backed.</span> <span id="asof"></span></p>
     </div></div>
 
+    <div class="dtabs" id="dtabs" role="tablist" aria-label="What the directory lists">
+      <button type="button" role="tab" id="tab-co" data-tab="companies" aria-controls="pane-co" aria-selected="true">Companies <span id="tab-n-co"></span></button>
+      <button type="button" role="tab" id="tab-inv" data-tab="investors" aria-controls="pane-inv" aria-selected="false" tabindex="-1">Investors <span id="tab-n-inv"></span></button>
+    </div>
     <div class="controls">
-      <label class="field search"><span class="label">Search</span><input id="q" placeholder="Company, product, subcategory, city…"></label>
+      <label class="field search" id="q-co"><span class="label">Search</span><input id="q" placeholder="Company, product, subcategory, city…"></label>
+      <label class="field search" id="q-inv" hidden><span class="label">Search</span><input id="iq" placeholder="Investor or company…" autocomplete="off"></label>
       <label class="field"><span class="label">Category</span><select id="cat"><option value="">All categories</option></select></label>
       <label class="field"><span class="label">Subcategory</span><select id="sub"><option value="">All subcategories</option></select></label>
       <label class="field"><span class="label">Customer</span><select id="cust"><option value="">All customers</option></select></label>
@@ -548,9 +592,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="status label"><span id="count" aria-live="polite"></span><button class="clear label" id="clear" type="button" hidden>Clear filters</button></div>
 
-    <div class="tbl"><table><thead><tr>
+    <div class="tbl" id="pane-co" role="tabpanel" aria-labelledby="tab-co"><table><thead><tr>
       <th data-k="company">Company</th><th>What it does</th><th>Category</th><th>Customers</th><th data-k="funding">Funding</th><th data-k="hq">HQ</th><th data-k="date_added">Added</th>
     </tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tbl" id="pane-inv" role="tabpanel" aria-labelledby="tab-inv" hidden><table><thead><tr>
+      <th data-ik="name">Investor</th><th>Who they backed</th><th>Stages</th><th data-ik="rounds">Rounds</th><th data-ik="total">Total round size</th><th id="inv-years"></th><th data-ik="latest">Latest</th>
+    </tr></thead><tbody id="inv-rows"></tbody></table>
+      <p class="inv-more"><button type="button" class="btn" id="inv-more">Show more</button></p>
+      <p class="label inv-note">Total round size adds up the rounds an investor joined. The bars show the same money by year, each row on its own scale; an outlined mark means the size was not published. Announcements rarely say what each investor put in. Not every round names its investors, so this list is not complete.</p>
+    </div>
   </div>
 </section>
 
@@ -578,8 +628,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="sec-head"><div class="idx">{E}</div><div>
       <h2>About the data</h2>
       <p>The full dataset is open under CC BY 4.0: <a href="https://github.com/visheshvs/contech-landscape/tree/main/data">data/companies.csv and companies.json</a>. Corrections are welcome through GitHub issues or the email above.</p>
-      <p>Logos are taken from each company's own website and shown only to identify the company. They belong to their owners and are not covered by the data licence. Ask us to remove or replace one through the same channels.</p>
+      <p>Logos are taken from each company's or investor's own website and shown only to identify them. They belong to their owners and are not covered by the data licence. Ask us to remove or replace one through the same channels.</p>
     </div></div>
+    <p class="label" id="dl-count"></p>
+    <div class="btns"><button type="button" class="btn primary" id="dl-csv">Download CSV</button><button type="button" class="btn" id="dl-events">Funding events CSV</button><button type="button" class="btn" id="dl-json">Download JSON</button></div>
   </div>
 </section>
 </main>
@@ -689,6 +741,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
   btn.onclick=()=>{const d=root.dataset.theme!=='dark';try{localStorage.setItem('contech-theme',d?'dark':'light')}catch(e){}apply(d)};
   mq.addEventListener('change',e=>{let saved=null;try{saved=localStorage.getItem('contech-theme')}catch(_){}if(!saved)apply(e.matches)});
   addEventListener('storage',e=>{if(e.key==='contech-theme'&&e.newValue&&e.newValue!==root.dataset.theme)apply(e.newValue==='dark')});
+  // the Back button can bring the page back as it was left, so read the choice again
+  addEventListener('pageshow',e=>{let s=null;try{s=localStorage.getItem('contech-theme')}catch(_){}if(e.persisted&&s&&s!==root.dataset.theme)apply(s==='dark')});
   // stars: fixed seed so they do not move between visits
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   $('#stars').innerHTML=Array.from({length:34},()=>{const sz=rnd()<.2?3:2;
@@ -763,7 +817,7 @@ $('#viz-contents').innerHTML='<h4 class="label">In the visualizations</h4><ul>'+
 let D=[],sortK='company',dir=1;
 // every filter except search holds a list: picks within one filter widen it, different filters narrow each other
 const LISTS=['cat','sub','cust','phase','tech','combo','country','hcell','ccell','co'],SEP='~';
-const S={q:'',company:''};LISTS.forEach(k=>S[k]=[]);
+const S={q:'',company:'',tab:'',iq:'',investor:''};LISTS.forEach(k=>S[k]=[]);
 const toggle=(k,v)=>{S[k]=S[k].includes(v)?S[k].filter(o=>o!==v):[...S[k],v]};
 const SELECTS={cat:'#cat',sub:'#sub',cust:'#cust',phase:'#phase',tech:'#tech'};
 const TECH_TYPES=['AI','Robotics / Physical AI','Non-AI'];
@@ -782,7 +836,10 @@ const initials=n=>{const w=String(n).replace(/\(.*$/,'').split(/[^A-Za-z0-9]+/).
 const logoHTML=(x,big)=>{const s=slug(x.company);return LOGOS.has(s)
   ?`<span class="lg${big?' big':''}"><img src="logos/${s}.webp" alt="" width="128" height="128" loading="lazy" decoding="async"></span>`
   :`<span class="lg fb${big?' big':''}" aria-hidden="true">${esc(initials(x.company))}</span>`};
-Promise.all([fetch('companies.json').then(r=>r.json()),fetch('logos/manifest.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,l])=>{D=d;LOGOS=new Set(l);init()});
+Promise.all([fetch('companies.json').then(r=>r.json()),fetch('logos/manifest.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(async([d,l])=>{
+  // the data can arrive before the scripts at the end of the page have loaded
+  if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r));
+  D=d;LOGOS=new Set(l);init()});
 const uniq=k=>[...new Set(D.flatMap(x=>x[k]||[]))].sort();
 
 function init(){
@@ -795,19 +852,18 @@ function init(){
   uniq('customer').forEach(a=>$('#cust').add(new Option(a,a)));
   PHASES.forEach(a=>$('#phase').add(new Option(a,a)));
   TECH_TYPES.forEach(a=>$('#tech').add(new Option(a,a)));
-  const last=D.map(x=>x.date_added).filter(Boolean).sort().pop();
-  if(last){$('#asof').textContent='Last updated '+fmtDate(last)+'.';$('#foot-asof').textContent='Data as of '+last}
+  $('#asof').textContent='Last updated '+fmtDate(dataDate(D))+'.';$('#foot-asof').textContent='Data as of '+dayText(dataDate(D))
   $('#q').value=S.q;syncSelects();
   const bind=(sel,k)=>$(sel).addEventListener('input',e=>{const v=e.target.value;S[k]=k==='q'?v:v?[v]:[];update()});
   bind('#q','q');
   $('#hq').value=S.q;const toDir=()=>{const d=$('#directory');scrollTo({top:d.getBoundingClientRect().top+scrollY-56,behavior:'instant'})};
-  $('#hq').addEventListener('input',e=>{S.q=e.target.value;$('#q').value=S.q;update();
+  $('#hq').addEventListener('input',e=>{if(S.tab)setTab('companies');S.q=e.target.value;$('#q').value=S.q;update();
     const d=$('#directory');if(S.q&&d){const t=d.getBoundingClientRect().top;if(t<30||t>130){toDir();requestAnimationFrame(toDir)}}});
   $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();toDir()}});
 bind('#cat','cat');bind('#sub','sub');bind('#cust','cust');bind('#phase','phase');bind('#tech','tech');
-  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]=k==='q'?'':[]);$('#q').value='';update()};
+  $('#clear').onclick=()=>{FILTER_KEYS.forEach(k=>S[k]=k==='q'?'':[]);$('#q').value='';if(S.tab==='investors')S.iq=$('#iq').value='';update()};
   document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortK===k?-dir:(k==='date_added'?-1:1);sortK=k;render()});
-  facts();skyline();phaseBars();heatmap();custMatrix();upset();render();window.vizInit&&vizInit();
+  initInvestors();facts();skyline();phaseBars();heatmap();custMatrix();upset();render();window.vizInit&&vizInit();
   // a link such as ?q=Name#directory: the figures above have only now been drawn, so go to the section again until layout settles or the visitor scrolls
   const nav=performance.getEntriesByType('navigation')[0],goal=location.hash.length>1&&document.getElementById(location.hash.slice(1));
   if(goal&&nav?.type!=='back_forward'){let on=true;['wheel','touchstart','pointerdown','keydown'].forEach(t=>addEventListener(t,()=>on=false,{once:true,passive:true}));
@@ -827,7 +883,7 @@ const isNew=x=>x.date_added&&(Date.now()-new Date(x.date_added+'T00:00:00'))<NEW
 function facts(){
   const countries=new Set(D.map(countryOf).filter(Boolean));
   const cats=new Set(D.flatMap(x=>x.category||[]));
-  $('#facts').innerHTML=[[D.length,'companies'],[cats.size,'categories'],[countries.size,'countries'],[D.filter(isNew).length,'new this week']]
+  $('#facts').innerHTML=[[D.length,'companies'],[INV_ALL.length.toLocaleString('en'),'investors'],[cats.size,'categories'],[countries.size,'countries'],[D.filter(isNew).length,'new this week']]
     .map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('');
 }
 
@@ -1110,7 +1166,7 @@ function filterBar(){
   const chips=keys.flatMap(k=>[].concat(S[k]).map(v=>`<span class="fb-chip"><b>${FB_LABEL[k]}</b> ${esc(filterName(k,v))}<button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove ${esc(filterName(k,v))}">✕</button></span>`));
   document.documentElement.style.setProperty('--fbh',keys.length?'1px':'0px');
   if(!keys.length){el.classList.remove('show');return}
-  el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips.join('')}</div><div class="fb-actions">${chips.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
+  el.innerHTML=`<span class="fb-t">Filter added</span><div class="fb-chips">${chips.join('')}</div><div class="fb-actions">${chips.length>1?`<button type="button" class="fb-all">Clear all</button>`:''}<a class="fb-view" href="#directory" onclick="setTab('companies')">View ${D.filter(matchAll).length} in directory ↓</a></div>`;
   el.classList.add('show');
   document.documentElement.style.setProperty('--fbh',(el.offsetHeight+16)+'px');
 }
@@ -1131,8 +1187,8 @@ function render(){
   const active=FILTER_KEYS.some(k=>S[k].length);
   $('#count').innerHTML=(active?`Showing ${f.length} of ${D.length} companies`:`${D.length} companies`)+(S.combo.length?`<span class="chipf">Only: ${esc(S.combo.map(comboName).join(' or '))}</span>`:'')+(S.co.length?`<span class="chipf">Company: ${esc(S.co.join(' or '))}</span>`:'');
   $('#clear').hidden=!active;
-  filterBar();
-  document.querySelectorAll('th[data-k]').forEach(th=>{th.querySelector('.arr')?.remove();if(th.dataset.k===sortK)th.insertAdjacentHTML('beforeend',`<span class="arr"> ${dir>0?'↑':'↓'}</span>`)});
+  filterBar();renderInvestors(f);
+  sortHeads(document.querySelectorAll('th[data-k]'),sortK,dir);
   const tags=(a,c='')=>(a||[]).map(n=>`<span class="tag ${c}">${esc(n)}</span>`).join('');
   $('#rows').innerHTML=f.length?f.map(x=>`<tr>
     <td class="co"><div class="coh">${logoHTML(x)}<div class="con"><button type="button" class="coname" data-co="${esc(slug(x.company))}">${esc(x.company)}</button>${isNew(x)?'<span class="new">NEW</span>':''}<span class="links">${safeUrl(x.website)?`<a href="${esc(safeUrl(x.website))}" target="_blank" rel="noopener">Website ↗</a>`:''}${safeUrl(x.linkedin)?`<a href="${esc(safeUrl(x.linkedin))}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</span></div></div></td>
@@ -1142,9 +1198,14 @@ function render(){
     <td data-h="Funding">${esc(x.funding)||'<span class="label">Undisclosed</span>'}${window.totalLabel&&x.total_raised_usd?`<br><span class="label">Total raised ${esc(totalLabel(x))}</span>`:''}</td>
     <td data-h="HQ">${esc(x.hq)}</td>
     <td class="num" data-h="Added">${esc(x.date_added)}</td></tr>`).join('')
-    :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. <button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;
+    :`<tr><td colspan="7" class="label" style="padding:28px 0">No companies match these filters. ${S.q&&INV_ALL.some(o=>o.find.includes(S.q.toLowerCase()))?`<button class="clear label" id="q-to-inv">Look for “${esc(S.q)}” in investors</button> or `:''}<button class="clear label" onclick="document.getElementById('clear').click()">Clear filters</button></td></tr>`;
+  const swap=$('#q-to-inv');if(swap)swap.onclick=()=>{S.iq=$('#iq').value=S.q;S.q=$('#q').value='';S.tab='investors';showTab();update()};
 }
 </script>
-<script src="viz.js?v=7"></script>
+<script src="investors.js?v=5"></script>
+<script src="company.js?v=2"></script>
+<script src="flow.js?v=4"></script>
+<script src="viz.js?v=13"></script>
+<script src="investor-dir.js?v=4"></script>
 </body>
 </html>

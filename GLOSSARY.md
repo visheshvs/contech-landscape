@@ -13,3 +13,7 @@
 **Phase**: the stage of a building project a company's tools serve.
 
 **Customer** and **Customer group**: who buys or uses a tool (for example Architect), and the family that customer belongs to (for example Design).
+
+**Investor**: a person or firm named in the announcement of a funding round, loan or private-equity stake. Buyers in an acquisition are not investors. A parent company and its venture arm count as two.
+
+**Total round size**: the full size of every round an investor joined, added up. It is not what that investor put in, which is rarely published.

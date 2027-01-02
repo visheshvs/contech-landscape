@@ -58,6 +58,13 @@ const scenes=[
    await s.click(['#fd .grph[data-g="Preconstruction & Estimating"]',.6,.5]);await s.wait(2200);
    await s.move([700,390],700);await s.wait(1500);
    await s.click(['#fd .grph[data-g="Preconstruction & Estimating"]',.6,.5],700);await s.wait(1800)}),
+ scene('11-where-the-money-flows',async s=>{await s.top('.fl-head',90);s.start();await s.wait(700);
+   await s.move(['#fl-sankey .nd[data-n^="1|"]',.3,.5],800);await s.wait(1700);
+   await s.move(['#fl-sankey .nd[data-n="0|Series A"]',.7,.5],800);await s.wait(1700);
+   await s.click(['#fl-sankey .nd[data-n="1|8VC"]',.3,.5],800);await s.wait(2600)}),
+ scene('12-investors',async s=>{await s.js(`setTab('investors');1`);await s.top('#dtabs',80);s.start();await s.wait(900);
+   await s.click('th[data-ik="total"]',800);await s.wait(1900);
+   await s.click('#inv-rows .coname',800);await s.wait(2600)}),
 ];
 // selector with fractions: allow ['sel',fx,fy]
 const _at=null;
